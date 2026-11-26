@@ -1,0 +1,1122 @@
+/* L1 harmony.css — HarmonyOS 设计系统真正的 token
+   （逐字复制自源仓库的 src/styles/global.css）。
+   来源：HMOS/design-system @ develop-hm 3481359 · 输入为 ARGB (#AARRGGBB)
+   已转换为 rgba()。
+   四种变体：system/wearable x light/dark，通过
+   <html data-harmony-token-set data-theme> 选择。
+   本文件是颜色值的唯一真实来源 —— 永远不要改动
+   值。语义消费通过 bridge.css 中的 33 个变量进行。
+   记录在案的两处例外，各自裁定写在值的内联注释处：
+   L044 将 --harmony-interactive-hover 4.7% 取整为 5%（2026-09-03），以及
+   L036③ 新增 --harmony-surface-group，这是一个上游没有
+   名字的 HOS7 自有槽位（同日）。 */
+/*
+ * Harmony 主题 Token（自动生成）
+ * 来源：spec/2.theme/theme.md
+ * theme.md 中的输入格式为 ARGB (#AARRGGBB)，此处转换为 CSS rgba(...)。
+ *
+ * 用法：
+ * 1) 默认：system + light（无需额外属性）
+ * 2) 系统深色：<html data-harmony-token-set="system" data-theme="dark">
+ * 3) 穿戴浅色：<html data-harmony-token-set="wearable" data-theme="light">
+ * 4) 穿戴深色：<html data-harmony-token-set="wearable" data-theme="dark">
+ */
+
+:root {
+  /* 共享页面网格：360px 手机模板使用 16px 左右页边距。 */
+  --harmony-page-margin: 16px;
+  --harmony-page_margin: var(--harmony-page-margin);
+
+  /* 共享移动端字号阶梯：不随主题变化的 Harmony 文字层级 */
+  --harmony-font-size-display-l: 56px;
+  --harmony-font_size_display_l: var(--harmony-font-size-display-l);
+  --harmony-font-weight-display-l: 300;
+  --harmony-font_weight_display_l: var(--harmony-font-weight-display-l);
+  --harmony-font-size-display-m: 48px;
+  --harmony-font_size_display_m: var(--harmony-font-size-display-m);
+  --harmony-font-weight-display-m: 300;
+  --harmony-font_weight_display_m: var(--harmony-font-weight-display-m);
+  --harmony-font-size-display-s: 38px;
+  --harmony-font_size_display_s: var(--harmony-font-size-display-s);
+  --harmony-font-weight-display-s: 300;
+  --harmony-font_weight_display_s: var(--harmony-font-weight-display-s);
+  --harmony-font-size-title-l: 30px;
+  --harmony-font_size_title_l: var(--harmony-font-size-title-l);
+  --harmony-font-weight-title-l: 700;
+  --harmony-font_weight_title_l: var(--harmony-font-weight-title-l);
+  --harmony-font-size-title-m: 24px;
+  --harmony-font_size_title_m: var(--harmony-font-size-title-m);
+  --harmony-font-weight-title-m: 700;
+  --harmony-font_weight_title_m: var(--harmony-font-weight-title-m);
+  --harmony-font-size-title-s: 20px;
+  --harmony-font_size_title_s: var(--harmony-font-size-title-s);
+  --harmony-font-weight-title-s: 700;
+  --harmony-font_weight_title_s: var(--harmony-font-weight-title-s);
+  --harmony-font-size-subtitle-l: 18px;
+  --harmony-font_size_subtitle_l: var(--harmony-font-size-subtitle-l);
+  --harmony-font-weight-subtitle-l: 500;
+  --harmony-font_weight_subtitle_l: var(--harmony-font-weight-subtitle-l);
+  --harmony-font-size-subtitle-m: 16px;
+  --harmony-font_size_subtitle_m: var(--harmony-font-size-subtitle-m);
+  --harmony-font-weight-subtitle-m: 500;
+  --harmony-font_weight_subtitle_m: var(--harmony-font-weight-subtitle-m);
+  --harmony-font-size-subtitle-s: 14px;
+  --harmony-font_size_subtitle_s: var(--harmony-font-size-subtitle-s);
+  --harmony-font-weight-subtitle-s: 500;
+  --harmony-font_weight_subtitle_s: var(--harmony-font-weight-subtitle-s);
+  --harmony-font-size-body-l: 16px;
+  --harmony-font_size_body_l: var(--harmony-font-size-body-l);
+  --harmony-font-weight-body-l: 400;
+  --harmony-font_weight_body_l: var(--harmony-font-weight-body-l);
+  --harmony-font-size-body-m: 14px;
+  --harmony-font_size_body_m: var(--harmony-font-size-body-m);
+  --harmony-font-weight-body-m: 400;
+  --harmony-font_weight_body_m: var(--harmony-font-weight-body-m);
+  --harmony-font-size-body-s: 12px;
+  --harmony-font_size_body_s: var(--harmony-font-size-body-s);
+  --harmony-font-weight-body-s: 400;
+  --harmony-font_weight_body_s: var(--harmony-font-weight-body-s);
+  --harmony-font-size-caption-l: 12px;
+  --harmony-font_size_caption_l: var(--harmony-font-size-caption-l);
+  --harmony-font-weight-caption-l: 500;
+  --harmony-font_weight_caption_l: var(--harmony-font-weight-caption-l);
+  --harmony-font-size-caption-m: 10px;
+  --harmony-font_size_caption_m: var(--harmony-font-size-caption-m);
+  --harmony-font-weight-caption-m: 500;
+  --harmony-font_weight_caption_m: var(--harmony-font-weight-caption-m);
+  --harmony-font-size-caption-s: 8px;
+  --harmony-font_size_caption_s: var(--harmony-font-size-caption-s);
+  --harmony-font-weight-caption-s: 500;
+  --harmony-font_weight_caption_s: var(--harmony-font-weight-caption-s);
+}
+
+:root,
+:root[data-harmony-token-set="system"][data-theme="light"],
+[data-harmony-token-set="system"][data-theme="light"] {
+  --harmony-brand: rgba(10, 89, 247, 1); /* #ff0a59f7 */
+  --harmony-video-brand: rgba(255, 117, 0, 1); /* 上游视频品牌色 —— grid-card-list */
+  --harmony-chart-gold: rgba(228, 182, 119, 0.898); /* 上游排行榜金色 —— chart-categories */
+  --harmony-music-brand: rgba(255, 117, 0, 1); /* 上游音乐品牌色 —— audio-player */
+  --harmony-music-search-brand: rgba(255, 25, 73, 1); /* 上游音乐搜索品牌色 —— 音乐搜索完成结果列表 */
+  --harmony-music-search-brand-soft: rgba(255, 25, 73, 0.1); /* 上游音乐搜索标签背景 */
+  --harmony-music-vip-text: rgba(128, 101, 64, 1); /* 上游 VIP 徽标文字 */
+  --harmony-music-vip-bg: rgba(199, 158, 99, 0.2); /* 上游会员色 —— 背景，浅色 */
+  --harmony-main-chart-02-bg: rgba(24, 24, 26, 1); /* 上游 main chart 02 深色背景 —— main-chart-02 (45:1) */
+  --harmony-warning: rgba(232, 64, 38, 1); /* #ffe84026 */
+  --harmony-alert: rgba(237, 111, 33, 1); /* #ffed6f21 */
+  --harmony-confirm: rgba(100, 187, 92, 1); /* #ff64bb5c */
+  --harmony-font-primary: rgba(0, 0, 0, 0.898039); /* #e5000000 */
+  --harmony-font_primary: var(--harmony-font-primary);
+  --harmony-font-secondary: rgba(0, 0, 0, 0.6); /* #99000000 */
+  --harmony-font_secondary: var(--harmony-font-secondary);
+  --harmony-font-tertiary: rgba(0, 0, 0, 0.4); /* #66000000 */
+  --harmony-font_tertiary: var(--harmony-font-tertiary);
+  --harmony-font-fourth: rgba(0, 0, 0, 0.2); /* #33000000 */
+  --harmony-font_fourth: var(--harmony-font-fourth);
+  --harmony-font-emphasize: rgba(10, 89, 247, 1); /* #ff0a59f7 */
+  --harmony-font_emphasize: var(--harmony-font-emphasize);
+  --harmony-font-on-primary: rgba(255, 255, 255, 1); /* #ffffffff */
+  --harmony-font_on_primary: var(--harmony-font-on-primary);
+  --harmony-font-on-secondary: rgba(255, 255, 255, 0.6); /* #99ffffff */
+  --harmony-font_on_secondary: var(--harmony-font-on-secondary);
+  --harmony-font-on-tertiary: rgba(255, 255, 255, 0.4); /* #66ffffff */
+  --harmony-font_on_tertiary: var(--harmony-font-on-tertiary);
+  --harmony-font-on-fourth: rgba(255, 255, 255, 0.2); /* #33ffffff */
+  --harmony-font_on_fourth: var(--harmony-font-on-fourth);
+  --harmony-icon-primary: rgba(0, 0, 0, 0.898039); /* #e5000000 */
+  --harmony-icon_primary: var(--harmony-icon-primary);
+  --harmony-icon-secondary: rgba(0, 0, 0, 0.6); /* #99000000 */
+  --harmony-icon_secondary: var(--harmony-icon-secondary);
+  --harmony-icon-tertiary: rgba(0, 0, 0, 0.4); /* #66000000 */
+  --harmony-icon_tertiary: var(--harmony-icon-tertiary);
+  --harmony-icon-fourth: rgba(0, 0, 0, 0.2); /* #33000000 */
+  --harmony-icon_fourth: var(--harmony-icon-fourth);
+  --harmony-icon-emphasize: rgba(10, 89, 247, 1); /* #ff0a59f7 */
+  --harmony-icon_emphasize: var(--harmony-icon-emphasize);
+  --harmony-icon-sub-emphasize: rgba(10, 89, 247, 0.4); /* #660a59f7 */
+  --harmony-icon_sub_emphasize: var(--harmony-icon-sub-emphasize);
+  --harmony-icon-on-primary: rgba(255, 255, 255, 1); /* #ffffffff */
+  --harmony-icon_on_primary: var(--harmony-icon-on-primary);
+  --harmony-icon-on-secondary: rgba(255, 255, 255, 0.6); /* #99ffffff */
+  --harmony-icon_on_secondary: var(--harmony-icon-on-secondary);
+  --harmony-icon-on-tertiary: rgba(255, 255, 255, 0.4); /* #66ffffff */
+  --harmony-icon_on_tertiary: var(--harmony-icon-on-tertiary);
+  --harmony-icon-on-fourth: rgba(255, 255, 255, 0.2); /* #33ffffff */
+  --harmony-icon_on_fourth: var(--harmony-icon-on-fourth);
+  --harmony-background-primary: rgba(255, 255, 255, 1); /* #ffffffff */
+  --harmony-background_primary: var(--harmony-background-primary);
+  --harmony-background-secondary: rgba(241, 243, 245, 1); /* #fff1f3f5 */
+  --harmony-background_secondary: var(--harmony-background-secondary);
+  --harmony-background-tertiary: rgba(229, 229, 234, 1); /* #ffe5e5ea */
+  --harmony-background_tertiary: var(--harmony-background-tertiary);
+  --harmony-background-fourth: rgba(209, 209, 214, 1); /* #ffd1d1d6 */
+  --harmony-background_fourth: var(--harmony-background-fourth);
+  --harmony-background-emphasize: rgba(10, 89, 247, 1); /* #ff0a59f7 */
+  --harmony-background_emphasize: var(--harmony-background-emphasize);
+  --harmony-comp-foreground-primary: rgba(0, 0, 0, 1); /* #ff000000 */
+  --harmony-comp_foreground_primary: var(--harmony-comp-foreground-primary);
+  --harmony-comp-background-primary: rgba(255, 255, 255, 1); /* #ffffffff */
+  --harmony-comp_background_primary: var(--harmony-comp-background-primary);
+  --harmony-comp-background-primary-contrary: rgba(255, 255, 255, 1); /* #ffffffff */
+  --harmony-comp_background_primary_contrary: var(--harmony-comp-background-primary-contrary);
+  --harmony-comp-background-gray: rgba(241, 243, 245, 1); /* #fff1f3f5 */
+  --harmony-comp_background_gray: var(--harmony-comp-background-gray);
+  --harmony-comp-background-material-tabs: rgba(241, 243, 245, 0.8); /* 上游 DSL 5308:19547 表面 */
+  --harmony-comp_background_material_tabs: var(--harmony-comp-background-material-tabs);
+  --harmony-comp-background-material-tabs-blur: blur(80px); /* 上游 DSL 效果模糊 */
+  --harmony-comp_background_material_tabs_blur: var(--harmony-comp-background-material-tabs-blur);
+  --harmony-comp-background-secondary: rgba(0, 0, 0, 0.098039); /* #19000000 */
+  --harmony-comp_background_secondary: var(--harmony-comp-background-secondary);
+  --harmony-comp-background-tertiary: rgba(0, 0, 0, 0.047059); /* #0c000000 */
+  --harmony-comp_background_tertiary: var(--harmony-comp-background-tertiary);
+  --harmony-comp-background-list-card: rgba(255, 255, 255, 1); /* #ffffffff */
+  --harmony-comp_background_list_card: var(--harmony-comp-background-list-card);
+  --harmony-comp-background-emphasize: rgba(10, 89, 247, 1); /* #ff0a59f7 */
+  --harmony-comp_background_emphasize: var(--harmony-comp-background-emphasize);
+  --harmony-comp-background-neutral: rgba(0, 0, 0, 1); /* #ff000000 */
+  --harmony-comp_background_neutral: var(--harmony-comp-background-neutral);
+  --harmony-comp-emphasize-secondary: rgba(10, 89, 247, 0.2); /* #330a59f7 */
+  --harmony-comp_emphasize_secondary: var(--harmony-comp-emphasize-secondary);
+  --harmony-comp-emphasize-tertiary: rgba(10, 89, 247, 0.098039); /* #190a59f7 */
+  --harmony-comp_emphasize_tertiary: var(--harmony-comp-emphasize-tertiary);
+  --harmony-comp-divider: rgba(0, 0, 0, 0.2); /* #33000000 */
+  --harmony-comp_divider: var(--harmony-comp-divider);
+  --harmony-comp-common-contrary: rgba(255, 255, 255, 1); /* #ffffffff */
+  --harmony-comp_common_contrary: var(--harmony-comp-common-contrary);
+  --harmony-comp-background-focus: rgba(241, 243, 245, 1); /* #fff1f3f5 */
+  --harmony-comp_background_focus: var(--harmony-comp-background-focus);
+  /* 页面 5316:13 的上游浅色填充样式 */
+  --comp_background_gradient_smooth_fill: rgba(241, 243, 245, 0.95);
+  --Material_background_ULTRA_THIN_fill: linear-gradient(90deg, rgba(255, 255, 255, 0.1) 0%, rgba(255, 255, 255, 0.1) 100%) rgba(255, 255, 255, 0.05);
+  --Material_background_ULTRA_THIN_fill_blend_mode: plus-lighter;
+  --Material_background_THIN_fill: linear-gradient(90deg, rgba(255, 255, 255, 0.15) 0%, rgba(255, 255, 255, 0.15) 100%) rgba(255, 255, 255, 0.4);
+  --Material_background_THIN_fill_blend_mode: plus-lighter;
+  --Material_background_REGULAR_fill: linear-gradient(90deg, rgba(255, 255, 255, 0.1) 0%, rgba(255, 255, 255, 0.1) 100%) rgba(255, 255, 255, 0.3);
+  --Material_background_REGULAR_fill_blend_mode: plus-lighter;
+  --Material_background_THICK_fill: linear-gradient(90deg, rgba(255, 255, 255, 0.25) 0%, rgba(255, 255, 255, 0.25) 100%) rgba(255, 255, 255, 0.5);
+  --Material_background_THICK_fill_blend_mode: plus-lighter;
+  --Material_background_ULTRA_THICK_fill: linear-gradient(90deg, rgba(255, 255, 255, 0.1) 0%, rgba(255, 255, 255, 0.1) 100%) rgba(241, 243, 245, 0.7);
+  --FLOATING_ULTRA_THIN_fill: linear-gradient(90deg, rgba(255, 255, 255, 0.1) 0%, rgba(255, 255, 255, 0.1) 100%) rgba(255, 255, 255, 0.05);
+  --FLOATING_ULTRA_THIN_fill_blend_mode: plus-lighter;
+  --FLOATING_THIN_fill: linear-gradient(90deg, rgba(255, 255, 255, 0.1) 0%, rgba(255, 255, 255, 0.1) 100%) rgba(255, 255, 255, 0.1);
+  --FLOATING_THIN_fill_blend_mode: plus-lighter;
+  --Floating_background_emphasize: rgba(10, 89, 247, 1); /* #ff0a59f7 —— 强调按钮背景 */
+  /* 模糊取自源样式层块（floating-thin
+   * effect-2 规则），而不是同一文件更靠上处声明的便捷自定义
+   * 属性。两者在那里都存在且彼此不一致；样式层块
+   * 是逐 token 的转录 —— 它按设计文件命名各层，
+   * 并给七个阴影各自一个混合模式，而便捷
+   * 组把七个全部压平成一个列表。它也是这里其余三个
+   * 档位已经遵循的集合。这一档与 ultra-thick 曾是从
+   * 压平组里取的（30px/80% 与 40px）。 */
+  --harmony-floating-thin-backdrop: blur(15px) saturate(120%);
+  --harmony-floating_thin_backdrop: var(--harmony-floating-thin-backdrop);
+  --harmony-floating-thin-shadow:
+    inset 0px 10px 80px 0px rgba(0, 0, 0, 0.060000000747979856),
+    inset 0px -4px 40px 0px rgba(0, 0, 0, 0.030000000373989928),
+    inset 0.5px 0px 0.5px 0px rgba(0, 0, 0, 0.2),
+    inset -0.5px 0px 0.75px 0px rgba(40, 40, 40, 0.25),
+    inset 0px -0.5px 0.5px 0px rgba(255, 255, 255, 0.4),
+    inset 0px 0.5px 0.75px 0px rgba(255, 255, 255, 0.7),
+    0px 8px 48px 0px rgba(0, 0, 0, 0.07999999850404028);
+  --harmony-floating_thin_shadow: var(--harmony-floating-thin-shadow);
+  --harmony-floating-thin-highlight:
+    linear-gradient(180deg, rgba(255, 255, 255, 0.42) 0%, rgba(255, 255, 255, 0.12) 18%, rgba(255, 255, 255, 0) 52%),
+    linear-gradient(90deg, rgba(255, 255, 255, 0.14) 0%, rgba(255, 255, 255, 0) 22%, rgba(255, 255, 255, 0) 78%, rgba(255, 255, 255, 0.18) 100%);
+  --harmony-floating_thin_highlight: var(--harmony-floating-thin-highlight);
+  --harmony-floating-thin-highlight-blend-mode: var(--FLOATING_THIN_fill_blend_mode);
+  --harmony-floating_thin_highlight_blend_mode: var(--harmony-floating-thin-highlight-blend-mode);
+  --FLOATING_REGULAR_fill: linear-gradient(90deg, rgba(241, 243, 245, 0.1) 0%, rgba(241, 243, 245, 0.1) 100%) rgba(241, 243, 245, 0.5);
+  --FLOATING_REGULAR_fill_blend_mode: plus-lighter;
+  --FLOATING_THICK_fill: linear-gradient(90deg, rgba(241, 243, 245, 0.1) 0%, rgba(241, 243, 245, 0.1) 100%) rgba(241, 243, 245, 0.7);
+  --FLOATING_THICK_fill_blend_mode: plus-lighter;
+  --FLOATING_ULTRA_THICK_fill: rgba(241, 243, 245, 0.9);
+  --harmony-floating-ultra-thick-surface:
+    linear-gradient(90deg, rgba(255, 255, 255, 0.06) 0%, rgba(255, 255, 255, 0.06) 100%),
+    rgba(241, 243, 245, 0.54);
+  --harmony-floating_ultra_thick_surface: var(--harmony-floating-ultra-thick-surface);
+  --harmony-floating-ultra-thick-surface-blend-mode: plus-lighter, normal;
+  --harmony-floating_ultra_thick_surface_blend_mode: var(--harmony-floating-ultra-thick-surface-blend-mode);
+  /* 样式层的值，原因见上面的 thin 档。 */
+  --harmony-floating-ultra-thick-backdrop: blur(20px) saturate(120%);
+  --harmony-floating_ultra_thick_backdrop: var(--harmony-floating-ultra-thick-backdrop);
+  --harmony-floating-ultra-thick-shadow:
+    inset 0px 10px 80px 0px rgba(197, 197, 197, 0.0300000000),
+    inset 0px -4px 40px 0px rgba(0, 0, 0, 0.030000000373989928),
+    inset 0.5px 0px 0.5px 0px rgba(0, 0, 0, 0.2),
+    inset -0.5px 0px 0.75px 0px rgba(40, 40, 40, 0.25),
+    inset 0px -0.5px 0.5px 0px rgba(255, 255, 255, 0.4),
+    inset 0px 0.5px 0.75px 0px rgba(255, 255, 255, 0.6),
+    0px 8px 48px 0px rgba(0, 0, 0, 0.07999999850404028);
+  --harmony-floating_ultra_thick_shadow: var(--harmony-floating-ultra-thick-shadow);
+  --harmony-floating-ultra-thick-highlight:
+    linear-gradient(180deg, rgba(255, 255, 255, 0.2) 0%, rgba(255, 255, 255, 0.08) 7px, rgba(255, 255, 255, 0) 24px),
+    linear-gradient(90deg, rgba(255, 255, 255, 0.14) 0%, rgba(255, 255, 255, 0) 12%, rgba(255, 255, 255, 0) 88%, rgba(255, 255, 255, 0.16) 100%);
+  --harmony-floating_ultra_thick_highlight: var(--harmony-floating-ultra-thick-highlight);
+  --harmony-floating-ultra-thick-highlight-blend-mode: normal;
+  --harmony-floating_ultra_thick_highlight_blend_mode: var(--harmony-floating-ultra-thick-highlight-blend-mode);
+  /* 描边的顶线，之所以命名是因为还有第二处绘制它：弹出层的
+   * 箭头用它描出两条斜边，让气泡读起来是一个
+   * 轮廓，而不是一个矩形加一个三角形。从下面的列表里抽出来
+   * 而不是重复声明，这样两者不会漂移。
+   *
+   * 这并没有改动值，这是文件头禁止的 —— 颜色就是
+   * 原先内联写在这里的那一个，描边解析出来与之前逐字节
+   * 相同。变化在于它现在有了名字，因为另一种做法是
+   * 让某个组件重复那个字面量，两者在任一移动的第一次就
+   * 分道扬镳。 */
+  --harmony-floating-ultra-thick-edge-top: rgba(255, 255, 255, 0.8);
+  --harmony-floating-ultra-thick-edge:
+    inset 0px 1px 0px var(--harmony-floating-ultra-thick-edge-top),
+    inset 1px 0px 0.75px rgba(255, 255, 255, 0.22),
+    inset -1px 0px 0.75px rgba(40, 40, 40, 0.18),
+    inset 0px -1px 0.75px rgba(40, 40, 40, 0.08);
+  --harmony-floating_ultra_thick_edge: var(--harmony-floating-ultra-thick-edge);
+  --COMPONENT_THICK_fill: linear-gradient(90deg, rgba(230, 230, 230, 0.101961) 0%, rgba(230, 230, 230, 0.101961) 100%) rgba(241, 243, 245, 0.8);
+  --COMPONENT_REGULAR_fill: linear-gradient(90deg, rgba(255, 255, 255, 0.6) 0%, rgba(255, 255, 255, 0.6) 100%) rgba(255, 255, 255, 0.101961);
+  --Navigation_THIN_fill: rgba(0, 0, 0, 0.2);
+  --COMPONENT_ULTRA_THIN_fill: linear-gradient(90deg, rgba(255, 255, 255, 0.101961) 0%, rgba(255, 255, 255, 0.101961) 100%) rgba(255, 255, 255, 0.101961);
+  --COMPONENT_THIN_fill: linear-gradient(90deg, rgba(255, 255, 255, 0.4) 0%, rgba(255, 255, 255, 0.4) 100%) rgba(255, 255, 255, 0.101961);
+  --COMPONENT_ULTRA_THICK_fill: rgba(255, 255, 255, 0.9);
+  --HDS_Navigaiton_Normal_Blur_fill: linear-gradient(90deg, rgba(241, 243, 245, 0.2) 0%, rgba(241, 243, 245, 0.2) 100%) rgba(241, 243, 245, 0.8);
+  --HDS_Navigaiton_Normal_Blur_fill_blend_mode: luminosity;
+  --comp_background_color_floating_smooth_fill: rgba(241, 243, 245, 0.95);
+  --Floating_background_weak_fill: linear-gradient(90deg, rgba(241, 243, 245, 0.1) 0%, rgba(241, 243, 245, 0.1) 100%) rgba(255, 255, 255, 0.7);
+  --Floating_background_weak_fill_blend_mode: plus-lighter;
+  --Floating_background_line_fill: rgba(0, 0, 0, 0.1);
+  --Floating_backgrount_emphasize_fill: linear-gradient(90deg, rgba(0, 145, 255, 1) 0%, rgba(0, 145, 255, 1) 100%), linear-gradient(90deg, rgba(153, 153, 153, 1) 0%, rgba(153, 153, 153, 1) 100%) rgba(255, 255, 255, 0.5);
+  --Floating_backgrount_emphasize_fill_blend_mode: color-burn, lighten;
+  --Floating_backgrount_emphasize_secondary_fill: linear-gradient(90deg, rgba(0, 145, 255, 0.2) 0%, rgba(0, 145, 255, 0.2) 100%), linear-gradient(90deg, rgba(153, 153, 153, 0.5) 0%, rgba(153, 153, 153, 0.5) 100%) rgba(255, 255, 255, 0.5);
+  --Floating_backgrount_emphasize_secondary_fill_blend_mode: normal, lighten;
+  --FloatingSegmented-activated_fill: rgba(0, 0, 0, 0.047059);
+  --comp_gradient_overlay_background_fill: linear-gradient(to top, rgba(241, 243, 245, 0) 0%, rgba(241, 243, 245, 0.001677) 11.78963%, rgba(241, 243, 245, 0.006483) 21.383704%, rgba(241, 243, 245, 0.01408) 29.12%, rgba(241, 243, 245, 0.02413) 35.336298%, rgba(241, 243, 245, 0.036296) 40.370369%, rgba(241, 243, 245, 0.05024) 44.56%, rgba(241, 243, 245, 0.065624) 48.242962%, rgba(241, 243, 245, 0.08211) 51.757038%, rgba(241, 243, 245, 0.09936) 55.44%, rgba(241, 243, 245, 0.117037) 59.629631%, rgba(241, 243, 245, 0.134803) 64.663702%, rgba(241, 243, 245, 0.15232) 70.88%, rgba(241, 243, 245, 0.16925) 78.616297%, rgba(241, 243, 245, 0.185256) 88.210368%, rgba(241, 243, 245, 0.2) 100%);
+  --harmony-comp-focused-primary: rgba(0, 0, 0, 0.898039); /* #e5000000 */
+  --harmony-comp_focused_primary: var(--harmony-comp-focused-primary);
+  --harmony-comp-focused-secondary: rgba(0, 0, 0, 0.6); /* #99000000 */
+  --harmony-comp_focused_secondary: var(--harmony-comp-focused-secondary);
+  --harmony-comp-focused-tertiary: rgba(0, 0, 0, 0.4); /* #66000000 */
+  --harmony-comp_focused_tertiary: var(--harmony-comp-focused-tertiary);
+  /* L044（2026-09-03 裁定）：把 4.7%（#0c，8 位十六进制转换的
+     残留）取整到正好 5% —— 肉眼无法分辨，而且是一个干净的
+     数字，surface-group 槽位（L036③）可以共用。 */
+  --harmony-interactive-hover: rgba(0, 0, 0, 0.05); /* #0d000000 */
+  --harmony-interactive_hover: var(--harmony-interactive-hover);
+  /* L036③（2026-09-03 裁定）：浮层内部的组表面（半模态玻璃上的
+     卡片）。与交互对相同的冲淡方向 ——
+     浅色按下加黑，深色提亮为白 —— 取悬停档，因此其中被按下的
+     行仍然能读得出来。在磨砂玻璃上放不透明的 bg-card 是
+     被禁止的形式。 */
+  --harmony-surface-group: rgba(0, 0, 0, 0.05);
+  --harmony-interactive-pressed: rgba(0, 0, 0, 0.098039); /* #19000000 */
+  --harmony-interactive_pressed: var(--harmony-interactive-pressed);
+  --harmony-interactive-focus: rgba(10, 89, 247, 1); /* #ff0a59f7 */
+  --harmony-interactive_focus: var(--harmony-interactive-focus);
+  --harmony-interactive-active: rgba(10, 89, 247, 1); /* #ff0a59f7 */
+  --harmony-interactive_active: var(--harmony-interactive-active);
+  --harmony-interactive-select: rgba(10, 89, 247, 0.2); /* #330a59f7 */
+  --harmony-interactive_select: var(--harmony-interactive-select);
+  --harmony-interactive-click: rgba(0, 0, 0, 0.098039); /* #19000000 */
+  --harmony-interactive_click: var(--harmony-interactive-click);
+
+  /* DataPanelProgressCircle 圆弧渐变（F10）—— 从左下到右上 */
+  --harmony-progress-arc-from: rgba(134, 193, 255, 1); /* #86C1FF —— 渐变起点 */
+  --harmony-progress-arc-to: rgba(37, 79, 247, 1); /* #254FF7 —— 渐变终点 */
+
+  /* 现有模板/页面的兼容别名 */
+  --harmony-text-primary: var(--harmony-font-primary);
+  --harmony-text-secondary: var(--harmony-font-secondary);
+  --harmony-text-tertiary: var(--harmony-font-tertiary);
+  --harmony-text-fourth: var(--harmony-font-fourth);
+  --harmony-brand-color: var(--harmony-brand);
+  --harmony-brand-text: var(--harmony-font-on-primary);
+  --harmony-bg-surface: var(--harmony-background-primary, var(--harmony-comp-background-primary));
+  --harmony-bg-elevated: var(--harmony-background-secondary, var(--harmony-comp-background-secondary));
+  --harmony-border: var(--harmony-comp-divider);
+  --harmony-divider-color: var(--harmony-comp-divider);
+  --harmony-icon-btn-bg: var(--harmony-comp-background-secondary);
+  --harmony-overlay-bg: var(--harmony-interactive-pressed, var(--harmony-comp-background-secondary));
+
+  /* 扩展的旧版 token（x-legacy）：历史基准使用、但原生 Harmony token 集中没有的值 */
+  --harmony-x-legacy-page-bg: rgba(243, 245, 248, 1); /* #f3f5f8 */
+  --harmony-x-legacy-panel-border: rgba(223, 225, 230, 1); /* #dfe1e6 */
+  --harmony-x-legacy-title-text: rgba(37, 43, 58, 1); /* #252b3a */
+  --harmony-x-legacy-meta-text: rgba(87, 93, 108, 1); /* #575d6c */
+  --harmony-x-legacy-brand-old: rgba(0, 125, 255, 1);
+  --harmony-x-legacy-stroke-mid: rgba(173, 176, 184, 1); /* #adb0b8 */
+  --harmony-x-legacy-overlay-004: rgba(0, 0, 0, 0.04);
+  --harmony-x-legacy-overlay-005: rgba(0, 0, 0, 0.05);
+  --harmony-x-legacy-overlay-006: rgba(0, 0, 0, 0.06);
+  --harmony-x-legacy-overlay-008: rgba(0, 0, 0, 0.08);
+  --harmony-x-legacy-overlay-010: rgba(0, 0, 0, 0.1);
+  --harmony-x-legacy-overlay-012: rgba(0, 0, 0, 0.12);
+  --harmony-x-legacy-overlay-016: rgba(0, 0, 0, 0.16);
+  --harmony-x-legacy-overlay-020: rgba(0, 0, 0, 0.2);
+  --harmony-x-legacy-overlay-rgb: 0, 0, 0;
+  --harmony-x-legacy-brand-008: rgba(10, 89, 247, 0.08);
+  --harmony-x-legacy-brand-035: rgba(10, 89, 247, 0.35);
+  --harmony-x-legacy-brand-075: rgba(10, 89, 247, 0.75);
+  --harmony-x-legacy-orange-solid: rgba(251, 101, 34, 1);
+  --harmony-x-legacy-orange-text: rgba(245, 101, 34, 1);
+  --harmony-x-legacy-orange-bg: rgba(251, 101, 34, 0.1);
+  --harmony-x-legacy-cyan-accent: rgba(70, 177, 227, 0.4);
+  --harmony-x-legacy-white-085: rgba(255, 255, 255, 0.85);
+  --harmony-x-legacy-frosted-surface: rgba(255, 255, 255, 0.9);
+
+  /* 来自 services-launch-page 的上游 token（权限启动页，item-id 36:54423） */
+  --harmony-video-brand-fill: rgba(255, 117, 0, 1); /* 视频品牌色 —— 填充，上游 DSL 2:66201 */
+  --harmony_video_brand_fill: var(--harmony-video-brand-fill);
+  --harmony-immersive-bg-starry-gray: rgba(24, 24, 26, 1); /* 沉浸式背景 —— 星空灰，上游 DSL 2:66226 */
+  --harmony_immersive_bg_starry_gray: var(--harmony-immersive-bg-starry-gray);
+  /* ── 中性表面色阶（gray_01..04） ────────────────────────────────────────
+   * token 表中的四个平坦中性色。未注册为 Tailwind
+   * 工具类，也未命名为 `--color-gray-*`，而后者才是关键的
+   * 一半：Tailwind 自带 `--color-gray-50 … 950`，那是一条带蓝色偏的
+   * 色相色阶，从近白到近黑。这四个在同一个英文词下
+   * 是另一样东西，把它们放进那个命名空间会让
+   * `bg-gray-1` 与 `bg-gray-100` 相邻却表示毫不相干的
+   * 意思。规则 16 说上游有名字就用上游的名字；它并没有
+   * 说把它拿进别人的命名空间。`--harmony-*` 是我们自己的，
+   * 所以上游的拼写能完好保留，也不会与
+   * Tailwind 的混淆。
+   *
+   * 没有生成任何工具类，因为目前没有东西消费它们。一个没有组件使用的
+   * `bg-harmony-gray-01` 会诱使人们去拿中性色而不是
+   * 语义表面，而 33 变量契约存在的唯一目的就是
+   * 防止这件事。谁先找到真正的消费方，谁就可以带着
+   * 理由把它注册出来。
+   *
+   * 它们不是换个名字的背景色阶，深色列
+   * 正说明了这一点：gray_01 浅色与 `background_secondary` 浅色完全
+   * 相同（241,243,245），但在深色下变成纯黑，而 background_secondary
+   * 变成 25,26,28。这条色阶触底于黑；阴影层级色阶从不
+   * 如此。在一个模式下一致、在另一个模式下分岔的两个家族，就是两个
+   * 家族。 */
+  --harmony-gray-01: rgba(241, 243, 245, 1);
+  --harmony-gray_01: var(--harmony-gray-01);
+  --harmony-gray-02: rgba(229, 229, 234, 1);
+  --harmony-gray_02: var(--harmony-gray-02);
+  --harmony-gray-03: rgba(209, 209, 214, 1);
+  --harmony-gray_03: var(--harmony-gray-03);
+  --harmony-gray-04: rgba(199, 199, 204, 1);
+  --harmony-gray_04: var(--harmony-gray-04);
+
+  /* ── 多色板（multi_color_01..11 及其辅助伴随色） ──────────────────────
+   * 上游的分类调色板：十一种色相用来区分不同系列，
+   * 再加十一种次要角色用的柔和伴随色。
+   * 由脚本从导出文件转录而非手打 —— 44 个 rgb 三元组正是
+   * 人会打错一位的那种量级，而且下游什么都不会察觉：
+   * 没有真值条目钉住它们，也没有对比度测试
+   * 读取它们。
+   *
+   * 它们取代了 `--chart-1..5` 原来的角色。那五个绑定到
+   * 语义 token —— brand、confirm、alert、warning、font-tertiary —— 所以用
+   * 它们画出的图表表达了它并不想表达的意思：系列 2 是
+   * confirm 绿色，系列 3 是 alert 琥珀色，而了解这个库的
+   * 读者会把绿色柱读作「好」、琥珀色柱读作「警告」，
+   * 尽管它们只是被计数的第二和第三样东西。没有东西消费它们（已
+   * 核查：唯一的引用是它们自己的 @theme 注册），所以这
+   * 在今天不花任何像素，却移除了一个等着第一张
+   * 图表踩进去的陷阱。
+   *
+   * 这些会随主题翻转，而其他 --chart-* 家族刻意不
+   * 这样做。这不是需要收拾的不一致：
+   *   - bridge.css 中的表盘 / 色带 / 折线色阶按位置编码
+   *     含义（「红色是最高色带」），一条改变颜色的色阶
+   *     就不再意味着它原来的意思，就像坐标轴标签一样
+   *   - 分类色板只编码差异。上游为它提供了两种模式，
+   *     因为一个在白底上读起来舒服的饱和色相在深色页面上太
+   *     刺眼，而「这些是不同的系列」这一点不会因为
+   *     让它们冷下来而丢失。
+   *
+   * 第十一种还兼有第二个职责。`rating-phone.md:64` 指出
+   * 星标的激活填充来自 `Light/multi_color_11`，而
+   * `rating-phone.css` 携带浅色 #f7ce00 与深色 #d1a738 —— 与
+   * 本板的第十一档在两个主题下逐字节相同。两个独立的旧版
+   * 来源，所以 `rating.tsx` 直接读取它，而不是它
+   * 携带的占位符（`--harmony-chart-gold`，一个从排行榜
+   * 屏幕采样的暖棕，在两个主题下冻结为同一个值）。那个占位符
+   * 留在它该在的地方 —— `ranking-topbanner` 就是它采样的排行榜。 */
+  --harmony-multi-color-01: rgba(86, 74, 247, 1);
+  --harmony-multi_color_01: var(--harmony-multi-color-01);
+  --harmony-multi-color-aux-01: rgba(137, 129, 247, 1);
+  --harmony-multi_color_aux_01: var(--harmony-multi-color-aux-01);
+  --harmony-multi-color-02: rgba(70, 177, 227, 1);
+  --harmony-multi_color_02: var(--harmony-multi-color-02);
+  --harmony-multi-color-aux-02: rgba(134, 197, 227, 1);
+  --harmony-multi_color_aux_02: var(--harmony-multi-color-aux-02);
+  --harmony-multi-color-03: rgba(97, 207, 190, 1);
+  --harmony-multi_color_03: var(--harmony-multi-color-03);
+  --harmony-multi-color-aux-03: rgba(146, 214, 204, 1);
+  --harmony-multi_color_aux_03: var(--harmony-multi-color-aux-03);
+  --harmony-multi-color-04: rgba(100, 187, 92, 1);
+  --harmony-multi_color_04: var(--harmony-multi-color-04);
+  --harmony-multi-color-aux-04: rgba(146, 196, 141, 1);
+  --harmony-multi_color_aux_04: var(--harmony-multi-color-aux-04);
+  --harmony-multi-color-05: rgba(165, 214, 29, 1);
+  --harmony-multi_color_05: var(--harmony-multi-color-05);
+  --harmony-multi-color-aux-05: rgba(189, 219, 105, 1);
+  --harmony-multi_color_aux_05: var(--harmony-multi-color-aux-05);
+  --harmony-multi-color-06: rgba(172, 73, 245, 1);
+  --harmony-multi_color_06: var(--harmony-multi-color-06);
+  --harmony-multi-color-aux-06: rgba(195, 134, 240, 1);
+  --harmony-multi_color_aux_06: var(--harmony-multi-color-aux-06);
+  --harmony-multi-color-07: rgba(230, 69, 102, 1);
+  --harmony-multi_color_07: var(--harmony-multi-color-07);
+  --harmony-multi-color-aux-07: rgba(230, 124, 146, 1);
+  --harmony-multi_color_aux_07: var(--harmony-multi-color-aux-07);
+  --harmony-multi-color-08: rgba(232, 64, 38, 1);
+  --harmony-multi_color_08: var(--harmony-multi-color-08);
+  --harmony-multi-color-aux-08: rgba(232, 115, 97, 1);
+  --harmony-multi_color_aux_08: var(--harmony-multi-color-aux-08);
+  --harmony-multi-color-09: rgba(237, 111, 33, 1);
+  --harmony-multi_color_09: var(--harmony-multi-color-09);
+  --harmony-multi-color-aux-09: rgba(237, 149, 95, 1);
+  --harmony-multi_color_aux_09: var(--harmony-multi-color-aux-09);
+  --harmony-multi-color-10: rgba(249, 160, 30, 1);
+  --harmony-multi_color_10: var(--harmony-multi-color-10);
+  --harmony-multi-color-aux-10: rgba(249, 188, 100, 1);
+  --harmony-multi_color_aux_10: var(--harmony-multi-color-aux-10);
+  --harmony-multi-color-11: rgba(247, 206, 0, 1);
+  --harmony-multi_color_11: var(--harmony-multi-color-11);
+  --harmony-multi-color-aux-11: rgba(245, 220, 98, 1);
+  --harmony-multi_color_aux_11: var(--harmony-multi-color-aux-11);
+
+  /* ── 遮罩阶梯（mask_primary … mask_sixth） ──────────────────────────────
+   * 来自 HarmonyOS token 表的六个变暗档。两个主题下都是
+   * 黑色；只有 alpha 变化，而且变化是不对称的 —— 深色
+   * 主题在顶部四档变暗更重，因为漂浮在已经够暗的页面上的
+   * 面板需要更多分离，而不是更少。
+   *
+   *   档位        浅色    深色
+   *   primary      .8      .9     全屏接管
+   *   secondary    .6      .7
+   *   tertiary     .4      .6     模态遮罩 —— 对话框、半模态、抽屉、页面栈
+   *   fourth       .2      .4
+   *   fifth        .098    .098   最下面两档是对称的
+   *   sixth        .047    .047
+   *
+   * 按主题分别写出而不是用 `bg-black/40`，不对称正是
+   * 原因：Tailwind 的 `/N` 修饰符只是一个数。它能表达在两个主题下
+   * 变暗程度相同的档（第五和第六，且只有这两个），
+   * 它完全无法表达另外四个。一条阶梯里三分之二的
+   * 档位需要 token 而三分之一不需要，就是有洞的阶梯，所以
+   * 六个都是 token。
+   *
+   * ── 为什么下面的 --harmony-dark-mask-tertiary 不是第三档 ──────────────
+   * 它带着 `rgba(0, 0, 0, 0.2)`，并且标注为 "Dark/mask_tertiary"，
+   * 而这个标签两半都是错的：mask_tertiary 是 .4/.6，.2 是
+   * 浅色 mask_FOURTH。标签来自旧版 token 文件，HOS7
+   * 忠实地转录了它 —— 错误在我们上游，而我们照抄了。
+   *
+   * 但这个值也不是对真实档位的错误转录，这一点
+   * 在任何人在「修正」它之前值得知道：旧版来源里根本
+   * 没有可转录的遮罩。`floating-bind-sheet.css` 在自己的
+   * 注释里这么说 —— 原始设计文件没有这一层；浮层及其
+   * z-index 与开关全部是旧版库添加的，因为
+   * 半模态需要它们，而设计文件没有画。所以 .2 是某人
+   * 在发明一层时随手取的一个貌似合理的数字，却带着一个
+   * 让它看起来像转录来的 token 名字。
+   *
+   * 2026-08-10 的裁定：模态遮罩采用规范值，所以
+   * 五个模态表面现在读取 --harmony-mask-tertiary。旧 token 保留，
+   * 不变，留给两个职责不是模态变暗、且不在该裁定
+   * 覆盖范围内的消费方：`image.tsx` 的字幕渐变与
+   * `mobile-card.tsx` 的评分胶囊都把它用作照片上的
+   * 可读性衬底。加倍它们会是另一个关于字幕衬底该多暗的
+   * 设计决定，而没有人做过这个决定。 */
+  --harmony-mask-primary: rgba(0, 0, 0, 0.8);
+  --harmony-mask_primary: var(--harmony-mask-primary);
+  --harmony-mask-secondary: rgba(0, 0, 0, 0.6);
+  --harmony-mask_secondary: var(--harmony-mask-secondary);
+  --harmony-mask-tertiary: rgba(0, 0, 0, 0.4);
+  --harmony-mask_tertiary: var(--harmony-mask-tertiary);
+  --harmony-mask-fourth: rgba(0, 0, 0, 0.2);
+  --harmony-mask_fourth: var(--harmony-mask-fourth);
+  --harmony-mask-fifth: rgba(0, 0, 0, 0.098039);
+  --harmony-mask_fifth: var(--harmony-mask-fifth);
+  --harmony-mask-sixth: rgba(0, 0, 0, 0.047059);
+  --harmony-mask_sixth: var(--harmony-mask-sixth);
+
+  /* `--harmony-dark-mask-tertiary` 曾经在这里声明，现在它被移除了，
+   * 而不是留作展品。它最后两个消费方 —— `image.tsx` 的
+   * 字幕渐变与 `mobile-card.tsx` 的评分胶囊 —— 从来都不是模态
+   * 变暗：它们是覆在照片上的内容，那正是
+   * base.css 中 `--on-media-scrim` 的用途，而该 token 自己的说明已经
+   * 把「徽标」列为消费方。它们现在读的是它。
+   *
+   * 一个没有消费方、名字又错误描述它的 token，正是
+   * `--shadow-card` 当初的样子，而这个库刚在它身上花了一天。值得
+   * 保留的记录是上面那段文字，它放在下一个定义遮罩档位的人
+   * 会读到的地方；一个活着的声明不是
+   * 记录，而是邀请。 */
+
+  /* 上游多层材质样式 —— 填充层（fillPaints）与效果层（effects） */
+
+  /* ===== 浅色/模糊/FLOATING_REGULAR ===== */
+
+
+
+
+
+
+
+
+
+
+  /* ===== 浅色/模糊/FLOATING_THICK ===== */
+
+
+
+
+
+
+
+
+
+
+  /* ===== 浅色/模糊/FLOATING_THIN ===== */
+
+
+
+
+
+
+
+
+
+
+  /* ===== 浅色/模糊/FLOATING_ULTRA_THICK ===== */
+
+
+
+
+
+
+
+
+
+  /* ===== 浅色/模糊/FLOATING_ULTRA_THIN ===== */
+
+
+
+
+
+
+
+
+
+
+}
+
+/* 上面的浅色块带有一个裸 `:root` 回退；这一块刻意
+ * 加上了匹配的 `[data-theme="dark"]` 选择器，源文件没有这些。
+ * 没有它们，深色需要两个属性同时存在，而没有任何东西设置
+ * `data-harmony-token-set` —— 既不是查看器的主题开关，也不是 artifact
+ * 模板的 index.html，后者属于消费项目而不属于我们。
+ *
+ * 这种不对称之所以不可见，恰恰因为浅色是正常的：每个表面
+ * 在默认主题下都正确渲染，而深色悄悄解析成了
+ * 浅色的值。这又是 R19 的形态 —— token 存在，规范存在，
+ * 却没有任何东西把它接起来。只改选择器；没有改动任何值（§0.1.4）。 */
+:root[data-harmony-token-set="system"][data-theme="dark"],
+[data-harmony-token-set="system"][data-theme="dark"],
+:root[data-theme="dark"],
+[data-theme="dark"] {
+  --harmony-brand: rgba(82, 145, 255, 1); /* #ff5291ff */
+  /* 中性表面色阶，深色一半 —— 为什么它不是
+   * --color-gray-*、为什么它不生成工具类，见浅色块。 */
+  --harmony-gray-01: rgba(0, 0, 0, 1);
+  --harmony-gray-02: rgba(32, 34, 36, 1);
+  --harmony-gray-03: rgba(46, 48, 51, 1);
+  --harmony-gray-04: rgba(70, 72, 77, 1);
+
+  /* 多色板，深色一半 —— 为什么这个随主题翻转
+   * 而表盘/色带/折线色阶不翻，见浅色块。 */
+  --harmony-multi-color-01: rgba(95, 88, 199, 1);
+  --harmony-multi-color-aux-01: rgba(85, 80, 166, 1);
+  --harmony-multi-color-02: rgba(71, 150, 196, 1);
+  --harmony-multi-color-aux-02: rgba(70, 119, 148, 1);
+  --harmony-multi-color-03: rgba(90, 173, 160, 1);
+  --harmony-multi-color-aux-03: rgba(76, 122, 115, 1);
+  --harmony-multi-color-04: rgba(91, 168, 84, 1);
+  --harmony-multi-color-aux-04: rgba(92, 128, 89, 1);
+  --harmony-multi-color-05: rgba(134, 173, 83, 1);
+  --harmony-multi-color-aux-05: rgba(107, 128, 82, 1);
+  --harmony-multi-color-06: rgba(140, 85, 194, 1);
+  --harmony-multi-color-aux-06: rgba(99, 71, 148, 1);
+  --harmony-multi-color-07: rgba(214, 73, 102, 1);
+  --harmony-multi-color-aux-07: rgba(161, 74, 92, 1);
+  --harmony-multi-color-08: rgba(217, 72, 56, 1);
+  --harmony-multi-color-aux-08: rgba(156, 85, 75, 1);
+  --harmony-multi-color-09: rgba(219, 107, 66, 1);
+  --harmony-multi-color-aux-09: rgba(158, 100, 79, 1);
+  --harmony-multi-color-10: rgba(224, 140, 58, 1);
+  --harmony-multi-color-aux-10: rgba(158, 115, 73, 1);
+  --harmony-multi-color-11: rgba(209, 167, 56, 1);
+  --harmony-multi-color-aux-11: rgba(153, 126, 57, 1);
+
+  /* 遮罩阶梯，深色一半。顶部四档在这里比浅色变暗更重
+   * —— 为什么这种不对称正是它们用 token 而不是 `bg-black/N` 的原因，
+   * 见浅色块中阶梯的说明。最下面两档
+   * 刻意与其浅色值相同，并且是重复写出而不是省略，
+   * 这样对比两个块的读者会看到每边六个档位，
+   * 而不必去分辨缺失的一行表示「相同」还是
+   * 「遗忘」。 */
+  --harmony-mask-primary: rgba(0, 0, 0, 0.9);
+  --harmony-mask-secondary: rgba(0, 0, 0, 0.7);
+  --harmony-mask-tertiary: rgba(0, 0, 0, 0.6);
+  --harmony-mask-fourth: rgba(0, 0, 0, 0.4);
+  --harmony-mask-fifth: rgba(0, 0, 0, 0.098039);
+  --harmony-mask-sixth: rgba(0, 0, 0, 0.047059);
+  --harmony-video-brand: rgba(255, 117, 0, 1); /* 上游视频品牌色 —— grid-card-list */
+  --harmony-chart-gold: rgba(228, 182, 119, 0.898); /* 上游排行榜金色 —— chart-categories */
+  --harmony-music-brand: rgba(255, 117, 0, 1); /* 上游音乐品牌色 —— audio-player */
+  --harmony-main-chart-02-bg: rgba(24, 24, 26, 1); /* 上游 main chart 02 深色背景 —— main-chart-02 (45:1) */
+  --harmony-warning: rgba(217, 72, 56, 1); /* #ffd94838 */
+  --harmony-alert: rgba(219, 107, 66, 1); /* #ffdb6b42 */
+  --harmony-confirm: rgba(91, 168, 84, 1); /* #ff5ba854 */
+  --harmony-font-primary: rgba(255, 255, 255, 0.898039); /* #e5ffffff */
+  --harmony-font_primary: var(--harmony-font-primary);
+  --harmony-font-secondary: rgba(255, 255, 255, 0.6); /* #99ffffff */
+  --harmony-font_secondary: var(--harmony-font-secondary);
+  --harmony-font-tertiary: rgba(255, 255, 255, 0.4); /* #66ffffff */
+  --harmony-font_tertiary: var(--harmony-font-tertiary);
+  --harmony-font-fourth: rgba(255, 255, 255, 0.2); /* #33ffffff */
+  --harmony-font_fourth: var(--harmony-font-fourth);
+  --harmony-font-emphasize: rgba(82, 145, 255, 1); /* #ff5291ff */
+  --harmony-font_emphasize: var(--harmony-font-emphasize);
+  --harmony-font-on-primary: rgba(255, 255, 255, 1); /* #ffffffff */
+  --harmony-font_on_primary: var(--harmony-font-on-primary);
+  --harmony-font-on-secondary: rgba(255, 255, 255, 0.6); /* #99ffffff */
+  --harmony-font_on_secondary: var(--harmony-font-on-secondary);
+  --harmony-font-on-tertiary: rgba(255, 255, 255, 0.4); /* #66ffffff */
+  --harmony-font_on_tertiary: var(--harmony-font-on-tertiary);
+  --harmony-font-on-fourth: rgba(255, 255, 255, 0.2); /* #33ffffff */
+  --harmony-font_on_fourth: var(--harmony-font-on-fourth);
+  --harmony-icon-primary: rgba(255, 255, 255, 0.898039); /* #e5ffffff */
+  --harmony-icon_primary: var(--harmony-icon-primary);
+  --harmony-icon-secondary: rgba(255, 255, 255, 0.6); /* #99ffffff */
+  --harmony-icon_secondary: var(--harmony-icon-secondary);
+  --harmony-icon-tertiary: rgba(255, 255, 255, 0.4); /* #66ffffff */
+  --harmony-icon_tertiary: var(--harmony-icon-tertiary);
+  --harmony-icon-fourth: rgba(255, 255, 255, 0.2); /* #33ffffff */
+  --harmony-icon_fourth: var(--harmony-icon-fourth);
+  --harmony-icon-emphasize: rgba(82, 145, 255, 1); /* #ff5291ff */
+  --harmony-icon_emphasize: var(--harmony-icon-emphasize);
+  --harmony-icon-sub-emphasize: rgba(82, 145, 255, 0.4); /* #665291ff */
+  --harmony-icon_sub_emphasize: var(--harmony-icon-sub-emphasize);
+  --harmony-icon-on-primary: rgba(255, 255, 255, 1); /* #ffffffff */
+  --harmony-icon_on_primary: var(--harmony-icon-on-primary);
+  --harmony-icon-on-secondary: rgba(255, 255, 255, 0.6); /* #99ffffff */
+  --harmony-icon_on_secondary: var(--harmony-icon-on-secondary);
+  --harmony-icon-on-tertiary: rgba(255, 255, 255, 0.4); /* #66ffffff */
+  --harmony-icon_on_tertiary: var(--harmony-icon-on-tertiary);
+  --harmony-icon-on-fourth: rgba(255, 255, 255, 0.2); /* #33ffffff */
+  --harmony-icon_on_fourth: var(--harmony-icon-on-fourth);
+  --harmony-background-primary: rgba(229, 229, 229, 1); /* #ffe5e5e5 */
+  --harmony-background_primary: var(--harmony-background-primary);
+  --harmony-background-secondary: rgba(25, 26, 28, 1); /* #ff191a1c */
+  --harmony-background_secondary: var(--harmony-background-secondary);
+  --harmony-background-tertiary: rgba(32, 34, 36, 1); /* #ff202224 */
+  --harmony-background_tertiary: var(--harmony-background-tertiary);
+  --harmony-background-fourth: rgba(46, 48, 51, 1); /* #ff2e3033 */
+  --harmony-background_fourth: var(--harmony-background-fourth);
+  --harmony-background-emphasize: rgba(49, 122, 247, 1); /* #ff317af7 */
+  --harmony-background_emphasize: var(--harmony-background-emphasize);
+  --harmony-comp-foreground-primary: rgba(229, 229, 229, 1); /* #ffe5e5e5 */
+  --harmony-comp_foreground_primary: var(--harmony-comp-foreground-primary);
+  --harmony-comp-background-primary: rgba(32, 34, 36, 1); /* #ff202224 */
+  --harmony-comp_background_primary: var(--harmony-comp-background-primary);
+  --harmony-comp-background-primary-contrary: rgba(229, 229, 229, 1); /* #ffe5e5e5 */
+  --harmony-comp_background_primary_contrary: var(--harmony-comp-background-primary-contrary);
+  --harmony-comp-background-gray: rgba(0, 0, 0, 1); /* #ff000000 */
+  --harmony-comp_background_gray: var(--harmony-comp-background-gray);
+  --harmony-comp-background-material-tabs: rgba(25, 26, 28, 0.8); /* 深色材质表面 */
+  --harmony-comp_background_material_tabs: var(--harmony-comp-background-material-tabs);
+  --harmony-comp-background-material-tabs-blur: blur(80px);
+  --harmony-comp_background_material_tabs_blur: var(--harmony-comp-background-material-tabs-blur);
+  --harmony-comp-background-secondary: rgba(255, 255, 255, 0.098039); /* #19ffffff */
+  --harmony-comp_background_secondary: var(--harmony-comp-background-secondary);
+  --harmony-comp-background-tertiary: rgba(255, 255, 255, 0.1); /* #1affffff */
+  --harmony-comp_background_tertiary: var(--harmony-comp-background-tertiary);
+  --harmony-comp-background-list-card: rgba(255, 255, 255, 0.098039); /* #19ffffff */
+  --harmony-comp_background_list_card: var(--harmony-comp-background-list-card);
+  --harmony-comp-background-emphasize: rgba(49, 122, 247, 1); /* #ff317af7 */
+  --harmony-comp_background_emphasize: var(--harmony-comp-background-emphasize);
+  --harmony-comp-background-neutral: rgba(255, 255, 255, 1); /* #ffffffff */
+  --harmony-comp_background_neutral: var(--harmony-comp-background-neutral);
+  --harmony-comp-emphasize-secondary: rgba(49, 122, 247, 0.2); /* #33317af7 */
+  --harmony-comp_emphasize_secondary: var(--harmony-comp-emphasize-secondary);
+  --harmony-comp-emphasize-tertiary: rgba(49, 122, 247, 0.098039); /* #19317af7 */
+  --harmony-comp_emphasize_tertiary: var(--harmony-comp-emphasize-tertiary);
+  --harmony-comp-divider: rgba(255, 255, 255, 0.2); /* #33ffffff */
+  --harmony-comp_divider: var(--harmony-comp-divider);
+  --harmony-comp-common-contrary: rgba(0, 0, 0, 1); /* #ff000000 */
+  --harmony-comp_common_contrary: var(--harmony-comp-common-contrary);
+  --harmony-comp-background-focus: rgba(0, 0, 0, 1); /* #ff000000 */
+  --harmony-comp_background_focus: var(--harmony-comp-background-focus);
+  /* 页面 5316:14 的上游深色填充样式 */
+  --comp_background_gradient_smooth_fill: rgba(0, 0, 0, 0.6);
+  --comp_background_color_floating_smooth_fill: rgba(48, 49, 49, 0.95);
+  --Floating_background_weak_fill: linear-gradient(90deg, rgba(255, 255, 255, 0.1) 0%, rgba(255, 255, 255, 0.1) 100%), linear-gradient(90deg, rgba(0, 0, 0, 0.1) 0%, rgba(0, 0, 0, 0.1) 100%) rgba(32, 34, 36, 0.8);
+  --Floating_background_weak_fill_blend_mode: luminosity, color-burn;
+  --Floating_background_line_fill: rgba(255, 255, 255, 0.1);
+  --comp_gradient_overlay_background_fill: linear-gradient(to top, rgba(0, 0, 0, 0) 0%, rgba(0, 0, 0, 0.003354) 11.78963%, rgba(0, 0, 0, 0.012966) 21.383704%, rgba(0, 0, 0, 0.02816) 29.12%, rgba(0, 0, 0, 0.048261) 35.336298%, rgba(0, 0, 0, 0.072593) 40.370369%, rgba(0, 0, 0, 0.10048) 44.56%, rgba(0, 0, 0, 0.131247) 48.242962%, rgba(0, 0, 0, 0.164219) 51.757038%, rgba(0, 0, 0, 0.19872) 55.44%, rgba(0, 0, 0, 0.234074) 59.629631%, rgba(0, 0, 0, 0.269606) 64.663702%, rgba(0, 0, 0, 0.30464) 70.88%, rgba(0, 0, 0, 0.338501) 78.616297%, rgba(0, 0, 0, 0.370513) 88.210368%, rgba(0, 0, 0, 0.4) 100%);
+  --Floating_backgrount_emphasize_fill: linear-gradient(90deg, rgba(0, 145, 255, 1) 0%, rgba(0, 145, 255, 1) 100%), linear-gradient(90deg, rgba(153, 153, 153, 1) 0%, rgba(153, 153, 153, 1) 100%) rgba(255, 255, 255, 0.5);
+  --Floating_backgrount_emphasize_fill_blend_mode: color-burn, lighten;
+  --Floating_backgrount_emphasize_secondary_fill: linear-gradient(90deg, rgba(0, 145, 255, 0.2) 0%, rgba(0, 145, 255, 0.2) 100%), linear-gradient(90deg, rgba(153, 153, 153, 0.5) 0%, rgba(153, 153, 153, 0.5) 100%) rgba(255, 255, 255, 0.5);
+  --Floating_backgrount_emphasize_secondary_fill_blend_mode: normal, lighten;
+  --FloatingSegmented-activated_fill: rgba(255, 255, 255, 0.047059);
+  --Material_background_ULTRA_THIN_fill: linear-gradient(90deg, rgba(48, 49, 49, 0.05) 0%, rgba(48, 49, 49, 0.05) 100%) rgba(255, 255, 255, 0.15);
+  --Material_background_ULTRA_THIN_fill_blend_mode: color-burn;
+  --Material_background_THIN_fill: linear-gradient(90deg, rgba(48, 49, 49, 0.1) 0%, rgba(48, 49, 49, 0.1) 100%) rgba(255, 255, 255, 0.25);
+  --Material_background_THIN_fill_blend_mode: color-burn;
+  --Material_background_REGULAR_fill: linear-gradient(90deg, rgba(255, 255, 255, 0.12) 0%, rgba(255, 255, 255, 0.12) 100%) rgba(28, 28, 28, 0.05);
+  --Material_background_REGULAR_fill_blend_mode: plus-lighter;
+  --Material_background_THICK_fill: rgba(32, 34, 36, 0.8);
+  --Material_background_ULTRA_THICK_fill: rgba(32, 34, 36, 0.9);
+  --FLOATING_ULTRA_THIN_fill: linear-gradient(90deg, rgba(48, 49, 49, 0.05) 0%, rgba(48, 49, 49, 0.05) 100%) rgba(255, 255, 255, 0.2);
+  --FLOATING_ULTRA_THIN_fill_blend_mode: color-burn;
+  --FLOATING_THIN_fill: linear-gradient(90deg, rgba(48, 49, 49, 0.1) 0%, rgba(48, 49, 49, 0.1) 100%) rgba(255, 255, 255, 0.25);
+  --FLOATING_THIN_fill_blend_mode: color-burn;
+  --Floating_background_emphasize: rgba(49, 122, 247, 1); /* #ff317af7 —— 强调按钮背景（深色主题） */
+  /* 样式层的值，原因见浅色主题块。源文件
+   * 每个档位声明一个模糊，而不是每个主题一个。 */
+  --harmony-floating-thin-backdrop: blur(15px) saturate(120%);
+  --harmony-floating_thin_backdrop: var(--harmony-floating-thin-backdrop);
+  --harmony-floating-thin-shadow:
+    inset 0px 10px 80px 0px rgba(0, 0, 0, 0.060000000747979856),
+    inset 0px -4px 40px 0px rgba(0, 0, 0, 0.030000000373989928),
+    inset 0.5px 0px 0.5px 0px rgba(0, 0, 0, 0.2),
+    inset -0.5px 0px 0.75px 0px rgba(40, 40, 40, 0.25),
+    inset 0px -0.5px 0.5px 0px rgba(255, 255, 255, 0.4),
+    inset 0px 0.5px 0.75px 0px rgba(255, 255, 255, 0.6),
+    0px 8px 48px 0px rgba(0, 0, 0, 0.07999999850404028);
+  --harmony-floating_thin_shadow: var(--harmony-floating-thin-shadow);
+  --harmony-floating-thin-highlight:
+    linear-gradient(180deg, rgba(255, 255, 255, 0.18) 0%, rgba(255, 255, 255, 0.06) 18%, rgba(255, 255, 255, 0) 52%),
+    linear-gradient(90deg, rgba(255, 255, 255, 0.1) 0%, rgba(255, 255, 255, 0) 22%, rgba(255, 255, 255, 0) 78%, rgba(255, 255, 255, 0.12) 100%);
+  --harmony-floating_thin_highlight: var(--harmony-floating-thin-highlight);
+  --harmony-floating-thin-highlight-blend-mode: plus-lighter;
+  --harmony-floating_thin_highlight_blend_mode: var(--harmony-floating-thin-highlight-blend-mode);
+  --FLOATING_REGULAR_fill: linear-gradient(90deg, rgba(0, 0, 0, 0.3) 0%, rgba(0, 0, 0, 0.3) 100%), linear-gradient(90deg, rgba(38, 38, 38, 0.2) 0%, rgba(38, 38, 38, 0.2) 100%) rgba(255, 255, 255, 0.06);
+  --FLOATING_REGULAR_fill_blend_mode: color-burn, color-burn;
+  --FLOATING_THICK_fill: linear-gradient(90deg, rgba(255, 255, 255, 0.1) 0%, rgba(255, 255, 255, 0.1) 100%), linear-gradient(90deg, rgba(0, 0, 0, 0.1) 0%, rgba(0, 0, 0, 0.1) 100%) rgba(32, 34, 36, 0.8);
+  --FLOATING_THICK_fill_blend_mode: normal, color-burn;
+  --FLOATING_ULTRA_THICK_fill: rgba(32, 34, 36, 0.9);
+  --harmony-floating-ultra-thick-surface:
+    linear-gradient(90deg, rgba(255, 255, 255, 0.05) 0%, rgba(255, 255, 255, 0.05) 100%),
+    rgba(32, 34, 36, 0.58);
+  --harmony-floating_ultra_thick_surface: var(--harmony-floating-ultra-thick-surface);
+  --harmony-floating-ultra-thick-surface-blend-mode: color-burn, normal;
+  --harmony-floating_ultra_thick_surface_blend_mode: var(--harmony-floating-ultra-thick-surface-blend-mode);
+  /* 样式层的值，原因见浅色主题块。 */
+  --harmony-floating-ultra-thick-backdrop: blur(20px) saturate(120%);
+  --harmony-floating_ultra_thick_backdrop: var(--harmony-floating-ultra-thick-backdrop);
+  --harmony-floating-ultra-thick-shadow:
+    inset 0px 10px 80px 0px rgba(255, 255, 255, 0.060000000747979856),
+    inset 0px -4px 40px 0px rgba(0, 0, 0, 0.030000000373989928),
+    inset 0.5px 0px 0.5px 0px rgba(0, 0, 0, 0.2),
+    inset -0.5px 0px 0.75px 0px rgba(40, 40, 40, 0.25),
+    inset 0px -0.5px 0.5px 0px rgba(255, 255, 255, 0.4),
+    inset 0px 0.5px 0.75px 0px rgba(255, 255, 255, 0.6),
+    0px 8px 48px 0px rgba(0, 0, 0, 0.07999999850404028);
+  --harmony-floating_ultra_thick_shadow: var(--harmony-floating-ultra-thick-shadow);
+  --harmony-floating-ultra-thick-highlight:
+    linear-gradient(180deg, rgba(255, 255, 255, 0.12) 0%, rgba(255, 255, 255, 0.05) 7px, rgba(255, 255, 255, 0) 24px),
+    linear-gradient(90deg, rgba(255, 255, 255, 0.08) 0%, rgba(255, 255, 255, 0) 12%, rgba(255, 255, 255, 0) 88%, rgba(255, 255, 255, 0.1) 100%);
+  --harmony-floating_ultra_thick_highlight: var(--harmony-floating-ultra-thick-highlight);
+  --harmony-floating-ultra-thick-highlight-blend-mode: normal;
+  --harmony-floating_ultra_thick_highlight_blend_mode: var(--harmony-floating-ultra-thick-highlight-blend-mode);
+  --harmony-floating-ultra-thick-edge-top: rgba(255, 255, 255, 0.28);
+  --harmony-floating-ultra-thick-edge:
+    inset 0px 1px 0px var(--harmony-floating-ultra-thick-edge-top),
+    inset 1px 0px 0.75px rgba(255, 255, 255, 0.12),
+    inset -1px 0px 0.75px rgba(0, 0, 0, 0.26),
+    inset 0px -1px 0.75px rgba(0, 0, 0, 0.2);
+  --harmony-floating_ultra_thick_edge: var(--harmony-floating-ultra-thick-edge);
+  --Navigation_THIN_fill: linear-gradient(90deg, rgba(255, 255, 255, 0.4) 0%, rgba(255, 255, 255, 0.4) 100%) rgba(255, 255, 255, 0.101961);
+  --COMPONENT_ULTRA_THIN_fill: rgba(0, 0, 0, 0.101961);
+  --COMPONENT_THIN_fill: rgba(0, 0, 0, 0.2);
+  --COMPONENT_REGULAR_fill: rgba(0, 0, 0, 0.4);
+  --COMPONENT_THICK_fill: linear-gradient(90deg, rgba(26, 26, 26, 0.101961) 0%, rgba(26, 26, 26, 0.101961) 100%) rgba(0, 0, 0, 0.4);
+  --COMPONENT_ULTRA_THICK_fill: rgba(46, 48, 51, 0.9);
+  --HDS_Navigaiton_Normal_Blur_fill: linear-gradient(90deg, rgba(0, 0, 0, 0.1) 0%, rgba(0, 0, 0, 0.1) 100%) rgba(0, 0, 0, 0.4);
+  --HDS_Navigaiton_Normal_Blur_fill_blend_mode: luminosity;
+  --harmony-comp-focused-primary: rgba(255, 255, 255, 0.898039); /* #e5ffffff */
+  --harmony-comp_focused_primary: var(--harmony-comp-focused-primary);
+  --harmony-comp-focused-secondary: rgba(255, 255, 255, 0.6); /* #99ffffff */
+  --harmony-comp_focused_secondary: var(--harmony-comp-focused-secondary);
+  --harmony-comp-focused-tertiary: rgba(255, 255, 255, 0.4); /* #66ffffff */
+  --harmony-comp_focused_tertiary: var(--harmony-comp-focused-tertiary);
+  --harmony-interactive-hover: rgba(255, 255, 255, 0.1); /* #1affffff */
+  --harmony-interactive_hover: var(--harmony-interactive-hover);
+  /* L036③：浮层组表面的深色一侧 —— 与
+     交互悬停档在深色下使用的同一个 10% 白。 */
+  --harmony-surface-group: rgba(255, 255, 255, 0.1);
+  --harmony-interactive-pressed: rgba(255, 255, 255, 0.15); /* #26ffffff */
+  --harmony-interactive_pressed: var(--harmony-interactive-pressed);
+  --harmony-interactive-focus: rgba(49, 122, 247, 1); /* #ff317af7 */
+  --harmony-interactive_focus: var(--harmony-interactive-focus);
+  --harmony-interactive-active: rgba(82, 145, 255, 1); /* #ff5291ff */
+  --harmony-interactive_active: var(--harmony-interactive-active);
+  --harmony-interactive-select: rgba(82, 145, 255, 0.2); /* #335291ff */
+  --harmony-interactive_select: var(--harmony-interactive-select);
+  --harmony-interactive-click: rgba(255, 255, 255, 0.15); /* #26ffffff */
+  --harmony-interactive_click: var(--harmony-interactive-click);
+
+  /* DataPanelProgressCircle 圆弧渐变（F10）—— 品牌蓝渐变，深色下保留 */
+  --harmony-progress-arc-from: rgba(134, 193, 255, 1); /* #86C1FF —— 渐变起点 */
+  --harmony-progress-arc-to: rgba(37, 79, 247, 1); /* #254FF7 —— 渐变终点 */
+
+  /* 现有模板/页面的兼容别名 */
+  --harmony-text-primary: var(--harmony-font-primary);
+  --harmony-text-secondary: var(--harmony-font-secondary);
+  --harmony-text-tertiary: var(--harmony-font-tertiary);
+  --harmony-text-fourth: var(--harmony-font-fourth);
+  --harmony-brand-color: var(--harmony-brand);
+  --harmony-brand-text: var(--harmony-font-on-primary);
+  --harmony-bg-surface: var(--harmony-background-primary, var(--harmony-comp-background-primary));
+  --harmony-bg-elevated: var(--harmony-background-secondary, var(--harmony-comp-background-secondary));
+  --harmony-border: var(--harmony-comp-divider);
+  --harmony-divider-color: var(--harmony-comp-divider);
+  --harmony-icon-btn-bg: var(--harmony-comp-background-secondary);
+  --harmony-overlay-bg: var(--harmony-interactive-pressed, var(--harmony-comp-background-secondary));
+
+  /* 扩展的旧版 token（x-legacy）：历史基准使用、但原生 Harmony token 集中没有的值 */
+  --harmony-x-legacy-page-bg: rgba(243, 245, 248, 1); /* #f3f5f8 */
+  --harmony-x-legacy-panel-border: rgba(223, 225, 230, 1); /* #dfe1e6 */
+  --harmony-x-legacy-title-text: rgba(37, 43, 58, 1); /* #252b3a */
+  --harmony-x-legacy-meta-text: rgba(87, 93, 108, 1); /* #575d6c */
+  --harmony-x-legacy-brand-old: rgba(0, 125, 255, 1);
+  --harmony-x-legacy-stroke-mid: rgba(173, 176, 184, 1); /* #adb0b8 */
+  --harmony-x-legacy-overlay-004: rgba(0, 0, 0, 0.04);
+  --harmony-x-legacy-overlay-005: rgba(0, 0, 0, 0.05);
+  --harmony-x-legacy-overlay-006: rgba(0, 0, 0, 0.06);
+  --harmony-x-legacy-overlay-008: rgba(0, 0, 0, 0.08);
+  --harmony-x-legacy-overlay-010: rgba(0, 0, 0, 0.1);
+  --harmony-x-legacy-overlay-012: rgba(0, 0, 0, 0.12);
+  --harmony-x-legacy-overlay-016: rgba(0, 0, 0, 0.16);
+  --harmony-x-legacy-overlay-020: rgba(0, 0, 0, 0.2);
+  --harmony-x-legacy-overlay-rgb: 0, 0, 0;
+  --harmony-x-legacy-brand-008: rgba(10, 89, 247, 0.08);
+  --harmony-x-legacy-brand-035: rgba(10, 89, 247, 0.35);
+  --harmony-x-legacy-brand-075: rgba(10, 89, 247, 0.75);
+  --harmony-x-legacy-orange-solid: rgba(251, 101, 34, 1);
+  --harmony-x-legacy-orange-text: rgba(245, 101, 34, 1);
+  --harmony-x-legacy-orange-bg: rgba(251, 101, 34, 0.1);
+  --harmony-x-legacy-cyan-accent: rgba(70, 177, 227, 0.4);
+  --harmony-x-legacy-white-085: rgba(255, 255, 255, 0.85);
+  --harmony-x-legacy-frosted-surface: rgba(255, 255, 255, 0.9);
+}
+
+:root[data-harmony-token-set="wearable"][data-theme="light"],
+[data-harmony-token-set="wearable"][data-theme="light"] {
+  --harmony-brand: rgba(10, 89, 247, 1); /* #ff0a59f7 */
+  --harmony-warning: rgba(232, 64, 38, 1); /* #ffe84026 */
+  --harmony-alert: rgba(237, 111, 33, 1); /* #ffed6f21 */
+  --harmony-confirm: rgba(100, 187, 92, 1); /* #ff64bb5c */
+  --harmony-font-primary: rgba(0, 0, 0, 0.898039); /* #e5000000 */
+  --harmony-font_primary: var(--harmony-font-primary);
+  --harmony-font-secondary: rgba(0, 0, 0, 0.6); /* #99000000 */
+  --harmony-font_secondary: var(--harmony-font-secondary);
+  --harmony-font-tertiary: rgba(0, 0, 0, 0.4); /* #66000000 */
+  --harmony-font_tertiary: var(--harmony-font-tertiary);
+  --harmony-font-fourth: rgba(0, 0, 0, 0.2); /* #33000000 */
+  --harmony-font_fourth: var(--harmony-font-fourth);
+  --harmony-font-emphasize: rgba(10, 89, 247, 1); /* #ff0a59f7 */
+  --harmony-font_emphasize: var(--harmony-font-emphasize);
+  --harmony-font-on-primary: rgba(255, 255, 255, 1); /* #ffffffff */
+  --harmony-font_on_primary: var(--harmony-font-on-primary);
+  --harmony-font-on-secondary: rgba(255, 255, 255, 0.6); /* #99ffffff */
+  --harmony-font_on_secondary: var(--harmony-font-on-secondary);
+  --harmony-font-on-tertiary: rgba(255, 255, 255, 0.4); /* #66ffffff */
+  --harmony-font_on_tertiary: var(--harmony-font-on-tertiary);
+  --harmony-font-on-fourth: rgba(255, 255, 255, 0.2); /* #33ffffff */
+  --harmony-font_on_fourth: var(--harmony-font-on-fourth);
+  --harmony-icon-primary: rgba(0, 0, 0, 0.898039); /* #e5000000 */
+  --harmony-icon_primary: var(--harmony-icon-primary);
+  --harmony-icon-secondary: rgba(0, 0, 0, 0.662745); /* #a9000000 */
+  --harmony-icon_secondary: var(--harmony-icon-secondary);
+  --harmony-icon-tertiary: rgba(0, 0, 0, 0.4); /* #66000000 */
+  --harmony-icon_tertiary: var(--harmony-icon-tertiary);
+  --harmony-icon-fourth: rgba(0, 0, 0, 0.2); /* #33000000 */
+  --harmony-icon_fourth: var(--harmony-icon-fourth);
+  --harmony-icon-emphasize: rgba(10, 89, 247, 1); /* #ff0a59f7 */
+  --harmony-icon_emphasize: var(--harmony-icon-emphasize);
+  --harmony-icon-sub-emphasize: rgba(10, 89, 127, 0.4); /* #660a597f */
+  --harmony-icon_sub_emphasize: var(--harmony-icon-sub-emphasize);
+  --harmony-icon-on-primary: rgba(255, 255, 255, 1); /* #ffffffff */
+  --harmony-icon_on_primary: var(--harmony-icon-on-primary);
+  --harmony-icon-on-secondary: rgba(255, 255, 255, 0.662745); /* #a9ffffff */
+  --harmony-icon_on_secondary: var(--harmony-icon-on-secondary);
+  --harmony-icon-on-tertiary: rgba(255, 255, 255, 0.4); /* #66ffffff */
+  --harmony-icon_on_tertiary: var(--harmony-icon-on-tertiary);
+  --harmony-icon-on-fourth: rgba(255, 255, 255, 0.2); /* #33ffffff */
+  --harmony-icon_on_fourth: var(--harmony-icon-on-fourth);
+  --harmony-background-emphasize: rgba(10, 89, 247, 1); /* #ff0a59f7 */
+  --harmony-background_emphasize: var(--harmony-background-emphasize);
+  --harmony-comp-background-emphasize: rgba(10, 89, 247, 1); /* #ff0a59f7 */
+  --harmony-comp_background_emphasize: var(--harmony-comp-background-emphasize);
+  --harmony-comp-emphasize-secondary: rgba(10, 89, 247, 0.2); /* #330a59f7 */
+  --harmony-comp_emphasize_secondary: var(--harmony-comp-emphasize-secondary);
+  --harmony-comp-emphasize-tertiary: rgba(10, 89, 247, 0.098039); /* #190a59f7 */
+  --harmony-comp_emphasize_tertiary: var(--harmony-comp-emphasize-tertiary);
+  --harmony-comp-divider: rgba(0, 0, 0, 0.2); /* #33000000 */
+  --harmony-comp_divider: var(--harmony-comp-divider);
+
+  /* 现有模板/页面的兼容别名 */
+  --harmony-text-primary: var(--harmony-font-primary);
+  --harmony-text-secondary: var(--harmony-font-secondary);
+  --harmony-text-tertiary: var(--harmony-font-tertiary);
+  --harmony-text-fourth: var(--harmony-font-fourth);
+  --harmony-brand-color: var(--harmony-brand);
+  --harmony-brand-text: var(--harmony-font-on-primary);
+  --harmony-bg-surface: var(--harmony-background-primary, var(--harmony-comp-background-primary));
+  --harmony-bg-elevated: var(--harmony-background-secondary, var(--harmony-comp-background-secondary));
+  --harmony-border: var(--harmony-comp-divider);
+  --harmony-divider-color: var(--harmony-comp-divider);
+  --harmony-icon-btn-bg: var(--harmony-comp-background-secondary);
+  --harmony-overlay-bg: var(--harmony-interactive-pressed, var(--harmony-comp-background-secondary));
+
+  /* 扩展的旧版 token（x-legacy）：历史基准使用、但原生 Harmony token 集中没有的值 */
+  --harmony-x-legacy-page-bg: rgba(243, 245, 248, 1); /* #f3f5f8 */
+  --harmony-x-legacy-panel-border: rgba(223, 225, 230, 1); /* #dfe1e6 */
+  --harmony-x-legacy-title-text: rgba(37, 43, 58, 1); /* #252b3a */
+  --harmony-x-legacy-meta-text: rgba(87, 93, 108, 1); /* #575d6c */
+  --harmony-x-legacy-brand-old: rgba(0, 125, 255, 1);
+  --harmony-x-legacy-stroke-mid: rgba(173, 176, 184, 1); /* #adb0b8 */
+  --harmony-x-legacy-overlay-004: rgba(0, 0, 0, 0.04);
+  --harmony-x-legacy-overlay-005: rgba(0, 0, 0, 0.05);
+  --harmony-x-legacy-overlay-006: rgba(0, 0, 0, 0.06);
+  --harmony-x-legacy-overlay-008: rgba(0, 0, 0, 0.08);
+  --harmony-x-legacy-overlay-010: rgba(0, 0, 0, 0.1);
+  --harmony-x-legacy-overlay-012: rgba(0, 0, 0, 0.12);
+  --harmony-x-legacy-overlay-016: rgba(0, 0, 0, 0.16);
+  --harmony-x-legacy-overlay-020: rgba(0, 0, 0, 0.2);
+  --harmony-x-legacy-overlay-rgb: 0, 0, 0;
+  --harmony-x-legacy-brand-008: rgba(10, 89, 247, 0.08);
+  --harmony-x-legacy-brand-035: rgba(10, 89, 247, 0.35);
+  --harmony-x-legacy-brand-075: rgba(10, 89, 247, 0.75);
+  --harmony-x-legacy-orange-solid: rgba(251, 101, 34, 1);
+  --harmony-x-legacy-orange-text: rgba(245, 101, 34, 1);
+  --harmony-x-legacy-orange-bg: rgba(251, 101, 34, 0.1);
+  --harmony-x-legacy-cyan-accent: rgba(70, 177, 227, 0.4);
+  --harmony-x-legacy-white-085: rgba(255, 255, 255, 0.85);
+  --harmony-x-legacy-frosted-surface: rgba(255, 255, 255, 0.9);
+}
+
+:root[data-harmony-token-set="wearable"][data-theme="dark"],
+[data-harmony-token-set="wearable"][data-theme="dark"] {
+  --harmony-brand: rgba(31, 113, 255, 1); /* #ff1f71ff */
+  --harmony-warning: rgba(232, 64, 38, 1); /* #ffe84026 */
+  --harmony-alert: rgba(237, 111, 33, 1); /* #ffed6f21 */
+  --harmony-confirm: rgba(100, 187, 92, 1); /* #ff64bb5c */
+  --harmony-font-primary: rgba(255, 255, 255, 1); /* #ffffffff */
+  --harmony-font_primary: var(--harmony-font-primary);
+  --harmony-font-secondary: rgba(255, 255, 255, 0.662745); /* #a9ffffff */
+  --harmony-font_secondary: var(--harmony-font-secondary);
+  --harmony-font-tertiary: rgba(255, 255, 255, 0.4); /* #66ffffff */
+  --harmony-font_tertiary: var(--harmony-font-tertiary);
+  --harmony-font-fourth: rgba(255, 255, 255, 0.2); /* #33ffffff */
+  --harmony-font_fourth: var(--harmony-font-fourth);
+  --harmony-font-emphasize: rgba(94, 161, 255, 1); /* #ff5ea1ff */
+  --harmony-font_emphasize: var(--harmony-font-emphasize);
+  --harmony-font-on-primary: rgba(255, 255, 255, 1); /* #ffffffff */
+  --harmony-font_on_primary: var(--harmony-font-on-primary);
+  --harmony-font-on-secondary: rgba(255, 255, 255, 0.662745); /* #a9ffffff */
+  --harmony-font_on_secondary: var(--harmony-font-on-secondary);
+  --harmony-font-on-tertiary: rgba(255, 255, 255, 0.4); /* #66ffffff */
+  --harmony-font_on_tertiary: var(--harmony-font-on-tertiary);
+  --harmony-font-on-fourth: rgba(255, 255, 255, 0.2); /* #33ffffff */
+  --harmony-font_on_fourth: var(--harmony-font-on-fourth);
+  --harmony-icon-primary: rgba(255, 255, 255, 1); /* #ffffffff */
+  --harmony-icon_primary: var(--harmony-icon-primary);
+  --harmony-icon-secondary: rgba(255, 255, 255, 0.662745); /* #a9ffffff */
+  --harmony-icon_secondary: var(--harmony-icon-secondary);
+  --harmony-icon-tertiary: rgba(255, 255, 255, 0.4); /* #66ffffff */
+  --harmony-icon_tertiary: var(--harmony-icon-tertiary);
+  --harmony-icon-fourth: rgba(255, 255, 255, 0.2); /* #33ffffff */
+  --harmony-icon_fourth: var(--harmony-icon-fourth);
+  --harmony-icon-emphasize: rgba(94, 161, 255, 1); /* #ff5ea1ff */
+  --harmony-icon_emphasize: var(--harmony-icon-emphasize);
+  --harmony-icon-sub-emphasize: rgba(94, 161, 255, 0.4); /* #665ea1ff */
+  --harmony-icon_sub_emphasize: var(--harmony-icon-sub-emphasize);
+  --harmony-music-search-brand: rgba(255, 25, 73, 1); /* 上游音乐搜索品牌色 —— 音乐搜索完成结果列表 */
+  --harmony-music-search-brand-soft: rgba(255, 25, 73, 0.16); /* 深色模式下可读的搜索标签表面 */
+  --harmony-music-vip-text: rgba(228, 191, 136, 1);
+  --harmony-music-vip-bg: rgba(199, 158, 99, 0.28);
+  --harmony-icon-on-primary: rgba(255, 255, 255, 1); /* #ffffffff */
+  --harmony-icon_on_primary: var(--harmony-icon-on-primary);
+  --harmony-icon-on-secondary: rgba(255, 255, 255, 0.662745); /* #a9ffffff */
+  --harmony-icon_on_secondary: var(--harmony-icon-on-secondary);
+  --harmony-icon-on-tertiary: rgba(255, 255, 255, 0.4); /* #66ffffff */
+  --harmony-icon_on_tertiary: var(--harmony-icon-on-tertiary);
+  --harmony-icon-on-fourth: rgba(255, 255, 255, 0.2); /* #33ffffff */
+  --harmony-icon_on_fourth: var(--harmony-icon-on-fourth);
+  --harmony-background-emphasize: rgba(31, 113, 255, 1); /* #ff1f71ff */
+  --harmony-background_emphasize: var(--harmony-background-emphasize);
+  --harmony-comp-background-emphasize: rgba(31, 113, 255, 1); /* #ff1f71ff */
+  --harmony-comp_background_emphasize: var(--harmony-comp-background-emphasize);
+  --harmony-comp-emphasize-secondary: rgba(31, 113, 255, 0.2); /* #331f71ff */
+  --harmony-comp_emphasize_secondary: var(--harmony-comp-emphasize-secondary);
+  --harmony-comp-emphasize-tertiary: rgba(31, 113, 255, 0.098039); /* #191f71ff */
+  --harmony-comp_emphasize_tertiary: var(--harmony-comp-emphasize-tertiary);
+  --harmony-comp-divider: rgba(255, 255, 255, 0.2); /* #33ffffff */
+  --harmony-comp_divider: var(--harmony-comp-divider);
+
+  /* 现有模板/页面的兼容别名 */
+  --harmony-text-primary: var(--harmony-font-primary);
+  --harmony-text-secondary: var(--harmony-font-secondary);
+  --harmony-text-tertiary: var(--harmony-font-tertiary);
+  --harmony-text-fourth: var(--harmony-font-fourth);
+  --harmony-brand-color: var(--harmony-brand);
+  --harmony-brand-text: var(--harmony-font-on-primary);
+  --harmony-bg-surface: var(--harmony-background-primary, var(--harmony-comp-background-primary));
+  --harmony-bg-elevated: var(--harmony-background-secondary, var(--harmony-comp-background-secondary));
+  --harmony-border: var(--harmony-comp-divider);
+  --harmony-divider-color: var(--harmony-comp-divider);
+  --harmony-icon-btn-bg: var(--harmony-comp-background-secondary);
+  --harmony-overlay-bg: var(--harmony-interactive-pressed, var(--harmony-comp-background-secondary));
+
+  /* 扩展的旧版 token（x-legacy）：历史基准使用、但原生 Harmony token 集中没有的值 */
+  --harmony-x-legacy-page-bg: rgba(243, 245, 248, 1); /* #f3f5f8 */
+  --harmony-x-legacy-panel-border: rgba(223, 225, 230, 1); /* #dfe1e6 */
+  --harmony-x-legacy-title-text: rgba(37, 43, 58, 1); /* #252b3a */
+  --harmony-x-legacy-meta-text: rgba(87, 93, 108, 1); /* #575d6c */
+  --harmony-x-legacy-brand-old: rgba(0, 125, 255, 1);
+  --harmony-x-legacy-stroke-mid: rgba(173, 176, 184, 1); /* #adb0b8 */
+  --harmony-x-legacy-overlay-004: rgba(0, 0, 0, 0.04);
+  --harmony-x-legacy-overlay-005: rgba(0, 0, 0, 0.05);
+  --harmony-x-legacy-overlay-006: rgba(0, 0, 0, 0.06);
+  --harmony-x-legacy-overlay-008: rgba(0, 0, 0, 0.08);
+  --harmony-x-legacy-overlay-010: rgba(0, 0, 0, 0.1);
+  --harmony-x-legacy-overlay-012: rgba(0, 0, 0, 0.12);
+  --harmony-x-legacy-overlay-016: rgba(0, 0, 0, 0.16);
+  --harmony-x-legacy-overlay-020: rgba(0, 0, 0, 0.2);
+  --harmony-x-legacy-overlay-rgb: 0, 0, 0;
+  --harmony-x-legacy-brand-008: rgba(10, 89, 247, 0.08);
+  --harmony-x-legacy-brand-035: rgba(10, 89, 247, 0.35);
+  --harmony-x-legacy-brand-075: rgba(10, 89, 247, 0.75);
+  --harmony-x-legacy-orange-solid: rgba(251, 101, 34, 1);
+  --harmony-x-legacy-orange-text: rgba(245, 101, 34, 1);
+  --harmony-x-legacy-orange-bg: rgba(251, 101, 34, 0.1);
+  --harmony-x-legacy-cyan-accent: rgba(70, 177, 227, 0.4);
+  --harmony-x-legacy-white-085: rgba(255, 255, 255, 0.85);
+  --harmony-x-legacy-frosted-surface: rgba(255, 255, 255, 0.9);
+}
+
+/* 组合钩子：@layer components 允许调用方的定位 / 圆角
+ * 工具类覆盖这些默认值，而不是与它们的源码顺序较劲。 */
+@layer components {
+  .hm-material-style-layer {
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      border-radius: inherit;
+      pointer-events: none;
+  }
+}
+

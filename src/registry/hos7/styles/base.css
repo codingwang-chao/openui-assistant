@@ -1,0 +1,2074 @@
+/* ============================================================================
+ * L0 base.css — token 契约骨架 + 结构性 token
+ * （不依赖任何样式预设）
+ *
+ * 该骨架全局唯一；预设只替换值。
+ * 层顺序固定：base → harmony → bridge → materials → fonts。
+ *
+ * ── 浅色 / 深色 ────────────────────────────────────────────────────────────
+ *   浅色 = :root 的值；深色 = <html data-theme="dark"> 的值。
+ *   为向后兼容，旧的 `.dark` 类仍然有效。
+ *
+ * ── 断点契约（在此记录，通过 @media 使用） ─────────────────────────────────
+ *   紧凑 <600px | 中等 600–839px | 展开 840–1023px | 桌面 >=1024px
+ *   七个名称覆盖四个阈值（320 / 600 / 840 / 1024）。项目自己的
+ *   三个名称是 md6 600 / lg8 840 / xl10 1024；shadcn 的四个拼写
+ *   是 sm 320 / md 600 / lg 840 / xl 1024。md、lg 和 xl 与项目名称
+ *   位于相同的阈值上；sm 320 是 HarmonyOS 紧凑区间的起点，
+ *   没有更早的名称。任何其他宽度——Tailwind 自带的档位、
+ *   任意值，或第八个名称——仍然被禁止。
+ * ==========================================================================*/
+
+/* 深色模式由 <html data-theme="dark"> 驱动（见 harmony.css）。如果只保留
+ * `.dark` 分支，会悄悄破坏 Tailwind 的 `dark:` 变体，因此两个选择器
+ * 都保留。 */
+@custom-variant dark (&:is(.dark *, [data-theme="dark"] *));
+
+/* 容器查询契约：恰好三个命名变体，镜像相同阈值下的
+ * 视口区间。这些是编译期查询词汇，不是产品 token：
+ * `cq-md6`、`cq-lg8` 和 `cq-xl10` 响应最近祖先的内联尺寸——
+ * 该祖先需通过 Tailwind 的 `@container` 工具类主动启用——
+ * 永远不响应窗口。组件自身的根节点不能查询自己；
+ * 变体必须应用在容器的后代元素上。
+ *
+ * 任意容器宽度（`@min-[601px]:`）和自带的 @md/@lg 形式
+ * 同样会被 lint 拒绝，理由与下方清空视口刻度相同：
+ * 未经验证的一次性宽度会悄悄割裂布局。这套词汇由
+ * `src/registry/hos7/styles/container-variants.rules.test.ts`
+ * 实证：它通过 Tailwind 编译器编译真实类名候选，若这些
+ * 定义不再输出 `@container` 规则就会失败（D042.1）。 */
+@custom-variant cq-md6 (@container (min-width: 600px));
+@custom-variant cq-lg8 (@container (min-width: 840px));
+@custom-variant cq-xl10 (@container (min-width: 1024px));
+
+/* 断点契约：已记录的 HarmonyOS 区间
+ * （紧凑 <600 | 中等 600–839 | 展开 840–1023 | 桌面 >=1024），
+ * 以七个名称发布在四个阈值上（320 / 600 / 840 / 1024）
+ * （WP-25 / O09）。项目自己的三个名称是 md6 600 / lg8 840 / xl10 1024；
+ * shadcn 的四个拼写是 sm 320 / md 600 / lg 840 / xl 1024。md、lg
+ * 和 xl 与项目名称位于相同阈值；sm 320 是
+ * HarmonyOS 紧凑区间的起点，没有更早的名称，因此它并不是
+ * 别名。
+ *
+ * `sm:` 320 / `md:` 600 / `lg:` 840 / `xl:` 1024 并非 Tailwind 自带的
+ * 640/768/1024/1280。默认刻度仍然先被清空，这是有意的：
+ * 若保留，就会出现两个不同宽度共用一种拼写，于是
+ * 已写 `md:` 的消费页面会悄悄从 768px 开始触发，
+ * 而不是设计所画的 600px 区间。任意视口变体
+ * （`min-[712px]:`）会由 lint 单独拒绝；下方七个名称
+ * 是仅有的响应式入口。
+ *
+ * `xl10`（1024px）由 T-PC1 于 2026-08-05 开启，这是对
+ * 本文件曾声明为封闭规则（“只允许 600 和 840”，
+ * 承自 Plan-001 §0.1.3 / 附件 10 M8）的一次有意修改。它被记录在
+ * Plan 的变更历史中，而不是悄悄改掉。它并未改变的是：
+ * 单 DOM 契约。桌面只是同一标记上媒体查询背后的变体——
+ * 绝不是第二个文件，也绝不是第二个组件。而且该
+ * 区间仍须为它改动的每个值给出理由，因此这里没有任何内容
+ * 触动字号阶梯或点按下限。
+ *
+ * 三个断言真值的 CT 项目都是有意放在这条线以下的
+ * （390 和 1000）。桌面计算值不是真值（D004 ④）：真值
+ * 数字来自从未绘制桌面状态的 360px 画板，因此
+ * 桌面真值条目会是我们编造的数字，而不是我们读到的数字。 */
+@theme {
+  --breakpoint-*: initial;
+  --breakpoint-md6: 600px;
+  --breakpoint-lg8: 840px;
+  --breakpoint-xl10: 1024px;
+  /* 七个名称覆盖四个阈值。`md:` / `lg:` / `xl:` 与项目的
+   * `md6:` / `lg8:` / `xl10:` 宽度相同（600 / 840 / 1024），因此
+   * 页面可以在两套词汇之间切换，而不改变已测量的
+   * 布局。`sm:` 320 并不是其中任何一个的旧名：它是
+   * HarmonyOS 紧凑区间的起点。与上方三个一样，这四个都在 `initial`
+   * 重置之后声明，理由同样关键。 */
+  --breakpoint-sm: 320px;
+  --breakpoint-md: 600px;
+  --breakpoint-lg: 840px;
+  --breakpoint-xl: 1024px;
+
+  /* 键盘焦点环，从展开区间向上加宽。用两个值而不是
+   * 一个工具类，这样组件可以采用该 token 而无需重新决定
+   * 数字；默认的一对正是每个组件已经内联绘制的
+   * （`outline-2 outline-offset-2`），因此在 840px 以下采用它没有任何变化。
+   * 加宽以宽度为条件，而不是 `pointer: fine`，因为平板
+   * 上也能接键盘，而悬停查询看不到键盘。 */
+  --focus-ring-width: 2px;
+  --focus-ring-offset: 2px;
+
+  /* ── 阴影：上游六级，沿用 Tailwind 自己的名称 ────────────────────────────
+   * 源文件的阴影表提供六级，还有一列
+   * 标出每一级对应的 Tailwind 类名。这里用的就是那些名称。
+   * 没有什么需要发明：shadcn 根本不定义阴影 token——
+   * 它使用 Tailwind 的——因此在这条轴上“对齐 shadcn”和“对齐 Tailwind”
+   * 是同一条指令（AGENTS.md 的 token 规则，2026-08-10 裁定）。
+   *
+   * 这六级中有四级会覆盖 Tailwind 内置的 xs/sm/md/lg。落地前
+   * 先测量了影响范围，而不是事后补测，因为上一次
+   * 阶梯移入 `@theme` 时代价是到处都是裸 `text-sm`：
+   * 本仓库只有一处使用裸 `shadow-*` 工具类——查看器区块预览里的手机
+   * 边框，那不是已发布内容。其余都是 `shadow-none` 或
+   * `shadow-[var(…)]`，它们读取变量，不经过工具类。
+   *
+   * 值从 `--OUTER_*` 读取而不是复制。那些是 bridge.css 中的旧
+   * 记录，而且已经是该表中的数字；在这里再复制一份
+   * 就会成为与第一份不一致的数字。
+   *
+   * 这里不决定的是：某个表面到底要不要阴影。
+   * 默认是没有——卡片靠 `bg-card` 置于 `bg-background` 上来区分，
+   * 阴影用于两者太接近、难以分辨的情况
+   * （这时用 `shadow-sm`，即源文件标为“普通卡片”的那一级）。各
+   * 门禁检查的是阴影是否用 token 拼写，从不检查是否存在阴影；
+   * “这里该不该有阴影”是设计判断，任何触及它的准则
+   * 在某人正确的页面上都会出错。
+   *
+   * 读取 `var(--OUTER_*)` 而不是直接写数字的已知局限：
+   * Tailwind 对阴影的不透明度和颜色修饰符——`shadow-xs/50`、
+   * `shadow-xs shadow-primary`——会悄悄失效。它们的原理是在构建时
+   * 把颜色从值中拆出，再通过
+   * `var(--tw-shadow-color, …)` 重新发出，而不透明的 `var()` 无法被拆分。
+   * 类名仍会编译并应用；修饰符只是不起作用。
+   * 本库中零处使用，因此这是局限而非缺陷——
+   * 但这种形状一天内已让本仓库付出两次代价（`overflow:
+   * clip` 计算成 `hidden`、`font-[750]` 被解析成字体族），所以它被
+   * 写下来，而不是留待以后重新发现。若在这里直接写数字，
+   * 能换回修饰符，代价是出现第二份可能与 bridge.css 不一致的副本，
+   * 那是更糟的交换。
+   *
+   * `initial` 行会先清空 Tailwind 自己的刻度，它的位置
+   * 以一种容易弄错的方式承担关键作用：命名空间重置会抹掉
+   * 在它之前声明的一切，因此把它移到这六级之后不会留下
+   * 无害的重复——而会删除全部六级。2026-08-10 通过两种构建方式
+   * 测量：没有它时，`shadow-xl` 和 `shadow-2xl` 仍能从 Tailwind 默认值
+   * 编译出来，那意味着源文件并不包含的两级
+   * 继续存在于一个声称其刻度来自源文件的库中。
+   * 有了它，两者都消失，六级保留。形状与上方六行处的
+   * `--breakpoint-*: initial` 相同，`theme-harmony.rules.test.ts`
+   * T2 也出于同样理由断言这一点。 */
+  --shadow-*: initial;
+  --shadow-xs: var(--OUTER_DEFAULT_XS);
+  --shadow-sm: var(--OUTER_DEFAULT_SM);
+  --shadow-md: var(--OUTER_DEFAULT_MD);
+  --shadow-lg: var(--OUTER_DEFAULT_LG);
+  --shadow-floating-sm: var(--OUTER_FLOATING_SM);
+  --shadow-floating-md: var(--OUTER_FLOATING_MD);
+
+  /* ── 字重阶梯——一次减法，外加两个已裁定的增补 ───────────────────────────
+   * HarmonyOS 使用四种字重：Light、Regular、Medium、Bold。其字体表
+   * 为每一步分配一种（Display→Light、Title→Bold、Subtitle/Caption→
+   * Medium、Body→Regular），而 Tailwind 已经以那些
+   * 确切名称、确切数字提供了这四种。没有什么需要定义，在这里
+   * 定义 `--font-weight-medium: 500` 会犯与
+   * 为 51 种不透明度的颜色铸造 51 个 token 相同的错误：重新实现 Tailwind
+   * 已有的机制。规则 16 要求使用上游的名称；在这条轴上，
+   * Tailwind 的默认值本来就是上游的名称。
+   *
+   * 两个增补（Plan-037 B0a，已裁定）：`semibold` 600 和
+   * `extrabold` 800。L009 现场测试从两侧撞上了封闭的四级——
+   * 参考作品把数字设为 650，此时 500 偏细、700
+   * 偏重（其 B10），而展示作品要求 800（其 B15）。两者都采用
+   * Tailwind 自己的名称和 Tailwind 自己的数字，因此词汇保持
+   * 共享；它们位于 HarmonyOS 表之外，是本 Plan 为
+   * 展示/创意轴开启的 HOS7 扩展。系统风格屏幕继续
+   * 使用原来的四种；这些增补不会重新调整它们。
+   *
+   * 之所以仍写出来，只是因为它们上方的 `*: initial`
+   * 会先清空它们。这个块真正做的是移除另外三种——
+   * `thin`、`extralight`、`black`——它们在两个阶梯上都没有对应项，
+   * 只因为 Tailwind 提供而可达。首次封闭前，已有八个已发布
+   * 站点用了两个阶梯外档位：
+   * 七个 `font-semibold`（600，现在合法）和一个 `font-black`（900，仍然
+   * 不合法），后者用于 30px 标题，而阶梯规定用 Bold。
+   *
+   * 注意这并不表示 HarmonyOS 的“Medium”一词等于 500。它只是
+   * 选择用 Tailwind 的 `medium` 档位来表示那个词，这正是
+   * 共享词汇的含义。（`harmony.css` 另行承载
+   * `--harmony-font-weight-*`，十五个条目转录自旧版
+   * token 文件，无人消费。它们是原始上游层；这里
+   * 是工具类出口。唯一不一致的地方是 Body_L——官方
+   * 表说 Medium，旧版记录和本阶梯说 Regular——该
+   * 分歧记录在 docs/token-map.md 中，而不是由最后编辑者
+   * 解决。）
+   *
+   * ⚠️ 代价，必须说明，因为它是真实的：此块之后 `font-thin`
+   * 编译为空。不是错误——是空，静默地，形状与
+   * 曾删除库中所有图标、而三个门禁仍显示绿色的
+   * `font-[750]` 相同。这就是 `check:font-weight` 存在、
+   * 且并非可选的原因：清空使阶梯封闭，而门禁是
+   * 唯一把沉默变成一句话的东西。两半的先例都是
+   * 上方的 `--breakpoint-*: initial`。标准拼写现在解析为
+   * HarmonyOS 宽度（sm 320 / md 600 / lg 840 / xl 1024），但
+   * 仅因为本文件在重置之后声明它们——重置
+   * 仍然阻止 Tailwind 的 640/768/1024/1280 回来。
+   * 消费者也会在自己的标记中失去这三种字重。这与
+   * 断点已经做出的交易相同，而且这正是重点，而不是
+   * 副作用。 */
+  --font-weight-*: initial;
+  --font-weight-light: 300;
+  --font-weight-normal: 400;
+  --font-weight-medium: 500;
+  --font-weight-semibold: 600;
+  --font-weight-bold: 700;
+  --font-weight-extrabold: 800;
+
+  /* 把 Tailwind 的间距刻度接到种子单位，使每个裸 gap/padding/
+   * size 工具类（gap-4、px-6、size-10——约 530 个）经由密度
+   * 旋钮，而不是 Tailwind 固定的 0.25rem。在默认值下这是
+   * calc(4px * 1) = 4px，在 16px 根字号下与旧的 0.25rem 逐字节相同，因此
+   * 每个真值断言（在恒定 16px 根字号下测量）保持绿色——但
+   * 间距现在是物理 px，不随系统字体增大，这
+   * 正是种子自己声明的轴规则（间距 = 物理间隙），并且它现在
+   * 响应 --seed-space-scale。在此行之前，两个 --seed-space 旋钮只喂给
+   * --sp-* 阶梯，而无人消费：一个死掉的密度旋钮。 */
+  --spacing: calc(var(--seed-space-unit) * var(--seed-space-scale));
+
+  /* 内容栏上限：328px = Material 360dp 画板 − 2×16dp 边距。
+   * 只被真正需要自己上限的表面消费——
+   * alert-dialog、toolbar 和 snackbar（后者直接读取该变量）。最后这个
+   * 名称在 2026-08-05 前写作“toast”，而自 D007.3 移动
+   * 消费者以来它一直是错的：`toast.test.tsx` 断言 toast 的 className 不得
+   * 包含该字符串，因此那句话记录的是被检查事实的
+   * 反面。Toast 在任何区间都没有宽度上限，这本身就是一个发现。
+   *
+   * 页面内容则没有：card / search-field / checkbox 和设置页过去会在这里
+   * 给自己设上限，在 390 画布上留下 44px 的右侧空槽，并把
+   * 卡片、搜索框和页头放在三条不同的右边缘上。它们
+   * 现在是 w-full，列宽由 AppShellContent 决定。
+   * 在 --container-* 命名空间（Tailwind 自己的 max-w-lg/max-w-sm 读取的
+   * 同一命名空间）中注册它会铸出 max-w-content 工具类，
+   * 因此形状与 shadcn 一致——shadcn 使用 --container-lg，从不使用裸宽度
+   * 变量。有意不缩放：它是固定上限，真值钉在 328px。一个
+   * --container-* 条目只增加 max-w-content；它从不改变现有裸
+   * 工具类的计算值，因此没有真值回归（不同于 ramp→@theme）。 */
+  --container-content: 328px;
+
+  /* ── 界面外壳载体模糊（Plan-037 B1） ────────────────────────────────────
+   * 外壳槽位的载体带——浮动栏上方的状态栏条带、
+   * Home 指示条下方的条带——可以带一个模糊层级。该层级读取
+   * 与对应 hm-material 类消费的相同旧版模糊变量
+   * （bridge.css --COMPONENT_*），因此同名条带和材质
+   * 不会彼此漂移；只承载模糊，从不承载材质的填充
+   * 和边缘高光，因为载体带并不是声称自己
+   * 是玻璃的表面。用主题键而不是 :root 变量，因为下方的功能
+   * 工具类通过 --value() 选择它们，而 --value() 读取主题
+   * 命名空间。 */
+  --chrome-blur-thin: var(--COMPONENT_THIN);
+  --chrome-blur-regular: var(--COMPONENT_REGULAR);
+  --chrome-blur-thick: var(--COMPONENT_THICK);
+  --chrome-blur-ultra-thin: var(--COMPONENT_ULTRA_THIN);
+  --chrome-blur-ultra-thick: var(--COMPONENT_ULTRA_THICK);
+}
+
+/* Tailwind v4：把语义变量注册为工具类
+ * （bg-background / text-muted-foreground / rounded-lg / font-sans …）。
+ * 标准 shadcn 形状——不要重命名或删行。 */
+@theme inline {
+  --color-background: var(--background);
+  /* 页面画布（issue #27）：外壳框架绘制的灰色，注册为
+     自己的键，以便 ThemeScope 重新着色整页。它绝不能
+     并入 --color-background：那个键是表面基色（浅色下为白色，
+     与卡片同色），而画布是更深的灰色，
+     卡片在两种模式下都浮在其上。`bg-canvas` 通过 @theme inline
+     编译为 `background-color: var(--canvas)`，因此在上层作用域声明 --canvas
+     会重新着色框架；AppShell 根是唯一的绘制者。 */
+  --color-canvas: var(--canvas);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-tertiary: var(--tertiary);
+  /* 浮层组表面（L036③）——半模态或对话框内的
+     `bg-surface-group`，绝不使用玻璃上的不透明 bg-card。 */
+  --color-surface-group: var(--harmony-surface-group);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--destructive-foreground);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --color-success: var(--success);
+  --color-warning: var(--warning);
+  --color-highlight: var(--highlight);
+  --color-chart-1: var(--chart-1);
+  --color-chart-2: var(--chart-2);
+  --color-chart-3: var(--chart-3);
+  --color-chart-4: var(--chart-4);
+  --color-chart-5: var(--chart-5);
+  --color-chart-6: var(--chart-6);
+  --color-chart-7: var(--chart-7);
+  --color-chart-8: var(--chart-8);
+  --color-chart-9: var(--chart-9);
+  --color-chart-10: var(--chart-10);
+  --color-chart-11: var(--chart-11);
+  --color-chart-1-muted: var(--chart-1-muted);
+  --color-chart-2-muted: var(--chart-2-muted);
+  --color-chart-3-muted: var(--chart-3-muted);
+  --color-chart-4-muted: var(--chart-4-muted);
+  --color-chart-5-muted: var(--chart-5-muted);
+  --color-chart-6-muted: var(--chart-6-muted);
+  --color-chart-7-muted: var(--chart-7-muted);
+  --color-chart-8-muted: var(--chart-8-muted);
+  --color-chart-9-muted: var(--chart-9-muted);
+  --color-chart-10-muted: var(--chart-10-muted);
+  --color-chart-11-muted: var(--chart-11-muted);
+  --font-sans: var(--font-body);
+  --radius-sm: calc(var(--radius) - 8px);
+  /* 与 bridge.css 统一（本文件此前写 -4px，bridge 写 -2px；
+   * 以 -2px 为准）。 */
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
+  /* 数值圆角工具类（O08，WP-25）：`rounded-12` … `rounded-32`。
+   *
+   * 阶梯本身保留在下方 `:root` 块中，由
+   * `--seed-radius-scale` 缩放（20 读取 `--radius-btn`）。这里逐字重复这些
+   * 值，而不是读取同名变量：一个名为 `--radius-12` 的主题键
+   * 若引用 `var(--radius-12)`，会编译成自引用，其含义取决于
+   * 生成的块落在 `:root` 之前还是之后——本文件已经把这种顺序
+   * 视为关键。重复公式让两种拼写相等，而不增加该依赖；
+   * `radius-breakpoints.rules.test.ts` 中的编译测试也会比较这
+   * 八个值与 `:root` 声明，因此副本不会悄悄漂移。只注册
+   * 已经存在的八级——不发明 13、
+   * 15 或 22。 */
+  --radius-12: calc(12px * var(--seed-radius-scale));
+  --radius-14: calc(14px * var(--seed-radius-scale));
+  --radius-16: calc(16px * var(--seed-radius-scale));
+  --radius-18: calc(18px * var(--seed-radius-scale));
+  --radius-20: var(--radius-btn);
+  --radius-24: calc(24px * var(--seed-radius-scale));
+  --radius-28: calc(28px * var(--seed-radius-scale));
+  --radius-32: calc(32px * var(--seed-radius-scale));
+}
+
+/* ── 布局网格（Plan-042，D042.3）：PageGrid 背后四个用户已批准的当前值
+ * token。其中三个按区间设置，并在紧接着的媒体查询中覆盖。
+ * 边距和列间距消费 --spacing，因此 R031 的密度档位
+ * 免费缩放它们——它们绝不能在后续再乘以第二个密度
+ * 因子；列数和最大宽度有意不与
+ * 密度挂钩。
+ *
+ * 各区间值（紧凑 4 / 中等 8 / 展开与桌面 12 列；边距
+ * 4 / 6 / 8 / 8 个单位；列间距 2 / 3 / 4 / 4）来自 PRD-042 §F1。下方的像素
+ * 阈值必须与 @theme 中的 --breakpoint-* 保持成对：纯 CSS
+ * 无法用自定义属性拼出 min-width，因此这种同步由
+ * `container-variants.rules.test.ts` 的姊妹套件中的单位断言钉住，
+ * 而不是靠人保持警觉。 */
+:root {
+  --layout-grid-column-count: 4;
+  --layout-grid-margin-inline: calc(var(--spacing) * 4);
+  --layout-grid-gutter: calc(var(--spacing) * 2);
+  /* D042.3 固定契约值：轨道内容盒的上限，包含列
+   * 与列间距，不含页面边距。它是已批准的常量，
+   * 不是第五个旋钮，因此直接写出而不是推导。 */
+  --layout-grid-max-width: 2220px;
+}
+@media (min-width: 600px) {
+  :root {
+    --layout-grid-column-count: 8;
+    --layout-grid-margin-inline: calc(var(--spacing) * 6);
+    --layout-grid-gutter: calc(var(--spacing) * 3);
+  }
+}
+@media (min-width: 840px) {
+  :root {
+    --layout-grid-column-count: 12;
+    --layout-grid-margin-inline: calc(var(--spacing) * 8);
+    --layout-grid-gutter: calc(var(--spacing) * 4);
+  }
+}
+/* 桌面区间逐字继承展开区间的值（PRD §F1 表格）；没有
+ * 第三个查询意味着 1024 处没有可漂移的东西。 */
+
+:root {
+  /* ══════════════════════════════════════════════════════════════════════
+   * SEED 层——几何换肤旋钮（D002 决策 1：外观旋钮全部开放）。
+   *
+   * 在 :root 或任意子树上覆盖任何 --seed-*，即可全局换肤几何，
+   * 而无需编辑任何组件。这里的每个默认值都是恒等值，
+   * 因此下方每个派生 token 都解析为它今天已有的确切像素——
+   * 默认皮肤与已发布版本逐字节相同，每个真值
+   * 断言保持绿色。改动一个旋钮，整个阶梯一起移动。
+   *
+   * 轴拆分由 §0.1.16（系统字体缩放行为）固定：
+   *   字体   → rem：跟随 OS 字号设置，然后 × --seed-font-scale
+   *   圆角   → px：物理圆角，字体放大时不会增大
+   *   间距   → px：物理间隙，字体放大时不会增大
+   * 44px 点按下限也是物理的，且有意不放在旋钮上——
+   * 它是硬性无障碍规则，不是样式选择。
+   * ════════════════════════════════════════════════════════════════════════*/
+  --seed-font-scale: 1;
+  --seed-radius-scale: 1;
+  --seed-space-unit: 4px;
+  --seed-space-scale: 1;
+  /* 图标描边粗细。HM Symbol 是可变字体，其字重轴
+   * 保留在子集中，因此这是一个真实轴，而非名义轴。
+   *
+   * 它是旋钮而不是继承，这正是此处的裁定（2026-08-03 的
+   * 裁定）：图标画多重是应用自己的风格，就像其
+   * 圆角一样——整个产品一个答案，作为一个 token 开放。它
+   * 此前跟随周围文本的字重，这意味着同一个
+   * 字形在一行里是 400、另一行里是 500，而没有人选择过
+   * 任何一个。Regular 是默认值，因为设计稿画的就是它。
+   *
+   * 此旋钮接受的档位是上方的六个 `--font-weight-*` 值
+   * （300…800，由 Plan-037 B5 命名）：与文本共享同一阶梯，因此旋钮
+   * 和字重阶梯不会对“medium”有多重产生分歧。字体自身的
+   * 轴范围是 40–900；阶梯有意封闭在六个名称上，需要
+   * 偏离产品级字重的单个字形，应通过
+   * Icon 的 `weight` prop（同样六个档位之一）实现，而不是在调用处
+   * 写一个数字。
+   */
+  --seed-icon-weight: 400;
+
+  /* 字号阶梯——rem，因此跟随系统字号（§0.1.16），再由
+   * 种子旋钮缩放。在默认 16px 根字号下，每一步等于其
+   * 注释中的 px（÷16 是精确的，因此 getComputedStyle 能读回真值）。
+   * --text-md 保持 15px，即 `body` 渲染的值。组件读取一个
+   * 步进（例如 `text-[var(--text-base)]`），绝不用 `text-[16px]` 字面量。
+   *
+   * 这些名称有意与 Tailwind 自己的 --text-* 主题键冲突：
+   * 这个 :root 落在 `@import "tailwindcss"` 之后，因此裸 `text-xs` /
+   * `text-3xl` 工具类通过 HOS7 步进解析其 font-size，而不是
+   * Tailwind 的。由此产生两个陷阱，都曾咬到真实区块：
+   *   1. `text-xs` 是 13px，不是 12px——12px 是 `text-2xs`，它根本没有裸
+   *      工具类（3xs/2xs/md 步进未注册到 @theme，因此
+   *      className 里的 `text-2xs` 会静默无效；请写
+   *      `text-[length:var(--text-2xs)]`）。
+   *   2. 只有 font-size 是我们的。裸工具类仍会把它与
+   *      Tailwind 的比例（--text-xs--line-height 等）配对，例如 text-xs →
+   *      17.33px、text-3xl → 22px/26.4px，这几乎从不是规范的
+   *      行高。请用 --leading-* 步进在旁边明确写出行高。 */
+  --text-3xs:  calc(0.625rem  * var(--seed-font-scale)); /* 10px */
+  --text-2xs:  calc(0.75rem   * var(--seed-font-scale)); /* 12px */
+  --text-xs:   calc(0.8125rem * var(--seed-font-scale)); /* 13px */
+  --text-sm:   calc(0.875rem  * var(--seed-font-scale)); /* 14px */
+  --text-md:   calc(0.9375rem * var(--seed-font-scale)); /* 15px — body 默认 */
+  --text-base: calc(1rem      * var(--seed-font-scale)); /* 16px */
+  --text-lg:   calc(1.0625rem * var(--seed-font-scale)); /* 17px */
+  --text-xl:   calc(1.125rem  * var(--seed-font-scale)); /* 18px */
+  --text-2xl:  calc(1.25rem   * var(--seed-font-scale)); /* 20px */
+  --text-3xl:  calc(1.375rem  * var(--seed-font-scale)); /* 22px */
+  --text-4xl:  calc(1.5rem    * var(--seed-font-scale)); /* 24px */
+  --text-5xl:  calc(1.625rem  * var(--seed-font-scale)); /* 26px — 导航栏标题 */
+  --text-6xl:  calc(1.875rem  * var(--seed-font-scale)); /* 30px — 导航栏大标题 */
+
+  /* ── 展示字号（Plan-037 B0a）────────────────────────────────────────────
+   * L009 现场测试证明创意应用需要的、30px 以上的四个步进：金融屏上的
+   * 主视觉数字、锻炼标题、海报
+   * 标题。裁定值为 36/44/56/68（PRD-037 §4）——间隔为 8/12/12，每一步
+   * 都超过可察觉步进，且随着展示字号在视觉上
+   * 拉开，阶梯也逐渐变宽。
+   *
+   * 它们不是 `--text-7xl`/`--text-8xl`，依据同一条裁定：
+   * 该裁定把 `--stat-suffix-scale` 排除在 `--text-*` 命名空间之外（该命名空间
+   * 属于 Tailwind，存放长度；这里名为 `--text-7xl` 的键会铸出
+   * 裸 `text-7xl` 工具类，并携带 Tailwind 的比例行高——上方
+   * 关于 `text-xs` 的阶梯注释记录了这个陷阱）。`--text-display-*` 名称
+   * 是我们自己的命名空间，通过 `text-[length:var(--text-display-md)]`
+   * 并明确写出行高来使用——与 `--text-2xs` 的消费形状相同。
+   *
+   * 每个都与下方 +8px 展示规则中的行高配对。 */
+  --text-display-sm: calc(2.25rem  * var(--seed-font-scale)); /* 36px */
+  --text-display-md: calc(2.75rem  * var(--seed-font-scale)); /* 44px */
+  --text-display-lg: calc(3.5rem   * var(--seed-font-scale)); /* 56px */
+  --text-display-xl: calc(4.25rem  * var(--seed-font-scale)); /* 68px */
+
+  /* 一个比例，不是一个步进，且有意不命名为 `--text-*`：该命名空间
+   * 属于 Tailwind，存放长度（§0.1.16 禁止悄悄向上游命名空间
+   * 添加档位）。这是一个乘数，应用于 `Stat` 的值最终
+   * 得到的任何 font-size。
+   *
+   * 它是裁定而不是测量——2026-08-11 的裁定：统计值的单位
+   * 是其数字的一半。之所以一半是对的，是因为它每次都
+   * 落在真实的步进上，因此调用者选择的任何字号都无需新的
+   * 字体 token：
+   *
+   *     --text-2xl 20px -> --text-3xs 10px
+   *     --text-4xl 24px -> --text-2xs 12px
+   *     --text-6xl 30px -> --text-md  15px
+   *
+   * 为什么用比例而不是一对步进。`Stat` 没有字号轴，因此想要不同
+   * 数字大小的调用者会在值上写 `text-*`——而钉在某个步进上的单位
+   * 不会跟随它。规则会在 `check:preview-coverage`（它看到变体值，
+   * 看不到调用者 className）和 lint（它看到字面量，看不到级联）共同的
+   * 盲区中静默失效。作为 `em` 倍数，单位跟随值，无论谁调整大小，
+   * 因此规则不是“被检查”，而是无法被违反。
+   *
+   * 用 `--stat-suffix-*` 而不是 `--stat-unit-*`：分母在同一层级
+   * 共享同一基线，并且也读取它。以两个消费者之一来命名，
+   * 正是 `--shadow-card` 最终里面没有 Card 的原因。 */
+  --stat-suffix-scale: 0.5;
+
+  /* 行高阶梯——rem，像字号阶梯一样跟随字体（行高
+   * 是文本步进的伴生物，因此一起缩放）。数字后缀是
+   * 16px 根字号下的默认 px。组件读取一个步进
+   * （例如 `leading-[var(--leading-21)]`），绝不用 `leading-[21px]` 字面量。 */
+  --leading-14: calc(0.875rem  * var(--seed-font-scale)); /* 14px */
+  --leading-16: calc(1rem      * var(--seed-font-scale)); /* 16px */
+  --leading-17: calc(1.0625rem * var(--seed-font-scale)); /* 17px — ranking-topbanner 描述 */
+  --leading-18: calc(1.125rem  * var(--seed-font-scale)); /* 18px */
+  --leading-19: calc(1.1875rem * var(--seed-font-scale)); /* 19px */
+  --leading-20: calc(1.25rem   * var(--seed-font-scale)); /* 20px */
+  --leading-21: calc(1.3125rem * var(--seed-font-scale)); /* 21px */
+  --leading-22: calc(1.375rem  * var(--seed-font-scale)); /* 22px */
+  --leading-24: calc(1.5rem    * var(--seed-font-scale)); /* 24px */
+  --leading-26: calc(1.625rem  * var(--seed-font-scale)); /* 26px */
+  --leading-27: calc(1.6875rem * var(--seed-font-scale)); /* 27px */
+  --leading-28: calc(1.75rem   * var(--seed-font-scale)); /* 28px — recommended-new-games 主视觉标题 */
+  --leading-32: calc(2rem      * var(--seed-font-scale)); /* 32px — index-bar 气泡字形 */
+  --leading-35: calc(2.1875rem * var(--seed-font-scale)); /* 35px — 导航栏标题 */
+  --leading-36: calc(2.25rem   * var(--seed-font-scale)); /* 36px — page-intro 标题（30px 步进的 1.2 倍） */
+  --leading-40: calc(2.5rem    * var(--seed-font-scale)); /* 40px — 导航栏大标题 */
+  --leading-44: calc(2.75rem   * var(--seed-font-scale)); /* 44px — top-banner / ranking-topbanner 标题 */
+  --leading-48: calc(3rem      * var(--seed-font-scale)); /* 48px — 单行行盒 */
+
+  /* 展示行高（Plan-037 B0a）：展示字号按“字号 + 8px”规则与其行高
+   * 配对——leading-[var(--leading-52)] 配
+   * text-[length:var(--text-display-md)]，依此类推。用固定加法
+   * 而不是比例，因为比例会随着字号增大而加厚间隙
+   * （36×1.33 = 48，但 68×1.33 = 90，两行主视觉
+   * 数字内部 22px 的空白读起来像缺失了一行），而展示文本通常只有一行，
+   * 只需要足够的行高，使下伸部或第二行不会
+   * 相撞。+8px 是间距阶梯在它所落每个字号上的
+   * 半个步进。44 已存在（top-banner 标题自己的），因此
+   * display-sm 组合无需新条目；另外三个需要。 */
+  --leading-52: calc(3.25rem   * var(--seed-font-scale)); /* 52px — display-md 44 */
+  --leading-64: calc(4rem      * var(--seed-font-scale)); /* 64px — display-lg 56 */
+  --leading-76: calc(4.75rem   * var(--seed-font-scale)); /* 76px — display-xl 68 */
+
+  /* ── 语义字体角色（Plan-037 B0a）─────────────────────────────────────────
+   * 上方的阶梯是原始步进；角色命名一段文本是什么，因此
+   * 调用者声明角色，配对（字体族、字号、行长、间距）
+   * 就一起确定，而不是在每个调用点重新推导：
+   *
+   *   display  主视觉表面——一个就是屏幕本身的数字或标题。
+   *            size: --text-display-*，leading: +8px 配对，family:
+   *            --font-display（跟随标题字体栈，直到
+   *            预设替换它）。无需更多变量——这些配对由规则
+   *            和字体样张页钉住。
+   *   ledger   数据家具——数字、代码、票号、账目：
+   *            小步进下的等宽字体。参考应用实测其
+   *            账目文本为 10px（L009），即 --text-2xs；字体族
+   *            才是让数字对齐的东西，因此该角色的 token 就是字体族。
+   *   body     连续文本——行长裁定和段落间距在这里。
+   *            行长就是内容栏本身（360 画板上 328px，
+   *            body 字号下约 20 个 CJK 字符），而不是旁边第二个
+   *            数字；段落间距是 20px，即 body 字号下的一个空白
+   *            半行，回应 L009 的发现：手机上未规定的段落间距
+   *            要么把段落并在一起，要么把它们推开整整一行。
+   */
+  --type-ledger-family: var(--font-mono);
+  --type-ledger-size: var(--text-2xs);
+  --type-measure-body: var(--container-content);
+  --type-paragraph-gap: calc(var(--spacing) * 5);
+
+  /* 间距（4pt 系统）——固定 px，由密度旋钮缩放。--sp-2 和
+   * --sp-4 被按名消费（下方 safe-area 工具类、字段 scroll-margin），
+   * 因此其解析值不得漂移。 */
+  --sp-1: calc(1 * var(--seed-space-unit) * var(--seed-space-scale)); /*  4px */
+  --sp-2: calc(2 * var(--seed-space-unit) * var(--seed-space-scale)); /*  8px */
+  --sp-3: calc(3 * var(--seed-space-unit) * var(--seed-space-scale)); /* 12px */
+  --sp-4: calc(4 * var(--seed-space-unit) * var(--seed-space-scale)); /* 16px */
+  --sp-6: calc(6 * var(--seed-space-unit) * var(--seed-space-scale)); /* 24px */
+
+  /* 触摸目标下限（所有断点的硬性规则；物理值）。 */
+  --tap-min: 44px;
+
+  /* 圆角阶梯——固定 px，由圆角旋钮缩放（§0.1.16：圆角是
+   * 物理的，不随字体增大）。这些是设计的真实
+   * 圆角值；数字后缀是默认 px。shadcn 基础步进
+   * --radius（10px）和按钮步进 --radius-btn（20px）位于 bridge.css
+   * 并在那里按种子缩放，因此这里不重复。组件读取
+   * 一个步进（例如 `rounded-[var(--radius-14)]`），绝不用 `rounded-[14px]`
+   * 字面量。 */
+  --radius-2:  calc(2px  * var(--seed-radius-scale));
+  --radius-4:  calc(4px  * var(--seed-radius-scale));
+  --radius-6:  calc(6px  * var(--seed-radius-scale));
+  --radius-7:  calc(7px  * var(--seed-radius-scale)); /* 7px — pattern-lock 内核心（作者真值） */
+  --radius-8:  calc(8px  * var(--seed-radius-scale));
+  --radius-9:  calc(9px  * var(--seed-radius-scale)); /* 9px — pattern-lock 外点（作者真值） */
+  --radius-10: var(--radius);                            /* 10px — shadcn 基础步进（bridge.css） */
+  --radius-12: calc(12px * var(--seed-radius-scale));
+  --radius-14: calc(14px * var(--seed-radius-scale));
+  --radius-16: calc(16px * var(--seed-radius-scale));
+  --radius-18: calc(18px * var(--seed-radius-scale));
+  --radius-20: var(--radius-btn);                        /* 20px — 按钮步进（bridge.css） */
+  --radius-24: calc(24px * var(--seed-radius-scale));
+  --radius-28: calc(28px * var(--seed-radius-scale)); /* 浮动工具栏胶囊 */
+  --radius-32: calc(32px * var(--seed-radius-scale));
+  --radius-36: calc(36px * var(--seed-radius-scale)); /* 操作栏容器 */
+  --radius-56: calc(56px * var(--seed-radius-scale)); /* 芯片胶囊 */
+  --radius-100: calc(100px * var(--seed-radius-scale)); /* 全圆角胶囊/圆点（徽标） */
+  --radius-999: calc(999px * var(--seed-radius-scale)); /* 全圆角（卡片图标按钮、进度胶囊焦点环） */
+  --radius-1000: calc(1000px * var(--seed-radius-scale)); /* 全圆角（导航栏图标按钮，真值精确 1000px） */
+
+  /* 水平页面边距。镜像 --harmony-page-margin。
+   *
+   * 设计源在 360px 画板上绘制 328px 宽的组件；每侧 16px
+   * 隐含在画中，组件一旦变成 `width: 100%` 就会蒸发。
+   * 旧的 shell 模板恰好丢失了这一点：它实现了上内边距、下内边距和宽屏钳制，
+   * 却把水平边距留给拼装页面的人，结果四个页面
+   * 发布时内容紧贴屏幕边缘，而两个 lint 门禁——
+   * 因为都是正则——都没看出问题。
+   *
+   * AppShellContent 和导航栏都消费此 token，因此它们的边缘
+   * 不会彼此漂移。真正需要全宽的内容用
+   * `.bleed` 声明，而不是抛弃外壳。 */
+  --page-margin: var(--harmony-page-margin, 16px);
+
+  /* 底部标签栏高度（内容 56px + 安全区）。结构性的：组件
+   * 不接受 prop 覆盖——见 tab-bar.tsx。从 1024px 起归零，
+   * 那里栏变成侧边栏，完全不留底部条带——见本文件末尾的
+   * 媒体块。 */
+  --tab-bar-h: 56px;
+
+  /* 桌面区间侧边岛宽度，以及它为何是一个
+   * token 而不是两个字面量：tab-bar.tsx 按此宽度绘制侧边岛，
+   * app-shell.tsx 用它为内容区内联起始预留空间，因此两者
+   * 只要单独改动就会漂移——这正是
+   * --page-margin 在内容区和导航栏之间防止的情况。
+   *
+   * 侧边栏根本不能采用由数量推导的宽度：在竖立的轨道上，
+   * 响应目的地数量的是长度，而宽度
+   * 必须不响应，因此一个固定数字取代数量映射。
+   *
+   * 宽度历史：80 → 88（D013 ①——80 让 10px 标签
+   * 被两侧边缘挤压）→ 64（2026-08-25 裁定，看到轨道
+   * 渲染后：对辅助列来说太宽，目的地高度也
+   * 随之从 96 降到 72）。这是关于轨道观感的判断，
+   * 不是转录的值。
+   *
+   * 与 --tab-bar-h 不同，这个可以安全地用算术预留，而不是
+   * 靠测量：侧边岛的高度会随 TabBarAccessory 增长，这正是
+   * 算术预留曾经在块轴上出错的原因（app-shell.tsx），
+   * 但组件中没有任何东西会加宽侧边栏。 */
+  --tab-bar-w: 64px;
+
+  /* ── 表面内边距（T-INSET T1）─────────────────────────────────────────────
+   * 一个表面有两条人能看见的边缘，本库出现过的每个内边距缺陷
+   * 都是其中一条披着另一条的数字：
+   *
+   *   fill     交互底色停止处——悬停、按下、选中
+   *   content  可见内容起始处——文本、图标、头像、分隔线
+   *
+   * 分隔线属于 `content`，不属于 `fill`。这是 D017.1 的裁定，
+   * 也是不断被弄丢的那条，因为分隔线由表面绘制，
+   * 于是条件反射地得到表面的数字。
+   *
+   * 两者分别命名而不是从一个推导，因为哪一个
+   * 更靠外是表面的属性，不是常量。
+   * 在菜单中，底色在内容之内（先 4 后 16）；在对话框中，
+   * 内容在底色之内（24，按钮回伸到 16）。
+   * 单一的“内边距 + 某物”公式描述前者却颠倒
+   * 后者，而这正是此处要退役的推理错误。
+   *
+   * 每个家族中的第三个值是减法，绝不是数字：一行的
+   * 自身 padding 是 content − fill，对话框底部的悬出是同一个
+   * 减法向外花掉。写成 calc()，与两条边缘不一致的行内边距
+   * 就无法表达。
+   *
+   * 这里的值就是组件今天已经计算出的值，精确到像素。
+   * 这个块只重命名，不重新调参。§1.16 和 truth/dropdown-menu.json
+   * （4 和 12，精确钉住）是它们此前数值的记录。
+   *
+   * 每个都是 --spacing 的倍数而不是字面量，这一点
+   * 关键而非风格问题。被替换的工具类——p-1、px-3、
+   * p-6——是 `calc(var(--spacing) * n)`，因此响应密度旋钮；
+   * 字面量不会。这个块的第一版写了 `4px` 和 `16px`，在
+   * --seed-space-scale 为 1 时逐字节相同，因此通过了全部 24 个
+   * 门禁和 select 的全部 60 个 CT 断言，却悄悄把这些
+   * 表面移出了旋钮：在 scale 2 下测量，`p-1` 给出 8px，而字面量
+   * token 仍给 4。本仓库的每个门禁都在 scale 1 下运行，因此
+   * 这里没有东西能看见那个差异——src/app/surface-inset.ct.tsx 设置
+   * 旋钮并测量，是唯一能看到它的地方。
+   *
+   * 有意缺席、留给转换它们的人添加而不是现在猜测的表面：
+   * toolbar（其内容内边距只适用于带标签项，因此这对值是
+   * 有条件的，需要对照 fixture 测量），
+   * 以及 card / sheet / popover——它们完全不持有交互底色，因此
+   * 只有一条边缘，而单边缘表面是这条规则的退化情形，
+   * 不是违反。 */
+
+  /* 菜单及其亲属——select、dropdown-menu、combobox、
+   * command-palette。一个家族，一对值，四个组件。 */
+  --inset-menu-fill: calc(var(--spacing) * 1);
+  --inset-menu-content: calc(var(--spacing) * 4);
+  --inset-menu-row: calc(var(--inset-menu-content) - var(--inset-menu-fill));
+
+  /* 对话框。反向的一对：面板自身的 padding 就是内容
+   * 边缘，而操作行回伸到 fill 边缘。悬出就是
+   * 与菜单行 padding 相同的减法，只是朝另一方向花掉——
+   * 这就是按钮行的负外边距不是魔法数字的原因。 */
+  --inset-dialog-fill: calc(var(--spacing) * 4);
+  --inset-dialog-content: calc(var(--spacing) * 6);
+  --inset-dialog-overhang: calc(var(--inset-dialog-content) - var(--inset-dialog-fill));
+
+  /* 列表。fill 是全出血——列表是页面上的一串行，不是
+   * 浮动面板，因此它的底色没有可停止的表面，这对值
+   * 退化为 0 和 12。分隔线才是有意思的：它与
+   * 标题对齐，当行带有前置媒体时标题会右移，因此
+   * 它的起点是 --list-rule-inset，而不是这里的 content 边缘。那仍然是
+   * “分隔线跟随内容”；只是跟随的是另一块
+   * 内容。任何关于分隔线对齐的门禁都必须与标题的
+   * 盒比较，而不是与行的 padding 比较。 */
+  --inset-list-fill: 0px;
+  --inset-list-content: calc(var(--spacing) * 3);
+  --inset-list-row: calc(var(--inset-list-content) - var(--inset-list-fill));
+
+  /* ── 上游刻度不包含的两个阴影 ────────────────────────────────────────────
+   * 上游六级位于上方 `@theme`，沿用 Tailwind 自己的名称。这两个
+   * 不在其中，按 AGENTS.md 的 token 规则，上游系统之外的 token
+   * 必须在名称中说明这一点，并在此说明原因。两者都带 `hos7-` 前缀。
+   *
+   *   --shadow-hos7-raised   一块嵌在轨道上的板，微微抬起（
+   *                          分段指示器位于其凹槽上方）
+   *   --shadow-hos7-ambient  玻璃上或照片上方的板：无偏移，
+   *                          它做的是分隔而不是抬起
+   *
+   * 缺少的是哪个上游档位，以及为何六级都不能替代：六级
+   * 都带 Y 偏移（4、10、10、20、20、20），最小模糊是 8px。
+   * 这两个是 1px 和零偏移、3px 模糊。位于凹槽内的控件
+   * 不是从页面上抬起——而是嵌在其中，它捕捉的光
+   * 是环境光而非方向光。把最小的上游
+   * 档位（`shadow-xs`，0 4px 8px）放到分段指示器上，会把它推到
+   * 自己的轨道之下，与要画的东西相反。上游没有
+   * 零偏移档位可伸手去取；那就是缺口，不是我们这边的疏忽，
+   * 也不是发明更多档位的许可。
+   *
+   * 两个值都是旧版画板自己的：1px/3px 下的 .18 是嵌入的
+   * 板，0/3px 下的 .2 是浮动背板——从源文件读取，而不是
+   * 从六级推导。
+   *
+   * （这里曾经的第三级 `--shadow-card` 已移除。它是
+   * 没有任何 Card 使用过的 `--OUTER_DEFAULT_XS` 换了名字——seekbar 滑块是
+   * 它唯一的读者——这个名字一辈子都在邀请人们把
+   * 按钮悬停阴影放到卡片上。它的读者现在写 `shadow-xs`，即
+   * 它们一直得到的那一级。）
+   *
+   * 规则，也是这个块存在的理由：表面投向页面的阴影
+   * 在两种主题下都是文字色。旧版源文件手写其深色值时
+   * 保持的正是这一点——floating-menu.css 把每个内嵌高光
+   * 在深色下发成白色，把每个投影保留为
+   * rgba(0, 0, 0, …)。
+   *
+   * 有一个反例，值得知道而不是后来发现：单选按钮在其圆点下的光晕
+   * 确实会翻转（radio-phone.css 浅色声明 rgba(0,0,0,.1)，
+   * 深色声明 rgba(255,255,255,.1)），radio-group.tsx
+   * 跟随它。那个阴影是在一块小的彩色芯片内部投下，
+   * 而不是投到页面上——这就是界线。这两个 token 只用于
+   * 面向页面的情况，会翻转的阴影没有资格读取
+   * 它们。
+   *
+   * 因此这些是字面 rgba，且没有深色覆盖，这不是
+   * 遗漏——而是“深色值不派生自任何会翻转的东西”的最强形式。
+   * segmented-control 曾写
+   * `color-mix(in oklab, var(--foreground) 18%, transparent)` 并注释
+   * 说重点是跟随主题；--foreground 浅色是 #000000e5，
+   * 深色是 #ffffffe5，于是抬起变成了白色光晕（测得
+   * oklab(1 0 0 / 0.16)；D013 ②）。阴影不是文字色，不得
+   * 跟随它。
+   *
+   * 两个值都是旧版画板自己的：1px/3px 下的 .18 是嵌入的
+   * 板，0/3px 下的 .2 是浮动背板。 */
+  --shadow-hos7-raised: 0 1px 3px 0 rgba(0, 0, 0, 0.18);
+  --shadow-hos7-ambient: 0 0 3px 0 rgba(0, 0, 0, 0.2);
+
+  /* ── 辉光——发出的光，不是阴影层级（Plan-037 B0a）──────────────────────
+   * 辉光是第三种阴影语义，也是阴影层级阶梯在结构上
+   * 无法容纳的一种：上方每一级都把表面的阴影向下
+   * 投到页面上，而辉光是由元素以自身颜色发出的——
+   * 一个活跃统计值、一盏状态灯、主视觉背后的地平线。L009 现场
+   * 测试四次遇到它、四次手写实现（其 B-01/07/09/
+   * 10），因为当时唯一合法的阴影拼写都是阴影层级。
+   *
+   * 与上方两个使用相同的 `--shadow-hos7-` 前缀，这很关键：
+   * ds_check 阴影门禁豁免只由 var() 引用构成的值，因此
+   * `shadow-(--shadow-hos7-glow-md)` 无需修改门禁就能消费它们——
+   * 这就是该家族没有采用缺口报告最初提出的 `--shadow-glow-*`
+   * 形状的原因。
+   *
+   * 三级，几何来自现场测试两个测量端点，中间值
+   * 插值（所有模糊/扩展按 4px 步进）：lg 是地平线
+   * 辉光自己的 `0 0 40px 12px`（报告的 B-01，转录），sm 是
+   * 指示灯的尺度（`0 0 12px 4px`，其 B-09），md 在两者之间
+   * 以 24/8 插值。辉光不带 Y 偏移——偏移正是让
+   * 阴影读起来像阴影层级的东西，而这就是此处要分离的语义。
+   *
+   * 颜色是通道，不是字段。每一级都绘制
+   * color-mix(--glow-color 55%, transparent)，因此语义保持为一个旋钮：
+   * 品牌辉光读取默认值（--primary），而缺口报告要求的
+   * 状态色变体“--success-glow”只是一行覆盖——
+   * 在子树上写 `[--glow-color:var(--success)]`（或 B6 落地后的任何 ThemeScope
+   * 变量设置）。为每个状态 × 每个档位铸造一个 token，
+   * 会在一个间接层同时服务两者时成倍增加名称。
+   *
+   * 55%：对照页面背景测量，参考辉光在扩散边缘
+   * 大致处于其源色的一半强度；它让
+   * 辉光在深色下可读（深色下 --primary 会变亮），同时不在浅色下
+   * 重染周围。更强的光晕由调用者提高
+   * 覆盖值，而不是第四级。 */
+  --glow-color: var(--primary);
+  --shadow-hos7-glow-sm: 0 0 12px 4px color-mix(in srgb, var(--glow-color) 55%, transparent);
+  --shadow-hos7-glow-md: 0 0 24px 8px color-mix(in srgb, var(--glow-color) 55%, transparent);
+  --shadow-hos7-glow-lg: 0 0 40px 12px color-mix(in srgb, var(--glow-color) 55%, transparent);
+
+  /* ── Z-index 阶梯（唯一事实来源——禁止魔法 z-index）──────────────────────
+   * 顺序：content < sticky < nav < scrim < sheet < dialog < popover < toast。
+   * 每个区间内保留 99 的间隔用于局部调整。组件内部
+   * 的局部分层（isolation:isolate 内的 0/1/2）不属于
+   * 此阶梯。 */
+  --z-base: 0;      /* 页面内容 */
+  --z-sticky: 100;  /* 吸顶分组标题、浮动操作按钮 */
+  --z-nav: 200;     /* 顶栏 / 底部导航（外壳结构） */
+  --z-scrim: 300;   /* 遮罩背景 */
+  --z-sheet: 400;   /* 半模态 / 底部弹层 */
+  --z-dialog: 500;  /* 居中对话框 */
+  --z-popover: 600; /* 菜单 / 下拉 / 选择 / 提示气泡 */
+  --z-toast: 700;   /* toast / snackbar — 始终在最上层 */
+
+  /* ── 局部分层（上方阶梯注释描述的例外）──────────────────────────────────
+   * 三步，用于在一个组件自己的子元素之间排序，
+   * 位于它自己的 `isolation: isolate` 盒内。它们不是应用层级：
+   * 组件外部看不到它们，它们也从不与
+   * 阶梯比较。在这里命名而不是写成裸 `z-2`，因为一个
+   * 没有名字的数字是无法被任何东西检查的数字——阶梯注释自写下起
+   * 就允许“isolation:isolate 内的 0/1/2”，而这就是该许可最终
+   * 拥有的拼写。
+   *
+   * `local-` 前缀在两处关键。BC-31 把它排除在
+   * 唯一且递增的断言之外（0/1/2 在八级阶梯旁
+   * 都不满足），并把上限设为 2，使例外不能悄悄
+   * 长成第二个阶梯；`no-magic-z-index` 根本不需要例外，
+   * 因为它只要求 `z-[var(--z-…,N)]` 指向这里存在且带该回退值的
+   * 步进。
+   *
+   * 第一个消费者：page-stack，其顺序并不显然。正在
+   * 弹出的屏幕必须留在它揭开的屏幕之上，而它得到的 DOM
+   * 顺序并未把它放在那里——AnimatePresence 会把退出的
+   * 子元素重新插入到它上一次渲染时的索引，因此从三层深处弹出时，
+   * 离场屏幕会排在回到它下面的屏幕之前。
+   */
+  --z-local-base: 0;    /* 组件自己的背景 */
+  --z-local-raised: 1;  /* 通常位于顶部的子元素 */
+  --z-local-front: 2;   /* 偶尔必须压过它的子元素 */
+
+  /* ── 动效 token ──────────────────────────────────────────────────────────
+   * 每个动画的时长都乘以 --motion-scale。进入
+   * 过渡必须使用 ease-out，绝不使用 ease-in。
+   *
+   * 来源（2026-08-09 审计）。这个块曾声称曲线是
+   * “从旧版库逐字复制的 HarmonyOS 真值”。这对五个中的三个是
+   * 错的，而且两个方向都错：`out` 和 `in` 根本不在旧版库中——
+   * 它在八次使用中只包含两条不同的
+   * cubic-bezier——而它们真正的来源，即平台自己的
+   * 曲线 API，却未被记录。一个夸大某一来源的说法，也会
+   * 掩盖另一个来源。
+   *
+   * 因此下方每个值都标明三类之一，它们不可
+   * 互换：
+   *   PLATFORM — 有文档的平台值。可对照
+   *              规范争论；改动它需要来自该规范的理由。
+   *   LEGACY   — 复现旧库发布的内容。改动它会改变
+   *              现有屏幕的样子。
+   *   HOS7     — 我们自己的。只对我们负责，绝不能被
+   *              伪装成另外两类。
+   *
+   * `motion.test.ts` 在两个方向上把 LEGACY 列与旧版库
+   * 对照——声称 LEGACY 的值必须在其中，未声称
+   * LEGACY 的值必须不在其中——这正是上述错误的形状。
+   * PLATFORM 列无法由 CI 检查：那份文档不在
+   * 本仓库中，而源 URL 不得随库文件发布
+   * （硬约束 10）。那些引用存放在 vault 中。
+   *
+   * 时长。平台阶梯是 100 / 150 / 200 / 300 / 350，它按
+   * 事物移动多远来索引，而不是按感觉应有多快。`normal`
+   * 曾是 250ms，不在阶梯上。250 在平台材料中出现过一次，
+   * 作为短距离移动的上限——一个对步进的界限被当成了
+   * 步进。线索无需外部来源：这个块自己以前的注释
+   * 说我们遵循“0.15/0.2/0.3/0.35/0.1”，那正是阶梯，因此 token
+   * 及其描述一直在明处自相矛盾。
+   *
+   * `normal` 现在是 200ms，即阶梯的局部区域步进，这几乎正是
+   * 它的每个消费者在做的事：环的值移动、手风琴展开、
+   * 标签指示器滑动。有两个不是——半模态和抽屉自身的
+   * 行程是屏幕尺度，按阶梯应要 350——但重新指向它们
+   * 是逐组件的问题，要对照平台组件材料来回答，
+   * 因此留给那一轮处理，而不是在此猜测。它们暂时
+   * 快了 50ms；没有任何东西因此坏掉。
+   *
+   * 300ms 步进曾有意不声明，理由是没有什么
+   * 需要它，而没有消费者的 token 是没人会兑现的承诺。那是一个
+   * 条件句，2026-08-09 条件变了：标签轨道
+   * 动画整整一页的行程，平台为此规定 300。保留
+   * 可见而不是重写，因为这种形状值得识别——注释的理由可以
+   * 在注释不变的情况下不再成立，而这一条在成立期间
+   * 一直写着“没有什么需要它”。
+   *
+   * 仔细读 `medium` 的来源，因为两个 300 在此相遇，它们
+   * 不是同一个主张。设计阶梯的 300 步进标为 COMPLEX
+   * ANIMATION（其示例是旋转），那不是一页行程；
+   * 按阶梯自己的距离逻辑，整页应要 350，即
+   * 全屏步进。实际采用的 300 是 `Tabs.animationDuration`，
+   * 来自平台的 COMPONENT 默认值，它正好命名了这种情况。
+   * 具体胜过一般，理由被写下来，以便下一位
+   * 读者不会照阶梯把它“纠正”成 350。
+   *
+   * 给每一步命名才是关键：250 存在的原因是
+   * 阶梯是被发明而不是被采用，因此下一个需要步进的人必须
+   * 找到它写下来，而不是伸手去取一个看似合理的数字。
+   * `motion.test.ts` 拒绝任何不在阶梯上的时长，除非它
+   * 声明 HOS7——与曲线遵循的同一三类规则。 */
+  --motion-duration-instant: 100ms; /* PLATFORM — 仅由颜色承载的变化 */
+  --motion-duration-fast: 150ms;    /* PLATFORM — 小控件内部的移动 */
+  --motion-duration-normal: 200ms;  /* PLATFORM — 局部区域内的移动 */
+  --motion-duration-page: 300ms;    /* PLATFORM — 整页行程（Tabs.animationDuration） */
+  --motion-duration-slow: 350ms;    /* PLATFORM — 整个屏幕范围的移动 */
+  /* HOS7 — 一次性仪式：金属票券的光泽扫过、打印
+   * 动画、彩带落定。1150ms 是 L009 参考作品现场测得的
+   * 光泽时长（其 B-14），该作品证明了本 Plan 开启的创意动效层级
+   * 让 ≤300ms 惯例有了第二个领域。它有意不在
+   * 平台的交互阶梯上：那个阶梯计时的是用户等待的
+   * 状态变化，而仪式是用户观看的内容。
+   * 这一区分就是其使用门禁——仅仅装饰状态变化的交互
+   * 采用 `slow`，任何阻塞输入的动画都不得
+   * 读取此 token。每屏一次仪式；与 `slow` 一样，它因
+   * 被明确声明为例外而不受 300ms 规则约束，不是被遗漏。
+   * 像其他一切一样由 --motion-scale 缩放，因此减少动态效果会移除
+   * 它，而不是让它全时长播放。 */
+  --motion-duration-ceremony: 1150ms; /* HOS7 — 一次性仪式；见上方块 */
+
+  /* PLATFORM + LEGACY — 这里唯一同时属于两者的值，因此也是最不
+   * 该交易掉的一个：它是平台的阻尼曲线，也是六个
+   * 旧版声明使用的东西。
+   *
+   * 仔细读名称。`standard` 是我们自己的，描述它在本库中的
+   * 角色；平台自己的“标准曲线”是另一条曲线
+   * （0.4, 0, 0.2, 1）。任何拿我们与平台文档对照的人，
+   * 否则会把这一行与那条曲线比较，发现不匹配，并“纠正”一个
+   * 从未错误的值——这次审计就是这样开始的。未重命名：
+   * 重命名要扫遍所有消费者，却换不来这句话没有提供的
+   * 任何东西。
+   *
+   * 它过去以“本库不发布它”结尾。现在发布了，就在下方一个
+   * 声明处，而那句话会继续被读作真的。 */
+  --motion-ease-standard: cubic-bezier(0.2, 0, 0.2, 1);
+  /* PLATFORM — 平台自己的标准曲线，即上方 `standard` 所不是的那条。
+   * 其材料逐项命名了用例：图片缩放、标签切换、
+   * 以及 Switch 控件。有名字的用例比推断的用例更有价值，因此
+   * 该列表上的任何东西都采用此曲线，而不是推理到
+   * 邻近曲线。
+   *
+   * `switch` 是行为，不是组件。Switch 控件在
+   * 平台列表中，冲突由此而来，但分段控件或标签轨道
+   * 改变显示哪个窗格是同一类移动，
+   * 采用同一条曲线。以平台用例列表命名，
+   * 而不是以其某个成员命名。 */
+  --motion-ease-switch: cubic-bezier(0.4, 0, 0.2, 1);
+  /* 仅 LEGACY——审计未找到平台对应项，这是比“我们没找到”
+   * 更强的陈述：在平台材料的每条 cubic-bezier 中
+   * （共十八条），没有一个控制点的 y 高于 1。
+   * 平台的曲线 API 允许 y 在 [0,1] 之外；平台只是从不
+   * 发布它。因此这条曲线的过冲是旧库的想法，不是
+   * 平台的，也是这里唯一没有上游支持的一条。
+   *
+   * 这里唯一会过冲的曲线：其输出在持续时间的 67.5% 处
+   * 达到峰值 1.051，然后稳定到 1，因此它驱动的任何东西都会越过
+   * 终点 5.1% 再回来。两处旧版使用都是 `overflow: hidden` 轨道内的
+   * 轮播幻灯片（swiper-banner-2in1.css:38 和
+   * mobile-card-template.css:104——这条注释曾把第二个称为
+   * “layout-hero-banner”，但它并未使用它），容器会裁剪
+   * 过冲，而过冲正是重点。
+   *
+   * 不要把它用于终点就是视口边缘的任何东西。一个
+   * 贴到屏幕底部的面板会向上过冲，在其越过贴合位置的
+   * 5.1% 高度期间，它后面的页面会露出来——
+   * 这就是它被发现的方式，报告为半模态打开瞬间
+   * 页面透出（2026-08-08）。旧版半模态不使用它；它在 `standard`
+   * 上上升 16px（floating-bind-sheet.css:229）。`no-overshoot-onto-an-edge`
+   * 是现在把这一点写在读者不会错过之处的规则。 */
+  --motion-ease-emphasized: cubic-bezier(0.25, 0.8, 0.25, 1.2);
+  /* 仅 PLATFORM——平台的减速曲线，逐字节一致，它在平台材料中
+   * 以两个名称出现两次。完全不在旧版库中，尽管这个块
+   * 过去那样说。 */
+  --motion-ease-out: cubic-bezier(0, 0, 0.2, 1);
+  /* 仅 PLATFORM——平台的加速曲线，逐字节一致。同样不在
+   * 旧版库中。
+   *
+   * 下一次对照时值得知道：平台的设计指南
+   * 用视频说明这条曲线，不给数字，因此只查那里
+   * 会得出该值无文档、我们的是发明的结论。API
+   * 参考明确给出了它。一条曲线，两份文档，相反的
+   * 置信度——在一个平台来源中缺失的值并不是缺失。 */
+  --motion-ease-in: cubic-bezier(0.4, 0, 1, 1);
+  /* HOS7——我们自己的，既不是平台值也不是旧版值。直白记录，
+   * 因为周围块过去读起来像这里的一切都是
+   * 上游真值，而这是最容易被误认成上游的曲线。
+   *
+   * 平台自己对“有弹性”的回答根本不是 bezier：它把
+   * 弹性规定为弹簧，用 response/damping-fraction 术语，CSS
+   * transition 无法表达。因此这不是我们在反驳平台
+   * 曲线——这里没有可反驳的平台曲线。它是一个 bezier
+   * 在 CSS 轨道上代替弹簧，凭肉眼选择。
+   *
+   * 有弹性但不过冲——这是看到半模态露出后面页面后
+   * 要求的组合：有弹性，但结尾不跳
+   * （2026-08-08）。在 4x 和 10x 下、带条纹背景的
+   * 三条曲线并排中选出，因此任何越过终点的行程都会显示
+   * 为颜色（2026-08-09）。
+   *
+   * 弹性来自速率，而不是走得太远：82.6% 的
+   * 距离在持续时间的头 25% 内走完，然后在剩余四分之三里
+   * 缓出。对比 `emphasized`（头 25% 内 87%——然后越过终点 5.1%）
+   * 和 `out`（57.8%，读起来迟钝，这就是“直接用 ease-out”
+   * 不是答案的原因）。
+   *
+   * 两个控制点 y 值都 <= 1，因此输出单调，
+   * 不可能超过其终点。这是曲线的属性，不是
+   * 约定——这使它在终点是屏幕边缘的面板上安全，
+   * 而 `emphasized` 在那里不安全。 */
+  --motion-ease-entrance: cubic-bezier(0.16, 1, 0.3, 1);
+  --motion-scale: 1;
+
+  /* 离散移动的距离，它在这里的原因与
+   * 时长相同：一次编辑重新调整整个库，子树可以
+   * 覆盖它而组件无需知道。
+   *
+   * --motion-press-scale 是可按下表面在手指下下沉的幅度。
+   * 每个下沉组件都通过 lib/motion.ts 中的单一配方读取它；
+   * 想要不同深度的组件在自己身上覆盖此变量，
+   * 而不是写第二个 active:scale-[…]。
+   *
+   * 它会在下方的减少动态效果块中塌缩，这与 --motion-scale
+   * 并不冗余：时长 0 不会移除 transform，而是让它
+   * 瞬间到达，而瞬间 3% 的跳动正是该偏好要求我们
+   * 不要绘制的动效。 */
+  --motion-press-scale: 0.97;
+
+  /* ── 安全区 + 键盘内边距 ────────────────────────────────────────────────
+   * --kb-inset 由 use-keyboard-insets（visualViewport）在运行时写入，
+   * 未显示软键盘时保持 0px。 */
+  --safe-top: env(safe-area-inset-top, 0px);
+  --safe-right: env(safe-area-inset-right, 0px);
+  --safe-bottom: env(safe-area-inset-bottom, 0px);
+  --safe-left: env(safe-area-inset-left, 0px);
+  --kb-inset: 0px;
+
+  /* ── 媒体上浮层常量（有意为之，不随主题变化）─────────────────────────────
+   * 遮罩 + 白色，用于覆盖在媒体上的内容——字幕、徽标或
+   * 进度条置于图片或视频之上。它们有意不是
+   * 随 data-theme 翻转的语义 token：“媒体上”是固定的深色遮罩 /
+   * 白色内容的对比度契约，必须在浅色和深色下都成立，
+   * 因为底下的图像是任意的，从不跟随应用
+   * 主题。轮播箭头控件绘制相同的固定遮罩 + 白色字形
+   * 惯用法（carousel.tsx），使用始终为黑的 --harmony-x-legacy-overlay-020
+   * 和始终为白的 --harmony-icon-on-primary。保留在这里作为具名 rgba
+   * 常量——不是 33 个语义变量（它们会翻转），也不是裸内联十六进制
+   * （不可搜索、不可共享）——因此每个媒体上表面（下方的 .on-media
+   * 工具类、progress 的 onMedia，以及未来的 badge onMedia）都读取一个
+   * 事实来源。
+   *   scrim       — 媒体上文本 / 徽标背后的深色背景
+   *   foreground  — 媒体上的白色文本、图标或指示器
+   *   muted       — 媒体上淡淡的白色轨道 / 发丝线
+   *   scrim-light — 白色背景，同一想法的另一个方向
+   *
+   * `scrim-light` 存在，是因为一个在媒体上声明深色文字的表面
+   * 需要黑色遮罩给予白色文字的那份保证的镜像：一条浮在专辑封面上的
+   * 玻璃条可能正位于封面的深色半边，
+   * 而近黑的 --foreground 在那里消失，正如白色
+   * 在亮半边消失一样。0.2 是徽标 / 轮播媒体上的
+   * 强度（--harmony-x-legacy-overlay-020），是镜像而不是
+   * 重新推导，因此两个方向让表面付出相同代价。它与上方三个
+   * 同样不随主题变化——底下的图像
+   * 从不跟随应用主题。 */
+  /* 0.62，这不是偏好。白色文本置于黑色底上的最坏
+   * 情况——照片能给你的最坏情况：一张白照片——在 0.4 时测得 2.85:1，
+   * 在 0.535 时越过 AA，在这里达到 6.20:1。它只会更高：
+   * 中灰上 13.08，深色照片上 19.14，因此一个值覆盖所有
+   * 图片，该家族无需第二级。0.535 被写下来，
+   * 以便下一位看到 0.62 实际买来多少余量。
+   *
+   * 0.62 本身来自旧版主视觉遮罩
+   * （blocks/floating-sheet-semi-modal.css:140），而不是靠四舍五入
+   * 直到数字变绿——它是同时满足
+   * “白色文本通过 AA”和“上游已有人选过它”的那个 alpha。
+   * 2026-08-10（RV-224）对整个媒体上家族裁定：
+   * 渐变、徽标、轮播箭头、评分胶囊、媒体上按钮、
+   * 迷你播放器和进度背板都读取这一个值。 */
+  --on-media-scrim: rgba(0, 0, 0, 0.62);
+
+  /* ImageScrim 的近侧内边距下限，除此之外不再有别的用途。
+   *
+   * 它过去是被绘制的：V1 渐变让平台段延伸到
+   * `calc(100% - var(--on-media-scrim-fade))`，并恰好在这条
+   * 条带上淡出，因此按定义淡出就是内边距。V10（2026-08-12，见下方
+   * 工具类）用从曲线采样的百分比停靠点取代了那种形状，
+   * 渐变不再读取此 token。保留下来的，是那个数字
+   * 所作的保证：V10 的曲线钉在条带高度 28.6% 处的 alpha 0.45，
+   * 而至少 28px 的近侧内边距使
+   * 单行标记的中线位于或低于该钉点，落在钉住的 alpha 区域内。
+   * 内边距更少的调用者会把内容推上快速衰减段，
+   * 那里白色会低于图形对比度下限。
+   *
+   * 因此该值现在是 ImageScrim 的内边距（淡出侧 28px）
+   * 与 `check:scrim-fade`（拒绝更小值的门禁）之间的契约。
+   * 没有东西绘制它；删除它会让门禁唯一具名的数字失去依据。 */
+  --on-media-scrim-fade: calc(var(--spacing) * 7);
+  --on-media-foreground: rgba(255, 255, 255, 1);
+  /* 前景在 0.62 遮罩上能到的最淡值，0.8 是算术
+   * 落点，而不是品味落点。白色文字在遮罩上以 alpha a 呈现，
+   * 最坏情况是白照片：
+   *
+   *     0.40 -> 2.38    0.60 -> 3.40    0.70 -> 4.00
+   *     0.78 -> 4.53  <- AA（4.5）在此越过
+   *     0.80 -> 4.67    1.00 -> 6.20
+   *
+   * 0.78 是阈值；0.80 是它上方最近的整数步进，并与
+   * 家族其余部分的写法一致（1.0，以及此前的 0.4）。在 0.80 下跨图片：
+   * 白照片上 4.67，中灰（128）上 8.97，深色
+   * （32）上 12.47。后两个有意点明它们假设的照片——
+   * “在深色照片上”直到有人说清哪种深色才是一个数字，而我们中两人
+   * 从同一意图得出了 12.47 和 12.29。
+   *
+   * 为什么这一级现在才出现。RV-224 之前，该家族有两个
+   * 方向，各自在自己一侧自洽：白遮罩上的深色文字，
+   * 黑遮罩上的浅色文字。统一到一个方向，才使
+   * “次要”第一次需要在该方向内可表达——
+   * 而当时没有值。这个缺口是修复创造的，
+   * 不是修复揭示的。 */
+  --on-media-foreground-muted: rgba(255, 255, 255, 0.8);
+
+  /* `--on-media-muted`（0.4 的白色）曾在这里。它是 Progress 的轨道
+   * 填充，从不是文字层级，但在一个其他成员都是
+   * 前景的家族里，它的名字读起来像“最淡的那个”——2026-08-10 有人
+   * 按那种理解伸手取它，把它放到次要文本下，对比度测试
+   * 返回 2.47:1。这比 --shadow-card 更进一步：那个是
+   * 静态事实（没有 Card 使用它），这个是事件（一个名字被读取、
+   * 被遵从，而且是错的）。
+   *
+   * 它被删除而不是重命名，因为 Progress 也不再读取它
+   * ——在媒体上，它的轨道现在就是遮罩——因此把它重命名为
+   * --on-media-track 会铸出第二个零消费者 token，其名字
+   * 承诺了没人有的用途。活着的声明不是记录。
+   *
+   * 取代它的规则，才是意在阻止下一次伸手的部分：
+   * 在 0.62 遮罩上，前景不能比 0.78 更淡而仍保持可读。
+   * 本文件中别处没有更浅的层级可找，而几何
+   * 填充无论名字怎么读都不是文字层级。 */
+  /* 0.62，与深色遮罩相同的数字、相同的理由，是测量
+   * 而不是镜像（RV-224，2026-08-11）：白色 0.62 置于最暗
+   * 照片上，在加任何玻璃之前，深色文字下读出 7.85:1，而玻璃
+   * 只会把表面推亮。
+   *
+   * 它曾是 0.2，而在 0.2 下浅色层级在深色照片上失败——`thin`
+   * 上 2.07:1，最薄的玻璃，因此透过照片最多。
+   * 在 0.62 下跨四个层级 × 两种照片极端测量：亮色 16.00 /
+   * 16.08 / 16.00 / 16.00，深色 6.94 / 11.39 / 13.14 / 6.31。八项
+   * 全部通过 AA。
+   *
+   * 为什么这一项是白色，而其他每个媒体上遮罩都是黑色。家族其余
+   * 部分直接位于照片上，把表面压暗，使
+   * 白色文字可读。玻璃迷你播放器位于照片上，又位于
+   * 一个其 ::before 永久提亮它的材质之下，因此同一方向上的同一动作
+   * 会与玻璃对抗。改为把它推亮，从另一侧把
+   * 表面落到已知亮度——一个原理，两个
+   * 方向，方向由已经位于上方的东西决定。这里的白色
+   * 遮罩不是漏改。 */
+  --on-media-scrim-light: rgba(255, 255, 255, 0.62);
+  /* --on-media-foreground 的镜像，它必须存在，理由与
+   * 那一个相同。一个在媒体上决定“这里的图像
+   * 很亮，所以用深色文字”的表面不能伸手取 --foreground 来提供它：
+   * --foreground 跟随应用主题，因此在深色主题应用中它近乎
+   * 白色——表面就会用白色文字回答“亮背景”，
+   * 而这正是该决定要避免的失败。它只在
+   * 玻璃上文字可被采样后才显现：当值一直由
+   * 人手声明时，写 scheme="light" 的作者也是
+   * 看着屏幕的人，不会写下它。 */
+  --on-media-ink: rgba(0, 0, 0, 0.898);
+  --on-media-ink-muted: rgba(0, 0, 0, 0.6);
+}
+
+/* ── 间距密度档位（R031，RV-018）─────────────────────────────────────────
+ * 密度轴是档位，不是自由缩放：紧凑 / 紧凑加强 /
+ * 常规 / 舒适 / 舒适加强，由 <html> 上的 `data-space` 选择。
+ * 常规无需规则——旋钮默认值是 1，属性
+ * 缺席，因此发布皮肤视觉上完全相同，每个真值
+ * 断言保持绿色。（点击区域几何不属于该恒等——
+ * 见下方 tap-extend。）
+ *
+ * 原来的三个因子让步进保持整数：4px 单位在紧凑下变成 3px，
+ * 在舒适下变成 5px，因此每个整步工具类仍是
+ * 整像素。两个加强档位是它们之间的半步（0.875 和
+ * 1.5）：舒适加强把单位落在 6px，仍为整数，而
+ * 紧凑加强落在 3.5px——奇数整步工具类在那里渲染半个像素，
+ * 这是整数步进规则唯一不成立的档位。哪些
+ * 值响应档位、哪些永不移动，是
+ * docs/rules/spacing-tiers.md 中的边界规则；44px 点按下限不在
+ * 旋钮上。
+ *
+ * 用 `:root[data-space=…]` 而不是裸属性选择器：间距阶梯
+ * 在声明 --spacing 的地方解析其 calc(… * var(--seed-space-scale))，
+ * 即 :root，因此任何子树上的属性都不会改变任何东西，读起来像
+ * 档位坏了的证据（docs/theming.md 有这一点的实测版本）。
+ * 选择器的特异性仍高于上方普通 :root 默认值，因此
+ * 声明顺序无关紧要。 */
+:root[data-space="compact"] {
+  --seed-space-scale: 0.75;
+}
+:root[data-space="compact-plus"] {
+  --seed-space-scale: 0.875;
+}
+:root[data-space="comfortable"] {
+  --seed-space-scale: 1.25;
+}
+:root[data-space="comfortable-plus"] {
+  --seed-space-scale: 1.5;
+}
+
+/* 减少动态效果：把所有被缩放的时长塌缩为零，把每个离散
+ * 位移塌缩为无。仅靠缩放不够——它只缩短
+ * transition，因此按下下沉仍会被绘制，只是瞬间完成。把
+ * 距离取到其恒等值（1）才真正移除移动。
+ * 移动标记出于同样理由从 JS 读取 --motion-scale，并在其为 0
+ * 时渲染普通、无动画的元素（lib/motion.ts）。 */
+@media (prefers-reduced-motion: reduce) {
+  :root {
+    --motion-scale: 0;
+    --motion-press-scale: 1;
+  }
+}
+
+/* 基线元素绑定与防护——全部位于 @layer base 内。未分层的
+ * 规则优先级高于所有分层规则，因此作为裸规则，这些元素默认值会击败
+ * 本应覆盖它们的工具类：`img { height: auto }` 重置曾
+ * 在每个 Image 上击败 `size-full`（ratio="fill" 测量的是自己的宽度，
+ * 而不是它被告知要填充的主视觉，object-cover 裁剪了错误的盒子）。分层后，
+ * 每个都保持工具类仍能胜出的默认值。--font-heading 是
+ * 白名单槽位，因此场景级覆盖仍然生效（在 @theme 中声明它
+ * 会变成自引用——因此手动绑定）。 */
+@layer base {
+  body {
+    margin: 0;
+    color: var(--foreground);
+    background: var(--background);
+    font-family: var(--font-body);
+    font-size: var(--text-md);
+    line-height: 1.6;
+    overflow-x: hidden;
+    /* ── 换行 ────────────────────────────────────────────────────────────────
+     * 2026-11-16 在看到生成页面后反转。下方段落
+     * 记录它过去为何是 `keep-all`；请读下一段了解
+     * 为何不再是。
+     *
+     * `keep-all` 做到了它承诺的事——把数字和它的单位保持在一起
+     * ——代价由每个中文段落的每一行支付。只剩
+     * 标点作为断行机会时，每行都停在最后一个逗号处，
+     * 留下参差的右边缘：一个阅读页上的九个段落
+     * 产生九个像被啃过的块。它防止的缺陷需要数字
+     * 恰好落在行尾；它造成的损害发生在每一页的每个段落。
+     *
+     * 默认又回到自然换行——任意两个
+     * 表意文字之间都可断行，这是中文行文想要的。`overflow-wrap: break-word` 保留，
+     * 因为它防止不间断的 URL 或长 token 溢出
+     * 栏宽。一个拥有值两部分的组件（`1.5kg`、`33%`、
+     * 统计值）仍可在局部要求 `break-keep` 或 `whitespace-nowrap`；
+     * 这一层允许它。不再成立的是如下假设：
+     * 整个文档都应为那一对值付出代价。
+     *
+     * ── 原始注释，作为测量记录保留 ─────────────────────────────────────────
+     * 界面语言是中文，本库显示的几乎每个数字
+     * 都是数字后跟中文单位。CSS 没有中文词典，
+     * 因此默认策略允许任意两个表意文字之间断行。一个基于本库
+     * 构建的应用把两字单位（“千卡”）渲染成一行末尾一个字、
+     * 下一行开头另一个字，并在首个屏幕上这样做了三次。
+     * 库中没有任何东西说不行，因此每个消费者都只能
+     * 逐处使用 whitespace-nowrap。
+     *
+     * 两条声明都很关键，且都不能单独工作。2026-08-09 在无头
+     * Chromium 中针对 96px 盒、六个样本测量：
+     *
+     *   默认                   数字 + 2 字单位 分裂   长拉丁文 溢出
+     *   line-break: strict     数字 + 2 字单位 分裂   （相同，见下）
+     *   word-break: keep-all   单位 保持完整          长中文 溢出
+     *   keep-all + break-word  单位 保持完整          没有溢出
+     *
+     * `keep-all` 说一串表意文字是一个词。`break-word` 说一个无法
+     * 独占一行的词终究可以断开——这交还了 `keep-all` 单独
+     * 从长中文段落中夺走的换行能力，且位置与默认策略
+     * 选择的位置相同。这一对才是策略，不是任何单独一半。
+     *
+     * 它的适用范围，是在 40-140px 宽度上扫过而不是争论出来的：
+     * 单位前有断行机会的文本——一个空格，这也是这段文字
+     * 通常的写法——在每个宽度下都保持单位完整，没有策略时
+     * 会在其中八个宽度处分裂。一个比其盒子更宽、由表意文字和
+     * 数字构成的不间断文本，是一个放不下的 `keep-all`
+     * 词，因此 `break-word` 在必须时断开它，
+     * 包括在单位内部。策略保护的是前面还有地方可断的单位。
+     * 它无法保护一整堵表意文字墙不自我溢出，任何
+     * line-break 属性也做不到。
+     *
+     * `overflow-wrap: anywhere` 也会阻止溢出，但是错误的
+     * 选择：它参与 min-content 尺寸计算，因此会缩小库中
+     * 每个 flex 和 grid 项的内在宽度。`break-word`
+     * 不会。`bubble` 在局部保留 `anywhere`，因为其内容是
+     * 任意粘贴文本，在那里这种尺寸影响正是想要的。
+     *
+     * 它没有修复的，用同样方式测量：调用者在数字和单位之间
+     * 写入的空格处的断行。那是合法空格处的合法断行，
+     * 任何 line-break 策略都无法拒绝；把这样一对保持在一起
+     * 是拥有两部分的部件的职责，而本库
+     * 还没有这样的部件（报告 B3 的 StatGroup / StatCell，明确不在
+     * Plan-015 内）。
+     *
+     * 记录它，因为它是最显然会伸手去取、却毫无作用的东西：
+     * `line-break: strict` 没有改变六个样本中的任何一个。它管的是
+     * 小假名和某些标点可以坐在哪里，而不是一个表意词的两半
+     * 是否可以分开。
+     *
+     * 分层，因此调用点的 `break-all`、`break-keep` 或 `whitespace-nowrap`
+     * 仍然胜出。 */
+    word-break: normal;
+    overflow-wrap: break-word;
+  }
+  img,
+  video {
+    max-width: 100%;
+    height: auto;
+  }
+  table {
+    border-collapse: collapse;
+  }
+  h1,
+  h2,
+  h3,
+  h4,
+  h5,
+  h6 {
+    font-family: var(--font-heading);
+  }
+  /* 滚动条在全应用范围隐藏。设计从不绘制轨道或滑块，因此
+   * 这一条全局重置取代了 .scroll-area 工具类曾承载的
+   * 逐容器伪装（悬停/滚动时才显现的半透明发丝线）：
+   * 那个悬停技巧在触摸上无效，仍会在经典滚动条
+   * 桌面上预留槽位，而且必须重新应用到每个新的滚动区域。
+   * scrollbar-width 不继承，因此必须在每个元素（*）上设置，而不是
+   * 只在根上。子树通过下方的 .native-scrollbars 逃生口
+   * 重新启用原生 OS 滚动条——由于分层，此重置会输给它。 */
+  * {
+    scrollbar-width: none;
+  }
+  *::-webkit-scrollbar {
+    display: none;
+  }
+}
+
+/* 自定义辅助工具类——放在 @layer components 内，使调用者的 Tailwind
+ * 工具类（落在晚一层的 @layer utilities）覆盖它们。
+ * 早先放在 @layer utilities 并未提供这一点：同一层，
+ * 因此在相同特异性下，源码顺序靠后的规则仍然获胜，
+ * 而 cn("scroll-area", "overflow-hidden") 完全像以前一样
+ * 保留了 scroll-area 的 overflow。把默认值交给调用者的
+ * 是级联层，不是特异性。裸（未分层）时它们胜过一切，
+ * 包括对 utilities 层，而这是这里避免的覆盖陷阱。 */
+@layer components {
+  .font-heading {
+    font-family: var(--font-heading);
+  }
+  /* 展示字体族槽位（Plan-037 B0a）：跟随标题字体栈，直到
+   * 预设或 ThemeScope 替换它。出于与上方 .font-heading 相同的
+   * 自引用理由手动绑定。 */
+  .font-display {
+    font-family: var(--font-display);
+  }
+  /* 预设级 token，手动绑定（自引用理由同上）。
+   *
+   * `--shadow-card` 工具类曾在这里，直到 2026-08-10，已随其
+   * token 移除：
+   * 名字就是全部问题。它绑定 `--OUTER_DEFAULT_XS`，而源文件
+   * 把它给按钮悬停，本库中没有任何 Card 使用过它——seekbar 滑块
+   * 是它唯一的读者。一个写着“card”却位于本用于悬停状态档位上的名字，
+   * 是一份站在“卡片是扁平”页面中的邀请，而且它被如此
+   * 读取了（Plan-020 C2）。它的读者现在写 `shadow-xs`，
+   * 即它们一直得到的那一级。 */
+  .rounded-btn {
+    border-radius: var(--radius-btn);
+  }
+  /* 全出血逃生口：抵消其容器施加的页面边距，使
+   * 轮播、地图或通栏分隔线能到达两侧屏幕边缘。它
+   * 存在，是为了让“我需要全宽”在外壳内有一个答案——
+   * 智能体退而求其次的做法（丢掉 app-shell、手写
+   * 布局）会带回外壳解决的所有问题。出血是一种明确
+   * 意图，几何测试会检查任何标有它的东西确实横跨。 */
+  .bleed {
+    margin-inline: calc(-1 * var(--page-margin));
+  }
+  /* 安全区工具类（刘海 / Home 指示条）。 */
+  .safe-bottom {
+    padding-bottom: calc(var(--sp-2) + var(--safe-bottom));
+  }
+  .safe-top {
+    padding-top: calc(var(--sp-2) + var(--safe-top));
+  }
+  /* 滚动容器工具类：把内容区标记为页面的滚动
+   * 容器。滚动条本身已由 @layer base 中的全局重置
+   * 在全应用范围隐藏，因此此工具类现在只负责 overflow + iOS 惯性
+   * 行为——不再有自己的滚动条伪装。只把它附加到内容
+   * 滚动容器——绝不要用于页面根或停靠的导航栏。
+   * app-shell 在此工具类之上构建其内容区。
+   *
+   * `overscroll-behavior: contain` 在页面自身边缘
+   * 切断滚动链：越过末端后，手势不得传入祖级滚动器
+   * （“无限滚动”的空白行程，L031）。Plan-001 的裁定把它放在
+   * 组件中，而不是规则文本里，后来一次重写丢掉了它——每个
+   * 浮层都保留 overscroll-contain，而页面级容器，
+   * 即裁定最先点名的地方，却没有。局部橡皮筋手感是
+   * 有意保留的（L031，2026-09-01：用 contain，不用 none）。 */
+  .scroll-area {
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    -webkit-overflow-scrolling: touch;
+  }
+  /* 逃生口：让子树重新使用原生 OS 滚动条，覆盖
+   * 全局隐藏。它必须覆盖所在元素及其后代——
+   * scrollbar-width 不继承，因此裸 `.native-scrollbars` 会让
+   * 每个嵌套滚动器保持隐藏。它位于 @layer components，仍优先于
+   * @layer base 重置，无论裸 `*` 选择器的特异性如何。 */
+  .native-scrollbars,
+  .native-scrollbars * {
+    scrollbar-width: auto;
+  }
+  .native-scrollbars::-webkit-scrollbar,
+  .native-scrollbars *::-webkit-scrollbar {
+    display: revert;
+  }
+}
+
+/* ── 媒体上浮层工具类 ───────────────────────────────────────────────────
+ * 深色遮罩承载白色内容，用于覆盖在图片 / 视频上的字幕或徽标。
+ * 颜色是上方 :root 中声明的 --on-media-* 常量：
+ * 有意不随主题变化（见那条注释），因此遮罩和文本
+ * 在浅色与深色下读起来相同，无论应用主题如何。该工具类
+ * 只负责颜色契约——遮罩填充 + 白色前景；消费
+ * 区块提供内边距、圆角和定位。与上方辅助规则分开的 @layer components
+ * 块，上方那些保持不动。 */
+@layer components {
+  .on-media {
+    background-color: var(--on-media-scrim);
+    color: var(--on-media-foreground);
+  }
+
+  /* 字幕遮罩：固定曲线，不是平顶段。形状是 V8 家族的试拍
+   * 变体 V10，2026-08-12 选定——十七个
+   * 停靠点按条带高度 6.25% 间隔采样（t，从锚定
+   * 边缘测量）：
+   *
+   *   t <= 0.2857   a(t) = 0.50 * (1 + cos(pi * t^1.2657)) / 2
+   *   t >  0.2857   a(t) = 0.45 * (1 - (t - 0.2857) / 0.7143)^2
+   *
+   * 余弦缓动在锚定边缘达到 0.50，钉在标记行中线
+   * 所在的 0.45（条带 28.6%），然后二次快速衰减
+   * 到零。有意使用百分比停靠点：形状是条带的比例，
+   * 从不逐调用者重新推导。停靠点是一个 token 的 color-mix
+   * 稀释（每个百分比是该停靠点在 0.62 上的 alpha），因此曲线
+   * 跟随 --on-media-scrim，不增加第二个颜色字面量。
+   *
+   * ⚠️ 标准是有意的——不要“修正”alpha。在最亮的
+   * 可能封面上，此曲线上的白色文本在钉住线处测得约 3.3:1：
+   * 图形对比度下限（3:1），不是 AA 文本（4.5:1）。那次切换
+   * 于 2026-08-12 裁定：旧版源文件把它的三个遮罩设在
+   * 0.4/0.2/0.26——全都在图形线上——而 0.62 是
+   * 例外，不是常态。在典型封面上，同样的文本测得约 17:1。
+   * 以前的形状（12px 线性硬边，然后 V1 在 0.62 平台上的 28px
+   * 缓动薄雾）通过在文本下放满遮罩来满足 AA，但因
+   * 重量被否决：条带读起来比它所服务的内容更重。 */
+  .on-media-scrim-bottom {
+    background-image: linear-gradient(to top, color-mix(in srgb, var(--on-media-scrim) 80.65%, transparent) 0.0%, color-mix(in srgb, var(--on-media-scrim) 79.73%, transparent) 6.25%, color-mix(in srgb, var(--on-media-scrim) 77.4%, transparent) 12.5%, color-mix(in srgb, var(--on-media-scrim) 74.71%, transparent) 18.75%, color-mix(in srgb, var(--on-media-scrim) 72.89%, transparent) 25.0%, color-mix(in srgb, var(--on-media-scrim) 72.33%, transparent) 31.25%, color-mix(in srgb, var(--on-media-scrim) 69.82%, transparent) 37.5%, color-mix(in srgb, var(--on-media-scrim) 64.79%, transparent) 43.75%, color-mix(in srgb, var(--on-media-scrim) 57.62%, transparent) 50.0%, color-mix(in srgb, var(--on-media-scrim) 48.85%, transparent) 56.25%, color-mix(in srgb, var(--on-media-scrim) 39.14%, transparent) 62.5%, color-mix(in srgb, var(--on-media-scrim) 29.21%, transparent) 68.75%, color-mix(in srgb, var(--on-media-scrim) 19.81%, transparent) 75.0%, color-mix(in srgb, var(--on-media-scrim) 11.66%, transparent) 81.25%, color-mix(in srgb, var(--on-media-scrim) 5.35%, transparent) 87.5%, color-mix(in srgb, var(--on-media-scrim) 1.36%, transparent) 93.75%, transparent 100.0%);
+  }
+  .on-media-scrim-top {
+    background-image: linear-gradient(to bottom, color-mix(in srgb, var(--on-media-scrim) 80.65%, transparent) 0.0%, color-mix(in srgb, var(--on-media-scrim) 79.73%, transparent) 6.25%, color-mix(in srgb, var(--on-media-scrim) 77.4%, transparent) 12.5%, color-mix(in srgb, var(--on-media-scrim) 74.71%, transparent) 18.75%, color-mix(in srgb, var(--on-media-scrim) 72.89%, transparent) 25.0%, color-mix(in srgb, var(--on-media-scrim) 72.33%, transparent) 31.25%, color-mix(in srgb, var(--on-media-scrim) 69.82%, transparent) 37.5%, color-mix(in srgb, var(--on-media-scrim) 64.79%, transparent) 43.75%, color-mix(in srgb, var(--on-media-scrim) 57.62%, transparent) 50.0%, color-mix(in srgb, var(--on-media-scrim) 48.85%, transparent) 56.25%, color-mix(in srgb, var(--on-media-scrim) 39.14%, transparent) 62.5%, color-mix(in srgb, var(--on-media-scrim) 29.21%, transparent) 68.75%, color-mix(in srgb, var(--on-media-scrim) 19.81%, transparent) 75.0%, color-mix(in srgb, var(--on-media-scrim) 11.66%, transparent) 81.25%, color-mix(in srgb, var(--on-media-scrim) 5.35%, transparent) 87.5%, color-mix(in srgb, var(--on-media-scrim) 1.36%, transparent) 93.75%, transparent 100.0%);
+  }
+}
+
+/* 旧的 `.glass` 辅助类被有意移除：液态玻璃仅由
+ * materials.css 中的 `hm-material-*` 工具类提供，它们携带
+ * HarmonyOS 真值。 */
+
+/* ── 进入 / 退出动画层 ──────────────────────────────────────────────────
+ * 有意内置，而不是依赖 npm 动画包。
+ * 两个理由，都很关键：
+ *   1. 对裸模块使用 CSS `@import` 会让每个消费构建都无法
+ *      解析——整个产品构建都会死，不只是动画。
+ *   2. 目标模板中没有该包，因此 import 在那里
+ *      本来也永远无法解析。
+ * 类名有意匹配 shadcn 生态，使已经认识
+ * `data-[state=open]:animate-in fade-in-0 zoom-in-95` 的生成代码继续
+ * 工作。该技术——一个进入和一个退出关键帧，由自定义
+ * 属性驱动——是标准 MIT 许可做法；此实现
+ * 为 HOS7 编写，并把时长绑定到上方动效 token，因此每个
+ * 动画都随 --motion-scale 缩放，并在减少动态效果下塌缩。
+ *
+ * 离散状态变化使用此层（CSS）。跟随手指的手势改用
+ * framer-motion 的 MotionValue——见 lib/motion.ts 中的动效边界。 */
+
+@keyframes hos7-enter {
+  from {
+    opacity: var(--hos7-enter-opacity, 1);
+    transform: translate3d(
+        var(--hos7-enter-translate-x, 0),
+        var(--hos7-enter-translate-y, 0),
+        0
+      )
+      scale3d(
+        var(--hos7-enter-scale, 1),
+        var(--hos7-enter-scale, 1),
+        var(--hos7-enter-scale, 1)
+      );
+  }
+}
+
+@keyframes hos7-exit {
+  to {
+    opacity: var(--hos7-exit-opacity, 1);
+    transform: translate3d(
+        var(--hos7-exit-translate-x, 0),
+        var(--hos7-exit-translate-y, 0),
+        0
+      )
+      scale3d(
+        var(--hos7-exit-scale, 1),
+        var(--hos7-exit-scale, 1),
+        var(--hos7-exit-scale, 1)
+      );
+  }
+}
+
+/* ── 点按下限的点击扩展（T1）────────────────────────────────────────────
+ * 紧凑控件（button、select、checkbox 等）的点击伪元素过去
+ * 以固定长度超出视觉盒——`after:-inset-[10px]` 之类。
+ * 该长度按常规密度档位校准，而它守护的工具类高度
+ * （`h-10`、`size-6`）随 --spacing 阶梯变化：在
+ * data-space="compact" 下，40px 按钮渲染成 30px 高，固定的 4px
+ * 扩展随后只能达到 38px 点击区域——低于 44px 下限，
+ * 而该下限有意不在旋钮上（见上方 --tap-min）。
+ *
+ * 裁定（2026-08-17，Plan-028 选项 a）是一种扩展式回退，
+ * 不是视觉尺寸的下限：渲染的控件仍随档位
+ * 缩小——密度必须有意义——同时点击区域守恒。
+ * 因此扩展不再是常量，而是最大值：
+ *
+ *     每侧块轴扩展  = max(<作者扩展>, (--tap-min − height) / 2)
+ *     每侧内联轴扩展 = max(0, (--tap-min − width) / 2)
+ *
+ * 内联轴有意去掉作者项（Plan-036，2026-08-21 裁定）：
+ * 点击伪元素是其宿主可滚动溢出的一部分，而
+ * overflow:visible 的宿主会把该溢出沿祖先链交给
+ * 文档——一个紧贴视口边缘的控件过去会
+ * 恰好按作者内联扩展量加宽整页（预览
+ * 画廊仅因此就在 360 下测得 +4、390 下 +9）。那些像素
+ * 位于屏幕之外，手指无法触及，因此内联轴
+ * 只保留下限：宽于 --tap-min 的控件侧向完全不扩展。
+ * 块轴不受影响——垂直扩展留在
+ * 页面滚动器内，那才是它该在的地方。
+ *
+ * 作者项让常规档位视觉上完全相同——扩展
+ * 仅影响点击区域，因此没有渲染盒或空白移动——而对于已经
+ * 带有固定 inset 的控件，默认种子下的计算值与
+ * 固定类绘制的像素相同。点击区域本身是另一个主张，
+ * 它是保守或修复的，而不是完全相同：ComboboxInput 的
+ * 40px 字段在此工具类之前完全没有扩展，现在达到 48px
+ * ——一次修复，并在 space-tiers.ct.tsx 中作为修复断言（RV-001）。只有档位
+ * 把控件缩小到需要它时，下限项才会胜出。
+ * `100%` 针对宿主自己的盒解析——按轴解析，因此全边
+ * 形式为 inset-block 测量高度，为 inset-inline 测量宽度。
+ *
+ * 用法，只用于点击伪元素，替代固定负 inset：
+ *     after:tap-extend-[10px]      块轴使用作者值 + 内联轴仅用下限
+ *     before:tap-extend-y-[4px]    仅块轴（原为 before:-inset-y-[4px]）
+ * 参数是常规档位下的作者扩展——写设计要求的 px，
+ * 绝不要写下限算术；工具类自己加上
+ * 下限。在全边形式上，参数只到达块轴；
+ * 内联轴只取下限项（见上）。盒子已经越过 --tap-min 的控件
+ * 可写 tap-extend-[0px]：今天恒等，
+ * 档位缩小它的那天仍守恒。
+ * 有意没有 tap-extend-x：内联轴的故事就是下限项，
+ * 全边形式已经携带它，而更宽的宽度扩展
+ * 与邻居目标重叠，是 search-field 清除按钮记录的
+ * 缺陷。 */
+/* 界面外壳载体带的模糊（Plan-037 B1）。激活条件位于
+ * 工具类内部，作为 :has()，而不是 Tailwind 变体前缀：一个
+ * `has-…:chrome-blur-thin` 候选只有在整个字符串以字面量出现在
+ * 源码中时才编译，而消费组件从档位映射拼装它——
+ * 第一版实测时它生成了普通类，没有生成任何带前缀的类。
+ * 两个选择器是仅有的两个载体带：
+ * 覆盖标签栏的页脚，以及覆盖浮动导航栏的页头。
+ * --value() 是让功能形式完全合法的原因：没有值消费者时，
+ * 后缀匹配不到任何东西，工具类不会注册任何候选。 */
+/* 模糊承载在 ::before 层上，因此淡出遮罩从不触碰
+ * 条带自身的内容（内部的导航栏/标签栏保持清晰）。没有淡出时，
+ * 模糊区域以硬边结束——在 Training 主视觉上测得为僵硬的色块
+ * （B8-2 评审）。--chrome-fade 默认是页头的向下淡出；
+ * 页脚会覆盖它。
+ *
+ * 填充直接引用 harmony 的 COMPONENT_*_fill 键，而不是通过
+ * @theme 镜像：主题键 var() 会在 :root（文档的
+ * 浅色值）替换，深色子树会继承白色调——在
+ * onyx 主视觉上测得为白色色块（B8-2 评审）。直接引用
+ * 在条带自己的元素上解析，那里任意祖先上的 [data-theme]
+ * 都能正确翻转值。
+ *
+ * 五个具名工具类而不是通配符：--value() 只能读取
+ * 主题命名空间，而填充绝不能来自那里。 */
+@utility chrome-blur-thin {
+  &:has([data-slot=tab-bar]),
+  &:has([data-slot=navigation-bar][data-variant=floating]) {
+    &::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      z-index: -1;
+      pointer-events: none;
+      background: var(--COMPONENT_THIN_fill);
+      -webkit-backdrop-filter: var(--COMPONENT_THIN);
+      backdrop-filter: var(--COMPONENT_THIN);
+      -webkit-mask-image: var(--chrome-fade, linear-gradient(to bottom, black 55%, transparent));
+      mask-image: var(--chrome-fade, linear-gradient(to bottom, black 55%, transparent));
+    }
+  }
+}
+@utility chrome-blur-regular {
+  &:has([data-slot=tab-bar]),
+  &:has([data-slot=navigation-bar][data-variant=floating]) {
+    &::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      z-index: -1;
+      pointer-events: none;
+      background: var(--COMPONENT_REGULAR_fill);
+      -webkit-backdrop-filter: var(--COMPONENT_REGULAR);
+      backdrop-filter: var(--COMPONENT_REGULAR);
+      -webkit-mask-image: var(--chrome-fade, linear-gradient(to bottom, black 55%, transparent));
+      mask-image: var(--chrome-fade, linear-gradient(to bottom, black 55%, transparent));
+    }
+  }
+}
+@utility chrome-blur-thick {
+  &:has([data-slot=tab-bar]),
+  &:has([data-slot=navigation-bar][data-variant=floating]) {
+    &::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      z-index: -1;
+      pointer-events: none;
+      background: var(--COMPONENT_THICK_fill);
+      -webkit-backdrop-filter: var(--COMPONENT_THICK);
+      backdrop-filter: var(--COMPONENT_THICK);
+      -webkit-mask-image: var(--chrome-fade, linear-gradient(to bottom, black 55%, transparent));
+      mask-image: var(--chrome-fade, linear-gradient(to bottom, black 55%, transparent));
+    }
+  }
+}
+@utility chrome-blur-ultra-thin {
+  &:has([data-slot=tab-bar]),
+  &:has([data-slot=navigation-bar][data-variant=floating]) {
+    &::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      z-index: -1;
+      pointer-events: none;
+      background: var(--COMPONENT_ULTRA_THIN_fill);
+      -webkit-backdrop-filter: var(--COMPONENT_ULTRA_THIN);
+      backdrop-filter: var(--COMPONENT_ULTRA_THIN);
+      -webkit-mask-image: var(--chrome-fade, linear-gradient(to bottom, black 55%, transparent));
+      mask-image: var(--chrome-fade, linear-gradient(to bottom, black 55%, transparent));
+    }
+  }
+}
+@utility chrome-blur-ultra-thick {
+  &:has([data-slot=tab-bar]),
+  &:has([data-slot=navigation-bar][data-variant=floating]) {
+    &::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      z-index: -1;
+      pointer-events: none;
+      background: var(--COMPONENT_ULTRA_THICK_fill);
+      -webkit-backdrop-filter: var(--COMPONENT_ULTRA_THICK);
+      backdrop-filter: var(--COMPONENT_ULTRA_THICK);
+      -webkit-mask-image: var(--chrome-fade, linear-gradient(to bottom, black 55%, transparent));
+      mask-image: var(--chrome-fade, linear-gradient(to bottom, black 55%, transparent));
+    }
+  }
+}
+
+@utility tap-extend-* {
+  inset-block: calc(-1 * max(--value([length]), (var(--tap-min) - 100%) / 2));
+  inset-inline: calc(-1 * max(0px, (var(--tap-min) - 100%) / 2));
+}
+
+@utility tap-extend-y-* {
+  inset-block: calc(-1 * max(--value([length]), (var(--tap-min) - 100%) / 2));
+}
+
+@utility animate-in {
+  animation-name: hos7-enter;
+  animation-duration: calc(var(--motion-duration-fast) * var(--motion-scale));
+  animation-timing-function: var(--motion-ease-out);
+  animation-fill-mode: both;
+}
+
+@utility animate-out {
+  animation-name: hos7-exit;
+  animation-duration: calc(var(--motion-duration-fast) * var(--motion-scale));
+  animation-timing-function: var(--motion-ease-standard);
+  animation-fill-mode: both;
+}
+
+@keyframes hos7-rotate {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes hos7-pulse {
+  0%,
+  100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.35;
+  }
+}
+
+/* 连续不确定旋转（spinner）。旋转循环不是状态
+ * 过渡，因此 ≤300ms 惯例触及不到它；时长仍
+ * 像其他一切一样乘以 --motion-scale。减少动态效果下，
+ * 旋转被慢速不透明度脉冲替代，而该脉冲有意
+ * 不缩放——冻结的 spinner 读起来像应用卡死，这是比动效
+ * 更糟的唯一结果。 */
+@utility animate-rotate {
+  animation: hos7-rotate calc(0.9s * var(--motion-scale)) linear infinite;
+
+  @media (prefers-reduced-motion: reduce) {
+    animation: hos7-pulse 1.6s ease-in-out infinite;
+  }
+}
+
+/* 骨架占位脉冲：由 --motion-scale 缩放的不透明度呼吸。
+ * 减少动态效果下它停止并稳定在中等不透明度——仍明显是
+ * 占位符，从不闪烁（skeleton.tsx）。 */
+@utility animate-skeleton {
+  animation: hos7-pulse calc(1.6s * var(--motion-scale)) ease-in-out infinite;
+
+  @media (prefers-reduced-motion: reduce) {
+    animation: none;
+    opacity: 0.65;
+  }
+}
+
+/* 不确定线性进度扫过（progress）。部分宽度的指示器
+ * 在 overflow-hidden 轨道上滑动——只用 transform，因此 2px 圆角
+ * 绝不会像动画 scaleX 那样被剪切，而未知时长的条
+ * 从不触发布局。与 animate-rotate 一样，这是连续循环，
+ * 不是 ≤300ms 状态过渡，其周期乘以 --motion-scale。
+ * 减少动态效果下，周期被拉长为固定的、不缩放的 1.8s，而不是
+ * 冻结：冻结的不确定条读起来像停滞的确定条，这是
+ * 比动效更糟的唯一结果（旧版环 1150ms→1800ms
+ * 的先例）。 */
+@keyframes hos7-progress-indeterminate {
+  0% {
+    transform: translateX(-100%);
+  }
+  100% {
+    transform: translateX(250%);
+  }
+}
+
+@utility animate-progress-indeterminate {
+  animation: hos7-progress-indeterminate calc(1.15s * var(--motion-scale))
+    var(--motion-ease-standard) infinite;
+
+  @media (prefers-reduced-motion: reduce) {
+    animation: hos7-progress-indeterminate 1.8s var(--motion-ease-standard) infinite;
+  }
+}
+
+/* 文本光标闪烁（input-otp 的活动格）。光标是在
+ * `step-end` 处硬开/硬关，不是淡入淡出：库中另一个循环 hos7-pulse
+ * 是 1 到 0.35 之间的不透明度呼吸，那是骨架占位符的行为，
+ * 也正是光标绝不能看起来的样子。借用它是第一版
+ * 实现仅有的选择，因为组件不得在此处添加工具类，
+ * 而 `hos7/no-infinite-decorative-animation` 拒绝调用点手写的
+ * `animate-[…infinite…]`——因此工具类才是修复，不是
+ * 禁用。
+ *
+ * 1.06s 是平台自己的光标周期。像其他循环一样，它乘以
+ * --motion-scale，而在减少动态效果下它停止时保持显示，而不是
+ * 隐藏：从不闪烁的光标仍说明下一次击键去往哪里，
+ * 而消失的光标则不然。（input-otp 在该状态下还会把原生光标
+ * 交回，因此位置从不只由它承载。） */
+@keyframes hos7-caret-blink {
+  0%,
+  49% {
+    opacity: 1;
+  }
+  50%,
+  100% {
+    opacity: 0;
+  }
+}
+
+@utility animate-caret-blink {
+  animation: hos7-caret-blink calc(1.06s * var(--motion-scale)) step-end infinite;
+
+  @media (prefers-reduced-motion: reduce) {
+    animation: none;
+    opacity: 1;
+  }
+}
+
+/* 流式文本扫过（marker 的“Thinking…”、附件在文件上传时的
+ * 标题）。高光派生自 `currentColor`，是一个变暗带
+ * 而不是提亮带，这是两种主题下读起来
+ * 都相同的唯一形式：浅色文本上的更亮带不可见，而本
+ * 库没有可伸手去取的“比当前文字色亮一级”token。
+ *
+ * 承载透明度的是 `-webkit-text-fill-color`，不是 `color`——设置
+ * `color: transparent` 会让渐变内部的 `currentColor` 也解析为
+ * 透明，扫过将什么都画不出来。
+ *
+ * 减少动态效果不把它放慢，而是移除它：在有人试图阅读的文本上
+ * 循环高光，几乎正落在该偏好要求之事的中心。
+ * 文本回到普通文字色，仍说同样的词，
+ * 因为词是信息，扫过是装饰。 */
+/* 从 100% 到 0%，而不是 200% 到 -200%（它一直动画到
+ * 2026-08-04 的方式，也删掉了它正在扫过的文本）。在
+ * `background-size: 200%` 下，百分比位置按
+ * (box - image) = -W 解析，因此图像位于偏移 -P/100 x W：只有
+ * 0%..100% 区间完全覆盖盒子。区间之外没有剩余背景
+ * 可供裁剪字形，而 `-webkit-text-fill-color: transparent` 会让它们
+ * 不可见。在 WebKit 中以 330ms 间隔测量，文件名读成
+ * “bud”，然后整词，然后空白盒。在 100% 和 0% 之间，盒子
+ * 在整个周期保持覆盖，高光从左到右移动。 */
+@keyframes hos7-shimmer {
+  to {
+    background-position: 0% 0;
+  }
+}
+
+@utility shimmer {
+  background-image: linear-gradient(
+    100deg,
+    currentColor 0%,
+    currentColor 42%,
+    color-mix(in oklab, currentColor 32%, transparent) 50%,
+    currentColor 58%,
+    currentColor 100%
+  );
+  background-size: 200% 100%;
+  background-position: 100% 0;
+  background-repeat: no-repeat;
+  background-clip: text;
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  animation: hos7-shimmer calc(2s * var(--motion-scale)) linear infinite;
+
+  @media (prefers-reduced-motion: reduce) {
+    animation: none;
+    background-image: none;
+    -webkit-text-fill-color: currentColor;
+  }
+}
+
+/* 显式滚动器的边缘淡出——transcript 的底边和
+ * 附件行的两条水平边。用遮罩实现，使内容
+ * 本身溶解：以页面颜色叠加的渐变必须知道
+ * 它坐在哪个表面上，而在液态玻璃上不存在这种颜色。
+ *
+ * `black` 是 alpha 通道，不是颜色——遮罩只读 alpha——
+ * 因此它不是逃出 33 个语义变量的调色板值。
+ *
+ * 有意静态，不由滚动驱动。上游把淡出绑定到
+ * `animation-timeline: scroll(self)`，使前缘在静止时变锐；
+ * 本库目标的移动 WebKit 不支持滚动驱动动画，
+ * 因此会变锐的淡出在那里根本不会变锐。恒定
+ * 淡出在每个引擎上都诚实，而且它给出的提示——下面还有内容——
+ * 在静止时也成立。 */
+@utility scroll-fade-b {
+  mask-image: linear-gradient(
+    to bottom,
+    black 0,
+    black calc(100% - var(--scroll-fade-size, 40px)),
+    transparent 100%
+  );
+  -webkit-mask-image: linear-gradient(
+    to bottom,
+    black 0,
+    black calc(100% - var(--scroll-fade-size, 40px)),
+    transparent 100%
+  );
+}
+
+/* 有意没有水平对应物。2026-08-04 曾为附件行在这里添加
+ * 一个，而该行随后测量并拒绝了它：淡出是恒定的而不是
+ * 滚动驱动的，因此静止时它冲淡了第一张卡片的前 16px
+ * ——其缩略图边缘和名字首字母——包括在两文件输入行中
+ * 根本没有东西被隐藏的时候。文本列可以淡出，因为它延伸
+ * 超过边缘；卡片有硬边缘，溶解它读起来像渲染故障。
+ * 移除而不是留作未用：token 层中未消费的工具类不是
+ * 中性的，它是下一个人会照抄为内部答案的东西。
+ */
+@utility fade-out-0 {
+  --hos7-exit-opacity: 0;
+}
+
+@utility zoom-in-95 {
+  --hos7-enter-scale: 0.95;
+}
+@utility zoom-out-95 {
+  --hos7-exit-scale: 0.95;
+}
+
+@utility slide-in-from-top-2 {
+  --hos7-enter-translate-y: -0.5rem;
+}
+@utility slide-in-from-bottom-2 {
+  --hos7-enter-translate-y: 0.5rem;
+}
+@utility slide-in-from-left-2 {
+  --hos7-enter-translate-x: -0.5rem;
+}
+@utility slide-in-from-right-2 {
+  --hos7-enter-translate-x: 0.5rem;
+}
+
+@utility slide-out-to-top-2 {
+  --hos7-exit-translate-y: -0.5rem;
+}
+@utility slide-out-to-bottom-2 {
+  --hos7-exit-translate-y: 0.5rem;
+}
+@utility slide-out-to-left-2 {
+  --hos7-exit-translate-x: -0.5rem;
+}
+@utility slide-out-to-right-2 {
+  --hos7-exit-translate-x: 0.5rem;
+}
+
+/* 全偏移滑动：半模态和抽屉从自身边缘之外进入。 */
+@utility slide-in-from-top-full {
+  --hos7-enter-translate-y: -100%;
+}
+@utility slide-in-from-bottom-full {
+  --hos7-enter-translate-y: 100%;
+}
+@utility slide-out-to-top-full {
+  --hos7-exit-translate-y: -100%;
+}
+@utility slide-out-to-bottom-full {
+  --hos7-exit-translate-y: 100%;
+}
+
+/* 视觉隐藏但对辅助技术可用。取代对目标模板无法解析的
+ * 视觉隐藏原语的依赖。 */
+@utility sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+  border-width: 0;
+}
+
+/* 数字输入从不显示网页 spinner（桌面端功能）。全局
+ * 回退（分层，像其他元素重置一样）；步进器组件也会
+ * 设置 appearance-none。 */
+@layer base {
+  input[type="number"]::-webkit-outer-spin-button,
+  input[type="number"]::-webkit-inner-spin-button {
+    -webkit-appearance: none;
+    margin: 0;
+  }
+  input[type="number"] {
+    -moz-appearance: textfield;
+    appearance: textfield;
+  }
+
+  /* 键盘焦点，从展开区间向上（T-PC1）。
+   *
+   * 在手机上键盘不是主要方式，而且每个交互
+   * 组件已经绘制自己的环；840px 以下这条规则根本不
+   * 存在，因此紧凑区间与之前发布的内容逐字节相同。
+   *
+   * 从 840px 起，这个基础层回退捕获组件没有捕获的东西：一个
+   * 裸 `<a>`、一个 `tabindex` 容器、一个滚动区域——指针
+   * 用户从不会注意到、而键盘用户最先落到的东西。从 1024px 起环加宽
+   * 一个像素，因为那个区间里键盘是主要
+   * 输入，而不只是可能的输入。它位于 `@layer base`，因此任何工具类（落在
+   * `@layer utilities`）仍优先于它：这会在原本没有环的地方
+   * 添加环，绝不覆盖组件选择的环。组件上的 `outline-none`
+   * 仍完全保持它原本的含义。 */
+  @media (min-width: 1024px) {
+    :root {
+      --focus-ring-width: 3px;
+      --focus-ring-offset: 3px;
+    }
+  }
+
+  @media (min-width: 840px) {
+    :focus-visible {
+      outline: var(--focus-ring-width) solid var(--ring);
+      outline-offset: var(--focus-ring-offset);
+    }
+  }
+}
+
+/* ── 桌面：标签栏不预留底部条带 ──────────────────────────────────────────
+ * 从 1024px 起，侧边岛是左侧边栏（T-PC2），因此它没有任何部分
+ * 沿底边存在，toast 无需避开，预留归零。
+ *
+ * 这就是 toast.tsx 把偏移写成
+ * `calc(var(--tab-bar-h) + var(--safe-bottom) + 16px)` 而不是手机上解析出的 72
+ * 的原因：toast 传送到 document.body，位于任何
+ * 外壳之外，因此根上的 token 是它了解该栏的唯一地方。
+ * 用 `xl10:` 工具类把栏变成侧边栏，却让这里保持
+ * 56px，会让每个桌面 toast 浮在应在位置上方 56px，而仓库中
+ * 没有门禁能看见。
+ *
+ * 未分层，并且位于文件末尾，两半都很关键。
+ * 这个覆盖的第一版位于上方 `@layer base` 块中，
+ * 紧挨它模仿的 --focus-ring-width 那一条，编译干净
+ * 却完全没作用：--focus-ring-width 声明在 `@theme`
+ * （Tailwind 会把它生成到 `@layer theme`，因此 `@layer base` 优先于它），
+ * 而 --tab-bar-h 声明在本文件靠近顶部的普通 `:root` 块中，
+ * 那是未分层的——未分层声明击败每个
+ * 分层声明，无论它在哪一层。1280 下的 toast CT 继续
+ * 以手机的 72px 偏移通过，这正是此覆盖要防止的
+ * 静默失败。未分层且源码顺序更靠后，才是真正
+ * 获胜的方式；今后任何对 `:root` token 的覆盖都放在这里，而不是
+ * 上方的层块中。
+ *
+ * 无条件，而不是以 `:root:has([data-slot=tab-bar])` 为条件，理由与
+ * 56px 无条件相同：预留是关于条带的结构性承诺，
+ * 不是对当前挂载页面的测量。唯一不适用
+ * 的布局是音乐行，它在桌面仍保持底部行（见 tab-bar.tsx）
+ * ——记录而不特判，因为一个响应页面内容的
+ * token，与 toast 编写时所依据的契约不同。 */
+@media (min-width: 1024px) {
+  :root {
+    --tab-bar-h: 0px;
+  }
+}

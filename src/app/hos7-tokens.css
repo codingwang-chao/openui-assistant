@@ -1,0 +1,47 @@
+/*
+ * HOS7 官方 token 层。
+ *
+ * 这些文件来自 HOS7 skill 的 registry（`theme-harmony`），逐字节复制到
+ * `src/registry/hos7/styles/`。它们由 Tailwind v4 编译：`@theme` 生成
+ * Tailwind 的颜色/圆角/字号工具类，`:root` 提供 `--harmony-*` 与
+ * `--background` / `--primary` 等 33 个语义变量。
+ *
+ * 不引入 Tailwind 的 preflight：聊天界面由 @openuidev/react-ui 自带样式，
+ * 全局 reset 会和它打架。`globals.css` 已经有等价的 box-sizing / border /
+ * img / button reset，官方组件需要的基础规则都在。
+ */
+@layer theme, base, components, utilities;
+
+@import "tailwindcss/theme.css" layer(theme);
+@import "tailwindcss/utilities.css" layer(utilities);
+
+@import "../registry/hos7/styles/base.css";
+@import "../registry/hos7/styles/harmony.css";
+@import "../registry/hos7/styles/bridge.css";
+@import "../registry/hos7/styles/presets/default.css";
+@import "../registry/hos7/styles/materials.css";
+@import "../registry/hos7/styles/fonts.css";
+
+/* 只扫描库与官方 registry；聊天界面的类名不需要生成。 */
+@source "../lib/hos7";
+@source "../registry/hos7";
+
+/*
+ * 官方 token 用 `<html data-theme="dark">` 切换深浅色，聊天库用
+ * `data-openui-theme`。`ThemeSync` 会把后者同步到 `data-theme`，这里再
+ * 兜底处理系统偏好：react-ui 的 system 模式会移除属性，此时用媒体查询。
+ */
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    color-scheme: dark;
+  }
+}
+
+/* 生成的页面容器：官方组件假定自己处在页面画布上。 */
+.hos7-app {
+  background: var(--background);
+  color: var(--foreground);
+  font-family: var(--font-body);
+  font-size: var(--text-md);
+  line-height: 1.5;
+}

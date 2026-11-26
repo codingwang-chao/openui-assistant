@@ -1,0 +1,267 @@
+/* 基础 reset 放进 base 层：这样 HOS7 组件用的 Tailwind spacing / border
+   工具类（utilities 层）才能盖过 `padding: 0`。聊天界面自己的样式不受
+   影响——它们要么是未分层的，要么在 openui 层里，仍然优先于 base。 */
+@layer base {
+  *,
+  *::before,
+  *::after {
+    box-sizing: border-box;
+    border: 0 solid;
+    margin: 0;
+    padding: 0;
+  }
+
+  html {
+    line-height: 1.5;
+    -webkit-text-size-adjust: 100%;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4,
+  h5,
+  h6 {
+    font-size: inherit;
+    font-weight: inherit;
+  }
+
+  a {
+    color: inherit;
+    text-decoration: inherit;
+  }
+
+  img,
+  svg,
+  video,
+  canvas {
+    display: block;
+    max-width: 100%;
+  }
+
+  img,
+  video {
+    height: auto;
+  }
+
+  table {
+    border-collapse: collapse;
+  }
+
+  button,
+  input,
+  select,
+  textarea {
+    font: inherit;
+    color: inherit;
+  }
+
+  button {
+    background: transparent;
+    cursor: pointer;
+  }
+
+  html,
+  body {
+    margin: 0;
+    height: 100%;
+  }
+}
+
+/* 默认文本采用主题的 Regular 字重（浅色模式 "wght" 440、深色模式 420，
+   回退到 font-weight 400）和 -1% 字距，与 react-ui 的排版 token 保持一致。
+   灰度平滑（类似 Tailwind 的 `antialiased`，shadcn 也这样做）可避免 macOS
+   把文字渲染得偏重。 */
+body {
+  font-weight: var(--openui-font-weight-regular);
+  font-variation-settings: var(--openui-font-variation-regular);
+  letter-spacing: var(--openui-letter-spacing-normal);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* 浏览器设置的粗体（b、strong）原本会继承 Regular 的 "wght" 轴，
+   结果仍以 Regular 渲染。 */
+b,
+strong {
+  font-variation-settings: var(--openui-font-variation-medium);
+}
+
+/* devtools 浮层会设置自己的字重；不要让 body 的字重轴影响它。 */
+[data-openui-devtools-root] {
+  font-variation-settings: normal;
+}
+
+/* 桌面侧边栏默认是折叠的 68px 图标条。库把内置的 agentName 和「新对话」
+   文案一起收起来了，但这两个位置换成了自定义的中文节点，库不认识它们，
+   文字会溢出到主内容区（截图上能看到 “Wayfarer” 和新对话压在标题栏上）。
+   这里按折叠态补上同样的规则；移动端抽屉在关闭时也带 `--collapsed`，
+   但内容是展开布局，所以只对桌面生效。 */
+.openui-agent-container:not(.openui-agent-container--mobile)
+  .openui-agent-sidebar-container--collapsed
+  .wayfarer-agent-name {
+  gap: 0;
+}
+
+.openui-agent-container:not(.openui-agent-container--mobile)
+  .openui-agent-sidebar-container--collapsed
+  .wayfarer-agent-name__label {
+  display: none;
+}
+
+/* 折叠态的 32px 方块里默认显示头像（这里的手机图标）；悬停时换成库的
+   展开按钮，两者的位置重叠，所以悬停时把图标淡出。 */
+.openui-agent-container:not(.openui-agent-container--mobile)
+  .openui-agent-sidebar-container--collapsed
+  .wayfarer-agent-name:hover {
+  opacity: 0;
+}
+
+.openui-agent-container:not(.openui-agent-container--mobile)
+  .openui-agent-sidebar-container--collapsed
+  .wayfarer-new-chat {
+  width: 32px;
+  margin: 0;
+  padding: 0;
+  justify-content: center;
+}
+
+.openui-agent-container:not(.openui-agent-container--mobile)
+  .openui-agent-sidebar-container--collapsed
+  .wayfarer-new-chat
+  .openui-agent-new-chat-button__label {
+  display: none;
+}
+
+/* --------------------------------------------------------------------------
+   库的几处修正
+   -------------------------------------------------------------------------- */
+
+/* 库给会话列表加了 180ms 的出现动画，`animation-fill-mode: both` 会让动画帧里
+   的 transform 一直生效。带 transform 的元素会成为 `position: fixed` 的包含块，
+   于是重命名对话框改成以这个列表（抽屉里 262px 宽的一列）为参照定位，跑到
+   对话框该在的位置之外。这里去掉动画（库的规则在后面加载，要多带一层选择器
+   才盖得住），对话框就会以窗口为参照居中。 */
+.openui-agent-container .openui-agent-thread-list-content {
+  animation: none;
+}
+
+/* 欢迎页的光晕按 100vw 铺开；内容区在桌面被侧边栏挤窄后会超出一点。 */
+
+/* 库的「新对话」行按桌面侧边栏的 12px 横向内边距做了出血
+   （`width: calc(100% + 12px)`、`margin: 2px -6px`）。桌面侧边栏需要它，
+   但移动端抽屉没有横向内边距，按钮会伸出抽屉 6px：抽屉关闭时屏幕左边缘
+   会留下一条可点击的残影，点一下就会误触「新对话」。库在移动端把
+   `.openui-agent-thread-button` 改成了正常宽度，这里补上同一套规则。 */
+.openui-agent-container--mobile
+  .openui-agent-sidebar-primary-actions
+  .openui-agent-new-chat-button:not(.openui-agent-new-chat-button--collapsed) {
+  width: 100%;
+  margin: 2px 0;
+  padding-left: var(--openui-space-s-m);
+}
+
+/* react-lang 在开发环境下会自动挂载 “OpenUI Inspect” 浮球（fixed 右下角，
+   z-index 最高），正好压住手机布局下输入框的发送按钮，点发送会打开检查面板。
+   直接隐藏；渲染错误仍会打印到浏览器控制台和终端。 */
+[data-openui-devtools-auto-mount],
+[data-openui-devtools-root] {
+  display: none !important;
+}
+
+/* 这个 agent 只返回模型回复、没有任何工具调用，库里那条 “Behind the scenes”
+   折叠区永远是空的，文案又是写死的英文。以后接工具调用时删掉这条。
+   多带一层容器选择器，是为了盖过库在运行时注入的同名规则。 */
+.openui-agent-container .openui-behind-the-scenes {
+  display: none;
+}
+
+/* --------------------------------------------------------------------------
+   生成结果下方的 OpenUI Lang 源码面板
+   -------------------------------------------------------------------------- */
+
+.hos7-lang {
+  margin-top: 10px;
+  font-family: var(--hos7-font);
+}
+
+.hos7-lang__toggle {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  width: 100%;
+  padding: 7px 10px;
+  border: 1px solid var(--hos7-border);
+  border-radius: 12px;
+  background: var(--hos7-surface-2);
+  color: var(--hos7-text-2);
+  font-size: 12px;
+  line-height: 1.4;
+  text-align: left;
+}
+
+.hos7-lang__toggle:hover {
+  color: var(--hos7-text);
+}
+
+.hos7-lang__title {
+  font-weight: 500;
+}
+
+.hos7-lang__meta {
+  margin-left: auto;
+  color: var(--hos7-text-3);
+  font-variant-numeric: tabular-nums;
+}
+
+.hos7-lang__chevron {
+  transition: transform 150ms ease;
+}
+
+.hos7-lang__toggle[aria-expanded="true"] .hos7-lang__chevron {
+  transform: rotate(180deg);
+}
+
+.hos7-lang__panel {
+  margin-top: 6px;
+  overflow: hidden;
+  border: 1px solid var(--hos7-border);
+  border-radius: 12px;
+  background: var(--hos7-surface);
+}
+
+.hos7-lang__bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 6px 10px;
+  border-bottom: 1px solid var(--hos7-border);
+  color: var(--hos7-text-3);
+  font-size: 11px;
+}
+
+.hos7-lang__copy {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  color: var(--hos7-text-2);
+  font-size: 11px;
+}
+
+.hos7-lang__copy:hover {
+  color: var(--hos7-text);
+}
+
+.hos7-lang__code {
+  max-height: 320px;
+  margin: 0;
+  padding: 10px 12px;
+  overflow: auto;
+  color: var(--hos7-text);
+  font-family: ui-monospace, SFMono-Regular, "SF Mono", Menlo, Consolas, "Liberation Mono",
+    monospace;
+  font-size: 11.5px;
+  line-height: 1.65;
+  white-space: pre;
+  tab-size: 2;
+}

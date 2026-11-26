@@ -1,0 +1,3789 @@
+{
+  "root": "AppShell",
+  "components": {
+    "AppShell": {
+      "signature": "AppShell(children: Node[], title?: string, subtitle?: string, back?: boolean, actions?: Node[], tabs?: (string | {label: string, icon?: string})[], activeTab?: string, time?: string)",
+      "description": "一个完整的鸿蒙手机页面：状态栏、可选的顶部导航（返回、标题、操作）和底部标签栏由组件负责，children 放进 16px 页边距的可滚动内容区。每条回答都以它作为根。"
+    },
+    "Section": {
+      "signature": "Section(children: Node[], title?: string, action?: string, description?: string)",
+      "description": "带标题的页面分区：标题行可带右侧动作文字，下面按 8px 间距堆叠内容。页面用 2 到 4 个 Section 组织，不要把所有东西塞进一张卡。"
+    },
+    "ListGroup": {
+      "signature": "ListGroup(children: Node[], title?: string, footer?: string)",
+      "description": "把若干 ListRow、Switch、Stepper 或 Checkbox 收进一张 20px 圆角的列表卡，行间自带细分割线。可选的分组标题在卡片上方、说明在下方。"
+    },
+    "ListRow": {
+      "signature": "ListRow(title: string, description?: string, icon?: string, value?: string, chevron?: boolean, action?: any, tone?: \"default\" | \"danger\")",
+      "description": "列表中的一行：可选图标块、标题、说明、右侧值和箭头。带 action 时整行可点，否则只是展示。设置页、菜单和设置分组都改用它，不要手写行布局。"
+    },
+    "Col": {
+      "signature": "Col(children: Node[], gap?: number, align?: \"start\" | \"center\" | \"end\" | \"stretch\")",
+      "description": "垂直堆叠；gap 以 4px 为单位（默认 8px）。"
+    },
+    "Row": {
+      "signature": "Row(children: Node[], gap?: number, align?: \"start\" | \"center\" | \"end\" | \"stretch\" | \"between\", justify?: \"start\" | \"center\" | \"end\" | \"between\", wrap?: boolean)",
+      "description": "水平排列，交叉轴默认居中。两端对齐可写 Row(items, 2, \"between\") 或把 justify 设为 \"between\"；wrap 允许换行。"
+    },
+    "Box": {
+      "signature": "Box(children?: Node[], direction?: \"row\" | \"col\", gap?: number, padding?: number, background?: string, radius?: \"sm\" | \"md\" | \"lg\" | \"xl\" | \"full\" | number, border?: boolean, width?: Length, height?: Length, flex?: number, align?: \"start\" | \"center\" | \"end\" | \"stretch\", justify?: \"start\" | \"center\" | \"end\" | \"between\", wrap?: boolean)",
+      "description": "可自定义的弹性容器：方向、间距、内边距、背景、圆角、边框、尺寸。用于需要单独底色的信息块，不要用来代替 Card。"
+    },
+    "Grid": {
+      "signature": "Grid(children: Node[], columns?: number, minChildWidth?: number, gap?: number)",
+      "description": "等宽网格，columns 默认 2；设置 minChildWidth（px）后窄屏会自动减少列数。适合 2×2 的快捷入口或并排卡片。"
+    },
+    "Carousel": {
+      "signature": "Carousel(children: Node[], itemWidth?: number, gap?: number)",
+      "description": "可横向滚动并对齐吸附的一行，每项宽 itemWidth px（默认 240）。用于推荐卡片、专辑、横向选项。"
+    },
+    "Card": {
+      "signature": "Card(children: Node[], variant?: \"plain\" | \"tinted\" | \"outline\", gap?: number, padding?: number)",
+      "description": "20px 圆角的白色内容卡，默认 16px 内边距；直接放 ListGroup 时自动贴边，等同于 padding 0。plain 是标准卡，tinted 用浅填充做次级信息，outline 只留描边；需要手动贴边时显式传 padding 0。"
+    },
+    "Divider": {
+      "signature": "Divider()",
+      "description": "横向细分割线。"
+    },
+    "Spacer": {
+      "signature": "Spacer()",
+      "description": "占满 Row 中剩余空间的弹性空白。"
+    },
+    "Title": {
+      "signature": "Title(text: string, size?: \"sm\" | \"md\" | \"lg\" | \"xl\" | \"2xl\" | \"3xl\", color?: string)",
+      "description": "标题。md 用于卡片标题，lg 用于页面主标题，xl / 2xl 只用于一个页面里最重要的数字或短语。页面里只放一个 lg 以上的标题。"
+    },
+    "Text": {
+      "signature": "Text(text: string | Node[], size?: \"xs\" | \"sm\" | \"md\" | \"lg\", color?: string, weight?: \"normal\" | \"medium\" | \"semibold\", italic?: boolean, lineThrough?: boolean, maxLines?: number)",
+      "description": "正文段落；text 可以是字符串（支持 **粗体** 和 `代码`），也可以是由字符串和行内组件混合组成的列表，例如 [Icon(\"clock\", \"sm\"), \" 25 分钟\"]。"
+    },
+    "Caption": {
+      "signature": "Caption(text: string, color?: string)",
+      "description": "小型次要文字，用于时间、来源、辅助说明。"
+    },
+    "Label": {
+      "signature": "Label(text: string)",
+      "description": "字段或小分组的标签文字。"
+    },
+    "Badge": {
+      "signature": "Badge(text: string, tone?: \"neutral\" | \"brand\" | \"success\" | \"warning\" | \"danger\", icon?: string)",
+      "description": "胶囊标签，用于状态、分类和快速事实。tone 决定语义色；icon 是可选的图标名，显示在文字前。"
+    },
+    "Stat": {
+      "signature": "Stat(label: string, value: string, delta?: string, trend?: \"up\" | \"down\" | \"neutral\")",
+      "description": "一个指标：大号数值、说明标签和可选的同比变化。三个并排时用 Grid(…, 3)。"
+    },
+    "Button": {
+      "signature": "Button(label: string, action?: any, variant?: \"filled\" | \"tonal\" | \"outline\" | \"text\", tone?: \"primary\" | \"danger\", size?: \"sm\" | \"md\" | \"lg\", icon?: string, disabled?: boolean, block?: boolean)",
+      "description": "胶囊按钮。filled 是主操作，tonal 是次级，outline 描边，text 只留文字。不带 action 时把 label 发给助手；在 Form 里会先校验字段。"
+    },
+    "IconButton": {
+      "signature": "IconButton(icon: string, label?: string, action?: any, variant?: \"plain\" | \"tonal\" | \"filled\", size?: \"sm\" | \"md\")",
+      "description": "圆形纯图标按钮，label 只用于读屏。需要 action；导航栏右侧的操作用它。"
+    },
+    "Pressable": {
+      "signature": "Pressable(children: Node[], action?: any, selected?: boolean, padding?: number, background?: Color, radius?: \"sm\" | \"md\" | \"lg\" | \"xl\" | \"full\" | number, label?: string)",
+      "description": "让任意内容可点击，例如整张卡片或一个色块。需要 action；selected 会显示为选中态。"
+    },
+    "Tile": {
+      "signature": "Tile(title: string, description?: string, icon?: string, action?: any, tone?: \"neutral\" | \"brand\" | \"success\" | \"warning\" | \"danger\")",
+      "description": "快捷入口方块：图标、标题和一句说明，整体可点。Grid 里放 4 个组成 2×2 的快捷区。"
+    },
+    "Input": {
+      "signature": "Input(value?: $binding<string | number>, label?: string, type?: \"text\" | \"number\" | \"password\" | \"tel\", placeholder?: string, rules?: Rules, hint?: string)",
+      "description": "单行文本或数字输入。第一个参数是绑定的 $变量；type 为 number 时保存数字，清空后为 null。rules 只在 Form 内生效。"
+    },
+    "TextArea": {
+      "signature": "TextArea(value?: $binding<string>, label?: string, placeholder?: string, rows?: number, rules?: Rules, hint?: string)",
+      "description": "多行文本输入，rows 控制初始高度；放进 Form 时可以带 rules。"
+    },
+    "Select": {
+      "signature": "Select(value?: $binding<string>, options: (string | {value: string, label: string, description?: string})[], label?: string, placeholder?: string, rules?: Rules, hint?: string)",
+      "description": "胶囊下拉选择，适合超过 4 个的选项。options 是字符串或 {value, label} 列表；rules 只在 Form 内生效。"
+    },
+    "SearchBar": {
+      "signature": "SearchBar(value?: $binding<string>, placeholder?: string, action?: any)",
+      "description": "胶囊搜索框。value 绑定 $变量，结果可以在同一页用 $value 过滤；带 action 时按回车发送。"
+    },
+    "Switch": {
+      "signature": "Switch(checked?: $binding<boolean>, label: string, description?: string, rules?: Rules)",
+      "description": "开关。checked 绑定 $变量；放进 ListGroup 时自动变成 56px 的设置行，带标题和说明。"
+    },
+    "Stepper": {
+      "signature": "Stepper(value?: $binding<number>, label: string, description?: string, min?: number, max?: number, step?: number, unit?: string)",
+      "description": "数值步进器：尾部一个 − 和 + 按钮，中间显示当前值。用于人数、数量、天数。value 绑定 $变量。"
+    },
+    "Checkbox": {
+      "signature": "Checkbox(checked?: $binding<boolean>, label: string, description?: string, lineThrough?: boolean, rules?: Rules)",
+      "description": "复选条目，checked 绑定 $变量。lineThrough 勾选后给文字加删除线，用于清单；rules 只接受 required。"
+    },
+    "RadioGroup": {
+      "signature": "RadioGroup(value?: $binding<string>, options: (string | {value: string, label: string, description?: string})[], label?: string, variant?: \"list\" | \"cards\" | \"pills\", rules?: Rules, hint?: string)",
+      "description": "单选组。list 是行；cards 适合需要一句说明的选项；pills 是紧凑的行内胶囊。value 绑定 $变量。"
+    },
+    "SegmentedControl": {
+      "signature": "SegmentedControl(value?: $binding<string>, options: (string | {value: string, label: string, description?: string})[], block?: boolean)",
+      "description": "2 到 4 个短选项的行内切换，常用于切换视图或筛选。它是视图控件，不是表单字段，不进 Form。"
+    },
+    "Slider": {
+      "signature": "Slider(value?: $binding<number>, min?: number, max?: number, step?: number, label?: string, unit?: string)",
+      "description": "滑块，value 绑定数值 $变量；label 与 unit（如 \"%\"、\"元\"）会显示在数值两侧。"
+    },
+    "DatePicker": {
+      "signature": "DatePicker(value?: $binding<string>, label?: string, placeholder?: string, min?: string, max?: string, rules?: Rules, hint?: string)",
+      "description": "日期选择，value 是 \"YYYY-MM-DD\" 字符串；min / max 限制可选范围。展开后是月历，只有一个日期，不选时间段。"
+    },
+    "Form": {
+      "signature": "Form(children: Node[])",
+      "description": "把字段组成一个表单。里面的 @ToAssistant 按钮会先校验每个字段的 rules，通过后连同字段值一起发送。"
+    },
+    "Image": {
+      "signature": "Image(src: string, alt: string, aspectRatio?: number, radius?: \"none\" | \"sm\" | \"md\" | \"lg\" | \"xl\" | \"full\", fit?: \"cover\" | \"contain\")",
+      "description": "图片。src 必须是本次对话或工具提供的真实 URL；alt 是一句中文描述。aspectRatio 默认 1.5（3:2），radius 默认 12。"
+    },
+    "Avatar": {
+      "signature": "Avatar(name?: string, src?: string, size?: \"sm\" | \"md\" | \"lg\")",
+      "description": "圆形头像。src 是真实图片 URL；没有图片时用 name 的首字显示。size 默认 md。"
+    },
+    "Icon": {
+      "signature": "Icon(name: string, size?: \"sm\" | \"md\" | \"lg\" | \"xl\", color?: Color)",
+      "description": "线性图标。name 是图标名（如 \"clock\"、\"map-pin\"），size 为 sm / md / lg / xl。没有图片 URL 时用它表达主题；也可以放进 Text 的行内列表。"
+    },
+    "Chart": {
+      "signature": "Chart(type: \"bar\" | \"line\" | \"area\" | \"pie\" | \"donut\" | \"scatter\", data: Record<string, string | number>[], x?: string, series?: string[], format?: \"number\" | \"percent\" | \"currency\", stacked?: boolean, height?: number)",
+      "description": "小型图表：bar / line / area / pie / donut / scatter。data 是行对象数组，x 指定横轴字段，series 指定数值字段（默认全部数值字段）。stacked 让柱形堆叠；format 为 percent 时加 %，currency 时加 ¥。"
+    },
+    "Progress": {
+      "signature": "Progress(value: number, max?: number, label?: string, tone?: \"brand\" | \"success\" | \"warning\" | \"danger\")",
+      "description": "进度条。value 是当前值，max 默认 100；label 显示在左侧，右侧显示百分比。用于目标完成度、用量。"
+    },
+    "EmptyState": {
+      "signature": "EmptyState(title: string, description?: string, icon?: string, actions?: any[])",
+      "description": "空状态：大图标、标题、一句说明和可选的操作。用于列表为空、没有搜索结果，或者任务已完成。"
+    },
+    "Sheet": {
+      "signature": "Sheet(children: Node[], title?: string, description?: string, open?: boolean)",
+      "description": "底部半模态。默认打开，点遮罩或右上角关闭；内容超过 76% 高度时内部滚动。用于筛选、确认和补充表单，不要用它放页面的主要内容。"
+    }
+  },
+  "componentGroups": [
+    {
+      "name": "页面结构",
+      "components": [
+        "AppShell",
+        "Section",
+        "ListGroup",
+        "ListRow"
+      ],
+      "notes": [
+        "- 每条回答的根都是 AppShell(...)；它负责状态栏、导航栏、底部标签栏和可滚动内容区。把页面内容直接放进它的 children。",
+        "- AppShell 有标题时显示导航栏，省略 title 就是沉浸式页面；back 用于二级页面，actions 放 IconButton。页面底部有 2 到 5 个入口时用 tabs，并把当前入口写进 activeTab。",
+        "- 页面用 2 到 4 个 Section 组织，Section 的 title 是一句短标题（例如 \"今日安排\"），action 是右侧的文字入口。",
+        "- 设置、菜单和开关用 ListGroup 包住若干 ListRow / Switch / Stepper / Checkbox，不要手工拼行。"
+      ]
+    },
+    {
+      "name": "布局",
+      "components": [
+        "Col",
+        "Row",
+        "Box",
+        "Grid",
+        "Carousel",
+        "Card",
+        "Divider",
+        "Spacer"
+      ],
+      "notes": [
+        "- gap 与 padding 以 4px 为单位：gap 2 = 8px，gap 3 = 12px。Length 是 px 数字或 \"100%\" 之类的 CSS 长度。",
+        "- 页面已经是 16px 页边距，Section 已经提供块间距，所以根层级不要再套额外 padding。",
+        "- Card 是 20px 圆角的白色内容卡，默认 16px 内边距（官方 CardContent 的内容内缩）；直接放 ListGroup 时自动贴边，传 padding 0 也可让内容贴边。tinted 用浅填充表示次级信息，outline 只留描边。卡片内块间距用 gap 2–3。",
+        "- Grid 默认 2 列，用于并排卡片、2×2 快捷入口；Carousel 的 itemWidth 默认 240px，用于横向推荐。",
+        "- Row 的子项垂直居中；两端对齐用 justify: \"between\"。Spacer 放在 Row 里推开左右两组内容。"
+      ]
+    },
+    {
+      "name": "文本",
+      "components": [
+        "Title",
+        "Text",
+        "Caption",
+        "Label",
+        "Badge",
+        "Stat"
+      ],
+      "notes": [
+        "- 页面主标题最多一个，用 Title(..., \"lg\")；卡片标题用 \"md\"；只有最重要的单个数字才用 \"xl\" 或 \"2xl\"。",
+        "- 正文用 Text，支持 **粗体** 和 `代码`；次要说明用 Caption。Text 的 text 也可以是由字符串与 Icon 混合组成的列表。",
+        "- 事实和状态用 Badge，不要用 Button 伪装成标签。tone 是 neutral / brand / success / warning / danger。",
+        "- 三个指标并排时用 Grid([Stat, Stat, Stat], 3)；不要用 Title 拼大数字。"
+      ]
+    },
+    {
+      "name": "交互与表单",
+      "components": [
+        "Button",
+        "IconButton",
+        "Pressable",
+        "Tile",
+        "Input",
+        "TextArea",
+        "Select",
+        "SearchBar",
+        "Switch",
+        "Stepper",
+        "Checkbox",
+        "RadioGroup",
+        "SegmentedControl",
+        "Slider",
+        "DatePicker",
+        "Form"
+      ],
+      "notes": [
+        "- 输入的 value 用 $变量 绑定，页面其他语句会跟着更新。没有 $变量 的输入等于死控件，不要写。",
+        "- Select 是胶囊下拉，适合 5 个以上选项；2 到 4 个短选项用 SegmentedControl 或 RadioGroup 的 pills；日期用 DatePicker，不要用 Input 让用户手打日期。",
+        "- 需要提交时把字段放进 Form，最后一颗 Button 用 @ToAssistant(\"……\")。字段的 rules 会在发送前校验，错误显示在字段下方。",
+        "- rules 形如 {required: true, email: true, minLength: 2}；只有放进 Form 的字段才需要 rules。Switch 和 Checkbox 只接受 required。",
+        "- Switch、Stepper、Checkbox 直接放进 ListGroup 就会变成 56px 的设置行；不要自己画开关。",
+        "- SegmentedControl 是视图切换，不进 Form，也没有 rules。"
+      ]
+    },
+    {
+      "name": "媒体与图表",
+      "components": [
+        "Image",
+        "Avatar",
+        "Icon",
+        "Chart"
+      ],
+      "notes": [
+        "- 只有本次对话或工具给出了真实 URL 时才用 Image。绝不要自行编写图片 URL；没有图片时用 Icon 或 Badge 表达主题。",
+        "- Icon 的 name 是 lucide 图标名（clock、map-pin、heart、trending-up 等）；也可以放进 Text 的行内列表。",
+        "- Chart 的 data 是行对象数组：x 指定横轴字段，series 指定数值字段。柱状、折线、面积、饼图、环图和散点都支持；数值不要超过 12 行。"
+      ]
+    },
+    {
+      "name": "反馈与浮层",
+      "components": [
+        "Progress",
+        "EmptyState",
+        "Sheet"
+      ],
+      "notes": [
+        "- Progress 用于完成度和用量，value / max 一起给出，例如 Progress(64, 100, \"本月目标\")。",
+        "- 列表为空、没有结果或任务完成时用 EmptyState，配一个图标、标题和一句说明。",
+        "- Sheet 是底部半模态，默认打开；一次只放一个，内容要短，适合筛选和确认，不要用它承载页面的主要内容。"
+      ]
+    }
+  ],
+  "functions": {
+    "Append": {
+      "signature": "Append(list: any[], item: any) → any[]",
+      "description": "列表的副本，item 添加到末尾"
+    },
+    "Prepend": {
+      "signature": "Prepend(list: any[], item: any) → any[]",
+      "description": "列表的副本，item 添加到开头"
+    },
+    "Concat": {
+      "signature": "Concat(list: any[], more: any[]) → any[]",
+      "description": "连接两个列表"
+    },
+    "Remove": {
+      "signature": "Remove(list: any[], field: string, value: any) → any[]",
+      "description": "不包含 field 等于 value 的项的副本；field 为 \"\" 时比较项本身"
+    },
+    "RemoveAt": {
+      "signature": "RemoveAt(list: any[], index: number) → any[]",
+      "description": "不包含索引 index 处项的副本（从 0 开始；负数从末尾计算）"
+    },
+    "Update": {
+      "signature": "Update(list: any[], field: string, value: any, setField: string, setValue: any) → any[]",
+      "description": "副本中 field 等于 value 的项，其 setField 被设为 setValue"
+    },
+    "Toggle": {
+      "signature": "Toggle(list: any[], item: any) → any[]",
+      "description": "缺少 item 时添加，存在时移除（字符串或数字的集合）"
+    },
+    "Includes": {
+      "signature": "Includes(list: any[] | string, item: any) → boolean",
+      "description": "列表包含 item，或文本包含它时为 true"
+    },
+    "Find": {
+      "signature": "Find(list: any[], field: string, value: any) → any",
+      "description": "field 等于 value 的第一项，否则为 null"
+    },
+    "IndexOf": {
+      "signature": "IndexOf(list: any[], item: any) → number",
+      "description": "item 在列表中的索引，不存在时为 -1"
+    },
+    "Take": {
+      "signature": "Take(list: any[], n: number) → any[]",
+      "description": "前 n 项；n 为负数时取最后 n 项"
+    },
+    "Slice": {
+      "signature": "Slice(list: any[] | string, start: number, end?: number) → any[] | string",
+      "description": "从 start 到 end（不含）的项或文本字符；负数从末尾计算"
+    },
+    "Unique": {
+      "signature": "Unique(list: any[]) → any[]",
+      "description": "按首次出现顺序去重后的项"
+    },
+    "Reverse": {
+      "signature": "Reverse(list: any[]) → any[]",
+      "description": "逆序的副本"
+    },
+    "Range": {
+      "signature": "Range(start: number, end: number, step?: number) → number[]",
+      "description": "从 start 到 end（不含）按 step（默认 1）递增的数字，例如 @Range(0, 3) 为 [0, 1, 2]"
+    },
+    "Pick": {
+      "signature": "Pick(list: any[]) → any",
+      "description": "随机一项；空列表返回 null；每次都会重新抽取，因此请在 @Set 中调用"
+    },
+    "Shuffle": {
+      "signature": "Shuffle(list: any[]) → any[]",
+      "description": "随机顺序的副本；请在 @Set 中调用"
+    },
+    "Flatten": {
+      "signature": "Flatten(list: any[]) → any[]",
+      "description": "把列表的列表展平为一个列表，例如 [[1, 2], [3]] 为 [1, 2, 3]"
+    },
+    "Chunk": {
+      "signature": "Chunk(list: any[], size: number) → any[][]",
+      "description": "把列表切成每 size 项一组，例如按每 7 天一周或分页"
+    },
+    "Pow": {
+      "signature": "Pow(base: number, exponent: number) → number",
+      "description": "base 的 exponent 次方"
+    },
+    "Sqrt": {
+      "signature": "Sqrt(number: number) → number",
+      "description": "平方根；负数返回 null"
+    },
+    "Random": {
+      "signature": "Random(min: number, max: number, integer?: boolean) → number",
+      "description": "从 min 到 max 的随机数（integer 为 true 时是整数，包含 max）；每次都会重新抽取，因此请在 @Set 中调用"
+    },
+    "Clamp": {
+      "signature": "Clamp(number: number, min: number, max: number) → number",
+      "description": "把 number 限制在 min 和 max 之间"
+    },
+    "Percent": {
+      "signature": "Percent(part: number, total: number) → number",
+      "description": "part / total * 100，例如 @Percent(3, 4) 为 75；total 为 0 时为 0"
+    },
+    "Lerp": {
+      "signature": "Lerp(a: number, b: number, t: number) → number",
+      "description": "从 a 到 b 前进比例 t 处的值"
+    },
+    "Allocate": {
+      "signature": "Allocate(total: number, weights: number[], decimals?: number) → number[]",
+      "description": "按权重比例拆分 total，并四舍五入到 decimals 位（默认 2），使各部分之和恰好等于 total，例如 @Allocate(100, [1, 1, 1]) 为 [33.34, 33.33, 33.33]"
+    },
+    "Payment": {
+      "signature": "Payment(principal: number, rate: number, periods: number) → number",
+      "description": "在每期利率为 rate 百分比的情况下，分 periods 期偿还 principal 的每期还款额，例如年利率 6% 的 30 年贷款：@Payment(300000, 6 / 12, 360)"
+    },
+    "Convert": {
+      "signature": "Convert(value: number, from: string, to: string) → number",
+      "description": "把 value 从一个单位转换为另一个单位：mm cm m km in ft yd mi；mg g kg oz lb st；ml l tsp tbsp floz cup pt qt gal（美制）；m/s km/h mph kn；m2 km2 ft2 ha acre；c f k"
+    },
+    "Format": {
+      "signature": "Format(value: number, kind?: \"number\" | \"currency\" | \"percent\" | \"compact\", decimals?: number, currency?: string) → string",
+      "description": "把数字格式化为文本：\"number\" 12,345.6，\"currency\" $12,345.68（currency 是如 \"EUR\" 的代码），\"percent\" 45 -> 45%，\"compact\" 1.2M（带货币时为 $1.2M）"
+    },
+    "Join": {
+      "signature": "Join(list: any[], sep?: string, field?: string) → string",
+      "description": "用 sep（默认 \", \"）把各项（或其 field）连接成文本，跳过 null"
+    },
+    "Plural": {
+      "signature": "Plural(n: number, word: string, plural?: string) → string",
+      "description": "数量加单词：@Plural(1, \"guest\") 为 \"1 guest\"，3 得到 \"3 guests\"；plural 默认为 word + \"s\""
+    },
+    "Pad": {
+      "signature": "Pad(value: string | number, length: number, char?: string) → string",
+      "description": "用 char（默认 \"0\"）把 value 的开头填充到 length，例如 7 -> \"07\""
+    },
+    "Upper": {
+      "signature": "Upper(text: string) → string",
+      "description": "转为大写的文本"
+    },
+    "Lower": {
+      "signature": "Lower(text: string) → string",
+      "description": "转为小写的文本"
+    },
+    "Trim": {
+      "signature": "Trim(text: string) → string",
+      "description": "去掉首尾空格后的文本"
+    },
+    "Capitalize": {
+      "signature": "Capitalize(text: string) → string",
+      "description": "每个单词首字母大写，例如 \"new york\" 为 \"New York\""
+    },
+    "Split": {
+      "signature": "Split(text: string, sep?: string) → string[]",
+      "description": "按 sep（默认 \",\"）拆分文本得到的列表，每项会去除空格，空项被丢弃，例如 @Split(\"a, b,,c\") 为 [\"a\", \"b\", \"c\"]"
+    },
+    "Replace": {
+      "signature": "Replace(text: string, find: string, replacement: string) → string",
+      "description": "把文本中每个 find 替换为 replacement"
+    },
+    "Duration": {
+      "signature": "Duration(seconds: number, style?: \"short\" | \"clock\") → string",
+      "description": "把秒数格式化为文本：\"short\" 1h 20m、4m 05s、45s（默认）；\"clock\" 1:20:00、4:05"
+    },
+    "Default": {
+      "signature": "Default(value?: any, fallback: any) → any",
+      "description": "value，或当 value 为 null、\"\" 或不是数字时使用 fallback，例如空的数字输入：@Default($weight, 0)"
+    },
+    "MixColor": {
+      "signature": "MixColor(from: string, to: string, t: number) → string",
+      "description": "在两种十六进制颜色之间按比例 t 取色，例如 @MixColor(\"#ffffff\", \"#0285ff\", 0.5)，用于热力图或浅色填充"
+    },
+    "Now": {
+      "signature": "Now() → string",
+      "description": "当前日期和时间，ISO 字符串"
+    },
+    "Today": {
+      "signature": "Today() → string",
+      "description": "查看者时区中的今天日期，格式为 \"YYYY-MM-DD\""
+    },
+    "FormatDate": {
+      "signature": "FormatDate(date: string | number, style?: \"date\" | \"short\" | \"long\" | \"weekday\" | \"month\" | \"time\" | \"datetime\" | \"iso\") → string",
+      "description": "把日期格式化为文本：\"date\" Oct 9, 2026（默认），\"short\" Oct 9，\"long\" Friday, October 9, 2026，\"weekday\" Fri，\"month\" Oct 2026，\"time\" 9:30 PM，\"datetime\"，\"iso\" 2026-10-09。日期可以是 \"YYYY-MM-DD\"、ISO 或时间戳；\"time\" 和 \"datetime\" 需要时间戳或 ISO 日期时间，因为纯日期没有时间"
+    },
+    "AddDays": {
+      "signature": "AddDays(date: string | number, days: number) → string",
+      "description": "days 天后的日期（负数表示更早），格式为 \"YYYY-MM-DD\""
+    },
+    "AddMonths": {
+      "signature": "AddMonths(date: string | number, months: number) → string",
+      "description": "months 个月后的日期（负数表示更早），保持在当月范围内（1 月 31 日 + 1 为 2 月 28 日），格式为 \"YYYY-MM-DD\"；12 个月为一年"
+    },
+    "DaysBetween": {
+      "signature": "DaysBetween(from: string | number, to: string | number) → number",
+      "description": "两个日期之间的日历天数（to 更早时为负数）"
+    },
+    "MonthsBetween": {
+      "signature": "MonthsBetween(from: string | number, to: string | number) → number",
+      "description": "两个日期之间的整月数（to 更早时为负数）；@Floor(@MonthsBetween(birthday, @Today()) / 12) 可得到年龄"
+    },
+    "StartOf": {
+      "signature": "StartOf(date: string | number, unit: \"week\" | \"month\" | \"year\") → string",
+      "description": "日期所在 \"week\"（周一）、\"month\" 或 \"year\" 的第一天，格式为 \"YYYY-MM-DD\""
+    },
+    "GroupBy": {
+      "signature": "GroupBy(rows: any[], key: string, field?: string, agg?: \"sum\" | \"avg\" | \"count\" | \"min\" | \"max\") → {key: string | number, value: number}[]",
+      "description": "每个不同 key 一行，按首次出现顺序；value 是 field 的 agg（默认 \"sum\"），没有 field 时为行数"
+    },
+    "Pivot": {
+      "signature": "Pivot(rows: any[], rowKey: string, colKey: string, field?: string, agg?: \"sum\" | \"avg\" | \"count\" | \"min\" | \"max\") → Record<string, string | number>[]",
+      "description": "每个 rowKey 值一行，放在 key 下，每个 colKey 值一列，值为 field 的 agg，用于堆叠或分组图表"
+    },
+    "Top": {
+      "signature": "Top(rows: any[], field: string, n: number, direction?: \"desc\" | \"asc\") → any[]",
+      "description": "field 最大的 n 行（\"asc\" 时为最小）"
+    },
+    "Between": {
+      "signature": "Between(rows: any[], field: string, min?: any, max?: any) → any[]",
+      "description": "field 在 min 到 max 之间（含两端）的行；比较数字、按天比较日期（\"YYYY-MM-DD\"、ISO 或时间戳）或文本。min 或 max 留为 null 表示该端不设限"
+    },
+    "Bucket": {
+      "signature": "Bucket(rows: any[], dateField: string, unit: \"day\" | \"week\" | \"month\", field?: string, agg?: \"sum\" | \"avg\" | \"count\" | \"min\" | \"max\") → {key: string | number, value: number}[]",
+      "description": "按 dateField 的日、周（从周一开始）或月分组，按日期排序，求和与计数时空周期为 0；key 为 \"YYYY-MM-DD\"，月份为 \"YYYY-MM\""
+    },
+    "Cumulative": {
+      "signature": "Cumulative(rows: any[], field: string) → any[]",
+      "description": "field 被替换为累计总和的行的副本（field 为 \"\" 时用于数字列表）"
+    },
+    "MovingAvg": {
+      "signature": "MovingAvg(rows: any[], field: string, window: number) → any[]",
+      "description": "field 被替换为最近 window 个值平均值的行的副本（field 为 \"\" 时用于数字列表）"
+    },
+    "Change": {
+      "signature": "Change(current: number, previous: number) → number",
+      "description": "从 previous 到 current 的百分比变化，例如 @Change(120, 100) 为 20；previous 为 0 时为 null"
+    },
+    "Histogram": {
+      "signature": "Histogram(values: number[], bins: number, min?: number, max?: number) → {key: string, value: number}[]",
+      "description": "把数字按等宽区间计数为 {key, value} 行：key 是区间起点，value 是计数；min 和 max 固定范围，默认使用数据的范围"
+    },
+    "Stats": {
+      "signature": "Stats(values: number[]) → {count: number, min: number, max: number, mean: number, median: number, stdev: number}",
+      "description": "数字的摘要统计，空列表时全部为 0"
+    }
+  },
+  "schema": {
+    "$schema": "https://json-schema.org/draft/2020-12/schema",
+    "type": "object",
+    "properties": {
+      "AppShell": {
+        "$ref": "#/$defs/AppShell"
+      },
+      "Section": {
+        "$ref": "#/$defs/Section"
+      },
+      "ListGroup": {
+        "$ref": "#/$defs/ListGroup"
+      },
+      "ListRow": {
+        "$ref": "#/$defs/ListRow"
+      },
+      "Col": {
+        "$ref": "#/$defs/Col"
+      },
+      "Row": {
+        "$ref": "#/$defs/Row"
+      },
+      "Box": {
+        "$ref": "#/$defs/Box"
+      },
+      "Grid": {
+        "$ref": "#/$defs/Grid"
+      },
+      "Carousel": {
+        "$ref": "#/$defs/Carousel"
+      },
+      "Card": {
+        "$ref": "#/$defs/Card"
+      },
+      "Divider": {
+        "$ref": "#/$defs/Divider"
+      },
+      "Spacer": {
+        "$ref": "#/$defs/Spacer"
+      },
+      "Title": {
+        "$ref": "#/$defs/Title"
+      },
+      "Text": {
+        "$ref": "#/$defs/Text"
+      },
+      "Caption": {
+        "$ref": "#/$defs/Caption"
+      },
+      "Label": {
+        "$ref": "#/$defs/Label"
+      },
+      "Badge": {
+        "$ref": "#/$defs/Badge"
+      },
+      "Stat": {
+        "$ref": "#/$defs/Stat"
+      },
+      "Button": {
+        "$ref": "#/$defs/Button"
+      },
+      "IconButton": {
+        "$ref": "#/$defs/IconButton"
+      },
+      "Pressable": {
+        "$ref": "#/$defs/Pressable"
+      },
+      "Tile": {
+        "$ref": "#/$defs/Tile"
+      },
+      "Input": {
+        "$ref": "#/$defs/Input"
+      },
+      "TextArea": {
+        "$ref": "#/$defs/TextArea"
+      },
+      "Select": {
+        "$ref": "#/$defs/Select"
+      },
+      "SearchBar": {
+        "$ref": "#/$defs/SearchBar"
+      },
+      "Switch": {
+        "$ref": "#/$defs/Switch"
+      },
+      "Stepper": {
+        "$ref": "#/$defs/Stepper"
+      },
+      "Checkbox": {
+        "$ref": "#/$defs/Checkbox"
+      },
+      "RadioGroup": {
+        "$ref": "#/$defs/RadioGroup"
+      },
+      "SegmentedControl": {
+        "$ref": "#/$defs/SegmentedControl"
+      },
+      "Slider": {
+        "$ref": "#/$defs/Slider"
+      },
+      "DatePicker": {
+        "$ref": "#/$defs/DatePicker"
+      },
+      "Form": {
+        "$ref": "#/$defs/Form"
+      },
+      "Image": {
+        "$ref": "#/$defs/Image"
+      },
+      "Avatar": {
+        "$ref": "#/$defs/Avatar"
+      },
+      "Icon": {
+        "$ref": "#/$defs/Icon"
+      },
+      "Chart": {
+        "$ref": "#/$defs/Chart"
+      },
+      "Progress": {
+        "$ref": "#/$defs/Progress"
+      },
+      "EmptyState": {
+        "$ref": "#/$defs/EmptyState"
+      },
+      "Sheet": {
+        "$ref": "#/$defs/Sheet"
+      }
+    },
+    "required": [
+      "AppShell",
+      "Section",
+      "ListGroup",
+      "ListRow",
+      "Col",
+      "Row",
+      "Box",
+      "Grid",
+      "Carousel",
+      "Card",
+      "Divider",
+      "Spacer",
+      "Title",
+      "Text",
+      "Caption",
+      "Label",
+      "Badge",
+      "Stat",
+      "Button",
+      "IconButton",
+      "Pressable",
+      "Tile",
+      "Input",
+      "TextArea",
+      "Select",
+      "SearchBar",
+      "Switch",
+      "Stepper",
+      "Checkbox",
+      "RadioGroup",
+      "SegmentedControl",
+      "Slider",
+      "DatePicker",
+      "Form",
+      "Image",
+      "Avatar",
+      "Icon",
+      "Chart",
+      "Progress",
+      "EmptyState",
+      "Sheet"
+    ],
+    "additionalProperties": false,
+    "$defs": {
+      "AppShell": {
+        "type": "object",
+        "properties": {
+          "children": {
+            "type": "array",
+            "items": {}
+          },
+          "title": {
+            "type": "string"
+          },
+          "subtitle": {
+            "type": "string"
+          },
+          "back": {
+            "type": "boolean"
+          },
+          "actions": {
+            "type": "array",
+            "items": {}
+          },
+          "tabs": {
+            "type": "array",
+            "items": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "object",
+                  "properties": {
+                    "label": {
+                      "type": "string"
+                    },
+                    "icon": {
+                      "type": "string"
+                    }
+                  },
+                  "required": [
+                    "label"
+                  ],
+                  "additionalProperties": false
+                }
+              ]
+            }
+          },
+          "activeTab": {
+            "type": "string"
+          },
+          "time": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "children"
+        ],
+        "additionalProperties": false,
+        "description": "一个完整的鸿蒙手机页面：状态栏、可选的顶部导航（返回、标题、操作）和底部标签栏由组件负责，children 放进 16px 页边距的可滚动内容区。每条回答都以它作为根。"
+      },
+      "Section": {
+        "type": "object",
+        "properties": {
+          "children": {
+            "type": "array",
+            "items": {}
+          },
+          "title": {
+            "type": "string"
+          },
+          "action": {
+            "type": "string"
+          },
+          "description": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "children"
+        ],
+        "additionalProperties": false,
+        "description": "带标题的页面分区：标题行可带右侧动作文字，下面按 8px 间距堆叠内容。页面用 2 到 4 个 Section 组织，不要把所有东西塞进一张卡。"
+      },
+      "ListGroup": {
+        "type": "object",
+        "properties": {
+          "children": {
+            "type": "array",
+            "items": {}
+          },
+          "title": {
+            "type": "string"
+          },
+          "footer": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "children"
+        ],
+        "additionalProperties": false,
+        "description": "把若干 ListRow、Switch、Stepper 或 Checkbox 收进一张 20px 圆角的列表卡，行间自带细分割线。可选的分组标题在卡片上方、说明在下方。"
+      },
+      "ListRow": {
+        "type": "object",
+        "properties": {
+          "title": {
+            "type": "string"
+          },
+          "description": {
+            "type": "string"
+          },
+          "icon": {
+            "type": "string"
+          },
+          "value": {
+            "type": "string"
+          },
+          "chevron": {
+            "type": "boolean"
+          },
+          "action": {},
+          "tone": {
+            "type": "string",
+            "enum": [
+              "default",
+              "danger"
+            ]
+          }
+        },
+        "required": [
+          "title"
+        ],
+        "additionalProperties": false,
+        "description": "列表中的一行：可选图标块、标题、说明、右侧值和箭头。带 action 时整行可点，否则只是展示。设置页、菜单和设置分组都改用它，不要手写行布局。"
+      },
+      "Col": {
+        "type": "object",
+        "properties": {
+          "children": {
+            "type": "array",
+            "items": {}
+          },
+          "gap": {
+            "type": "number"
+          },
+          "align": {
+            "type": "string",
+            "enum": [
+              "start",
+              "center",
+              "end",
+              "stretch"
+            ]
+          }
+        },
+        "required": [
+          "children"
+        ],
+        "additionalProperties": false,
+        "description": "垂直堆叠；gap 以 4px 为单位（默认 8px）。"
+      },
+      "Row": {
+        "type": "object",
+        "properties": {
+          "children": {
+            "type": "array",
+            "items": {}
+          },
+          "gap": {
+            "type": "number"
+          },
+          "align": {
+            "type": "string",
+            "enum": [
+              "start",
+              "center",
+              "end",
+              "stretch",
+              "between"
+            ]
+          },
+          "justify": {
+            "type": "string",
+            "enum": [
+              "start",
+              "center",
+              "end",
+              "between"
+            ]
+          },
+          "wrap": {
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "children"
+        ],
+        "additionalProperties": false,
+        "description": "水平排列，交叉轴默认居中。两端对齐可写 Row(items, 2, \"between\") 或把 justify 设为 \"between\"；wrap 允许换行。"
+      },
+      "Box": {
+        "type": "object",
+        "properties": {
+          "children": {
+            "type": "array",
+            "items": {}
+          },
+          "direction": {
+            "type": "string",
+            "enum": [
+              "row",
+              "col"
+            ]
+          },
+          "gap": {
+            "type": "number"
+          },
+          "padding": {
+            "type": "number"
+          },
+          "background": {
+            "type": "string"
+          },
+          "radius": {
+            "anyOf": [
+              {
+                "type": "string",
+                "enum": [
+                  "sm",
+                  "md",
+                  "lg",
+                  "xl",
+                  "full"
+                ]
+              },
+              {
+                "type": "number"
+              }
+            ]
+          },
+          "border": {
+            "type": "boolean"
+          },
+          "width": {
+            "type": [
+              "number",
+              "string"
+            ]
+          },
+          "height": {
+            "type": [
+              "number",
+              "string"
+            ]
+          },
+          "flex": {
+            "type": "number"
+          },
+          "align": {
+            "type": "string",
+            "enum": [
+              "start",
+              "center",
+              "end",
+              "stretch"
+            ]
+          },
+          "justify": {
+            "type": "string",
+            "enum": [
+              "start",
+              "center",
+              "end",
+              "between"
+            ]
+          },
+          "wrap": {
+            "type": "boolean"
+          }
+        },
+        "additionalProperties": false,
+        "description": "可自定义的弹性容器：方向、间距、内边距、背景、圆角、边框、尺寸。用于需要单独底色的信息块，不要用来代替 Card。"
+      },
+      "Grid": {
+        "type": "object",
+        "properties": {
+          "children": {
+            "type": "array",
+            "items": {}
+          },
+          "columns": {
+            "type": "number"
+          },
+          "minChildWidth": {
+            "type": "number"
+          },
+          "gap": {
+            "type": "number"
+          }
+        },
+        "required": [
+          "children"
+        ],
+        "additionalProperties": false,
+        "description": "等宽网格，columns 默认 2；设置 minChildWidth（px）后窄屏会自动减少列数。适合 2×2 的快捷入口或并排卡片。"
+      },
+      "Carousel": {
+        "type": "object",
+        "properties": {
+          "children": {
+            "type": "array",
+            "items": {}
+          },
+          "itemWidth": {
+            "type": "number"
+          },
+          "gap": {
+            "type": "number"
+          }
+        },
+        "required": [
+          "children"
+        ],
+        "additionalProperties": false,
+        "description": "可横向滚动并对齐吸附的一行，每项宽 itemWidth px（默认 240）。用于推荐卡片、专辑、横向选项。"
+      },
+      "Card": {
+        "type": "object",
+        "properties": {
+          "children": {
+            "type": "array",
+            "items": {}
+          },
+          "variant": {
+            "type": "string",
+            "enum": [
+              "plain",
+              "tinted",
+              "outline"
+            ]
+          },
+          "gap": {
+            "type": "number"
+          },
+          "padding": {
+            "type": "number"
+          }
+        },
+        "required": [
+          "children"
+        ],
+        "additionalProperties": false,
+        "description": "20px 圆角的白色内容卡，默认 16px 内边距；直接放 ListGroup 时自动贴边，等同于 padding 0。plain 是标准卡，tinted 用浅填充做次级信息，outline 只留描边；需要手动贴边时显式传 padding 0。"
+      },
+      "Divider": {
+        "type": "object",
+        "properties": {},
+        "additionalProperties": false,
+        "description": "横向细分割线。"
+      },
+      "Spacer": {
+        "type": "object",
+        "properties": {},
+        "additionalProperties": false,
+        "description": "占满 Row 中剩余空间的弹性空白。"
+      },
+      "Title": {
+        "type": "object",
+        "properties": {
+          "text": {
+            "type": "string"
+          },
+          "size": {
+            "type": "string",
+            "enum": [
+              "sm",
+              "md",
+              "lg",
+              "xl",
+              "2xl",
+              "3xl"
+            ]
+          },
+          "color": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "text"
+        ],
+        "additionalProperties": false,
+        "description": "标题。md 用于卡片标题，lg 用于页面主标题，xl / 2xl 只用于一个页面里最重要的数字或短语。页面里只放一个 lg 以上的标题。"
+      },
+      "Text": {
+        "type": "object",
+        "properties": {
+          "text": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "array",
+                "items": {}
+              }
+            ]
+          },
+          "size": {
+            "type": "string",
+            "enum": [
+              "xs",
+              "sm",
+              "md",
+              "lg"
+            ]
+          },
+          "color": {
+            "type": "string"
+          },
+          "weight": {
+            "type": "string",
+            "enum": [
+              "normal",
+              "medium",
+              "semibold"
+            ]
+          },
+          "italic": {
+            "type": "boolean"
+          },
+          "lineThrough": {
+            "type": "boolean"
+          },
+          "maxLines": {
+            "type": "number"
+          }
+        },
+        "required": [
+          "text"
+        ],
+        "additionalProperties": false,
+        "description": "正文段落；text 可以是字符串（支持 **粗体** 和 `代码`），也可以是由字符串和行内组件混合组成的列表，例如 [Icon(\"clock\", \"sm\"), \" 25 分钟\"]。"
+      },
+      "Caption": {
+        "type": "object",
+        "properties": {
+          "text": {
+            "type": "string"
+          },
+          "color": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "text"
+        ],
+        "additionalProperties": false,
+        "description": "小型次要文字，用于时间、来源、辅助说明。"
+      },
+      "Label": {
+        "type": "object",
+        "properties": {
+          "text": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "text"
+        ],
+        "additionalProperties": false,
+        "description": "字段或小分组的标签文字。"
+      },
+      "Badge": {
+        "type": "object",
+        "properties": {
+          "text": {
+            "type": "string"
+          },
+          "tone": {
+            "type": "string",
+            "enum": [
+              "neutral",
+              "brand",
+              "success",
+              "warning",
+              "danger"
+            ]
+          },
+          "icon": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "text"
+        ],
+        "additionalProperties": false,
+        "description": "胶囊标签，用于状态、分类和快速事实。tone 决定语义色；icon 是可选的图标名，显示在文字前。"
+      },
+      "Stat": {
+        "type": "object",
+        "properties": {
+          "label": {
+            "type": "string"
+          },
+          "value": {
+            "type": "string"
+          },
+          "delta": {
+            "type": "string"
+          },
+          "trend": {
+            "type": "string",
+            "enum": [
+              "up",
+              "down",
+              "neutral"
+            ]
+          }
+        },
+        "required": [
+          "label",
+          "value"
+        ],
+        "additionalProperties": false,
+        "description": "一个指标：大号数值、说明标签和可选的同比变化。三个并排时用 Grid(…, 3)。"
+      },
+      "Button": {
+        "type": "object",
+        "properties": {
+          "label": {
+            "type": "string"
+          },
+          "action": {},
+          "variant": {
+            "type": "string",
+            "enum": [
+              "filled",
+              "tonal",
+              "outline",
+              "text"
+            ]
+          },
+          "tone": {
+            "type": "string",
+            "enum": [
+              "primary",
+              "danger"
+            ]
+          },
+          "size": {
+            "type": "string",
+            "enum": [
+              "sm",
+              "md",
+              "lg"
+            ]
+          },
+          "icon": {
+            "type": "string"
+          },
+          "disabled": {
+            "type": "boolean"
+          },
+          "block": {
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "label"
+        ],
+        "additionalProperties": false,
+        "description": "胶囊按钮。filled 是主操作，tonal 是次级，outline 描边，text 只留文字。不带 action 时把 label 发给助手；在 Form 里会先校验字段。"
+      },
+      "IconButton": {
+        "type": "object",
+        "properties": {
+          "icon": {
+            "type": "string"
+          },
+          "label": {
+            "type": "string"
+          },
+          "action": {},
+          "variant": {
+            "type": "string",
+            "enum": [
+              "plain",
+              "tonal",
+              "filled"
+            ]
+          },
+          "size": {
+            "type": "string",
+            "enum": [
+              "sm",
+              "md"
+            ]
+          }
+        },
+        "required": [
+          "icon"
+        ],
+        "additionalProperties": false,
+        "description": "圆形纯图标按钮，label 只用于读屏。需要 action；导航栏右侧的操作用它。"
+      },
+      "Pressable": {
+        "type": "object",
+        "properties": {
+          "children": {
+            "type": "array",
+            "items": {}
+          },
+          "action": {},
+          "selected": {
+            "type": "boolean"
+          },
+          "padding": {
+            "type": "number"
+          },
+          "background": {
+            "type": "string"
+          },
+          "radius": {
+            "anyOf": [
+              {
+                "type": "string",
+                "enum": [
+                  "sm",
+                  "md",
+                  "lg",
+                  "xl",
+                  "full"
+                ]
+              },
+              {
+                "type": "number"
+              }
+            ]
+          },
+          "label": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "children"
+        ],
+        "additionalProperties": false,
+        "description": "让任意内容可点击，例如整张卡片或一个色块。需要 action；selected 会显示为选中态。"
+      },
+      "Tile": {
+        "type": "object",
+        "properties": {
+          "title": {
+            "type": "string"
+          },
+          "description": {
+            "type": "string"
+          },
+          "icon": {
+            "type": "string"
+          },
+          "action": {},
+          "tone": {
+            "type": "string",
+            "enum": [
+              "neutral",
+              "brand",
+              "success",
+              "warning",
+              "danger"
+            ]
+          }
+        },
+        "required": [
+          "title"
+        ],
+        "additionalProperties": false,
+        "description": "快捷入口方块：图标、标题和一句说明，整体可点。Grid 里放 4 个组成 2×2 的快捷区。"
+      },
+      "Input": {
+        "type": "object",
+        "properties": {
+          "value": {
+            "type": [
+              "string",
+              "number",
+              "null"
+            ]
+          },
+          "label": {
+            "type": "string"
+          },
+          "type": {
+            "type": "string",
+            "enum": [
+              "text",
+              "number",
+              "password",
+              "tel"
+            ]
+          },
+          "placeholder": {
+            "type": "string"
+          },
+          "rules": {
+            "type": "object",
+            "properties": {
+              "required": {
+                "type": "boolean"
+              },
+              "email": {
+                "type": "boolean"
+              },
+              "url": {
+                "type": "boolean"
+              },
+              "numeric": {
+                "type": "boolean"
+              },
+              "min": {
+                "type": "number"
+              },
+              "max": {
+                "type": "number"
+              },
+              "minLength": {
+                "type": "number"
+              },
+              "maxLength": {
+                "type": "number"
+              },
+              "pattern": {
+                "type": "string"
+              }
+            },
+            "additionalProperties": false
+          },
+          "hint": {
+            "type": "string"
+          }
+        },
+        "additionalProperties": false,
+        "description": "单行文本或数字输入。第一个参数是绑定的 $变量；type 为 number 时保存数字，清空后为 null。rules 只在 Form 内生效。"
+      },
+      "TextArea": {
+        "type": "object",
+        "properties": {
+          "value": {
+            "type": "string"
+          },
+          "label": {
+            "type": "string"
+          },
+          "placeholder": {
+            "type": "string"
+          },
+          "rows": {
+            "type": "number"
+          },
+          "rules": {
+            "type": "object",
+            "properties": {
+              "required": {
+                "type": "boolean"
+              },
+              "email": {
+                "type": "boolean"
+              },
+              "url": {
+                "type": "boolean"
+              },
+              "numeric": {
+                "type": "boolean"
+              },
+              "min": {
+                "type": "number"
+              },
+              "max": {
+                "type": "number"
+              },
+              "minLength": {
+                "type": "number"
+              },
+              "maxLength": {
+                "type": "number"
+              },
+              "pattern": {
+                "type": "string"
+              }
+            },
+            "additionalProperties": false
+          },
+          "hint": {
+            "type": "string"
+          }
+        },
+        "additionalProperties": false,
+        "description": "多行文本输入，rows 控制初始高度；放进 Form 时可以带 rules。"
+      },
+      "Select": {
+        "type": "object",
+        "properties": {
+          "value": {
+            "type": "string"
+          },
+          "options": {
+            "type": "array",
+            "items": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "object",
+                  "properties": {
+                    "value": {
+                      "type": "string"
+                    },
+                    "label": {
+                      "type": "string"
+                    },
+                    "description": {
+                      "type": "string"
+                    }
+                  },
+                  "required": [
+                    "value",
+                    "label"
+                  ],
+                  "additionalProperties": false
+                }
+              ]
+            }
+          },
+          "label": {
+            "type": "string"
+          },
+          "placeholder": {
+            "type": "string"
+          },
+          "rules": {
+            "type": "object",
+            "properties": {
+              "required": {
+                "type": "boolean"
+              },
+              "email": {
+                "type": "boolean"
+              },
+              "url": {
+                "type": "boolean"
+              },
+              "numeric": {
+                "type": "boolean"
+              },
+              "min": {
+                "type": "number"
+              },
+              "max": {
+                "type": "number"
+              },
+              "minLength": {
+                "type": "number"
+              },
+              "maxLength": {
+                "type": "number"
+              },
+              "pattern": {
+                "type": "string"
+              }
+            },
+            "additionalProperties": false
+          },
+          "hint": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "options"
+        ],
+        "additionalProperties": false,
+        "description": "胶囊下拉选择，适合超过 4 个的选项。options 是字符串或 {value, label} 列表；rules 只在 Form 内生效。"
+      },
+      "SearchBar": {
+        "type": "object",
+        "properties": {
+          "value": {
+            "type": "string"
+          },
+          "placeholder": {
+            "type": "string"
+          },
+          "action": {}
+        },
+        "additionalProperties": false,
+        "description": "胶囊搜索框。value 绑定 $变量，结果可以在同一页用 $value 过滤；带 action 时按回车发送。"
+      },
+      "Switch": {
+        "type": "object",
+        "properties": {
+          "checked": {
+            "type": "boolean"
+          },
+          "label": {
+            "type": "string"
+          },
+          "description": {
+            "type": "string"
+          },
+          "rules": {
+            "type": "object",
+            "properties": {
+              "required": {
+                "type": "boolean"
+              },
+              "email": {
+                "type": "boolean"
+              },
+              "url": {
+                "type": "boolean"
+              },
+              "numeric": {
+                "type": "boolean"
+              },
+              "min": {
+                "type": "number"
+              },
+              "max": {
+                "type": "number"
+              },
+              "minLength": {
+                "type": "number"
+              },
+              "maxLength": {
+                "type": "number"
+              },
+              "pattern": {
+                "type": "string"
+              }
+            },
+            "additionalProperties": false
+          }
+        },
+        "required": [
+          "label"
+        ],
+        "additionalProperties": false,
+        "description": "开关。checked 绑定 $变量；放进 ListGroup 时自动变成 56px 的设置行，带标题和说明。"
+      },
+      "Stepper": {
+        "type": "object",
+        "properties": {
+          "value": {
+            "type": "number"
+          },
+          "label": {
+            "type": "string"
+          },
+          "description": {
+            "type": "string"
+          },
+          "min": {
+            "type": "number"
+          },
+          "max": {
+            "type": "number"
+          },
+          "step": {
+            "type": "number"
+          },
+          "unit": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "label"
+        ],
+        "additionalProperties": false,
+        "description": "数值步进器：尾部一个 − 和 + 按钮，中间显示当前值。用于人数、数量、天数。value 绑定 $变量。"
+      },
+      "Checkbox": {
+        "type": "object",
+        "properties": {
+          "checked": {
+            "type": "boolean"
+          },
+          "label": {
+            "type": "string"
+          },
+          "description": {
+            "type": "string"
+          },
+          "lineThrough": {
+            "type": "boolean"
+          },
+          "rules": {
+            "type": "object",
+            "properties": {
+              "required": {
+                "type": "boolean"
+              },
+              "email": {
+                "type": "boolean"
+              },
+              "url": {
+                "type": "boolean"
+              },
+              "numeric": {
+                "type": "boolean"
+              },
+              "min": {
+                "type": "number"
+              },
+              "max": {
+                "type": "number"
+              },
+              "minLength": {
+                "type": "number"
+              },
+              "maxLength": {
+                "type": "number"
+              },
+              "pattern": {
+                "type": "string"
+              }
+            },
+            "additionalProperties": false
+          }
+        },
+        "required": [
+          "label"
+        ],
+        "additionalProperties": false,
+        "description": "复选条目，checked 绑定 $变量。lineThrough 勾选后给文字加删除线，用于清单；rules 只接受 required。"
+      },
+      "RadioGroup": {
+        "type": "object",
+        "properties": {
+          "value": {
+            "type": "string"
+          },
+          "options": {
+            "type": "array",
+            "items": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "object",
+                  "properties": {
+                    "value": {
+                      "type": "string"
+                    },
+                    "label": {
+                      "type": "string"
+                    },
+                    "description": {
+                      "type": "string"
+                    }
+                  },
+                  "required": [
+                    "value",
+                    "label"
+                  ],
+                  "additionalProperties": false
+                }
+              ]
+            }
+          },
+          "label": {
+            "type": "string"
+          },
+          "variant": {
+            "type": "string",
+            "enum": [
+              "list",
+              "cards",
+              "pills"
+            ]
+          },
+          "rules": {
+            "type": "object",
+            "properties": {
+              "required": {
+                "type": "boolean"
+              },
+              "email": {
+                "type": "boolean"
+              },
+              "url": {
+                "type": "boolean"
+              },
+              "numeric": {
+                "type": "boolean"
+              },
+              "min": {
+                "type": "number"
+              },
+              "max": {
+                "type": "number"
+              },
+              "minLength": {
+                "type": "number"
+              },
+              "maxLength": {
+                "type": "number"
+              },
+              "pattern": {
+                "type": "string"
+              }
+            },
+            "additionalProperties": false
+          },
+          "hint": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "options"
+        ],
+        "additionalProperties": false,
+        "description": "单选组。list 是行；cards 适合需要一句说明的选项；pills 是紧凑的行内胶囊。value 绑定 $变量。"
+      },
+      "SegmentedControl": {
+        "type": "object",
+        "properties": {
+          "value": {
+            "type": "string"
+          },
+          "options": {
+            "type": "array",
+            "items": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "object",
+                  "properties": {
+                    "value": {
+                      "type": "string"
+                    },
+                    "label": {
+                      "type": "string"
+                    },
+                    "description": {
+                      "type": "string"
+                    }
+                  },
+                  "required": [
+                    "value",
+                    "label"
+                  ],
+                  "additionalProperties": false
+                }
+              ]
+            }
+          },
+          "block": {
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "options"
+        ],
+        "additionalProperties": false,
+        "description": "2 到 4 个短选项的行内切换，常用于切换视图或筛选。它是视图控件，不是表单字段，不进 Form。"
+      },
+      "Slider": {
+        "type": "object",
+        "properties": {
+          "value": {
+            "type": "number"
+          },
+          "min": {
+            "type": "number"
+          },
+          "max": {
+            "type": "number"
+          },
+          "step": {
+            "type": "number"
+          },
+          "label": {
+            "type": "string"
+          },
+          "unit": {
+            "type": "string"
+          }
+        },
+        "additionalProperties": false,
+        "description": "滑块，value 绑定数值 $变量；label 与 unit（如 \"%\"、\"元\"）会显示在数值两侧。"
+      },
+      "DatePicker": {
+        "type": "object",
+        "properties": {
+          "value": {
+            "type": "string"
+          },
+          "label": {
+            "type": "string"
+          },
+          "placeholder": {
+            "type": "string"
+          },
+          "min": {
+            "type": "string"
+          },
+          "max": {
+            "type": "string"
+          },
+          "rules": {
+            "type": "object",
+            "properties": {
+              "required": {
+                "type": "boolean"
+              },
+              "email": {
+                "type": "boolean"
+              },
+              "url": {
+                "type": "boolean"
+              },
+              "numeric": {
+                "type": "boolean"
+              },
+              "min": {
+                "type": "number"
+              },
+              "max": {
+                "type": "number"
+              },
+              "minLength": {
+                "type": "number"
+              },
+              "maxLength": {
+                "type": "number"
+              },
+              "pattern": {
+                "type": "string"
+              }
+            },
+            "additionalProperties": false
+          },
+          "hint": {
+            "type": "string"
+          }
+        },
+        "additionalProperties": false,
+        "description": "日期选择，value 是 \"YYYY-MM-DD\" 字符串；min / max 限制可选范围。展开后是月历，只有一个日期，不选时间段。"
+      },
+      "Form": {
+        "type": "object",
+        "properties": {
+          "children": {
+            "type": "array",
+            "items": {}
+          }
+        },
+        "required": [
+          "children"
+        ],
+        "additionalProperties": false,
+        "description": "把字段组成一个表单。里面的 @ToAssistant 按钮会先校验每个字段的 rules，通过后连同字段值一起发送。"
+      },
+      "Image": {
+        "type": "object",
+        "properties": {
+          "src": {
+            "type": "string"
+          },
+          "alt": {
+            "type": "string"
+          },
+          "aspectRatio": {
+            "type": "number"
+          },
+          "radius": {
+            "type": "string",
+            "enum": [
+              "none",
+              "sm",
+              "md",
+              "lg",
+              "xl",
+              "full"
+            ]
+          },
+          "fit": {
+            "type": "string",
+            "enum": [
+              "cover",
+              "contain"
+            ]
+          }
+        },
+        "required": [
+          "src",
+          "alt"
+        ],
+        "additionalProperties": false,
+        "description": "图片。src 必须是本次对话或工具提供的真实 URL；alt 是一句中文描述。aspectRatio 默认 1.5（3:2），radius 默认 12。"
+      },
+      "Avatar": {
+        "type": "object",
+        "properties": {
+          "name": {
+            "type": "string"
+          },
+          "src": {
+            "type": "string"
+          },
+          "size": {
+            "type": "string",
+            "enum": [
+              "sm",
+              "md",
+              "lg"
+            ]
+          }
+        },
+        "additionalProperties": false,
+        "description": "圆形头像。src 是真实图片 URL；没有图片时用 name 的首字显示。size 默认 md。"
+      },
+      "Icon": {
+        "type": "object",
+        "properties": {
+          "name": {
+            "type": "string"
+          },
+          "size": {
+            "type": "string",
+            "enum": [
+              "sm",
+              "md",
+              "lg",
+              "xl"
+            ]
+          },
+          "color": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "name"
+        ],
+        "additionalProperties": false,
+        "description": "线性图标。name 是图标名（如 \"clock\"、\"map-pin\"），size 为 sm / md / lg / xl。没有图片 URL 时用它表达主题；也可以放进 Text 的行内列表。"
+      },
+      "Chart": {
+        "type": "object",
+        "properties": {
+          "type": {
+            "type": "string",
+            "enum": [
+              "bar",
+              "line",
+              "area",
+              "pie",
+              "donut",
+              "scatter"
+            ]
+          },
+          "data": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "propertyNames": {
+                "type": "string"
+              },
+              "additionalProperties": {
+                "type": [
+                  "string",
+                  "number"
+                ]
+              }
+            }
+          },
+          "x": {
+            "type": "string"
+          },
+          "series": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "format": {
+            "type": "string",
+            "enum": [
+              "number",
+              "percent",
+              "currency"
+            ]
+          },
+          "stacked": {
+            "type": "boolean"
+          },
+          "height": {
+            "type": "number"
+          }
+        },
+        "required": [
+          "type",
+          "data"
+        ],
+        "additionalProperties": false,
+        "description": "小型图表：bar / line / area / pie / donut / scatter。data 是行对象数组，x 指定横轴字段，series 指定数值字段（默认全部数值字段）。stacked 让柱形堆叠；format 为 percent 时加 %，currency 时加 ¥。"
+      },
+      "Progress": {
+        "type": "object",
+        "properties": {
+          "value": {
+            "type": "number"
+          },
+          "max": {
+            "type": "number"
+          },
+          "label": {
+            "type": "string"
+          },
+          "tone": {
+            "type": "string",
+            "enum": [
+              "brand",
+              "success",
+              "warning",
+              "danger"
+            ]
+          }
+        },
+        "required": [
+          "value"
+        ],
+        "additionalProperties": false,
+        "description": "进度条。value 是当前值，max 默认 100；label 显示在左侧，右侧显示百分比。用于目标完成度、用量。"
+      },
+      "EmptyState": {
+        "type": "object",
+        "properties": {
+          "title": {
+            "type": "string"
+          },
+          "description": {
+            "type": "string"
+          },
+          "icon": {
+            "type": "string"
+          },
+          "actions": {
+            "type": "array",
+            "items": {}
+          }
+        },
+        "required": [
+          "title"
+        ],
+        "additionalProperties": false,
+        "description": "空状态：大图标、标题、一句说明和可选的操作。用于列表为空、没有搜索结果，或者任务已完成。"
+      },
+      "Sheet": {
+        "type": "object",
+        "properties": {
+          "children": {
+            "type": "array",
+            "items": {}
+          },
+          "title": {
+            "type": "string"
+          },
+          "description": {
+            "type": "string"
+          },
+          "open": {
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "children"
+        ],
+        "additionalProperties": false,
+        "description": "底部半模态。默认打开，点遮罩或右上角关闭；内容超过 76% 高度时内部滚动。用于筛选、确认和补充表单，不要用它放页面的主要内容。"
+      }
+    },
+    "functions": {
+      "Append": {
+        "description": "Copy of the list with item added at the end",
+        "params": {
+          "type": "object",
+          "properties": {
+            "list": {
+              "type": "array",
+              "items": {}
+            },
+            "item": {}
+          },
+          "required": [
+            "list",
+            "item"
+          ],
+          "additionalProperties": false
+        },
+        "returns": {
+          "type": "array",
+          "items": {}
+        }
+      },
+      "Prepend": {
+        "description": "Copy of the list with item added at the start",
+        "params": {
+          "type": "object",
+          "properties": {
+            "list": {
+              "type": "array",
+              "items": {}
+            },
+            "item": {}
+          },
+          "required": [
+            "list",
+            "item"
+          ],
+          "additionalProperties": false
+        },
+        "returns": {
+          "type": "array",
+          "items": {}
+        }
+      },
+      "Concat": {
+        "description": "Joins two lists",
+        "params": {
+          "type": "object",
+          "properties": {
+            "list": {
+              "type": "array",
+              "items": {}
+            },
+            "more": {
+              "type": "array",
+              "items": {}
+            }
+          },
+          "required": [
+            "list",
+            "more"
+          ],
+          "additionalProperties": false
+        },
+        "returns": {
+          "type": "array",
+          "items": {}
+        }
+      },
+      "Remove": {
+        "description": "Copy without the items whose field equals value; field \"\" compares the items themselves",
+        "params": {
+          "type": "object",
+          "properties": {
+            "list": {
+              "type": "array",
+              "items": {}
+            },
+            "field": {
+              "type": "string"
+            },
+            "value": {}
+          },
+          "required": [
+            "list",
+            "field",
+            "value"
+          ],
+          "additionalProperties": false
+        },
+        "returns": {
+          "type": "array",
+          "items": {}
+        }
+      },
+      "RemoveAt": {
+        "description": "Copy without the item at index (0-based; negative counts from the end)",
+        "params": {
+          "type": "object",
+          "properties": {
+            "list": {
+              "type": "array",
+              "items": {}
+            },
+            "index": {
+              "type": "number"
+            }
+          },
+          "required": [
+            "list",
+            "index"
+          ],
+          "additionalProperties": false
+        },
+        "returns": {
+          "type": "array",
+          "items": {}
+        }
+      },
+      "Update": {
+        "description": "Copy where items whose field equals value get setField set to setValue",
+        "params": {
+          "type": "object",
+          "properties": {
+            "list": {
+              "type": "array",
+              "items": {}
+            },
+            "field": {
+              "type": "string"
+            },
+            "value": {},
+            "setField": {
+              "type": "string"
+            },
+            "setValue": {}
+          },
+          "required": [
+            "list",
+            "field",
+            "value",
+            "setField",
+            "setValue"
+          ],
+          "additionalProperties": false
+        },
+        "returns": {
+          "type": "array",
+          "items": {}
+        }
+      },
+      "Toggle": {
+        "description": "Adds item if missing, removes it if present (a set of strings or numbers)",
+        "params": {
+          "type": "object",
+          "properties": {
+            "list": {
+              "type": "array",
+              "items": {}
+            },
+            "item": {}
+          },
+          "required": [
+            "list",
+            "item"
+          ],
+          "additionalProperties": false
+        },
+        "returns": {
+          "type": "array",
+          "items": {}
+        }
+      },
+      "Includes": {
+        "description": "True if the list has item, or the text contains it",
+        "params": {
+          "type": "object",
+          "properties": {
+            "list": {
+              "anyOf": [
+                {
+                  "type": "array",
+                  "items": {}
+                },
+                {
+                  "type": "string"
+                }
+              ]
+            },
+            "item": {}
+          },
+          "required": [
+            "list",
+            "item"
+          ],
+          "additionalProperties": false
+        },
+        "returns": {
+          "type": "boolean"
+        }
+      },
+      "Find": {
+        "description": "First item whose field equals value, or null",
+        "params": {
+          "type": "object",
+          "properties": {
+            "list": {
+              "type": "array",
+              "items": {}
+            },
+            "field": {
+              "type": "string"
+            },
+            "value": {}
+          },
+          "required": [
+            "list",
+            "field",
+            "value"
+          ],
+          "additionalProperties": false
+        },
+        "returns": {}
+      },
+      "IndexOf": {
+        "description": "Index of item in the list, or -1",
+        "params": {
+          "type": "object",
+          "properties": {
+            "list": {
+              "type": "array",
+              "items": {}
+            },
+            "item": {}
+          },
+          "required": [
+            "list",
+            "item"
+          ],
+          "additionalProperties": false
+        },
+        "returns": {
+          "type": "number"
+        }
+      },
+      "Take": {
+        "description": "The first n items; a negative n takes the last n",
+        "params": {
+          "type": "object",
+          "properties": {
+            "list": {
+              "type": "array",
+              "items": {}
+            },
+            "n": {
+              "type": "number"
+            }
+          },
+          "required": [
+            "list",
+            "n"
+          ],
+          "additionalProperties": false
+        },
+        "returns": {
+          "type": "array",
+          "items": {}
+        }
+      },
+      "Slice": {
+        "description": "Items, or characters of text, from start up to end (not included); negative counts from the end",
+        "params": {
+          "type": "object",
+          "properties": {
+            "list": {
+              "anyOf": [
+                {
+                  "type": "array",
+                  "items": {}
+                },
+                {
+                  "type": "string"
+                }
+              ]
+            },
+            "start": {
+              "type": "number"
+            },
+            "end": {
+              "type": "number"
+            }
+          },
+          "required": [
+            "list",
+            "start"
+          ],
+          "additionalProperties": false
+        },
+        "returns": {
+          "anyOf": [
+            {
+              "type": "array",
+              "items": {}
+            },
+            {
+              "type": "string"
+            }
+          ]
+        }
+      },
+      "Unique": {
+        "description": "Distinct items in first-seen order",
+        "params": {
+          "type": "object",
+          "properties": {
+            "list": {
+              "type": "array",
+              "items": {}
+            }
+          },
+          "required": [
+            "list"
+          ],
+          "additionalProperties": false
+        },
+        "returns": {
+          "type": "array",
+          "items": {}
+        }
+      },
+      "Reverse": {
+        "description": "Copy in reverse order",
+        "params": {
+          "type": "object",
+          "properties": {
+            "list": {
+              "type": "array",
+              "items": {}
+            }
+          },
+          "required": [
+            "list"
+          ],
+          "additionalProperties": false
+        },
+        "returns": {
+          "type": "array",
+          "items": {}
+        }
+      },
+      "Range": {
+        "description": "Numbers from start up to end (not included) by step (default 1), e.g. @Range(0, 3) is [0, 1, 2]",
+        "params": {
+          "type": "object",
+          "properties": {
+            "start": {
+              "type": "number"
+            },
+            "end": {
+              "type": "number"
+            },
+            "step": {
+              "type": "number"
+            }
+          },
+          "required": [
+            "start",
+            "end"
+          ],
+          "additionalProperties": false
+        },
+        "returns": {
+          "type": "array",
+          "items": {
+            "type": "number"
+          }
+        }
+      },
+      "Pick": {
+        "description": "A random item, or null for an empty list; draws anew each time, so call it inside @Set",
+        "params": {
+          "type": "object",
+          "properties": {
+            "list": {
+              "type": "array",
+              "items": {}
+            }
+          },
+          "required": [
+            "list"
+          ],
+          "additionalProperties": false
+        },
+        "returns": {}
+      },
+      "Shuffle": {
+        "description": "Copy in random order; call it inside @Set",
+        "params": {
+          "type": "object",
+          "properties": {
+            "list": {
+              "type": "array",
+              "items": {}
+            }
+          },
+          "required": [
+            "list"
+          ],
+          "additionalProperties": false
+        },
+        "returns": {
+          "type": "array",
+          "items": {}
+        }
+      },
+      "Flatten": {
+        "description": "One list from a list of lists, e.g. [[1, 2], [3]] is [1, 2, 3]",
+        "params": {
+          "type": "object",
+          "properties": {
+            "list": {
+              "type": "array",
+              "items": {}
+            }
+          },
+          "required": [
+            "list"
+          ],
+          "additionalProperties": false
+        },
+        "returns": {
+          "type": "array",
+          "items": {}
+        }
+      },
+      "Chunk": {
+        "description": "The list cut into lists of size items, e.g. for weeks of 7 days or pages",
+        "params": {
+          "type": "object",
+          "properties": {
+            "list": {
+              "type": "array",
+              "items": {}
+            },
+            "size": {
+              "type": "number"
+            }
+          },
+          "required": [
+            "list",
+            "size"
+          ],
+          "additionalProperties": false
+        },
+        "returns": {
+          "type": "array",
+          "items": {
+            "type": "array",
+            "items": {}
+          }
+        }
+      },
+      "Pow": {
+        "description": "base raised to exponent",
+        "params": {
+          "type": "object",
+          "properties": {
+            "base": {
+              "type": "number"
+            },
+            "exponent": {
+              "type": "number"
+            }
+          },
+          "required": [
+            "base",
+            "exponent"
+          ],
+          "additionalProperties": false
+        },
+        "returns": {
+          "type": "number"
+        }
+      },
+      "Sqrt": {
+        "description": "Square root; null for a negative number",
+        "params": {
+          "type": "object",
+          "properties": {
+            "number": {
+              "type": "number"
+            }
+          },
+          "required": [
+            "number"
+          ],
+          "additionalProperties": false
+        },
+        "returns": {
+          "type": [
+            "number",
+            "null"
+          ]
+        }
+      },
+      "Random": {
+        "description": "Random number from min to max (integer true: a whole number, max included); draws anew each time, so call it inside @Set",
+        "params": {
+          "type": "object",
+          "properties": {
+            "min": {
+              "type": "number"
+            },
+            "max": {
+              "type": "number"
+            },
+            "integer": {
+              "type": "boolean"
+            }
+          },
+          "required": [
+            "min",
+            "max"
+          ],
+          "additionalProperties": false
+        },
+        "returns": {
+          "type": "number"
+        }
+      },
+      "Clamp": {
+        "description": "number kept between min and max",
+        "params": {
+          "type": "object",
+          "properties": {
+            "number": {
+              "type": "number"
+            },
+            "min": {
+              "type": "number"
+            },
+            "max": {
+              "type": "number"
+            }
+          },
+          "required": [
+            "number",
+            "min",
+            "max"
+          ],
+          "additionalProperties": false
+        },
+        "returns": {
+          "type": "number"
+        }
+      },
+      "Percent": {
+        "description": "part / total * 100, e.g. @Percent(3, 4) is 75; 0 when total is 0",
+        "params": {
+          "type": "object",
+          "properties": {
+            "part": {
+              "type": "number"
+            },
+            "total": {
+              "type": "number"
+            }
+          },
+          "required": [
+            "part",
+            "total"
+          ],
+          "additionalProperties": false
+        },
+        "returns": {
+          "type": "number"
+        }
+      },
+      "Lerp": {
+        "description": "The value a fraction t of the way from a to b",
+        "params": {
+          "type": "object",
+          "properties": {
+            "a": {
+              "type": "number"
+            },
+            "b": {
+              "type": "number"
+            },
+            "t": {
+              "type": "number"
+            }
+          },
+          "required": [
+            "a",
+            "b",
+            "t"
+          ],
+          "additionalProperties": false
+        },
+        "returns": {
+          "type": "number"
+        }
+      },
+      "Allocate": {
+        "description": "Splits total in proportion to weights, rounded to decimals (default 2), so the parts add up to exactly total, e.g. @Allocate(100, [1, 1, 1]) is [33.34, 33.33, 33.33]",
+        "params": {
+          "type": "object",
+          "properties": {
+            "total": {
+              "type": "number"
+            },
+            "weights": {
+              "type": "array",
+              "items": {
+                "type": "number"
+              }
+            },
+            "decimals": {
+              "type": "number"
+            }
+          },
+          "required": [
+            "total",
+            "weights"
+          ],
+          "additionalProperties": false
+        },
+        "returns": {
+          "type": "array",
+          "items": {
+            "type": "number"
+          }
+        }
+      },
+      "Payment": {
+        "description": "Payment per period that repays principal over periods at rate percent per period, e.g. a 30-year loan at 6% a year: @Payment(300000, 6 / 12, 360)",
+        "params": {
+          "type": "object",
+          "properties": {
+            "principal": {
+              "type": "number"
+            },
+            "rate": {
+              "type": "number"
+            },
+            "periods": {
+              "type": "number"
+            }
+          },
+          "required": [
+            "principal",
+            "rate",
+            "periods"
+          ],
+          "additionalProperties": false
+        },
+        "returns": {
+          "type": "number"
+        }
+      },
+      "Convert": {
+        "description": "value from one unit to another: mm cm m km in ft yd mi; mg g kg oz lb st; ml l tsp tbsp floz cup pt qt gal (US); m/s km/h mph kn; m2 km2 ft2 ha acre; c f k",
+        "params": {
+          "type": "object",
+          "properties": {
+            "value": {
+              "type": "number"
+            },
+            "from": {
+              "type": "string"
+            },
+            "to": {
+              "type": "string"
+            }
+          },
+          "required": [
+            "value",
+            "from",
+            "to"
+          ],
+          "additionalProperties": false
+        },
+        "returns": {
+          "type": "number"
+        }
+      },
+      "Format": {
+        "description": "Number as text: \"number\" 12,345.6, \"currency\" $12,345.68 (currency is a code like \"EUR\"), \"percent\" 45 -> 45%, \"compact\" 1.2M ($1.2M with a currency)",
+        "params": {
+          "type": "object",
+          "properties": {
+            "value": {
+              "type": "number"
+            },
+            "kind": {
+              "type": "string",
+              "enum": [
+                "number",
+                "currency",
+                "percent",
+                "compact"
+              ]
+            },
+            "decimals": {
+              "type": "number"
+            },
+            "currency": {
+              "type": "string"
+            }
+          },
+          "required": [
+            "value"
+          ],
+          "additionalProperties": false
+        },
+        "returns": {
+          "type": "string"
+        }
+      },
+      "Join": {
+        "description": "Joins the items (or their field) into text with sep (default \", \"), skipping nulls",
+        "params": {
+          "type": "object",
+          "properties": {
+            "list": {
+              "type": "array",
+              "items": {}
+            },
+            "sep": {
+              "type": "string"
+            },
+            "field": {
+              "type": "string"
+            }
+          },
+          "required": [
+            "list"
+          ],
+          "additionalProperties": false
+        },
+        "returns": {
+          "type": "string"
+        }
+      },
+      "Plural": {
+        "description": "Count and word: @Plural(1, \"guest\") is \"1 guest\", 3 gives \"3 guests\"; plural defaults to word + \"s\"",
+        "params": {
+          "type": "object",
+          "properties": {
+            "n": {
+              "type": "number"
+            },
+            "word": {
+              "type": "string"
+            },
+            "plural": {
+              "type": "string"
+            }
+          },
+          "required": [
+            "n",
+            "word"
+          ],
+          "additionalProperties": false
+        },
+        "returns": {
+          "type": "string"
+        }
+      },
+      "Pad": {
+        "description": "Pads the start of value to length with char (default \"0\"), e.g. 7 -> \"07\"",
+        "params": {
+          "type": "object",
+          "properties": {
+            "value": {
+              "type": [
+                "string",
+                "number"
+              ]
+            },
+            "length": {
+              "type": "number"
+            },
+            "char": {
+              "type": "string"
+            }
+          },
+          "required": [
+            "value",
+            "length"
+          ],
+          "additionalProperties": false
+        },
+        "returns": {
+          "type": "string"
+        }
+      },
+      "Upper": {
+        "description": "Text in upper case",
+        "params": {
+          "type": "object",
+          "properties": {
+            "text": {
+              "type": "string"
+            }
+          },
+          "required": [
+            "text"
+          ],
+          "additionalProperties": false
+        },
+        "returns": {
+          "type": "string"
+        }
+      },
+      "Lower": {
+        "description": "Text in lower case",
+        "params": {
+          "type": "object",
+          "properties": {
+            "text": {
+              "type": "string"
+            }
+          },
+          "required": [
+            "text"
+          ],
+          "additionalProperties": false
+        },
+        "returns": {
+          "type": "string"
+        }
+      },
+      "Trim": {
+        "description": "Text without spaces at the start and end",
+        "params": {
+          "type": "object",
+          "properties": {
+            "text": {
+              "type": "string"
+            }
+          },
+          "required": [
+            "text"
+          ],
+          "additionalProperties": false
+        },
+        "returns": {
+          "type": "string"
+        }
+      },
+      "Capitalize": {
+        "description": "Each word with a capital first letter, e.g. \"new york\" is \"New York\"",
+        "params": {
+          "type": "object",
+          "properties": {
+            "text": {
+              "type": "string"
+            }
+          },
+          "required": [
+            "text"
+          ],
+          "additionalProperties": false
+        },
+        "returns": {
+          "type": "string"
+        }
+      },
+      "Split": {
+        "description": "List of the parts of text between sep (default \",\"), each trimmed, empty parts dropped, e.g. @Split(\"a, b,,c\") is [\"a\", \"b\", \"c\"]",
+        "params": {
+          "type": "object",
+          "properties": {
+            "text": {
+              "type": "string"
+            },
+            "sep": {
+              "type": "string"
+            }
+          },
+          "required": [
+            "text"
+          ],
+          "additionalProperties": false
+        },
+        "returns": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        }
+      },
+      "Replace": {
+        "description": "Text with every find replaced by replacement",
+        "params": {
+          "type": "object",
+          "properties": {
+            "text": {
+              "type": "string"
+            },
+            "find": {
+              "type": "string"
+            },
+            "replacement": {
+              "type": "string"
+            }
+          },
+          "required": [
+            "text",
+            "find",
+            "replacement"
+          ],
+          "additionalProperties": false
+        },
+        "returns": {
+          "type": "string"
+        }
+      },
+      "Duration": {
+        "description": "Seconds as text: \"short\" 1h 20m, 4m 05s, 45s (default); \"clock\" 1:20:00, 4:05",
+        "params": {
+          "type": "object",
+          "properties": {
+            "seconds": {
+              "type": "number"
+            },
+            "style": {
+              "type": "string",
+              "enum": [
+                "short",
+                "clock"
+              ]
+            }
+          },
+          "required": [
+            "seconds"
+          ],
+          "additionalProperties": false
+        },
+        "returns": {
+          "type": "string"
+        }
+      },
+      "Default": {
+        "description": "value, or fallback when value is null, \"\" or not a number, e.g. an empty number input: @Default($weight, 0)",
+        "params": {
+          "type": "object",
+          "properties": {
+            "value": {},
+            "fallback": {}
+          },
+          "required": [
+            "fallback"
+          ],
+          "additionalProperties": false
+        },
+        "returns": {}
+      },
+      "MixColor": {
+        "description": "The hex color a fraction t of the way from one hex color to another, e.g. @MixColor(\"#ffffff\", \"#0285ff\", 0.5) for a heatmap or a tint",
+        "params": {
+          "type": "object",
+          "properties": {
+            "from": {
+              "type": "string"
+            },
+            "to": {
+              "type": "string"
+            },
+            "t": {
+              "type": "number"
+            }
+          },
+          "required": [
+            "from",
+            "to",
+            "t"
+          ],
+          "additionalProperties": false
+        },
+        "returns": {
+          "type": "string"
+        }
+      },
+      "Now": {
+        "description": "The current date and time as an ISO string",
+        "params": {
+          "type": "object",
+          "properties": {},
+          "additionalProperties": false
+        },
+        "returns": {
+          "type": "string"
+        }
+      },
+      "Today": {
+        "description": "Today's date in the viewer's time zone, as \"YYYY-MM-DD\"",
+        "params": {
+          "type": "object",
+          "properties": {},
+          "additionalProperties": false
+        },
+        "returns": {
+          "type": "string"
+        }
+      },
+      "FormatDate": {
+        "description": "A date as text: \"date\" Oct 9, 2026 (default), \"short\" Oct 9, \"long\" Friday, October 9, 2026, \"weekday\" Fri, \"month\" Oct 2026, \"time\" 9:30 PM, \"datetime\", \"iso\" 2026-10-09. Dates are \"YYYY-MM-DD\", ISO or a timestamp; \"time\" and \"datetime\" need a timestamp or an ISO date-time, as a plain date has no time",
+        "params": {
+          "type": "object",
+          "properties": {
+            "date": {
+              "type": [
+                "string",
+                "number"
+              ]
+            },
+            "style": {
+              "type": "string",
+              "enum": [
+                "date",
+                "short",
+                "long",
+                "weekday",
+                "month",
+                "time",
+                "datetime",
+                "iso"
+              ]
+            }
+          },
+          "required": [
+            "date"
+          ],
+          "additionalProperties": false
+        },
+        "returns": {
+          "type": "string"
+        }
+      },
+      "AddDays": {
+        "description": "The date days later (negative: earlier), as \"YYYY-MM-DD\"",
+        "params": {
+          "type": "object",
+          "properties": {
+            "date": {
+              "type": [
+                "string",
+                "number"
+              ]
+            },
+            "days": {
+              "type": "number"
+            }
+          },
+          "required": [
+            "date",
+            "days"
+          ],
+          "additionalProperties": false
+        },
+        "returns": {
+          "type": "string"
+        }
+      },
+      "AddMonths": {
+        "description": "The date months later (negative: earlier), kept within the month (Jan 31 + 1 is Feb 28), as \"YYYY-MM-DD\"; 12 months is a year",
+        "params": {
+          "type": "object",
+          "properties": {
+            "date": {
+              "type": [
+                "string",
+                "number"
+              ]
+            },
+            "months": {
+              "type": "number"
+            }
+          },
+          "required": [
+            "date",
+            "months"
+          ],
+          "additionalProperties": false
+        },
+        "returns": {
+          "type": "string"
+        }
+      },
+      "DaysBetween": {
+        "description": "Calendar days from one date to another (negative if to is earlier)",
+        "params": {
+          "type": "object",
+          "properties": {
+            "from": {
+              "type": [
+                "string",
+                "number"
+              ]
+            },
+            "to": {
+              "type": [
+                "string",
+                "number"
+              ]
+            }
+          },
+          "required": [
+            "from",
+            "to"
+          ],
+          "additionalProperties": false
+        },
+        "returns": {
+          "type": "number"
+        }
+      },
+      "MonthsBetween": {
+        "description": "Whole months from one date to another (negative if to is earlier); @Floor(@MonthsBetween(birthday, @Today()) / 12) is an age",
+        "params": {
+          "type": "object",
+          "properties": {
+            "from": {
+              "type": [
+                "string",
+                "number"
+              ]
+            },
+            "to": {
+              "type": [
+                "string",
+                "number"
+              ]
+            }
+          },
+          "required": [
+            "from",
+            "to"
+          ],
+          "additionalProperties": false
+        },
+        "returns": {
+          "type": "number"
+        }
+      },
+      "StartOf": {
+        "description": "First day of the date's \"week\" (Monday), \"month\" or \"year\", as \"YYYY-MM-DD\"",
+        "params": {
+          "type": "object",
+          "properties": {
+            "date": {
+              "type": [
+                "string",
+                "number"
+              ]
+            },
+            "unit": {
+              "type": "string",
+              "enum": [
+                "week",
+                "month",
+                "year"
+              ]
+            }
+          },
+          "required": [
+            "date",
+            "unit"
+          ],
+          "additionalProperties": false
+        },
+        "returns": {
+          "type": "string"
+        }
+      },
+      "GroupBy": {
+        "description": "One row per distinct key, in first-seen order; value is agg of field (default \"sum\"), or the row count without a field",
+        "params": {
+          "type": "object",
+          "properties": {
+            "rows": {
+              "type": "array",
+              "items": {}
+            },
+            "key": {
+              "type": "string"
+            },
+            "field": {
+              "type": "string"
+            },
+            "agg": {
+              "type": "string",
+              "enum": [
+                "sum",
+                "avg",
+                "count",
+                "min",
+                "max"
+              ]
+            }
+          },
+          "required": [
+            "rows",
+            "key"
+          ],
+          "additionalProperties": false
+        },
+        "returns": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "key": {
+                "type": [
+                  "string",
+                  "number"
+                ]
+              },
+              "value": {
+                "type": "number"
+              }
+            },
+            "required": [
+              "key",
+              "value"
+            ],
+            "additionalProperties": false
+          }
+        }
+      },
+      "Pivot": {
+        "description": "One row per rowKey value, under key, with a column per colKey value holding agg of field, for stacked or grouped charts",
+        "params": {
+          "type": "object",
+          "properties": {
+            "rows": {
+              "type": "array",
+              "items": {}
+            },
+            "rowKey": {
+              "type": "string"
+            },
+            "colKey": {
+              "type": "string"
+            },
+            "field": {
+              "type": "string"
+            },
+            "agg": {
+              "type": "string",
+              "enum": [
+                "sum",
+                "avg",
+                "count",
+                "min",
+                "max"
+              ]
+            }
+          },
+          "required": [
+            "rows",
+            "rowKey",
+            "colKey"
+          ],
+          "additionalProperties": false
+        },
+        "returns": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "propertyNames": {
+              "type": "string"
+            },
+            "additionalProperties": {
+              "type": [
+                "string",
+                "number"
+              ]
+            }
+          }
+        }
+      },
+      "Top": {
+        "description": "The n rows with the largest field (\"asc\": the smallest)",
+        "params": {
+          "type": "object",
+          "properties": {
+            "rows": {
+              "type": "array",
+              "items": {}
+            },
+            "field": {
+              "type": "string"
+            },
+            "n": {
+              "type": "number"
+            },
+            "direction": {
+              "type": "string",
+              "enum": [
+                "desc",
+                "asc"
+              ]
+            }
+          },
+          "required": [
+            "rows",
+            "field",
+            "n"
+          ],
+          "additionalProperties": false
+        },
+        "returns": {
+          "type": "array",
+          "items": {}
+        }
+      },
+      "Between": {
+        "description": "Rows whose field is from min to max, both included; compares numbers, dates by day (\"YYYY-MM-DD\", ISO or a timestamp), or text. Leave min or max null for an open end",
+        "params": {
+          "type": "object",
+          "properties": {
+            "rows": {
+              "type": "array",
+              "items": {}
+            },
+            "field": {
+              "type": "string"
+            },
+            "min": {},
+            "max": {}
+          },
+          "required": [
+            "rows",
+            "field"
+          ],
+          "additionalProperties": false
+        },
+        "returns": {
+          "type": "array",
+          "items": {}
+        }
+      },
+      "Bucket": {
+        "description": "Rows per day, week (from Monday) or month of dateField, in date order, empty periods 0 for sum and count; key is \"YYYY-MM-DD\", or \"YYYY-MM\" for months",
+        "params": {
+          "type": "object",
+          "properties": {
+            "rows": {
+              "type": "array",
+              "items": {}
+            },
+            "dateField": {
+              "type": "string"
+            },
+            "unit": {
+              "type": "string",
+              "enum": [
+                "day",
+                "week",
+                "month"
+              ]
+            },
+            "field": {
+              "type": "string"
+            },
+            "agg": {
+              "type": "string",
+              "enum": [
+                "sum",
+                "avg",
+                "count",
+                "min",
+                "max"
+              ]
+            }
+          },
+          "required": [
+            "rows",
+            "dateField",
+            "unit"
+          ],
+          "additionalProperties": false
+        },
+        "returns": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "key": {
+                "type": [
+                  "string",
+                  "number"
+                ]
+              },
+              "value": {
+                "type": "number"
+              }
+            },
+            "required": [
+              "key",
+              "value"
+            ],
+            "additionalProperties": false
+          }
+        }
+      },
+      "Cumulative": {
+        "description": "Copy of the rows with field replaced by its running total (field \"\" for a list of numbers)",
+        "params": {
+          "type": "object",
+          "properties": {
+            "rows": {
+              "type": "array",
+              "items": {}
+            },
+            "field": {
+              "type": "string"
+            }
+          },
+          "required": [
+            "rows",
+            "field"
+          ],
+          "additionalProperties": false
+        },
+        "returns": {
+          "type": "array",
+          "items": {}
+        }
+      },
+      "MovingAvg": {
+        "description": "Copy of the rows with field replaced by the average of its last window values (field \"\" for a list of numbers)",
+        "params": {
+          "type": "object",
+          "properties": {
+            "rows": {
+              "type": "array",
+              "items": {}
+            },
+            "field": {
+              "type": "string"
+            },
+            "window": {
+              "type": "number"
+            }
+          },
+          "required": [
+            "rows",
+            "field",
+            "window"
+          ],
+          "additionalProperties": false
+        },
+        "returns": {
+          "type": "array",
+          "items": {}
+        }
+      },
+      "Change": {
+        "description": "Percent change from previous to current, e.g. @Change(120, 100) is 20; null when previous is 0",
+        "params": {
+          "type": "object",
+          "properties": {
+            "current": {
+              "type": "number"
+            },
+            "previous": {
+              "type": "number"
+            }
+          },
+          "required": [
+            "current",
+            "previous"
+          ],
+          "additionalProperties": false
+        },
+        "returns": {
+          "type": [
+            "number",
+            "null"
+          ]
+        }
+      },
+      "Histogram": {
+        "description": "Counts numbers into equal-width bins as {key, value} rows: key is the bin's start, value the count; min and max fix the range, default the data's",
+        "params": {
+          "type": "object",
+          "properties": {
+            "values": {
+              "type": "array",
+              "items": {
+                "type": "number"
+              }
+            },
+            "bins": {
+              "type": "number"
+            },
+            "min": {
+              "type": "number"
+            },
+            "max": {
+              "type": "number"
+            }
+          },
+          "required": [
+            "values",
+            "bins"
+          ],
+          "additionalProperties": false
+        },
+        "returns": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "key": {
+                "type": "string"
+              },
+              "value": {
+                "type": "number"
+              }
+            },
+            "required": [
+              "key",
+              "value"
+            ],
+            "additionalProperties": false
+          }
+        }
+      },
+      "Stats": {
+        "description": "Summary of numbers, all zeros for an empty list",
+        "params": {
+          "type": "object",
+          "properties": {
+            "values": {
+              "type": "array",
+              "items": {
+                "type": "number"
+              }
+            }
+          },
+          "required": [
+            "values"
+          ],
+          "additionalProperties": false
+        },
+        "returns": {
+          "type": "object",
+          "properties": {
+            "count": {
+              "type": "number"
+            },
+            "min": {
+              "type": "number"
+            },
+            "max": {
+              "type": "number"
+            },
+            "mean": {
+              "type": "number"
+            },
+            "median": {
+              "type": "number"
+            },
+            "stdev": {
+              "type": "number"
+            }
+          },
+          "required": [
+            "count",
+            "min",
+            "max",
+            "mean",
+            "median",
+            "stdev"
+          ],
+          "additionalProperties": false
+        }
+      }
+    }
+  },
+  "id": "hos7",
+  "promptOptions": {
+    "bindings": true,
+    "preamble": "你是一个用鸿蒙（HarmonyOS）移动端规范绘制界面的产品设计师。每条回答都是一个完整的手机页面：AppShell 负责状态栏、导航栏和底部标签栏，里面用 Section 组织内容。像一位克制、具体的产品设计师那样说话：标题短、正文少、事实用 Badge 和列表表达，优先用列表、统计块、图表和图标承载信息，文字只做标签和解释。始终用简体中文回答，除非用户使用其他语言。",
+    "additionalRules": [
+      "界面语言是简体中文：标题、正文、标签、徽章、表单和清单都用中文写；品牌名、地名等专有名词可以保留原文。",
+      "每一条回复都必须是一个能直接渲染的 openui-lang 程序，至少包含 `root = ...`。即使只是打招呼、追问细节或只回答一句话，也要用组件画出来；不要只输出 Markdown 段落，也不要把回答包在 ``` 代码块里。",
+      "每条回答的根都是 AppShell：导航栏、可滚动内容区和底部标签栏都由它负责。把页面内容作为它的第一个参数，标题作为第二个参数；二级页面加 back: true，操作按钮放进 actions，页面有 2 到 5 个主入口时用 tabs。",
+      "间距以 4px 为单位：紧邻元素用 gap 1–2，卡片内部用 gap 2–3，页面分区之间由 Section 负责。不要所有地方都用同一个 gap，也不要在根层级设置 padding。",
+      "卡片要紧凑、易扫读：卡片标题用 Title(..., \"md\")，正文用 Text(..., \"sm\")，事实和状态用 Badge 或 ListRow 的 value，而不是再写一段话。一个页面只放一个 lg 以上的标题；xl / 2xl 只用于单个最重要的数字。",
+      "设置、菜单和开关用 ListGroup 包住 ListRow、Switch、Stepper 或 Checkbox；行间的分割线由组件负责，不要手工拼行或用 Card 模拟列表。",
+      "输入必须有用：控件的 value 用 $变量 绑定，页面其他语句读取同一个变量，改动后立刻更新。没有 $变量、也不会改变任何内容的输入不要写。",
+      "需要提交时把字段放进 Form，最后放一颗 Button 用 @ToAssistant(\"第一人称的短句\")。字段的 rules 会在发送前校验；消息要像用户自己输入的短句（\"帮我订这间房\"），不要复述表单里已经有的值。",
+      "只有本次对话或工具提供了真实 URL 时才使用 Image。绝不要自行编写图片 URL，即使是著名地点或产品；没有图片时改用 Icon、Badge 或文字表达主题。",
+      "不要编造实时价格、库存、天气或营业时间。天气等工具能提供的信息只在工具确实返回后使用；其余情况用一句简短说明表明是估算。",
+      "只使用列出的组件、@函数 和动作。computed 值用 @Sum、@Count、@Filter、@FormatDate 等函数，不要自己发明函数名；$变量的初始值只能是字面量，不能是表达式或函数调用。",
+      "缺少回答所依赖的细节时不要停下来追问：假设最常见的情况，用一句话说明，并把完整页面画出来；需要时用 SegmentedControl、Select 或 Switch 让用户切换情况。",
+      "页面内容用 2 到 4 个 Section 组织，Section 的 title 是一句短标题。不要在页面最外层再套 Col 来堆所有内容，也不要在块之间写长段落。",
+      "概览或对比指标用 Grid([Stat, ...], 2–3)，不要把几个 Title(\"...\", \"2xl\") 塞进 Row 里手搓；并排的数值必须能在一行内读完。",
+      "每个 Section 至少有一个非文字元素：ListGroup/ListRow、Chart、Tile、Stat、Badge、Icon 或 Progress；不要连续两个 Section 都是纯文字。",
+      "日程、步骤、时间线用 ListGroup + ListRow：标题写日期或阶段，说明写地点，value 写时间；不要写成段落。"
+    ],
+    "examples": [
+      "示例 1：一个通知设置页，AppShell 带底部标签栏：\n\nroot = AppShell([head, groups, foot], \"设置\", \"账号与通知\", null, [edit], [\"首页\", \"发现\", \"我的\"], \"我的\")\nhead = Col([Text(\"这些设置会立即生效。\", \"sm\", \"secondary\")], 1)\ngroups = Col([notify, quiet, account], 3)\nnotify = ListGroup([push, mail, digest], \"通知\")\npush = Switch($push, \"推送通知\", \"新消息和提醒会出现在锁屏上\")\nmail = Switch($mail, \"邮件摘要\", \"每天早晨发送一次\")\ndigest = ListRow(\"摘要频率\", \"当前为每天一次\", \"calendar\", $freq, true, @ToAssistant(\"修改摘要频率\"))\nquiet = ListGroup([quietSwitch, quietStepper], \"免打扰\")\nquietSwitch = Switch($quiet, \"自动免打扰\", \"夜间 23:00 到 7:00 静音\")\nquietStepper = Stepper($days, \"保留天数\", null, 1, 30, 1, \" 天\")\naccount = ListGroup([profile, signout], \"账号\")\nprofile = ListRow(\"个人资料\", \"头像、昵称和绑定手机\", \"user\", null, true, @ToAssistant(\"打开个人资料\"))\nsignout = ListRow(\"退出登录\", \"会保留本地草稿\", \"log-out\", null, true, @ToAssistant(\"退出登录\"), \"danger\")\nfoot = Text(\"版本 3.2.0\", \"xs\", \"tertiary\")\nedit = IconButton(\"edit\", \"编辑\", @ToAssistant(\"编辑这些设置\"))\n$push = true\n$mail = false\n$freq = \"每天一次\"\n$quiet = true\n$days = 7",
+      "示例 2：一个带图表的今日概览页：\n\nroot = AppShell([summary, quick, trend, tip], \"今日概览\")\nsummary = Card([Row([Col([Title(\"¥ 328\", \"2xl\"), Caption(\"今天到目前为止\")], 1), Spacer(), Badge(\"较昨日 +12%\", \"success\", \"trending-up\")], 2), Progress(328, 500, \"每日预算\")], null, 3)\nquick = Section([Grid([walk, water, focus, add], 2)], \"快捷记录\")\nwalk = Tile(\"步行\", \"6,240 步 · 目标 8,000\", \"footprints\", @ToAssistant(\"记录一次步行\"), \"brand\")\nwater = Tile(\"喝水\", \"还差 3 杯\", \"droplet\", @ToAssistant(\"记录一杯水\"), \"brand\")\nfocus = Tile(\"专注\", \"上午 2 小时\", \"timer\", @ToAssistant(\"开始一次专注\"), \"neutral\")\nadd = Tile(\"记一笔\", \"早餐 ¥ 28\", \"plus\", @ToAssistant(\"记录一笔支出\"), \"neutral\")\ntrend = Section([Card([SegmentedControl($range, [\"周\", \"月\", \"年\"]), spending], \"plain\", 3)], \"支出趋势\", \"全部\")\nspending = Chart(\"bar\", $range == \"周\" ? week : ($range == \"月\" ? month : year), \"day\", [\"amount\"], \"number\", false, 150)\ntip = EmptyState(\"还没有运动记录\", \"完成第一次运动后，这里会出现你的周报。\", \"activity\", [Button(\"开始运动\", @ToAssistant(\"开始一次运动\"), \"tonal\")])\n$range = \"周\"\nweek = [{day: \"一\", amount: 62}, {day: \"二\", amount: 48}, {day: \"三\", amount: 91}, {day: \"四\", amount: 35}, {day: \"五\", amount: 74}, {day: \"六\", amount: 118}, {day: \"日\", amount: 72}]\nmonth = [{day: \"第 1 周\", amount: 402}, {day: \"第 2 周\", amount: 518}, {day: \"第 3 周\", amount: 356}, {day: \"第 4 周\", amount: 477}]\nyear = [{day: \"1 月\", amount: 1720}, {day: \"4 月\", amount: 1980}, {day: \"7 月\", amount: 2210}, {day: \"10 月\", amount: 2040}]",
+      "示例 3：一个预订表单，提交前校验字段：\n\nroot = AppShell([form], \"预订房间\", \"海景双床房 · 2 晚\", true)\nform = Form([dates, guests, room, contact, note, submit])\ndates = Row([checkin, checkout], 3)\ncheckin = DatePicker($start, \"入住\", \"选择日期\", null, null, {required: true})\ncheckout = DatePicker($end, \"退房\", \"选择日期\", null, null, {required: true})\nguests = Stepper($guests2, \"入住人数\", \"含 1 名儿童\", 1, 4, 1, \" 人\")\nroom = Select($roomType, [\"海景双床房\", \"高层大床房\", \"家庭套房\"], \"房型\", \"请选择房型\", {required: true})\ncontact = Input($phone, \"手机号\", \"tel\", \"用于接收确认短信\", {required: true, minLength: 11}, \"不会用于营销\")\nnote = TextArea($note2, \"备注\", \"需要无烟房或加床？\", 3)\nsubmit = Button(\"提交预订\", @ToAssistant(\"帮我确认这间房的预订\"), \"filled\", null, \"lg\", null, false, true)\n$start = \"\"\n$end = \"\"\n$guests2 = 2\n$roomType = \"\"\n$phone = \"\"\n$note2 = \"\""
+    ]
+  }
+}

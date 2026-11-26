@@ -1,0 +1,150 @@
+/* ============================================================================
+ * 本文件由 scripts/build-presets.ts 生成——请勿手动编辑。
+ *
+ * 预设 “pine”——深松绿（#0B6E4F），用于金融类皮肤，经 ds.py 皮肤预检（Plan-037 B7b/B8）生成；深色档位为手工设定，并在默认校正下通过门槛验证。
+ * 推导：深色填充 #09593f + 7% 黑 → #075038 · 深色文字 #4fbf9a + 8% 白 → #61c4a2 · 浅色玻璃墨色 #0b6e4f + 12% 黑 → #085c41 · 进度弧 rgba(154, 188, 172, 1) → rgba(7, 87, 62, 1)（种子色 + 55% 白 / + 15% 黑）· 图表色谱在 OKLab 中旋转 -97.6°（22 个系列 + 24 个色谱 token，保持明度与彩度）
+ *
+ * 这是一个未分层（unlayered）的覆盖层，作用域限定为系统 token 集：可穿戴设备的 token 集仍保留
+ * 各自的真值（它们的选择器优先级更高），harmony.css 始终
+ * 不会被改动。请在 harmony.css 与 bridge.css 之后再导入——集成
+ * 点是 styles/index.css，默认预设已在那里接入。
+ * ==========================================================================*/
+
+/* 浅色——系统 token 集（也是不带属性时的默认值）。 */
+:root:not([data-theme="dark"]):not([data-harmony-token-set="wearable"]),
+:root[data-harmony-token-set="system"][data-theme="light"],
+[data-harmony-token-set="system"][data-theme="light"] {
+  --harmony-brand: rgba(11, 110, 79, 1);
+  --harmony-font-emphasize: rgba(11, 110, 79, 1);
+  --harmony-icon-emphasize: rgba(11, 110, 79, 1);
+  --harmony-icon-sub-emphasize: rgba(11, 110, 79, 0.4);
+  --harmony-background-emphasize: rgba(11, 110, 79, 1);
+  --harmony-comp-background-emphasize: rgba(11, 110, 79, 1);
+  --harmony-comp-emphasize-secondary: rgba(11, 110, 79, 0.2);
+  --harmony-comp-emphasize-tertiary: rgba(11, 110, 79, 0.098039);
+  --harmony-interactive-focus: rgba(11, 110, 79, 1);
+  --harmony-interactive-active: rgba(11, 110, 79, 1);
+  --harmony-interactive-select: rgba(11, 110, 79, 0.2);
+  --harmony-progress-arc-from: rgba(154, 188, 172, 1);
+  --harmony-progress-arc-to: rgba(7, 87, 62, 1);
+  --glass-foreground: #085c41;
+  --FABShadow: 0px 25px 30px -6px rgba(11, 110, 79, 0.30196078431372547);
+  --chart-accent: #0b6e4f;
+  --chart-1: rgba(0, 149, 115, 1);
+  --chart-1-muted: rgba(0, 179, 164, 1);
+  --chart-2: rgba(132, 181, 102, 1);
+  --chart-2-muted: rgba(169, 198, 146, 1);
+  --chart-3: rgba(216, 180, 103, 1);
+  --chart-3-muted: rgba(218, 196, 147, 1);
+  --chart-4: rgba(241, 127, 73, 1);
+  --chart-4-muted: rgba(231, 162, 131, 1);
+  --chart-5: rgba(255, 135, 120, 1);
+  --chart-5-muted: rgba(255, 165, 157, 1);
+  --chart-6: rgba(0, 164, 211, 1);
+  --chart-6-muted: rgba(0, 190, 223, 1);
+  --chart-7: rgba(107, 119, 253, 1);
+  --chart-7-muted: rgba(130, 156, 244, 1);
+  --chart-8: rgba(144, 98, 244, 1);
+  --chart-8-muted: rgba(159, 135, 238, 1);
+  --chart-9: rgba(185, 118, 234, 1);
+  --chart-9-muted: rgba(203, 149, 230, 1);
+  --chart-10: rgba(241, 141, 230, 1);
+  --chart-10-muted: rgba(253, 168, 231, 1);
+  --chart-11: rgba(255, 156, 212, 1);
+  --chart-11-muted: rgba(255, 178, 215, 1);
+  --chart-dial-1: rgb(151 116 255);
+  --chart-dial-2: rgb(196 131 253);
+  --chart-dial-3: rgb(255 165 217);
+  --chart-dial-4: rgb(255 125 0);
+  --chart-line-1: rgb(255 125 0);
+  --chart-line-2: rgb(255 144 141);
+  --chart-line-3: rgb(255 146 223);
+  --chart-line-4: rgb(180 121 246);
+  --chart-line-5: rgb(141 109 255);
+  --chart-band-1: rgb(0 147 69);
+  --chart-band-1-tint: rgb(134 209 155);
+  --chart-band-2: rgb(207 195 98);
+  --chart-band-2-tint: rgb(180 218 153);
+  --chart-band-3: rgb(255 125 44);
+  --chart-band-4: rgb(255 161 165);
+  --chart-band-5: rgb(255 157 224);
+  --chart-band-6: rgb(201 126 251);
+  --chart-band-6-tint: rgb(255 152 229);
+  --chart-band-7: rgb(141 108 247);
+  --chart-band-7-tint: rgb(153 112 255);
+  --chart-alert: rgb(145 110 255);
+  --chart-alert-track: rgb(198 198 252 / 0.95);
+  --chart-vital: rgb(255 144 133);
+  --chart-vital-track: rgb(255 209 201 / 0.95);
+}
+
+/* 深色——仅适用于系统 token 集。可穿戴设备的深色真值是另一种蓝色；
+ * 这些选择器无法触及它。 */
+:root[data-theme="dark"]:not([data-harmony-token-set="wearable"]),
+[data-harmony-token-set="system"][data-theme="dark"] {
+  --harmony-brand: rgba(79, 191, 154, 1);
+  --harmony-font-emphasize: rgba(79, 191, 154, 1);
+  --harmony-icon-emphasize: rgba(79, 191, 154, 1);
+  --harmony-icon-sub-emphasize: rgba(79, 191, 154, 0.4);
+  --harmony-background-emphasize: rgba(9, 89, 63, 1);
+  --harmony-comp-background-emphasize: rgba(9, 89, 63, 1);
+  --harmony-comp-emphasize-secondary: rgba(9, 89, 63, 0.2);
+  --harmony-comp-emphasize-tertiary: rgba(9, 89, 63, 0.098039);
+  --harmony-interactive-focus: rgba(9, 89, 63, 1);
+  --harmony-interactive-active: rgba(79, 191, 154, 1);
+  --harmony-interactive-select: rgba(79, 191, 154, 0.2);
+  --harmony-progress-arc-from: rgba(154, 188, 172, 1);
+  --harmony-progress-arc-to: rgba(7, 87, 62, 1);
+  --primary: #075038;
+  --sidebar-primary: #075038;
+  --accent-foreground: #61c4a2;
+  --sidebar-accent-foreground: #61c4a2;
+  --glass-foreground: #61c4a2;
+  --chart-accent: #61c4a2;
+  --chart-1: rgba(0, 135, 118, 1);
+  --chart-1-muted: rgba(0, 116, 104, 1);
+  --chart-2: rgba(107, 156, 94, 1);
+  --chart-2-muted: rgba(92, 123, 82, 1);
+  --chart-3: rgba(180, 152, 93, 1);
+  --chart-3-muted: rgba(125, 110, 77, 1);
+  --chart-4: rgba(216, 115, 67, 1);
+  --chart-4-muted: rgba(153, 103, 81, 1);
+  --chart-5: rgba(226, 126, 109, 1);
+  --chart-5-muted: rgba(157, 104, 94, 1);
+  --chart-6: rgba(0, 140, 166, 1);
+  --chart-6-muted: rgba(0, 108, 117, 1);
+  --chart-7: rgba(101, 116, 234, 1);
+  --chart-7-muted: rgba(82, 100, 173, 1);
+  --chart-8: rgba(135, 101, 228, 1);
+  --chart-8-muted: rgba(109, 97, 159, 1);
+  --chart-9: rgba(163, 119, 220, 1);
+  --chart-9-muted: rgba(127, 105, 157, 1);
+  --chart-10: rgba(204, 131, 212, 1);
+  --chart-10-muted: rgba(150, 108, 150, 1);
+  --chart-11: rgba(235, 136, 185, 1);
+  --chart-11-muted: rgba(172, 105, 137, 1);
+  --chart-dial-1: rgb(151 116 255);
+  --chart-dial-2: rgb(196 131 253);
+  --chart-dial-3: rgb(255 165 217);
+  --chart-dial-4: rgb(255 125 0);
+  --chart-line-1: rgb(255 125 0);
+  --chart-line-2: rgb(255 144 141);
+  --chart-line-3: rgb(255 146 223);
+  --chart-line-4: rgb(180 121 246);
+  --chart-line-5: rgb(141 109 255);
+  --chart-band-1: rgb(0 147 69);
+  --chart-band-1-tint: rgb(134 209 155);
+  --chart-band-2: rgb(207 195 98);
+  --chart-band-2-tint: rgb(180 218 153);
+  --chart-band-3: rgb(255 125 44);
+  --chart-band-4: rgb(255 161 165);
+  --chart-band-5: rgb(255 157 224);
+  --chart-band-6: rgb(201 126 251);
+  --chart-band-6-tint: rgb(255 152 229);
+  --chart-band-7: rgb(141 108 247);
+  --chart-band-7-tint: rgb(153 112 255);
+  --chart-alert: rgb(145 110 255);
+  --chart-alert-track: rgb(198 198 252 / 0.95);
+  --chart-vital: rgb(255 144 133);
+  --chart-vital-track: rgb(255 209 201 / 0.95);
+}

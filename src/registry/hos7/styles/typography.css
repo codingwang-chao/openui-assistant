@@ -1,0 +1,720 @@
+/* HOS7 排版——阅读岛。
+ *
+ * 每个属性一条规则，作用域限定在 [data-slot="typography"]。它取代了
+ * 每个元素 × 每个包裹层级一个 Tailwind 字面量：同样的行为写了
+ * 六遍，因为任意变体必须把每一层祖先
+ * 深度都写出来。而样式表只说一次。
+ *
+ * 每个值都是 token，而这正是重点：
+ *   颜色   → var(--foreground) / var(--muted-foreground) / var(--border)，
+ *              全部在 <html data-theme="dark"> 下重新定义
+ *   排版   → var(--text-*) / var(--leading-*)，全部乘以
+ *              --seed-font-scale 并以 rem 定义（因此操作系统的字号
+ *              设置也能作用到它们）
+ *   间距  → var(--type-paragraph-gap) = calc(var(--spacing) × 5)，其余
+ *              使用 calc(var(--spacing) × N)；--spacing 正是
+ *              data-space 密度阶梯所切换的
+ * 下面没有任何字面颜色、尺寸或间隙，所以浅色/深色、字号缩放
+ * 开关和密度阶梯都能继续工作，而本文件无需知道它们
+ * 的存在。边框宽度是刻意保留的例外：一条细线在任何
+ * 密度下都是细线。
+ *
+ * 隔离：嵌套在另一个 data-slot 中的排版标签不归我们
+ * 重新样式化。下面的 `:not(:where(...))` 子句会剔除所有位于
+ * 本岛之外槽位下的元素——Typography 里的 CardTitle 仍
+ * 是 CardTitle。嵌套的 Typography 岛会开启自己的一套规则，并
+ * 被外层剔除，这就是选择器两次命名该岛的原因。
+ */
+@layer components {
+  [data-slot="typography"] {
+    color: var(--foreground);
+    font-family: var(--font-body);
+    font-size: var(--text-md);
+    line-height: var(--leading-24);
+    /* 文档默认恢复为自然换行（见 base.css，2026-11-16）。
+     * 这里保留为声明而不是依赖继承：岛是正文所在之处，
+     * 所以它应当明说自身自然换行，
+     * 即使文档策略再次变化。
+     * `overflow-wrap: break-word` 会被继承，所以长 URL 仍然不会
+     * 溢出栏宽。 */
+    word-break: normal;
+  }
+
+  /* 每个会在自身之上打开间隙的块。一条规则，十六个标签——
+   * 这个列表正是阅读岛当作块来排版的元素集合。 */
+  [data-slot="typography"] :is(
+      p,
+      h1,
+      h2,
+      h3,
+      h4,
+      h5,
+      h6,
+      ul,
+      ol,
+      blockquote,
+      dl,
+      hr,
+      figure,
+      table,
+      pre,
+      details
+    ):not(
+      :where(
+        [data-slot="typography"] [data-slot],
+        [data-slot="typography"] [data-slot] *
+      )
+    ) {
+    margin-block-start: var(--type-paragraph-gap);
+    margin-block-end: 0;
+  }
+
+  /* 岛的第一个块与它的上边缘齐平。仅限排版
+   * 块：开头的 Button 或 Stat 是装饰件，保留自己的外边距。 */
+  [data-slot="typography"] > :is(p, h1, h2, h3, h4, h5, h6, ul, ol, blockquote, dl, hr, figure):first-child {
+    margin-block-start: 0;
+  }
+
+  /* ── 标题 ───────────────────────────────────────────────────────────
+   * 标题家族使用中等字重，六个层级共五个字号梯级（h5 和 h6
+   * 共用正文字号；h5 保留标题字体）。 */
+  [data-slot="typography"] :is(h1, h2, h3, h4, h5, h6):not(
+      :where(
+        [data-slot="typography"] [data-slot],
+        [data-slot="typography"] [data-slot] *
+      )
+    ) {
+    font-family: var(--font-title);
+    font-weight: 500;
+    color: var(--foreground);
+  }
+
+  [data-slot="typography"] :is(h1):not(:where([data-slot="typography"] [data-slot], [data-slot="typography"] [data-slot] *)) {
+    font-size: var(--text-4xl);
+    line-height: var(--leading-32);
+  }
+
+  [data-slot="typography"] :is(h2):not(:where([data-slot="typography"] [data-slot], [data-slot="typography"] [data-slot] *)) {
+    font-size: var(--text-3xl);
+    line-height: var(--leading-28);
+  }
+
+  [data-slot="typography"] :is(h3):not(:where([data-slot="typography"] [data-slot], [data-slot="typography"] [data-slot] *)) {
+    font-size: var(--text-2xl);
+    line-height: var(--leading-26);
+  }
+
+  [data-slot="typography"] :is(h4):not(:where([data-slot="typography"] [data-slot], [data-slot="typography"] [data-slot] *)) {
+    font-size: var(--text-xl);
+    line-height: var(--leading-24);
+  }
+
+  [data-slot="typography"] :is(h5):not(:where([data-slot="typography"] [data-slot], [data-slot="typography"] [data-slot] *)) {
+    font-size: var(--text-base);
+    line-height: var(--leading-24);
+  }
+
+  [data-slot="typography"] :is(h6):not(:where([data-slot="typography"] [data-slot], [data-slot="typography"] [data-slot] *)) {
+    font-size: var(--text-md);
+    line-height: var(--leading-24);
+  }
+
+  /* ── 列表 ──────────────────────────────────────────────────────────────
+   * 无序列表绘制自己的标记。原生标记位于
+   * 文本基线上，所以圆点坐落在行的视觉中心之上，
+   * 且无法移动——::marker 只接受颜色和 font-size，别的都不行，
+   * 不能设置 line-height、transform 或定位。自己绘制可把圆点放到
+   * 行的中心，并让它的尺寸、颜色和缩进成为独立的调节项。
+   *
+   * `ol` 保留原生标记：`start` 属性是编号的
+   * 真相来源，而 CSS 计数器无法读取它。
+   */
+  [data-slot="typography"] :is(ul):not(
+      :where(
+        [data-slot="typography"] [data-slot],
+        [data-slot="typography"] [data-slot] *
+      )
+    ) {
+    list-style: none;
+    padding-inline-start: 0;
+  }
+
+  /* 标记调节项。每一项都是在岛上声明的自定义属性，因此调用
+   * 方可以重调项目符号——颜色、尺寸、与文字的间隙、缩进——
+   * 而无需自己编写伪元素选择器：
+   *
+   *   <Typography style={{ "--typography-marker-color": "var(--primary)" }}>
+   *
+   * 默认值是本库在各处绘制的次要色圆点。 */
+  [data-slot="typography"] {
+    --typography-marker-color: var(--muted-foreground);
+    --typography-marker-size: 0.5em;
+    --typography-marker-gap: calc(var(--spacing) * 3);
+    --typography-marker-inset: calc(var(--spacing) * 5);
+    /* 图标引导的标题或列表项中的字形。默认 `currentColor`，
+     * 因此它读作行的一部分；把它设为强调色即可把
+     * 图形与文字区分开。 */
+    --typography-icon-color: currentColor;
+  }
+
+  [data-slot="typography"] :is(ul) > :is(li) {
+    padding-inline-start: var(--typography-marker-inset);
+  }
+
+  /* 圆点是内联盒，而非绝对定位的盒子：`vertical-align:
+   * middle` 把它的中心放到父级基线 + 半个 x-height 处，
+   * 这是眼睛所预期的规则。HarmonyOS Sans 报告的 x-height
+   * 其中心在正文尺寸下仍比文字色的视觉中心低 1.75px
+   * ——在 4 倍截图上的实测（标记文字色 36..63 对文本文字色 20..65），
+   * 不是猜的——所以盒子向上微调 0.12em。用 em 时，
+   * 这一修正能在所有字号下成立，而不只是实测时的那个字号。 */
+  [data-slot="typography"] :is(ul) > :is(li)::before {
+    content: "";
+    display: inline-block;
+    width: var(--typography-marker-size);
+    height: var(--typography-marker-size);
+    margin-inline-start: calc(var(--typography-marker-inset) * -1);
+    margin-inline-end: var(--typography-marker-gap);
+    border-radius: 50%;
+    background-color: var(--typography-marker-color);
+    vertical-align: middle;
+    position: relative;
+    top: -0.12em;
+  }
+
+  /* 嵌套层级依次为空心环、然后方形——原生标记曾经
+   * 递进的顺序，现在绘制出来。深度从结构（`li > ul`）读取，因为
+   * 嵌套列表可能位于 `ul` 或 `ol` 之下。 */
+  [data-slot="typography"] :is(li > ul) > :is(li)::before {
+    background-color: transparent;
+    box-shadow: inset 0 0 0 1.5px var(--typography-marker-color);
+  }
+
+  [data-slot="typography"] :is(li > ul) :is(li > ul) > :is(li)::before {
+    background-color: var(--typography-marker-color);
+    box-shadow: none;
+    border-radius: 1px;
+  }
+
+  [data-slot="typography"] :is(ol):not(
+      :where(
+        [data-slot="typography"] [data-slot],
+        [data-slot="typography"] [data-slot] *
+      )
+    ) {
+    list-style-position: outside;
+    padding-inline-start: calc(var(--spacing) * 6);
+  }
+
+  [data-slot="typography"] :is(li):not(:first-child) {
+    margin-block-start: calc(var(--spacing) * 2);
+  }
+
+  /* 列表项内的块保持列表自身更紧的节奏。嵌套
+   * 列表不是新段落：在段落间隙下，项目符号离
+   * 引入它的那一行有 20px，读起来像一个独立的块。shadcn
+   * 在 0.5em 处带有同样的规则。 */
+  [data-slot="typography"] :is(li > p, li > ul, li > ol, li > blockquote, li > table, li > figure):not(
+      :where(
+        [data-slot="typography"] [data-slot],
+        [data-slot="typography"] [data-slot] *
+      )
+    ) {
+    margin-block-start: calc(var(--spacing) * 2);
+  }
+
+  [data-slot="typography"] :is(ol, ul)::marker {
+    color: var(--muted-foreground);
+  }
+
+  /* 顶层标记响应 props；嵌套层级逐级降档。`:not(ul *)`
+   * 正是让标记的深度对 CSS 可见、而无需包裹类的原因。 */
+  [data-slot="typography"][data-unordered-marker="circle"] :is(ul):not(:where(ul *)) > :is(li)::before {
+    background-color: transparent;
+    box-shadow: inset 0 0 0 1.5px var(--muted-foreground);
+  }
+
+  [data-slot="typography"][data-unordered-marker="square"] :is(ul):not(:where(ul *)) > :is(li)::before {
+    background-color: var(--muted-foreground);
+    box-shadow: none;
+    border-radius: 1px;
+  }
+
+  [data-slot="typography"] :is(ol):not(:where(ol *)) {
+    list-style-type: decimal;
+  }
+
+  [data-slot="typography"][data-ordered-marker="lower-alpha"] :is(ol):not(:where(ol *)) {
+    list-style-type: lower-alpha;
+  }
+
+  [data-slot="typography"][data-ordered-marker="upper-alpha"] :is(ol):not(:where(ol *)) {
+    list-style-type: upper-alpha;
+  }
+
+  [data-slot="typography"][data-ordered-marker="lower-roman"] :is(ol):not(:where(ol *)) {
+    list-style-type: lower-roman;
+  }
+
+  [data-slot="typography"][data-ordered-marker="upper-roman"] :is(ol):not(:where(ol *)) {
+    list-style-type: upper-roman;
+  }
+
+  /* ── 图标引导的标题与列表项 ───────────────────────────────────
+   * 以 Icon 开头的标题、术语或列表项会把自身排成
+   * 一行：字形、间隙、文字。不需要 prop，也不需要标记——任何直接的
+   * `[data-slot="icon"]` 子元素都会开启它，所以调用方写它
+   * 已有的 Icon，剩下的由岛完成。`dt` 属于标题
+   * 组：术语为条目命名，就像标题为区块命名，而使用
+   * `align-items: baseline` 时，较大术语旁边 16px 的字形
+   * 会显得过高。
+   *
+   * 当图标取代列表绘制的圆点时，圆点让位；一行只能
+   * 有一个标记，不能有两个。标题和术语把字形在行上居中，
+   * 因为它们由构造决定就是一行；列表项顶部对齐，这样
+   * 两行的项会保持图标在第一行旁边，而不是漂浮在
+   * 段落中间。 */
+  [data-slot="typography"] :is(h1, h2, h3, h4, h5, h6, dt):has(> [data-slot="icon"]):not(
+      :where(
+        [data-slot="typography"] [data-slot],
+        [data-slot="typography"] [data-slot] *
+      )
+    ) {
+    display: flex;
+    align-items: center;
+    gap: calc(var(--spacing) * 2);
+  }
+
+  [data-slot="typography"] :is(li):has(> [data-slot="icon"]) {
+    display: flex;
+    align-items: flex-start;
+    gap: calc(var(--spacing) * 2);
+    padding-inline-start: 0;
+  }
+
+  [data-slot="typography"] :is(li):has(> [data-slot="icon"])::before {
+    display: none;
+  }
+
+  /* 用 `:where()` 包裹，使整个选择器权重为零：调用方
+   * 若给某个 Icon 单独设色（`<Icon className="text-primary" />`），
+   * 无需在特异性上拼过这条规则即可胜出。没有这层包裹时，
+   * 岛自己的选择器会压过单个工具类，按图标的
+   * 颜色设置便静默失效。 */
+  :where([data-slot="typography"] :is(h1, h2, h3, h4, h5, h6, dt, li):has(> [data-slot="icon"]) > [data-slot="icon"]) {
+    color: var(--typography-icon-color);
+  }
+
+  /* ── 引用、链接、强调 ─────────────────────────────────────────────── */
+  [data-slot="typography"] :is(blockquote):not(
+      :where(
+        [data-slot="typography"] [data-slot],
+        [data-slot="typography"] [data-slot] *
+      )
+    ) {
+    border-inline-start: 2px solid var(--border);
+    padding-inline-start: calc(var(--spacing) * 4);
+    color: var(--muted-foreground);
+  }
+
+  /* 标记引用：用强调色文字色中的大号开引号替代
+   * 竖线。一个 `data-quote="mark"` 即可开启；竖线仍是默认值，所以没有
+   * 该属性的引用保持不变。标记是字体自带的 U+201C，
+   * 使用标题字体，悬挂在缩进中，使第一行仍从
+   * 其他所有块开始的位置开始。 */
+  [data-slot="typography"] :is(blockquote)[data-quote="mark"]:not(
+      :where(
+        [data-slot="typography"] [data-slot],
+        [data-slot="typography"] [data-slot] *
+      )
+    ) {
+    position: relative;
+    border-inline-start: 0;
+    padding-inline-start: calc(var(--spacing) * 8);
+    color: var(--foreground);
+  }
+
+  [data-slot="typography"] :is(blockquote)[data-quote="mark"]::before {
+    content: "\201C";
+    position: absolute;
+    inset-inline-start: 0;
+    top: -0.02em;
+    /* 不设自己的字体：标记是阅读字体自带的 U+201C，因此一个
+     * 字形永远不会把第二种字体拖进页面。 */
+    font-size: 2em;
+    font-weight: 700;
+    line-height: 1;
+    color: var(--primary);
+  }
+
+  [data-slot="typography"] :is(a):not(
+      :where(
+        [data-slot="typography"] [data-slot],
+        [data-slot="typography"] [data-slot] *
+      )
+    ) {
+    color: var(--foreground);
+    text-decoration-line: underline;
+    text-underline-offset: 4px;
+  }
+
+  [data-slot="typography"] :is(strong, b):not(
+      :where(
+        [data-slot="typography"] [data-slot],
+        [data-slot="typography"] [data-slot] *
+      )
+    ) {
+    font-weight: 600;
+  }
+
+  [data-slot="typography"] :is(em, i):not(
+      :where(
+        [data-slot="typography"] [data-slot],
+        [data-slot="typography"] [data-slot] *
+      )
+    ) {
+    font-style: italic;
+  }
+
+  /* ── 定义列表：一个术语，然后是归属于它的解释 ────
+   * 这是 List 行无法承载的阅读模式：术语以中等字重
+   * 命名条目，其下的解释可以按需任意长。
+   * 两者都齐平——解释是正文，占满整
+   * 栏，所以长条目不会因缩进而损失一档宽度。各组
+   * 之间改由每个术语上方的更大间隙分隔；连续的术语
+   * （dt + dt）共用一个解释，因此挨得很紧。 */
+  [data-slot="typography"] :is(dt):not(
+      :where(
+        [data-slot="typography"] [data-slot],
+        [data-slot="typography"] [data-slot] *
+      )
+    ) {
+    font-weight: 500;
+    color: var(--foreground);
+    margin-block-start: calc(var(--spacing) * 6);
+  }
+
+  [data-slot="typography"] :is(dt + dt) {
+    margin-block-start: calc(var(--spacing) * 1);
+  }
+
+  [data-slot="typography"] :is(dd):not(
+      :where(
+        [data-slot="typography"] [data-slot],
+        [data-slot="typography"] [data-slot] *
+      )
+    ) {
+    margin-block-start: calc(var(--spacing) * 1);
+    margin-inline-start: 0;
+  }
+
+  /* ── 分隔线 ───────────────────────────────────────────────────────────────
+   * 先清除 UA 的内嵌边框，让细线只有一条
+   * token 边框，别无其他。上方两倍段落间隙读作区块
+   * 分隔，而非又一个段落。 */
+  [data-slot="typography"] :is(hr):not(
+      :where(
+        [data-slot="typography"] [data-slot],
+        [data-slot="typography"] [data-slot] *
+      )
+    ) {
+    border: 0;
+    border-block-start: 1px solid var(--border);
+    margin-block-start: calc(var(--type-paragraph-gap) * 2);
+    margin-block-end: 0;
+  }
+
+  /* ── 图片与说明文字 ───────────────────────────────────────────────── */
+  [data-slot="typography"] :is(figure):not(
+      :where(
+        [data-slot="typography"] [data-slot],
+        [data-slot="typography"] [data-slot] *
+      )
+    ) {
+    margin-inline: 0;
+  }
+
+  [data-slot="typography"] :is(img, video) {
+    border-radius: var(--radius-md);
+    max-width: 100%;
+    height: auto;
+    margin-block-start: var(--type-paragraph-gap);
+  }
+
+  /* 已经在 figure 内的图片，间隙已由 figure 上方打开。 */
+  [data-slot="typography"] :is(figure) > :is(img, video) {
+    margin-block-start: 0;
+  }
+
+  /* …而段落内的图片则随句子同行。 */
+  [data-slot="typography"] :is(p) > :is(img, video) {
+    margin-block-start: 0;
+  }
+
+  [data-slot="typography"] :is(figcaption):not(
+      :where(
+        [data-slot="typography"] [data-slot],
+        [data-slot="typography"] [data-slot] *
+      )
+    ) {
+    margin-block-start: calc(var(--spacing) * 3);
+    font-size: var(--text-sm);
+    line-height: var(--leading-19);
+    color: var(--muted-foreground);
+    text-align: center;
+  }
+
+  /* ── 行内语义 ───────────────────────────────────────────────────
+   * 这些是生成的阅读页会内联输出的其余内容。尺寸
+   * 刻意用 `em`：一段行内文本必须随它所在的句子缩放，
+   * 而句子已经跟随 --seed-font-scale。 */
+  [data-slot="typography"] :is(mark):not(
+      :where(
+        [data-slot="typography"] [data-slot],
+        [data-slot="typography"] [data-slot] *
+      )
+    ) {
+    background-color: var(--accent);
+    color: inherit;
+  }
+
+  [data-slot="typography"] :is(del, s):not(
+      :where(
+        [data-slot="typography"] [data-slot],
+        [data-slot="typography"] [data-slot] *
+      )
+    ) {
+    color: var(--muted-foreground);
+    text-decoration-line: line-through;
+  }
+
+  [data-slot="typography"] :is(sup, sub):not(
+      :where(
+        [data-slot="typography"] [data-slot],
+        [data-slot="typography"] [data-slot] *
+      )
+    ) {
+    position: relative;
+    font-size: 0.75em;
+    line-height: 0;
+    vertical-align: baseline;
+  }
+
+  [data-slot="typography"] :is(sup) {
+    top: -0.5em;
+  }
+
+  [data-slot="typography"] :is(sub) {
+    bottom: -0.25em;
+  }
+
+  [data-slot="typography"] :is(abbr[title]):not(
+      :where(
+        [data-slot="typography"] [data-slot],
+        [data-slot="typography"] [data-slot] *
+      )
+    ) {
+    text-decoration-line: underline;
+    text-decoration-style: dotted;
+    text-underline-offset: 0.2em;
+    cursor: help;
+  }
+
+  /* ── 代码 ─────────────────────────────────────────────────────────────── */
+  [data-slot="typography"] :is(code):not(
+      :where(
+        [data-slot="typography"] [data-slot],
+        [data-slot="typography"] [data-slot] *
+      )
+    ) {
+    font-family: var(--font-mono);
+    font-size: 0.875em;
+    background-color: var(--muted);
+    border-radius: var(--radius-sm);
+    padding-block: 0.1em;
+    padding-inline: 0.3em;
+  }
+
+  [data-slot="typography"] :is(pre):not(
+      :where(
+        [data-slot="typography"] [data-slot],
+        [data-slot="typography"] [data-slot] *
+      )
+    ) {
+    background-color: var(--muted);
+    font-family: var(--font-mono);
+    font-size: var(--text-sm);
+    line-height: var(--leading-21);
+    border-radius: var(--radius-md);
+    padding: calc(var(--spacing) * 3) calc(var(--spacing) * 4);
+    overflow-x: auto;
+    tab-size: 2;
+  }
+
+  /* pre 内的代码块继承该块自己的盒子。 */
+  [data-slot="typography"] :is(pre) :is(code) {
+    background-color: transparent;
+    font-size: inherit;
+    padding: 0;
+    border-radius: 0;
+  }
+
+  [data-slot="typography"] :is(kbd):not(
+      :where(
+        [data-slot="typography"] [data-slot],
+        [data-slot="typography"] [data-slot] *
+      )
+    ) {
+    font-family: var(--font-mono);
+    font-size: 0.85em;
+    font-weight: 500;
+    border: 1px solid var(--border);
+    border-block-end-width: 2px;
+    border-radius: var(--radius-sm);
+    padding-block: 0.05em;
+    padding-inline: 0.35em;
+  }
+
+  /* ── 折叠 ─────────────────────────────────────────────────────────
+   * UA 会在基线上绘制一个实心三角。这里改用本库自己的
+   * 尖括号字形——一个字符，折叠展开时旋转四分之一圈，
+   * 因此这一转向可以做动画，而不是被替换。 */
+  [data-slot="typography"] :is(summary):not(
+      :where(
+        [data-slot="typography"] [data-slot],
+        [data-slot="typography"] [data-slot] *
+      )
+    ) {
+    list-style: none;
+    cursor: pointer;
+    font-weight: 500;
+  }
+
+  [data-slot="typography"] :is(summary)::-webkit-details-marker {
+    display: none;
+  }
+
+  [data-slot="typography"] :is(summary)::before {
+    content: "\F00D9";
+    display: inline-block;
+    margin-inline-end: calc(var(--spacing) * 2);
+    font-family: "HM Symbol";
+    font-size: 1.1em;
+    line-height: 1;
+    color: var(--muted-foreground);
+    vertical-align: middle;
+    transition: transform calc(var(--motion-duration-fast) * var(--motion-scale));
+  }
+
+  [data-slot="typography"] :is(details[open]) > :is(summary)::before {
+    transform: rotate(90deg);
+  }
+
+  /* 折叠展开的内容与它的摘要是一个对象，而不是新
+   * 段落——与列表项内嵌套列表得到的同样更紧的间隙。 */
+  [data-slot="typography"] :is(details) > :is(p, ul, ol, blockquote, dl, table, pre, figure, hr):not(
+      :where(
+        [data-slot="typography"] [data-slot],
+        [data-slot="typography"] [data-slot] *
+      )
+    ) {
+    margin-block-start: calc(var(--spacing) * 2);
+  }
+
+  /* ── 表格 ──────────────────────────────────────────────────────────────
+   * 一个朴素的阅读表格，而非 DataTable 组件。DataTable 带有
+   * 自己的排序、选择和滚动行为，并且是一个 data-slot，所以在此
+   * 不处理它；只要表格需要的功能超出展示，就用它。
+   *
+   * 单元格不换行：表格的列宽由其中的内容决定，所以
+   * 折叠的单元格会把一行变成参差的块，并连同
+   * 推动其他每一行的基线。当列不再放得下时，表格在
+   * `overflow-x: auto` 内横向滚动——给它那个包裹容器，与
+   * DataTable 采用的形状相同，而不是让文字折叠。 */
+  [data-slot="typography"] :is(table):not(
+      :where(
+        [data-slot="typography"] [data-slot],
+        [data-slot="typography"] [data-slot] *
+      )
+    ) {
+    max-width: 100%;
+    border-collapse: collapse;
+    font-variant-numeric: tabular-nums;
+    font-size: var(--text-sm);
+    line-height: var(--leading-21);
+    white-space: nowrap;
+  }
+
+  /* 滚动的是包裹容器，不是岛：把表格包进一个普通 `div`
+   * 就足够了，周围的正文保持不动。它也是说明文字的尺寸
+   * 容器，所以说明文字可以取可见盒的宽度，而不是
+   * 表格的宽度。 */
+  [data-slot="typography"] :has(> :is(table)):not([data-slot="typography"]) {
+    overflow-x: auto;
+    container-type: inline-size;
+  }
+
+  [data-slot="typography"] :is(thead th) {
+    font-weight: 500;
+    text-align: start;
+    white-space: nowrap;
+    color: var(--muted-foreground);
+  }
+
+  [data-slot="typography"] :is(:is(tbody, tfoot) :is(td, th)) {
+    text-align: start;
+    vertical-align: top;
+  }
+
+  [data-slot="typography"] :is(th, td) {
+    padding-block: calc(var(--spacing) * 2);
+    padding-inline: calc(var(--spacing) * 3);
+    border-block-start: 1px solid var(--border);
+    /* 一行至少有一个拇指。文字加上上面的内边距为 38px，
+     * 低于 `--tap-min`（44px），并且在本库中每个其他行
+     * 表面旁边都显得局促；DataTable 自己的行是 48。在单元格上 `height`
+     * 是下限——内容更多的行仍会增高。 */
+    height: var(--tap-min);
+  }
+
+  [data-slot="typography"] :is(th:first-child, td:first-child) {
+    padding-inline-start: 0;
+  }
+
+  [data-slot="typography"] :is(caption):not(
+      :where(
+        [data-slot="typography"] [data-slot],
+        [data-slot="typography"] [data-slot] *
+      )
+    ) {
+    /* 说明文字为表格命名，所以它随读者一起移动，而
+     * 列在平移：钉在包裹容器的行内起始端，并按可见盒
+     * （`100cqw`）定宽，以表格自身宽度作为
+     * 从未包裹过的表格的上限。 */
+    position: sticky;
+    inset-inline-start: 0;
+    width: min(100cqw, 100%);
+    caption-side: bottom;
+    margin-block-start: calc(var(--spacing) * 3);
+    font-size: var(--text-sm);
+    line-height: var(--leading-19);
+    color: var(--muted-foreground);
+    text-align: start;
+  }
+
+  /* ── 脚注 ──────────────────────────────────────────────────────────
+   * GFM 脚注区块：上方一条线，下方是小号次要色层级。 */
+  [data-slot="typography"] :is(.footnotes, [data-footnotes]):not(
+      :where(
+        [data-slot="typography"] [data-slot],
+        [data-slot="typography"] [data-slot] *
+      )
+    ) {
+    margin-block-start: calc(var(--type-paragraph-gap) * 2);
+    border-block-start: 1px solid var(--border);
+    padding-block-start: var(--type-paragraph-gap);
+    font-size: var(--text-sm);
+    line-height: var(--leading-19);
+    color: var(--muted-foreground);
+  }
+}

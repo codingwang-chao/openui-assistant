@@ -1,0 +1,580 @@
+/* L2 bridge.css —— 把 33 个变量的 shadcn 契约桥接到 HarmonyOS 真值
+   （取自源仓库 global.css 的 @layer base）。
+   本层是每个组件唯一的消费表面：产品
+   代码只读取 --background / --primary / …，而取值
+   由 harmony.css 供给。改名会破坏契约，改值
+   会破坏真值——两者都禁止。 */
+@layer base {
+  :root {
+    --background: var(--harmony-background-primary);
+    --foreground: var(--harmony-font-primary);
+    --card: var(--harmony-comp-background-primary);
+    --card-foreground: var(--harmony-font-primary);
+    /* 卡片的描边与阴影出口（WP-22/O02）。两者默认都为空，
+     * 因此发布时的表面逐字节一致：宽度 0 不画线，
+     * `none` 不绘阴影。主题——或调用方的 className——
+     * 会把它们抬起。这里刻意不声明边框颜色：Card
+     * 读取 `var(--card-border-color, var(--border))`，所以回退值
+     * 会在深色 ThemeScope 子树内重新代入，而声明过的值
+     * 会在 :root 冻结、在那里保持浅色（与下方
+     * button 出口相同的 B8-2 机制）。用字面量而非 var(--harmony-*)
+     * 引用，因此深色子树镜像块没有需要重新声明的东西。 */
+    --card-border-width: 0px;
+    --card-shadow: none;
+    --popover: var(--harmony-comp-background-primary-contrary);
+    --popover-foreground: var(--harmony-font-primary);
+    --primary: var(--harmony-background-emphasize);
+    --primary-foreground: var(--harmony-font-on-primary);
+    --secondary: var(--harmony-comp-background-secondary);
+    --secondary-foreground: var(--harmony-font-primary);
+    /* 通用的三级填充（L007，RV-017 于 2026-08-17 裁定）：不透明的
+     * 浅灰表面 chip、骨架屏、tabs 的不透明轨道以及同类元素都靠它
+     * 承载。它最初几个月是从下方的 button 家族借来的
+     * --button-harmony-tertiary——同一个 harmony token，但对于一个
+     * 从来不属于 button 的填充来说命名空间不对。button 家族保留自己的
+     * 名字给 button 自己的变体；其他一切读这一个。 */
+    --tertiary: var(--harmony-comp-background-tertiary);
+    --muted: var(--harmony-background-secondary);
+    --muted-foreground: var(--harmony-font-secondary);
+    --accent: var(--harmony-comp-emphasize-secondary);
+    --accent-foreground: var(--harmony-font-emphasize);
+    --destructive: var(--harmony-warning);
+    --destructive-foreground: var(--harmony-font-on-primary);
+    --border: var(--harmony-comp-divider);
+    --input: var(--harmony-comp-background-secondary);
+    --ring: var(--harmony-interactive-focus);
+    /* 圆角基准步进。固定 px（§0.1.16：圆角不随字号增长）
+     * 且按 seed 缩放，因此它会随 --seed-radius-scale 换肤。10px 是
+     * 发布时的值（原为 0.625rem = 16px 根字号下的 10px）；派生出的
+     * rounded-sm/md/lg/xl 梯度在 base.css @theme inline 中跟随它。 */
+    --radius: calc(10px * var(--seed-radius-scale));
+    --radius-md: calc(var(--radius) - 2px);
+    /* 分类系列槽位，绑定到上游的多彩板。
+     * shadcn 提供五个；五只是下限而非上限，上游实际绘制
+     * 十一个——所以第六个系列不再需要绕回第一个。
+     * `-muted` 是 shadcn 自己表示弱化形式的后缀，它携带
+     * 上游的 `aux` 伴随色。
+     *
+     * 这些槽位直到 2026-08-10 都绑定语义 token——brand、confirm、
+     * alert、warning、font-tertiary——这让图表表达了它并不
+     * 想表达的意思：本库的读者会把 confirm 绿读作“好”，
+     * 把 alert 琥珀读作“警告”，而在一个系列里它们只是第二
+     * 和第三个被计数的对象。至于本家族为何随主题翻转、而下方
+     * 的 dial/band/line 刻度刻意不翻，见 harmony.css。 */
+    --chart-1: var(--harmony-multi-color-01);
+    --chart-2: var(--harmony-multi-color-02);
+    --chart-3: var(--harmony-multi-color-03);
+    --chart-4: var(--harmony-multi-color-04);
+    --chart-5: var(--harmony-multi-color-05);
+    --chart-6: var(--harmony-multi-color-06);
+    --chart-7: var(--harmony-multi-color-07);
+    --chart-8: var(--harmony-multi-color-08);
+    --chart-9: var(--harmony-multi-color-09);
+    --chart-10: var(--harmony-multi-color-10);
+    --chart-11: var(--harmony-multi-color-11);
+    --chart-1-muted: var(--harmony-multi-color-aux-01);
+    --chart-2-muted: var(--harmony-multi-color-aux-02);
+    --chart-3-muted: var(--harmony-multi-color-aux-03);
+    --chart-4-muted: var(--harmony-multi-color-aux-04);
+    --chart-5-muted: var(--harmony-multi-color-aux-05);
+    --chart-6-muted: var(--harmony-multi-color-aux-06);
+    --chart-7-muted: var(--harmony-multi-color-aux-07);
+    --chart-8-muted: var(--harmony-multi-color-aux-08);
+    --chart-9-muted: var(--harmony-multi-color-aux-09);
+    --chart-10-muted: var(--harmony-multi-color-aux-10);
+    --chart-11-muted: var(--harmony-multi-color-aux-11);
+    /* ── 数据可视化光谱（--chart-*，shadcn 自己的命名空间）────────────────────
+     * 上面五个条目是分类系列槽位，绑定
+     * 语义 token。接下来的则是径向仪表盘用来绘制其刻度的
+     * 连续光谱（gauge-ring.md）：一条严重度扫描、一段
+     * 质量渐变、一个七段分类环，以及两对 值/轨道。
+     *
+     * 它们是字面颜色，并且在浅色与深色下刻意保持相同。
+     * 一个随主题重新着色的刻度会失去它原本
+     * 的含义——“红色是最高段”必须像轴标签那样经受住主题切换——所以与
+     * 本文件中其他所有条目不同，这些不会经由
+     * harmony.css 间接取值，也不带深色覆盖。它们也
+     * 不是品牌色：L004 裁定（2026-08-17）把品牌轴定为
+     * 一个预设，而非 token 家族——强调色存在于这些永不加入的
+     * seed 闭包里，VIP 金色读取固定的 --harmony-music-vip-* 对，
+     * 而评分星黄色是 --harmony-multi-color-11（RV-039）。这些
+     * 都不是它们中的任何一个，图表之外的任何东西都不许读取它们。
+     *
+     * 未在 base.css @theme 中注册：每个消费者都是 SVG paint
+     * 属性或 <stop stop-color>，Tailwind 工具类无法
+     * 触达——凭空造出 25 个用不到的 `bg-chart-*` 类只会是噪音。 */
+
+    /* 默认的表盘扫描，沿弧线从它的左下开口绘制：
+     * 严重（红）到健康（绿）。 */
+    --chart-dial-1: rgb(255 74 67);
+    --chart-dial-2: rgb(255 122 54);
+    --chart-dial-3: rgb(251 213 48);
+    --chart-dial-4: rgb(68 213 79);
+
+    /* 线形表盘扫描——同一条弧线反过来读：开口处健康，
+     * 末端严重。五个停靠点，并且有它自己的色相；它不是
+     * 上面那条扫描的反转。 */
+    --chart-line-1: rgb(68 213 79);
+    --chart-line-2: rgb(185 219 38);
+    --chart-line-3: rgb(247 175 31);
+    --chart-line-4: rgb(245 107 49);
+    --chart-line-5: rgb(240 69 63);
+
+    /* 分段环——七个离散色带，从左下开口起顺时针：
+     * 蓝、青、绿、柠黄、黄、橙、红。`-tint` 条目
+     * 是每个色带浅色渐变的终点；第 3 到第 5 段以
+     * 自身色相淡出到透明，无需 `-tint`。这里刻意没有分隔色：
+     * 一段淡出到 alpha 0 本身就是间隙，所以接缝显示的是环所在的
+     * 任何表面，因此在两种主题下都正确。以前每个色带的轮廓上
+     * 会画一道 `-highlight` 白色来做这件事，而在
+     * 深色页面上它看起来就像横在环上的一排白条。 */
+    --chart-band-1: rgb(10 89 247);
+    --chart-band-1-tint: rgb(135 194 255);
+    --chart-band-2: rgb(72 215 222);
+    --chart-band-2-tint: rgb(135 216 255);
+    --chart-band-3: rgb(89 209 74);
+    --chart-band-4: rgb(213 242 32);
+    --chart-band-5: rgb(255 197 27);
+    --chart-band-6: rgb(255 120 27);
+    --chart-band-6-tint: rgb(255 184 27);
+    --chart-band-7: rgb(234 73 62);
+    --chart-band-7-tint: rgb(255 71 58);
+
+    /* 单色相数值弧，以及未填充的剩余部分保留的轨道。 */
+    --chart-alert: rgb(247 69 62);
+    --chart-alert-track: rgb(250 185 181 / 0.95);
+    --chart-vital: rgb(182 230 15);
+    --chart-vital-track: rgb(220 242 175 / 0.95);
+    --sidebar: var(--harmony-background-primary);
+    --sidebar-foreground: var(--harmony-font-primary);
+    --sidebar-primary: var(--harmony-background-emphasize);
+    --sidebar-primary-foreground: var(--harmony-font-on-primary);
+    --sidebar-accent: var(--harmony-comp-emphasize-secondary);
+    --sidebar-accent-foreground: var(--harmony-font-emphasize);
+    --sidebar-border: var(--harmony-comp-divider);
+    --sidebar-ring: var(--harmony-interactive-focus);
+    --button-harmony-blue: var(--harmony-brand);
+    --button-harmony-warning: var(--harmony-warning);
+    /* button 自己的三级填充——保留给 button 的变体，遗留的
+     * button 板把这个槽位命名为它。chip/skeleton/tabs 以及各区块
+     * 所依赖的通用三级填充是上面的 --tertiary（L007）；
+     * 两者刻意指向同一个 harmony token。 */
+    --button-harmony-tertiary: var(--harmony-comp-background-tertiary);
+    --button-harmony-selected: var(--harmony-comp-emphasize-secondary);
+    --button-harmony-primary-text: var(--harmony-font-primary);
+    --button-harmony-secondary-text: var(--harmony-font-secondary);
+    --button-harmony-hover: var(--harmony-interactive-hover);
+    --button-harmony-pressed: var(--harmony-interactive-pressed);
+    --button-harmony-ring: var(--harmony-interactive-focus);
+    --button-harmony-on-primary: var(--harmony-font-on-primary);
+    --button-harmony-font-family: "HarmonyHeiTi", system-ui, sans-serif;
+    /* 主题的描边与阴影出口（WP-21/O02）。两者默认都为空，
+     * 因此发布时的外观逐字节一致：宽度 0 不画线，
+     * `none` 不绘阴影。主题——或调用方的 className——会把
+     * 它们抬起。这里刻意不声明边框颜色：Button 读取
+     * `var(--button-border-color, var(--border))`，所以回退值
+     * 会在深色 ThemeScope 子树内重新代入，而声明过的值会在
+     * :root 冻结、在那里保持浅色（B8-2）。这些是字面量而非
+     * var(--harmony-*) 引用，因此下方的深色子树镜像块
+     * 没有需要重新声明的东西。 */
+    --button-border-width: 0px;
+    --button-shadow: none;
+    --slider-harmony-bubble: #5a5a5a;
+    /* 气泡自己的文字色，而非 --primary-foreground。它一直借用
+     * 后者直到 2026-08-05，而这次借用只有在 --primary 保持默认
+     * 蓝色时才成立：一个重设品牌色的页面——即通过覆盖
+     * 语义变量获得认可的方式——会把 --primary-foreground 改成与它
+     * 自己强调色形成对比的任何颜色，于是一个接近黑色的强调色让黑色文字落在了这个 #5a5a5a
+     * chip 上，对比度仅 1.3:1。气泡填充是固定的中性色，所以它的文字色也
+     * 随之固定。白字置于 #5a5a5a 上测得 7.0:1。 */
+    --slider-harmony-bubble-foreground: #ffffff;
+    /* 滑块刻度标记。一个中性覆盖点，而非语义表面：
+     * 遗留 slider.css:322-327 绘制 4×4px、rgba(0,0,0,0.12)，并在 :508-510
+     * 于深色下翻转为 rgba(255,255,255,0.098)。没有 harmony token 承载
+     * 这对值——--harmony-x-legacy-overlay-012 逃生舱在浅色下匹配，
+     * 但在深色下仍是黑色——所以它在此处命名，紧挨气泡。 */
+    --slider-harmony-tick: rgba(0, 0, 0, 0.12);
+    /* 指针按住输入区域时线形板的规则——设计中的
+     * 输入中状态，此时反馈是分割线加深，而非
+     * 焦点框。
+     *
+     * 33 个语义 token 没有 0.5 的文字色梯级：font-secondary 是 0.6，
+     * font-tertiary 0.4，而静止时的规则（--harmony-comp-divider）是 0.2。
+     * 这个值并非为了填补那道空缺而编造——上游规格导出直接
+     * 命名了该描边，`stroke-lightprimary50-602_9519` = rgba(0, 0, 0, 0.498)，
+     * 而这里就是照抄那个数字。它命名在此处、紧挨滑块的
+     * 那对值，原因相同：没有 harmony token 承载它。
+     *
+     * 深色是一种映射，而非转录——导出中没有这个状态的深色画板，
+     * 所以没有东西被复制，也不允许编造任何东西。
+     * --harmony-font-tertiary 是白色 0.4：是文字色梯级上离浅色 0.498
+     * 最近的一级，且正好比静止规则高一级
+     * （--harmony-comp-divider，深色下为白色 0.2），因此聚焦时的规则
+     * 仍读作同一条线画得更深。 */
+    --input-harmony-rule-focus: rgba(0, 0, 0, 0.498);
+    /* 导入自最新的 page-5316-19624.css */
+    --COMPONENT_REGULAR: blur(120px);
+    --COMPONENT_THICK: blur(80px);
+    --COMPONENT_THIN: blur(80px);
+    --COMPONENT_ULTRA_THICK: blur(80px);
+    --COMPONENT_ULTRA_THIN: blur(120px);
+    --FLOATING_REGULAR: blur(36px) saturate(80%), inset 0px 10px 80px 0px rgba(197, 197, 197, 0.07999999850404028), inset 0px -4px 40px 0px rgba(0, 0, 0, 0.030000000373989928), inset 0.5px 0px 0.5px 0px rgba(0, 0, 0, 0.2), inset -0.5px 0px 0.75px 0px rgba(40, 40, 40, 0.25), inset 0px -0.5px 0.5px 0px rgba(255, 255, 255, 0.4), inset 0px 0.5px 0.75px 0px rgba(255, 255, 255, 0.6), 0px 8px 48px 0px rgba(0, 0, 0, 0.07999999850404028);
+    --FLOATING_THICK: blur(36px) saturate(80%), inset 0px 10px 80px 0px rgba(197, 197, 197, 0.07999999850404028), inset 0px -4px 40px 0px rgba(0, 0, 0, 0.030000000373989928), inset 0.5px 0px 0.5px 0px rgba(0, 0, 0, 0.2), inset -0.5px 0px 0.75px 0px rgba(40, 40, 40, 0.25), inset 0px -0.5px 0.5px 0px rgba(255, 255, 255, 0.4), inset 0px 0.5px 0.75px 0px rgba(255, 255, 255, 0.6), 0px 8px 48px 0px rgba(0, 0, 0, 0.07999999850404028);
+    --FLOATING_THIN: 0px 8px 48px 0px rgba(0, 0, 0, 0.07999999850404028), blur(30px) saturate(80%), inset 0px 10px 80px 0px rgba(0, 0, 0, 0.060000000747979856), inset 0px -4px 40px 0px rgba(0, 0, 0, 0.030000000373989928), inset 0.5px 0px 0.5px 0px rgba(0, 0, 0, 0.2), inset -0.5px 0px 0.75px 0px rgba(40, 40, 40, 0.25), inset 0px -0.5px 0.5px 0px rgba(255, 255, 255, 0.4), inset 0px 0.5px 0.75px 0px rgba(255, 255, 255, 0.7);
+    --FLOATING_ULTRA_THICK: blur(40px) saturate(80%), inset 0px 10px 80px 0px rgba(197, 197, 197, 0.07999999850404028), inset 0px -4px 40px 0px rgba(0, 0, 0, 0.030000000373989928), inset 0.5px 0px 0.5px 0px rgba(0, 0, 0, 0.2), inset -0.5px 0px 0.75px 0px rgba(40, 40, 40, 0.25), inset 0px -0.5px 0.5px 0px rgba(255, 255, 255, 0.4), inset 0px 0.5px 0.75px 0px rgba(255, 255, 255, 0.6), 0px 8px 48px 0px rgba(0, 0, 0, 0.07999999850404028);
+    --FLOATING_ULTRA_THIN: 0px 8px 48px 0px rgba(0, 0, 0, 0.07999999850404028), blur(16px) saturate(80%), inset 0px 10px 80px 0px rgba(0, 0, 0, 0.060000000747979856), inset 0px -4px 40px 0px rgba(0, 0, 0, 0.030000000373989928), inset 0.5px 0px 0.5px 0px rgba(0, 0, 0, 0.2), inset -0.5px 0px 0.75px 0px rgba(40, 40, 40, 0.25), inset 0px -0.5px 0.5px 0px rgba(255, 255, 255, 0.3), inset 0px 0.5px 0.75px 0px rgba(255, 255, 255, 0.7);
+    --HDS_Navigaiton_Normal_Blur: blur(40px);
+    --HDS_comp_background_material_circle: blur(20px), inset -0.5px 0.25px 0.75px 0px rgba(255, 255, 255, 0.6), inset 0.5px -0.75px 0.75px 0px rgba(255, 255, 255, 0.7899999880323223), inset 0.25px 0.75px 0.5px 0px rgba(0, 0, 0, 0.1), inset -0.5px 0.5px 0.75px 0px rgba(40, 40, 40, 0.25), 0px 4px 40px 0px rgba(0, 0, 0, 0.1);
+    --HDS_comp_background_material_tabs: blur(24px), inset -0.5px 0.75px 0.75px 0px rgba(255, 255, 255, 0.6), inset 0.5px -0.5px 0.75px 0px rgba(255, 255, 255, 0.7899999880323223), inset 0.5px 0.5px 0.5px 0px rgba(0, 0, 0, 0.2899999880323223), inset -0.75px -0.25px 0.75px 0px rgba(40, 40, 40, 0.25), 0px 4px 40px 0px rgba(0, 0, 0, 0.1);
+    --Navigation_THIN: blur(135.91400146484375px);
+    --Navigation_mark: blur(12px) saturate(80%);
+    --defaultShadowL: 0px 20px 60px 0px rgba(0, 0, 0, 0.2);
+    --defaultShadowM: 0px 10px 30px 0px rgba(0, 0, 0, 0.2);
+    --defaultShadowS: 0px 0px 16px 0px rgba(0, 0, 0, 0.2);
+    --defaultShadowXS: 0px 0px 4px 0px rgba(0, 0, 0, 0.10196078431372549);
+    --floatingShadowM: 0px 20px 60px 0px rgba(0, 0, 0, 0.2);
+    --floatingShadowS: 0px 10px 16px 0px rgba(0, 0, 0, 0.2);
+    --FABShadow: 0px 25px 30px -6px rgba(10, 89, 247, 0.30196078431372547);
+    --FLOATINGshadow: 0px 8px 48px 0px rgba(0, 0, 0, 0.07999999850404028);
+    --Navigation_title: 0px 4px 32px 0px rgba(241, 243, 245, 0.8);
+    --OUTER_DEFAULT_LG: 0px 20px 120px 0px rgba(0, 0, 0, 0.2);
+    --OUTER_DEFAULT_MD: 0px 10px 60px 0px rgba(0, 0, 0, 0.2);
+    --OUTER_DEFAULT_SM: 0px 10px 16px 0px rgba(0, 0, 0, 0.1);
+    --OUTER_DEFAULT_XS: 0px 4px 8px 0px rgba(0, 0, 0, 0.1);
+    --OUTER_FLOATING_MD: 0px 20px 160px 0px rgba(0, 0, 0, 0.4);
+    --OUTER_FLOATING_SM: 0px 20px 160px 0px rgba(0, 0, 0, 0.2);
+    --Tips: 0px 0px 60px 0px rgba(0, 0, 0, 0.2);
+    --Toast: 0px 20px 120px 0px rgba(0, 0, 0, 0.2);
+    --edit-text: 0px 0px 60px 0px rgba(0, 0, 0, 0.2);
+    --menu: 0px 0px 60px 0px rgba(0, 0, 0, 0.2);
+    color-scheme: light;
+  }
+
+  /* 深色子树也如此，镜像 harmony.css 的深色块：var() 在它被声明的地方
+   * 代入，而只作用于 :root 的写法让每个深色子树
+   * （一个 fixture，或一段自带 data-theme 属性
+   * 的调用方编写区域——ThemeScope 自身只设置变量，无法
+   * 设置 data-theme）都拿到了文档的浅色 bridge 值——实测为
+   * 覆盖在 onyx 主视觉上的灰色模糊板（该色带得到填充 #0003 但
+   * blur(80px)，从未得到深色的 blur(200px)）。 */
+  :root[data-theme="dark"],
+  :root[data-harmony-token-set="system"][data-theme="dark"],
+  :root[data-harmony-token-set="wearable"][data-theme="dark"],
+  [data-harmony-token-set="system"][data-theme="dark"],
+  [data-harmony-token-set="wearable"][data-theme="dark"],
+  [data-theme="dark"] {
+    /* 两个遗留来源在此不一致，而这一处以出处取胜：
+     * global.css:1119 把该 token 声明为 0.28，而参考
+     * 组件（Selection/Slider/slider.css:500-506）在深色下忽略了它自己的 token，
+     * 给气泡及其尾部都绘制 --harmony-comp-background-tertiary（0.1）。
+     * global.css 是逐 token 的转录；组件
+     * 文件是手写的复刻，所以 token 是更强的主张
+     * ——而 0.28 叠加在黑色上落在接近浅色主题直接
+     * 声明的同一个中灰（#5a5a5a ≈ 35%），0.1 则不是。两者都满足
+     * 白字的对比度要求；区别在于气泡读起来像一个 chip
+     * 还是一抹污渍。标记待审，而非在此定案。 */
+    --slider-harmony-bubble: rgba(255, 255, 255, 0.28);
+    /* 再次是白色：深色 chip 是覆盖在深色画布上的半透明白，
+     * 因此合成后呈中灰，而白色是在这种透明度可能落到的
+     * 整个范围两端都保持可读的文字色。 */
+    --slider-harmony-bubble-foreground: #ffffff;
+    --slider-harmony-tick: rgba(255, 255, 255, 0.098);
+    /* 映射而非转录——见浅色声明。 */
+    --input-harmony-rule-focus: var(--harmony-font-tertiary);
+    --COMPONENT_REGULAR: blur(200px);
+    --COMPONENT_THICK: blur(80px);
+    --COMPONENT_THIN: blur(200px);
+    --COMPONENT_ULTRA_THICK: 0px -0.5px 0px 0px rgba(255, 255, 255, 0), blur(80px);
+    --COMPONENT_ULTRA_THIN: blur(200px);
+    --FLOATING_REGULAR: blur(30px) saturate(60%), inset 0px 10px 80px 0px rgba(255, 255, 255, 0.060000000747979856), inset 0px -4px 40px 0px rgba(0, 0, 0, 0.030000000373989928), inset 0.5px 0px 0.5px 0px rgba(0, 0, 0, 0.2), inset -0.5px 0px 0.75px 0px rgba(40, 40, 40, 0.25), inset 0px -0.5px 0.5px 0px rgba(255, 255, 255, 0.4), inset 0px 0.5px 0.75px 0px rgba(255, 255, 255, 0.6), 0px 8px 48px 0px rgba(0, 0, 0, 0.07999999850404028);
+    --FLOATING_THICK: blur(30px) saturate(60%), inset 0px 10px 80px 0px rgba(255, 255, 255, 0.060000000747979856), inset 0px -4px 40px 0px rgba(0, 0, 0, 0.030000000373989928), inset 0.5px 0px 0.5px 0px rgba(0, 0, 0, 0.2), inset -0.5px 0px 0.75px 0px rgba(40, 40, 40, 0.25), inset 0px -0.5px 0.5px 0px rgba(255, 255, 255, 0.4), inset 0px 0.5px 0.75px 0px rgba(255, 255, 255, 0.6), 0px 8px 48px 0px rgba(0, 0, 0, 0.07999999850404028);
+    --FLOATING_THIN: blur(30px) saturate(80%), inset 0px 10px 80px 0px rgba(0, 0, 0, 0.060000000747979856), inset 0px -4px 40px 0px rgba(0, 0, 0, 0.030000000373989928), inset 0.5px 0px 0.5px 0px rgba(0, 0, 0, 0.2), inset -0.5px 0px 0.75px 0px rgba(40, 40, 40, 0.25), inset 0px -0.5px 0.5px 0px rgba(255, 255, 255, 0.4), inset 0px 0.5px 0.75px 0px rgba(255, 255, 255, 0.6), 0px 8px 48px 0px rgba(0, 0, 0, 0.07999999850404028);
+    --FLOATING_ULTRA_THICK: blur(40px) saturate(60%), inset 0px 10px 80px 0px rgba(255, 255, 255, 0.060000000747979856), inset 0px -4px 40px 0px rgba(0, 0, 0, 0.030000000373989928), inset 0.5px 0px 0.5px 0px rgba(0, 0, 0, 0.2), inset -0.5px 0px 0.75px 0px rgba(40, 40, 40, 0.25), inset 0px -0.5px 0.5px 0px rgba(255, 255, 255, 0.4), inset 0px 0.5px 0.75px 0px rgba(255, 255, 255, 0.6), 0px 8px 48px 0px rgba(0, 0, 0, 0.07999999850404028);
+    --FLOATING_ULTRA_THIN: blur(16px) saturate(80%), inset 0px 10px 80px 0px rgba(0, 0, 0, 0.060000000747979856), inset 0px -4px 40px 0px rgba(0, 0, 0, 0.030000000373989928), inset 0.5px 0px 0.5px 0px rgba(0, 0, 0, 0.2), inset -0.5px 0px 0.75px 0px rgba(40, 40, 40, 0.25), inset 0px -0.5px 0.5px 0px rgba(255, 255, 255, 0.3), inset 0px 0.5px 0.75px 0px rgba(255, 255, 255, 0.6), 0px 8px 48px 0px rgba(0, 0, 0, 0.07999999850404028);
+    --HDS_Navigaiton_Normal_Blur: blur(80px);
+    --HDS_comp_background_material_circle: blur(20px), inset -0.5px 0.25px 0.75px 0px rgba(255, 255, 255, 0.6), inset 0.5px -0.75px 0.75px 0px rgba(255, 255, 255, 0.7899999880323223), inset 0.25px 0.75px 0.5px 0px rgba(0, 0, 0, 0.1), inset -0.5px 0.5px 0.75px 0px rgba(40, 40, 40, 0.25), 0px 4px 40px 0px rgba(0, 0, 0, 0.1);
+    --HDS_comp_background_material_tabs: blur(24px), inset -0.5px 0.75px 0.75px 0px rgba(255, 255, 255, 0.4), inset 0.5px -0.5px 0.75px 0px rgba(255, 255, 255, 0.4), inset 0.5px 0.5px 0.5px 0px rgba(0, 0, 0, 0.25), inset -0.75px -0.25px 0.75px 0px rgba(40, 40, 40, 0.25), 0px 4px 40px 0px rgba(0, 0, 0, 0.1);
+    --Navigation_THIN: blur(54.3656005859375px);
+    --Navigation_mark: blur(12px) saturate(80%);
+    --defaultShadowL: 0px 20px 60px 0px rgba(0, 0, 0, 0.2);
+    --defaultShadowM: 0px 10px 30px 0px rgba(0, 0, 0, 0.2);
+    --defaultShadowS: 0px 0px 16px 0px rgba(0, 0, 0, 0.2);
+    --defaultShadowXS: 0px 0px 4px 0px rgba(0, 0, 0, 0.1);
+    --floatingShadowM: 0px 20px 60px 0px rgba(0, 0, 0, 0.2);
+    --floatingShadowS: 0px 10px 16px 0px rgba(0, 0, 0, 0.2);
+    --FABShadow: 0px 11px 16px 0px rgba(0, 0, 0, 0), 0px 3px 8px 0px rgba(0, 0, 0, 0), 0px -3px 8px 0px rgba(0, 0, 0, 0), inset 0px 1px 3px 0px rgba(0, 0, 0, 0);
+    --FLOATINGshadow: 0px 8px 48px 0px rgba(0, 0, 0, 0.07999999850404028);
+    --Navigation_title: 0px 4px 8px 0px rgba(0, 0, 0, 0.2);
+    --OUTER_DEFAULT_LG: 0px 20px 120px 0px rgba(0, 0, 0, 0.2), inset 0px 1px 3px 0px rgba(0, 0, 0, 0);
+    --OUTER_DEFAULT_MD: 0px 10px 60px 0px rgba(0, 0, 0, 0.2), inset 0px 1px 3px 0px rgba(0, 0, 0, 0);
+    --OUTER_DEFAULT_SM: 0px 10px 16px 0px rgba(0, 0, 0, 0.1), inset 0px 1px 3px 0px rgba(0, 0, 0, 0);
+    --OUTER_DEFAULT_XS: 0px 4px 8px 0px rgba(0, 0, 0, 0.1), inset 0px 1px 3px 0px rgba(0, 0, 0, 0);
+    --OUTER_FLOATING_MD: 0px 20px 160px 0px rgba(0, 0, 0, 0.4), inset 0px 1px 3px 0px rgba(0, 0, 0, 0);
+    --OUTER_FLOATING_SM: 0px 20px 160px 0px rgba(0, 0, 0, 0.2), inset 0px 1px 3px 0px rgba(0, 0, 0, 0);
+    --Tips: 0px 0px 60px 0px rgba(0, 0, 0, 0.30196078431372547), inset 0px 1px 3px 0px rgba(0, 0, 0, 0);
+    --Toast: 0px 10px 100px 0px rgba(0, 0, 0, 0.5019607843137255);
+    --edit-text: 0px 0px 60px 0px rgba(0, 0, 0, 0.30196078431372547), inset 0px 1px 3px 0px rgba(0, 0, 0, 0);
+    --menu: 0px 10px 60px 0px rgba(0, 0, 0, 0.2), inset 0px 1px 3px 0px rgba(0, 0, 0, 0);
+    color-scheme: dark;
+
+    /* ── 深色表面重映射（不改变任何真值 token——只改
+       本层中的接线）──────────────────────────────────────────────────
+       上游的 --harmony-background-primary 在浅色下是页面基底（#ffffff），
+       但在深色下变成反相表面（#e5e5e5），而
+       --harmony-font-primary 在深色下是 89.8% 的白色。沿用浅色
+       接线会得到浅灰表面配白字——无法阅读。
+       上游真正的深色页面基底是 background-secondary（#191a1c），
+       卡片表面是 comp-background-primary（#202224）。下方的重映射
+       恢复了深度次序 base(#191a1c) < card(#202224)
+       < muted(#2e3033)。 */
+    --background: var(--harmony-background-secondary);
+    --popover: var(--harmony-comp-background-primary);
+    --muted: var(--harmony-background-fourth);
+    /* 已上报上游：深色下 background-primary 与
+       comp-background-primary-contrary 都是 #ffe5e5e5，看起来像是
+       theme.md → CSS 转换与 comp-foreground-primary 串了线。
+       一旦上游修复，本块即可移除。 */
+
+    /* ── 深色 AA 修正（RV-005/RV-010；token 层，harmony.css 的值
+       未动——§0.1.4 没有颜色条目）─────────────────────────────────────────────
+       两对遗留的深色配色在使用发布真值时低于 WCAG AA 4.5：
+       background-emphasize #317af7 上的白字为 3.99:1，而
+       深色三级合成 #303133 上的 font-emphasize #5291ff 为 4.24:1。
+       两者都是真值 token 的系统化 color-mix 派生，与
+       destructive 填充（RV-006）相同的机制——绝非新的调色板条目。
+       填充蓝变得更暗（白字在更亮的填充上会失去对比度——
+       提亮它只会让 3.99 离 4.5 更远），文字蓝则变得更
+       亮；每一步都朝物理允许的最小方向移动：
+         --primary           = #317af7 + black 7% → #2c6ee0，其上的白字 4.75:1
+         --accent-foreground = #5291ff + white 8% → #609bff，在 #303133 上 4.72:1
+       （在 #191a1c 页面基底上 6.31:1，在 #202224 卡片上 5.79:1）。
+       harmony.css 无法从这个分层文件覆盖（它
+       未分层，因而胜出），所以修正落在 bridge 变量上——
+       这就是组件必须消费 bridge 名字、绝不能
+       直接消费 --harmony-* token 的原因。 */
+    --primary: color-mix(in oklab, var(--harmony-background-emphasize), black 7%);
+    --sidebar-primary: color-mix(in oklab, var(--harmony-background-emphasize), black 7%);
+    --accent-foreground: color-mix(in oklab, var(--harmony-font-emphasize), white 8%);
+    --sidebar-accent-foreground: color-mix(in oklab, var(--harmony-font-emphasize), white 8%);
+
+    /* ── 深色子树的引用重新声明（B8-2，完整集合）──────────────────────────
+       CSS 自定义属性会在它们被声明
+       所在的元素上代入 var()。下面每个键都在上方
+       的浅色 :root 块中声明为
+       `var(--harmony-*)`，因此它的值在 :root——文档自身的主题——处计算。
+       文档级深色（`:root[data-theme=dark]`）没有问题：代入发生在
+       深色上下文中。但深色子树（一个 ThemeScope 区域、一个
+       锁定深色的应用）会继承 :root 计算出的浅色值，
+       因为子树内部没有任何东西重新声明该键——
+       它所指向的 harmony token 会随任何 `[data-theme]` 元素翻转，
+       而指向它的 bridge 键不会。在 onyx 健身应用中实测：
+       分段轨道的 `bg-tertiary` 绘制为 rgba(0,0,0,0.047)——
+       即浅色三级色——而同一元素上的 harmony token 已经
+       读作 rgba(255,255,255,0.1)；分割线（`--border`，黑色 0.2）
+       也以同样的方式变得不可见。
+       修复是机械性的，而非新的映射：在匹配深色的元素上、就在此处，
+       用相同的引用重新声明每一个引用键，让 var() 在深色上下文中
+       重新代入，从而取到 harmony token 自身的深色值。
+       本块中不编写任何值——映射仍单一来源于浅色块。
+       深色答案属于不同引用或派生值的键是上面那几个（background、
+       popover、muted、primary、accent-foreground），不在此重复。
+       check-token-map 钉住这种一致性：往浅色块新增一个
+       `var(--harmony-*)` 键却没有此处的镜像，检查就会变红。 */
+    --foreground: var(--harmony-font-primary);
+    --card: var(--harmony-comp-background-primary);
+    --card-foreground: var(--harmony-font-primary);
+    --popover-foreground: var(--harmony-font-primary);
+    --primary-foreground: var(--harmony-font-on-primary);
+    --secondary: var(--harmony-comp-background-secondary);
+    --secondary-foreground: var(--harmony-font-primary);
+    --tertiary: var(--harmony-comp-background-tertiary);
+    --muted-foreground: var(--harmony-font-secondary);
+    --accent: var(--harmony-comp-emphasize-secondary);
+    --destructive: var(--harmony-warning);
+    --destructive-foreground: var(--harmony-font-on-primary);
+    --border: var(--harmony-comp-divider);
+    --input: var(--harmony-comp-background-secondary);
+    --ring: var(--harmony-interactive-focus);
+    --chart-1: var(--harmony-multi-color-01);
+    --chart-2: var(--harmony-multi-color-02);
+    --chart-3: var(--harmony-multi-color-03);
+    --chart-4: var(--harmony-multi-color-04);
+    --chart-5: var(--harmony-multi-color-05);
+    --chart-6: var(--harmony-multi-color-06);
+    --chart-7: var(--harmony-multi-color-07);
+    --chart-8: var(--harmony-multi-color-08);
+    --chart-9: var(--harmony-multi-color-09);
+    --chart-10: var(--harmony-multi-color-10);
+    --chart-11: var(--harmony-multi-color-11);
+    --chart-1-muted: var(--harmony-multi-color-aux-01);
+    --chart-2-muted: var(--harmony-multi-color-aux-02);
+    --chart-3-muted: var(--harmony-multi-color-aux-03);
+    --chart-4-muted: var(--harmony-multi-color-aux-04);
+    --chart-5-muted: var(--harmony-multi-color-aux-05);
+    --chart-6-muted: var(--harmony-multi-color-aux-06);
+    --chart-7-muted: var(--harmony-multi-color-aux-07);
+    --chart-8-muted: var(--harmony-multi-color-aux-08);
+    --chart-9-muted: var(--harmony-multi-color-aux-09);
+    --chart-10-muted: var(--harmony-multi-color-aux-10);
+    --chart-11-muted: var(--harmony-multi-color-aux-11);
+    --sidebar: var(--harmony-background-primary);
+    --sidebar-foreground: var(--harmony-font-primary);
+    --sidebar-primary-foreground: var(--harmony-font-on-primary);
+    --sidebar-accent: var(--harmony-comp-emphasize-secondary);
+    --sidebar-border: var(--harmony-comp-divider);
+    --sidebar-ring: var(--harmony-interactive-focus);
+    --button-harmony-blue: var(--harmony-brand);
+    --button-harmony-warning: var(--harmony-warning);
+    --button-harmony-tertiary: var(--harmony-comp-background-tertiary);
+    --button-harmony-selected: var(--harmony-comp-emphasize-secondary);
+    --button-harmony-primary-text: var(--harmony-font-primary);
+    --button-harmony-secondary-text: var(--harmony-font-secondary);
+    --button-harmony-hover: var(--harmony-interactive-hover);
+    --button-harmony-pressed: var(--harmony-interactive-pressed);
+    --button-harmony-ring: var(--harmony-interactive-focus);
+    --button-harmony-on-primary: var(--harmony-font-on-primary);
+    /* 扩展槽三元组声明在下面的第二个浅色 :root 块
+       中（@layer base 扩展槽），但它同样会冻结：
+       --harmony-confirm、--harmony-alert 和 --harmony-brand 各自在 harmony.css
+       中带有自己的深色值，所以引用必须在这里的
+       深色上下文中重新代入。 */
+    --success: var(--harmony-confirm);
+    --warning: var(--harmony-alert);
+    --highlight: var(--harmony-brand);
+    /* 画布，因与上面三元组相同的代入原因而镜像：
+       它在浅色 :root 上被声明为指向
+       --harmony-background-secondary 的引用，否则深色子树会
+       继承浅色值。引用完全相同，因为该 harmony
+       token 自身携带深色答案（#191a1c）。 */
+    --canvas: var(--harmony-background-secondary);
+    /* WP-52 的可选主题槽位，因同样的原因而镜像：它们的浅色
+       声明是纯 harmony 引用，否则深色子树会
+       继承浅色调阶。引用相同——harmony
+       token 携带深色答案。派生成员（--tone-accent-*）
+       指向这些键而非 harmony，所以它们会自行重新代入。 */
+    --tone-brand-subtle: var(--harmony-comp-emphasize-tertiary);
+    --tone-brand-soft: var(--harmony-comp-emphasize-secondary);
+    --tone-brand-muted: var(--harmony-comp-emphasize-secondary);
+    --tone-accent: var(--harmony-brand);
+    /* 深色下玻璃上的文字按 RV-005 调整后的 accent-foreground 原样读取
+       （#609bff 在深色玻璃上测得 5.7:1）——无需进一步派生。 */
+    --glass-foreground: var(--accent-foreground);
+  }
+
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply bg-background text-foreground;
+  }
+
+  html {
+    /* 上游字体栈以拉丁优先的可变字体打头，这会压平
+       页面级 CJK 文字，并偏离每个组件内部
+       各自声明的 HarmonyHeiTi（页面一套字体，组件内部另一套
+       字体）。字重和 @font-face 回退字体来自 fonts.css。 */
+    font-family: "HarmonyHeiTi", system-ui, sans-serif;
+  }
+}
+
+/* ── 扩展槽（上游 bridge 未提供，但已在
+   base.css 的 @theme 块中注册）─────────────────────────────────────────────
+   没有这些，text-success / rounded-btn 会静默失败，且没有
+   关卡能捕获它。每个值都来自 HarmonyOS 真值 token——绝不要
+   凭空编造颜色。
+   命名陷阱：--harmony-warning 是红色那个（#e84026），而
+   --harmony-alert 是琥珀色，所以琥珀色的 --warning 映射到 alert，
+   红色的语义则留给 --destructive。
+   注意：--motion-scale 现在与其他 motion
+   token 一起位于 base.css 中。 */
+@layer base {
+  :root {
+    --success: var(--harmony-confirm);
+    --warning: var(--harmony-alert);
+    --highlight: var(--harmony-brand);
+    /* 页面画布——外壳框架涂绘的灰色，每张白色卡片都从它上面
+       浮起。它是自己的键，而不是借用 `--background`，
+       因为两者回答不同的问题，且只在深色模式下一致：
+       `--background` 是表面基底（浅色：#ffffff，与卡片同色），
+       而画布在两种模式下都是 `--harmony-background-secondary`
+       （#f1f3f5 / #191a1c）。在这个键存在之前，框架直接消费
+       该 harmony token，所以任何 ThemeScope 都够不到它——scope
+       设置语义键，而页面基底没有语义名称
+       （issue #27）。两种模式下值相同，因为该 harmony token 会
+       自行翻转；深色块出于那里记录的子树冻结原因
+       重新声明它。 */
+    --canvas: var(--harmony-background-secondary);
+    /* 悬浮玻璃上的文字（RV-013 裁定，2026-07-24 选项 ②）：品牌
+       文字色在超厚浅色玻璃上测得 4.29:1——低于 16px 的
+       AA 要求。答案在 token 层：accent-foreground
+       加深 12%（在实测玻璃上 6.1:1，色相不变）。覆盖层内容
+       根节点在其子树内把 --accent-foreground 重新指向该值，
+       所以玻璃上的每个 ghost 标签都读到它，而 Button 保持不变。 */
+    --glass-foreground: color-mix(in oklab, var(--accent-foreground), black 12%);
+    --radius-btn: calc(20px * var(--seed-radius-scale)); /* 20px，按 seed 缩放 */
+    /* 字体栈，按文字系统拆分（RV-018）：正文字体由拉丁
+       栈和 CJK 栈组合而成，皮肤可以单独重调任一半，而
+       标题字体组合自己的一对，在皮肤另有指示之前跟随正文。
+       组合后的默认值与拆分前两个槽位共用的单一
+       "HarmonyHeiTi", system-ui, sans-serif 栈逐字节一致
+       ——每个栈都是系统字体，因此本库仍然
+       不附带任何字体资源，也不从网络加载任何东西。 */
+    --font-latin: "HarmonyHeiTi", system-ui;
+    --font-cjk: sans-serif;
+    --font-heading-latin: var(--font-latin);
+    --font-heading-cjk: var(--font-cjk);
+    --font-body: var(--font-latin), var(--font-cjk);
+    --font-heading: var(--font-heading-latin), var(--font-heading-cjk);
+    /* 等宽槽位（Plan-037 B0a）：账本、数字、代码、票号。
+       Tailwind 自己的 `--font-mono` 主题键带有一个近乎相同的
+       栈，但它是 TAILWIND 值——L009 实地测试（其 A3）发现
+       `font-mono` 可用却仍在本系统之外，所以换肤
+       够不到它。在此处声明该槽位，把同一个工具类放到
+       bridge 之下：`font-mono` 编译为 `var(--font-mono)`，而这个 :root（位于
+       @layer base、在 @layer theme 之后）胜出，因此换掉该槽位的预设会
+       连带重调每个账本。全部是系统字体——零字体资源，
+       与上面的正文/标题拆分策略相同。 */
+    --font-mono: ui-monospace, SFMono-Regular, "SF Mono", Menlo, Consolas,
+      "Liberation Mono", monospace;
+    /* 展示字体家族槽位（Plan-037 B0a 裁定）：主视觉
+       数字或屏幕标题所使用的字体。像标题栈一样分两级——
+       跟随 --font-heading，直到预设或 ThemeScope 换掉它，所以
+       换标题会连带给展示文字换肤，而只改展示的
+       皮肤只覆盖展示那一对。它是 base.css 中 --text-display-*
+       字号梯级的伙伴。 */
+    --font-display-latin: var(--font-heading-latin);
+    --font-display-cjk: var(--font-heading-cjk);
+    --font-display: var(--font-display-latin), var(--font-display-cjk);
+    /* 标题字体家族槽位（WP-22/23，O04）：卡片标题、
+       导航栏标题和区块头标题所使用的字体。默认值
+       跟随 --font-display，后者跟随 --font-heading，因此发布时的
+       栈不变。注意代入位置：var(--font-display) 在
+       这个键被声明的地方代入，即在 :root。根级
+       预设换掉 --font-display 会触达每个标题，但只换
+       --font-display 的 ThemeScope 子树不会重算 --font-title——
+       组件读到的是冻结的根值。想要自己
+       标题字体的子树会自行设置 --font-title。（直接读取
+       var(--font-display) 的组件会跟随子树；在它之上声明的
+       链式键做不到。）在这里声明而非在 @theme 中：持有
+       var(--font-display) 的 @theme 条目会通过
+       Tailwind 自身的解析引用到自己。 */
+    --font-title: var(--font-display);
+    /* ── 可选主题槽位（WP-52）────────────────────────────────────────────
+       `ds.py theme` 在消费者需要时派生这些：页面用来绘制主视觉卡片或激活 pill 的
+       不透明品牌/强调色调阶，以及强调色自身的实色 + 文字色。
+       从未运行过它的项目会回退到发布时的 emphasize
+       梯级，它们跟随任何预设的品牌色。
+       库内部没有任何东西读取它们——页面 CSS 会读，通过
+       诸如 bg-(--tone-brand-soft) 的工具类——所以默认皮肤
+       不变，DEFAULT_LOOK 保持为零。 */
+    --tone-brand-subtle: var(--harmony-comp-emphasize-tertiary);
+    --tone-brand-soft: var(--harmony-comp-emphasize-secondary);
+    --tone-brand-muted: var(--harmony-comp-emphasize-secondary);
+    --tone-accent: var(--harmony-brand);
+    --tone-accent-foreground: var(--primary-foreground);
+    --tone-accent-subtle: var(--tone-brand-subtle);
+    --tone-accent-soft: var(--tone-brand-soft);
+    --tone-accent-muted: var(--tone-brand-muted);
+  }
+}

@@ -1,0 +1,825 @@
+/* L3 materials.css — HarmonyOS 液态玻璃材质工具类
+   （取自源仓库的 global.css @layer utilities）。
+   .hm-material-floating-thin / -ultra-thick 承载真正的 backdrop-filter、
+   内发光与边缘高光。这些工具类是渲染液态玻璃唯一受支持的方式 ——
+   旧的手写 `.glass` 辅助类已被移除。 */
+/* ── regular / thick 档位的派生复合变量 ──────────────────────────────
+ * 真正的来源只为 thin 与 ultra-thick 两种材质提供了复合变量；
+ * regular 与 thick 档位仅以样式层规则的形式存在。因此它们的背景与
+ * 阴影是从那些层重建的，而非编造 —— 背景取自 effect-1，
+ * 阴影按来源顺序取自 effects
+ * 2..8。
+ *
+ * 填充色是例外，且并非派生。`--FLOATING_REGULAR_fill`
+ * 与 `--FLOATING_THICK_fill` 是 harmony.css 已在每个主题块中
+ * 声明的真正 token，所以这里只是引用它们。它们曾经是一份快照，
+ * 即写在同一处无条件的 `:root` 里的字面量
+ * `rgba(241, 243, 245, 0.5)` —— 于是 regular 与 thick 会在深色
+ * 页面上绘制浅色填充，而 thin 与 ultra-thick 能正确翻转，因为
+ * 后两者读取各自的 token。引用正是让它们跟随 `data-theme` 的
+ * 全部原因。不要把值内联回去：快照无法被主题化，而
+ * 它冻结的填充也只是两份 fill 中的 fill-1。
+ *
+ * 本块其余内容都是派生的，必须在 meta.harmony 中记录为 `derived: true`。
+ * 这里没有任何值出自手工：改动其中一个就意味着下面的样式层与本块
+ * 不再一致。
+ *
+ * 单个 box-shadow 无法表达逐阴影的混合模式，因此这些内阴影
+ * 按顺序合并 —— 与上游 thin 与 ultra-thick 复合变量
+ * 已经采用的简化相同。 */
+:root {
+  --harmony-floating-regular-backdrop: blur(18px) saturate(120%);
+  --harmony-floating-regular-highlight: var(--FLOATING_REGULAR_fill);
+  --harmony-floating-regular-highlight-blend-mode: var(--FLOATING_REGULAR_fill_blend_mode);
+  --harmony-floating-regular-shadow:
+    inset 0 10px 80px 0 rgba(197, 197, 197, 0.08),
+    inset 0 -4px 40px 0 rgba(0, 0, 0, 0.03),
+    inset 0.5px 0 0.5px 0 rgba(0, 0, 0, 0.2),
+    inset -0.5px 0 0.75px 0 rgba(40, 40, 40, 0.25),
+    inset 0 -0.5px 0.5px 0 rgba(255, 255, 255, 0.4),
+    inset 0 0.5px 0.75px 0 rgba(255, 255, 255, 0.6),
+    0 8px 48px 0 rgba(0, 0, 0, 0.08);
+
+  --harmony-floating-thick-backdrop: blur(18px) saturate(120%);
+  --harmony-floating-thick-highlight: var(--FLOATING_THICK_fill);
+  --harmony-floating-thick-highlight-blend-mode: var(--FLOATING_THICK_fill_blend_mode);
+  --harmony-floating-thick-shadow:
+    inset 0 10px 80px 0 rgba(197, 197, 197, 0.08),
+    inset 0 -4px 40px 0 rgba(0, 0, 0, 0.03),
+    inset 0.5px 0 0.5px 0 rgba(0, 0, 0, 0.2),
+    inset -0.5px 0 0.75px 0 rgba(40, 40, 40, 0.25),
+    inset 0 -0.5px 0.5px 0 rgba(255, 255, 255, 0.4),
+    inset 0 0.5px 0.75px 0 rgba(255, 255, 255, 0.6),
+    0 8px 48px 0 rgba(0, 0, 0, 0.08);
+
+  /* 第五档材质，blur(8px) 下的 5% 白 —— 旧版
+   * floating chips 标签页所用的表面。与 regular/thick 一样，
+   * 从下面的 floating-ultra-thin 样式层重建：背景来自 effect-2，
+   * 阴影来自投影（effect-1）加上按来源顺序的 insets 3..8。填充
+   * 引用 harmony.css 已按主题声明的真正 token，因此它会
+   * 随 `data-theme` 翻转，而不是冻结成浅色 5% 白。 */
+  /* ── 浮动材质的投影能延伸多远 ──────────────────────────────────────
+   * 每个浮动档位都以同一个投影结束阴影列表 ——
+   * `0 8px 48px 0 rgba(0,0,0,0.08)` —— 所以一个数就能覆盖全部，而且它
+   * 是派生的而非挑选出来的：48 的高斯模糊大致会向盒外扩散
+   * 半径的一半，而阴影本身已向下偏移 8px，因此
+   * 浮动表面向外绘制的最远距离是 8 + 48/2。
+   *
+   * 它存在是因为滚动行会裁剪阴影。`overflow-x: auto` 会强制另一轴
+   * 取一个裁剪值，于是水平滚动轨道里的玻璃胶囊
+   * 上下都被切成方角 —— 一个圆角浮动控件
+   * 却以两条硬直水平边收尾（Plan-020
+   * B4，在真实项目中发现）。
+   *
+   * 它被用作这类轨道的 PADDING，而本注释的第一版
+   * 说法相反：它建议用 `overflow-y: clip` 加上
+   * `overflow-clip-margin: var(--material-floating-shadow-extent)` 来
+   * 在不消耗高度的情况下放出阴影。那是无效的。CSS Overflow
+   * 3：当一轴为 `clip` 而另一轴既不是 `visible` 也不是 `clip` 时，
+   * 该 `clip` 会计算为 `hidden` —— 而 `overflow-clip-margin` 只作用于
+   * `clip`。轨道回读得到 `overflow-y: hidden, clip-margin 0px`，
+   * 继续从阴影顶部裁掉 16px、底部裁掉 32px，
+   * 而所有类名断言都是绿的。一次像素测量抓住了它
+   * （tests/helpers/glass-clipping.ts）；任何结构性检查都不可能做到。
+   *
+   * 水平滚动容器不可能让块轴保持不裁剪，所以阴影
+   * 唯一能待的地方就是 padding 盒内部。它需要的空间
+   * 就是它占用的空间 —— 用负外边距把它藏起来会保留行的
+   * 高度，却让滚动盒覆盖到上一行，抢走本应给它的触摸
+   * 事件。 */
+  --material-floating-shadow-extent: calc(8px + 48px / 2);
+
+  --harmony-floating-ultra-thin-backdrop: blur(8px) saturate(120%);
+  --harmony-floating-ultra-thin-highlight: var(--FLOATING_ULTRA_THIN_fill);
+  --harmony-floating-ultra-thin-highlight-blend-mode: var(--FLOATING_ULTRA_THIN_fill_blend_mode);
+  /* ── 浮动导航栏的遮罩 ────────────────────────────────────────────────
+   * 每种光照一个渐变，是解码得来的而非挑选的：导出文件把它烘焙进
+   * 一个内联 SVG data URI，通过其 gradientTransform 与
+   * 外层 rotateX 回读，得到 0.2 的黑保持到 35%、
+   * 到 100% 时消失。深色版就是那个渐变。
+   *
+   * 浅色版是派生的而非照抄 —— 导出文件只给那个遮罩
+   * 一个类名而没有值，因为设计工具会烘焙渐变、
+   * 并让纯色填充走类名。用白色，而不是本文件每个浅色 FILL
+   * 都用的浅色表面色（241,243,245）：遮罩是
+   * 对比工具，不是表面。深色版是纯黑，而不是深色表面
+   * 自己的 32,34,36，所以在另一侧对称的答案就是
+   * 纯白。相同的 alpha，相同的 35% 平台，方向相反。
+   *
+   * 滚动因子通过元素上的 opacity 来乘，而不是
+   * 通过这里的 alpha，这样渐变仍是一个作者编写的渐变。 */
+  --navigation-bar-mask-light:
+    linear-gradient(
+      to bottom,
+      rgba(255, 255, 255, 0.2) 0%,
+      rgba(255, 255, 255, 0.2) 35%,
+      rgba(255, 255, 255, 0) 100%
+    );
+  --navigation-bar-mask-dark:
+    linear-gradient(
+      to bottom,
+      rgba(0, 0, 0, 0.2) 0%,
+      rgba(0, 0, 0, 0.2) 35%,
+      rgba(0, 0, 0, 0) 100%
+    );
+
+  --harmony-floating-ultra-thin-shadow:
+    inset 0 10px 80px 0 rgba(0, 0, 0, 0.06),
+    inset 0 -4px 40px 0 rgba(0, 0, 0, 0.03),
+    inset 0.5px 0 0.5px 0 rgba(0, 0, 0, 0.2),
+    inset -0.5px 0 0.75px 0 rgba(40, 40, 40, 0.25),
+    inset 0 -0.5px 0.5px 0 rgba(255, 255, 255, 0.3),
+    inset 0 0.5px 0.75px 0 rgba(255, 255, 255, 0.7),
+    0 8px 48px 0 rgba(0, 0, 0, 0.08);
+}
+
+/* ── 手工编写，而非派生 ────────────────────────────────────────────────────
+ * 刻意放在独立的块里：上一块开头声明的 `derived: true` 约定
+ * 只覆盖那一块里的值，而这一块是一个决定
+ * 而不是照抄，把它并进去会让那份约定读起来
+ * 像是覆盖了它从未检查过的东西。
+ *
+ * 冲淡（wash）层内阴影的扩散范围。它必须到达承载它的
+ * 任何表面的最远角，所以下限是最大玻璃表面
+ * 对角线的一半 —— 在最宽支持档位（1024x1366）上
+ * 一个全高半模态的半对角线是 840px。9999px 比它高一个数量级，
+ * 也正是「填满盒子」的写法；它在下面两条规则里是 token
+ * 而不是字面量，因为一个没有名字的数字
+ * 是没人能找到的数字（§0.1.14）。
+ *
+ * `--hm-wash` 本身刻意不在这里声明。它没有静止值
+ * —— 下面的规则回退到 `transparent`，所以一个从不
+ * 命名 wash 的玻璃表面不会绘制任何额外层，而已声明却未被消费的
+ * token 本身就是缺陷（T4-8）。 */
+:root {
+  --hm-wash-spread: 9999px;
+}
+
+@layer utilities {
+  /* ── 结构性默认值，刻意让调用方压过 ─────────────────────────────────────
+   * `position`，以及把子元素裁剪到圆角内的 `overflow: hidden`，
+   * 是材质承载自身绘制的方式：::before 填充是 `inset: 0`，所以
+   * 表面必须成为包含块，而裁剪正是让那份填充
+   * 获得表面圆角弧线的东西。它们不是材质本身 —— 材质本身是
+   * 下面规则里的模糊、填充与阴影。
+   *
+   * 它们放在 `:where()`（优先级 0,0,0）里正是这个原因。
+   * 如果写成普通类规则，它们就和每个 Tailwind 工具类一样带 0,1,0，
+   * 而本文件是在 `tailwindcss` 之后导入的，且进入同一个
+   * `@layer utilities` —— 于是同等优先级下材质凭源码顺序胜出，
+   * 悄悄吃掉了调用方写的每一个 `position` / `overflow`。
+   * 实测过三次，三次的所有几何断言都是绿的：
+   *   - text-selection 的玻璃填充丢了 `absolute`，被排成零宽
+   *     内联盒，把整条液态玻璃栏画到了 0x0 上；
+   *   - index-bar 的气泡丢了 `absolute`，掉进轨道 flex
+   *     列中最后一个字母之下，把 160px 的轨道撑到 216px；
+   *   - action-sheet 的分组卡片丢了 `overflow-y-auto`，于是三十项的
+   *     半模态完全无法用手指或滚轮滚动 —— 而
+   *     `overflow: hidden` 仍允许脚本设置 `scrollTop`，这就是为什么
+   *     该组件自己的 CT 读出来是绿的。
+   * `:where()` 把这些交还给调用方的普通工具类，且不需要
+   * 层排序，所以它被复制进一个我们无法控制层列表的
+   * 消费项目后依然有效。它取代的 `absolute!` /
+   * `overflow-visible!` 逃生口仍然可用，并保留在
+   * 库已经写出它们的地方。
+   *
+   * `isolation` 也不在这里，但原因不同：它属于绘制，
+   * 不属于布局，它位于下面的 `@layer components` 绘制块中。
+   * 因此调用方的普通 `isolation-*` 工具类能覆盖它 —— 这会关闭
+   * ::before 的混合围栏，让材质与背后的页面混合。
+   * 那是保持绘制开放的显式代价，而不是无声的
+   * 后果。::before / ::after 规则本身是材质自己的
+   * 层，保持不动；没有调用方拥有它们。CONVENTIONS §1.17。 */
+  :where(
+    .hm-material-floating-ultra-thin,
+    .hm-material-floating-thin,
+    .hm-material-floating-regular,
+    .hm-material-floating-thick,
+    .hm-material-floating-ultra-thick,
+    .hm-material-floating-smooth,
+    .hm-material-tabs
+  ) {
+    position: relative;
+    overflow: hidden;
+  }
+
+  /* 内容堆叠在 ::before 填充之上。`z-index` 需要已定位的盒子，
+   * 所以子元素获得 `relative` —— 同样是默认值而非事实：半模态的
+   * 抓手是面板内部的绝对定位浮层，必须能够这样声明
+   * （它今天带着 `absolute!` 正是为此）。 */
+  :where(
+    .hm-material-floating-ultra-thin > *,
+    .hm-material-floating-thin > *,
+    .hm-material-floating-regular > *,
+    .hm-material-floating-thick > *,
+    .hm-material-floating-ultra-thick > *,
+    .hm-material-floating-smooth > *,
+    .hm-material-tabs > *
+  ) {
+    position: relative;
+  }
+
+  /* ── 浮动导航栏的静止遮罩跟随主题 ───────────────────────────────────────
+   * （B8-2）。没有 `scheme` prop 时，导航栏根本不输出 scheme 类，
+   * 而这两条规则就是遮罩的 `--navigation-bar-mask` 解析来源：
+   * 浅色渐变，或任何 `data-theme="dark"`
+   * 子树内的深色渐变。显式 prop 通过 cva 工具类写入同一属性
+   * —— 优先级 (0,1,0) 对这里 :where() 规则的 0 —— 所以声明
+   * 总是胜出，默认值只在没有任何声明时才生效。
+   *
+   * 默认值必须放在导航栏根节点上，而不是遮罩上：直接写在遮罩元素
+   * 上的规则会以任何优先级压过根节点的继承值，
+   * 并悄悄吃掉显式 prop。
+   *
+   * 在此之前，未设置的情况被 prop 自己的默认值
+   * 钉在浅色遮罩上，于是在深色锁定子树里画出了白色薄纱 ——
+   * 这是 var()-写在-:root 这一 bug 类型在 prop 层的孪生。 */
+  :where([data-slot="navigation-bar"][data-variant="floating"]) {
+    --navigation-bar-mask: var(--navigation-bar-mask-light);
+  }
+  :where([data-theme="dark"] [data-slot="navigation-bar"][data-variant="floating"]) {
+    --navigation-bar-mask: var(--navigation-bar-mask-dark);
+  }
+
+  /* 非填充的绘制（isolation / shadow / backdrop-filter）位于
+   * 下面的 `@layer components` 块中，所以调用方的 shadow-*、blur-* 与
+   * isolation 工具类可以覆盖它。填充本身刻意留在这里的
+   * @layer utilities 中：若干消费方会写 `bg-transparent`，
+   * 以让材质自己的背景显现，这要求本层在同等优先级下压过
+   * 那个工具类。把填充也移走会让
+   * ultra-thick 表面默认变成透明。 */
+
+  /* 本层与 thick 使用 background-blend-mode 而非 mix-blend-mode：
+   * 填充 token 是一叠背景层，其混合 token 是每层一个模式
+   * —— 深色下为 `color-burn, color-burn`。mix-blend-mode 只接受单个
+   * 模式，所以双模式列表在计算值阶段无效，
+   * 整条声明会悄悄回退为 `normal`。下面的 ultra-thick
+   * 表面出于同样原因已经在用同样的搭配。 */
+  /* ── 交互冲淡层附着在填充之上 ────────────────────────────────────────────
+   * （本条规则与下面的 `thick` 规则；其余三个档位不需要）
+   *
+   * 悬停/按下冲淡是元素自身的 `background-image` —— button 的
+   * 裁决，让这一种机制把色调叠在状态已经放好的任何 `background-color`
+   * 之上。但元素自身的背景绘制在其定位后代之下，
+   * 而这个 ::before 正是其中之一。于是在玻璃表面上，
+   * 冲淡沉到了填充之下，能剩下多少取决于填充
+   * 放过了多少。
+   *
+   * 哪些档位会受影响是实测的，不是假设的。`regular` 填充为
+   * rgba(241,243,245,0.5)，`thick` 为 0.7（harmony.css `--FLOATING_*_fill`），
+   * 于是 5-10% 的冲淡到达时只有 1.5-3% —— 消失了。其余三者本来就没问题，
+   * 被刻意保持原样：`thin` 与 `ultra-thin` 把渐变淡到
+   * 零 alpha，而 `ultra-thick` 把表面承载在
+   * 元素上（上面的 `background:`），那本来就在冲淡之下。
+   *
+   * 用内阴影而不是第六个背景层，有两个原因。填充 token 是
+   * 多层背景，配有对应的混合模式列表，
+   * 所以前置一层意味着要同步维护第二个列表 —— 而长度
+   * 不对的列表会悄悄让整条声明回退，这正是
+   * 这两个档位使用 `background-blend-mode` 的原因（见上面的说明）。而且内
+   * 阴影在这里不会被混合掉：这两个档位混合的是自己的
+   * FILL，而 `thin` / `ultra-thin` / `ultra-thick` 用
+   * `mix-blend-mode` 混合自身，那会连阴影一起带走。
+   *
+   * 静止时未设置，所以在一个表面为它所处的状态命名冲淡之前，
+   * 这里什么都不绘制。可冲淡的玻璃表面在绘制自己冲淡的同一
+   * variant 中设置 `--hm-wash`，这确实意味着每种状态颜色都写
+   * 两遍 —— 元素里的写法是 CONVENTIONS §1.16 的单一冲淡
+   * 惯用法并保持不变，所以这里无法通过引用复用它。两份
+   * 必须一致的内容就是缺陷，除非有东西比对它们，所以有东西
+   * 这么做了：`check:glass` 从每个可冲淡的玻璃组件中读出两者，
+   * 不一致就失败，而不是把任何一个钉到字面量上。 */
+  .hm-material-floating-regular::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: 0;
+    border-radius: inherit;
+    background: var(--harmony-floating-regular-highlight);
+    background-blend-mode: var(--harmony-floating-regular-highlight-blend-mode);
+    box-shadow: inset 0 0 0 var(--hm-wash-spread) var(--hm-wash, transparent);
+    pointer-events: none;
+  }
+
+  .hm-material-floating-regular > * {
+    z-index: 1;
+  }
+
+  /* 冲淡层，原因见上面 `regular` 规则处的说明。
+   * 这是两种填充中较重的一个（0.7），所以它是最不
+   * 易看见冲淡的档位。 */
+  .hm-material-floating-thick::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: 0;
+    border-radius: inherit;
+    background: var(--harmony-floating-thick-highlight);
+    background-blend-mode: var(--harmony-floating-thick-highlight-blend-mode);
+    box-shadow: inset 0 0 0 var(--hm-wash-spread) var(--hm-wash, transparent);
+    pointer-events: none;
+  }
+
+  .hm-material-floating-thick > * {
+    z-index: 1;
+  }
+
+  .hm-material-floating-thin::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: 0;
+    border-radius: inherit;
+    background: var(--harmony-floating-thin-highlight);
+    mix-blend-mode: var(--harmony-floating-thin-highlight-blend-mode);
+    pointer-events: none;
+  }
+
+  .hm-material-floating-thin > * {
+    z-index: 1;
+  }
+
+  /* ultra-thin 档位：每个主题只有单一填充混合模式（浅色为 plus-lighter，
+   * 深色为 color-burn），所以 mix-blend-mode 在这里和 thin 上一样
+   * 有效 —— 迫使 regular 与 thick 使用 background-blend-mode 的
+   * 双模式列表在这一档并不存在。 */
+  .hm-material-floating-ultra-thin::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: 0;
+    border-radius: inherit;
+    background: var(--harmony-floating-ultra-thin-highlight);
+    mix-blend-mode: var(--harmony-floating-ultra-thin-highlight-blend-mode);
+    pointer-events: none;
+  }
+
+  .hm-material-floating-ultra-thin > * {
+    z-index: 1;
+  }
+
+  .hm-material-floating-ultra-thick {
+    background: var(--harmony-floating-ultra-thick-surface);
+    background-blend-mode: var(--harmony-floating-ultra-thick-surface-blend-mode);
+  }
+
+  .hm-material-floating-ultra-thick::before,
+  .hm-material-floating-ultra-thick::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    pointer-events: none;
+  }
+
+  .hm-material-floating-ultra-thick::before {
+    z-index: 0;
+    background: var(--harmony-floating-ultra-thick-highlight);
+    mix-blend-mode: var(--harmony-floating-ultra-thick-highlight-blend-mode);
+  }
+
+  .hm-material-floating-ultra-thick::after {
+    z-index: 0;
+    box-shadow: var(--harmony-floating-ultra-thick-edge);
+  }
+
+  .hm-material-floating-ultra-thick > * {
+    z-index: 1;
+  }
+
+  /* 回退档位：近乎不透明的 0.95 填充加 1px 发丝线，完全没有
+   * backdrop-filter —— 浏览器拒绝模糊时浮动标签栏降级到的表面
+   * （HMOS floating_smooth）。它绘制自己的填充，所以既不需要
+   * 保活，也不需要无模糊回退：没有模糊需要保活。边缘是
+   * 内阴影而不是边框，所以它不会像 1px 边框那样改变表面被
+   * 钉死的几何（高度 / 内边距）。 */
+  .hm-material-floating-smooth {
+    background: var(--comp_background_color_floating_smooth_fill);
+  }
+
+  .hm-material-floating-smooth > * {
+    z-index: 1;
+  }
+
+  /* 停靠栏自己的表面：专用的标签栏材质 —— 0.8 灰色填充上的
+   * 80px 模糊（BottomTab），由 token 提供浅色/深色主题。它
+   * 不同于材质开关所选的浮动档位，所以停靠
+   * 变体携带这个而不是浮动材质。它绘制填充，因此
+   * 豁免于无模糊回退；它的模糊在下面保活。 */
+  .hm-material-tabs {
+    background: var(--harmony-comp-background-material-tabs);
+  }
+
+  .hm-material-tabs > * {
+    z-index: 1;
+  }
+}
+
+/* ── 材质绘制钩子，对调用方的工具类开放 ──────────────────────────────────
+ * 表面非填充的绘制 —— isolation 围栏、投影
+ * 与模糊 —— 位于 @layer components，比调用方写的工具类
+ * 低一层。因此消费方可以用 shadow-* / backdrop-blur-* / isolation-*
+ * （或任意值）覆盖其中任何一个，并凭层胜出，
+ * 而不是凭源码顺序。
+ *
+ * ultra-thick、smooth 与 tabs 的 `background` / `background-blend-mode` 部分
+ * 刻意留在上面的 @layer utilities 块中。若干
+ * 组件传入 `bg-transparent`（或遮罩）以让材质自己的
+ * 背景显现；那些工具类在同一个层里，而材质
+ * 规则凭源码顺序胜出，因为 materials.css 在 Tailwind 之后导入。
+ * 把填充移到这里反而会让 `bg-transparent` 抹掉
+ * ultra-thick 表面。剩下这个例外是有意为之。 */
+@layer components {
+  .hm-material-floating-regular {
+    isolation: isolate;
+    box-shadow: var(--harmony-floating-regular-shadow);
+    backdrop-filter: var(--harmony-floating-regular-backdrop);
+    -webkit-backdrop-filter: var(--harmony-floating-regular-backdrop);
+  }
+
+  .hm-material-floating-thick {
+    isolation: isolate;
+    box-shadow: var(--harmony-floating-thick-shadow);
+    backdrop-filter: var(--harmony-floating-thick-backdrop);
+    -webkit-backdrop-filter: var(--harmony-floating-thick-backdrop);
+  }
+
+  .hm-material-floating-thin {
+    isolation: isolate;
+    box-shadow: var(--harmony-floating-thin-shadow);
+    backdrop-filter: var(--harmony-floating-thin-backdrop);
+    -webkit-backdrop-filter: var(--harmony-floating-thin-backdrop);
+  }
+
+  .hm-material-floating-ultra-thin {
+    isolation: isolate;
+    box-shadow: var(--harmony-floating-ultra-thin-shadow);
+    backdrop-filter: var(--harmony-floating-ultra-thin-backdrop);
+    -webkit-backdrop-filter: var(--harmony-floating-ultra-thin-backdrop);
+  }
+
+  .hm-material-floating-ultra-thick {
+    isolation: isolate;
+    box-shadow: var(--harmony-floating-ultra-thick-shadow);
+    backdrop-filter: var(--harmony-floating-ultra-thick-backdrop);
+    -webkit-backdrop-filter: var(--harmony-floating-ultra-thick-backdrop);
+  }
+
+  .hm-material-floating-smooth {
+    isolation: isolate;
+    box-shadow: inset 0 0 0 1px var(--Floating_background_line_fill);
+  }
+
+  .hm-material-tabs {
+    isolation: isolate;
+    backdrop-filter: var(--harmony-comp-background-material-tabs-blur);
+    -webkit-backdrop-filter: var(--harmony-comp-background-material-tabs-blur);
+  }
+}
+
+/* ── 液态玻璃材质家族（从 harmony.css 的主题嵌套块中提取出来）
+ * ─────────────────────────────────────────────────────────────────────────
+ * 为什么要把它们展平（不要再嵌套回去）：这 49 条规则原本
+ * 写成嵌套在 [data-harmony-token-set][data-theme] 变量块里的
+ * `& .hm-material-…`。经过 Tailwind v4 /
+ * PostCSS 处理后，选择器存活了下来，但声明被丢弃 ——
+ * 规则在 CSSOM 里可见，而 r.style.cssText 为空，
+ * 计算出的 backdrop-filter 是 none。
+ * 在设备上表现为完全透明的浮动标签栏，
+ * 正文文字直接穿透它：玻璃不见了。
+ * 材质不依赖主题变量，所以把它们提升到顶层
+ * 完全绕开了这个构建陷阱。 */
+
+/* 这些样式层原语是组合钩子，而不是消费方必须遵守的材质默认值：
+ * 重新绘制某一层的调用方应该胜出。它们位于
+ * @layer components，这样 Tailwind 工具类可以覆盖任何声明。本仓库
+ * 当前没有组件使用它们；选择这一层是为了保持
+ * 开放，而不是因为已有覆盖。 */
+@layer components {
+/* ===== 浅色主题材质 ===== */
+:is(:root, [data-theme="light"]) .hm-material-style-layer-floating-regular-fill-1 {
+  background-color: rgba(241, 243, 245, 0.50);
+  mix-blend-mode: normal;
+}
+
+:is(:root, [data-theme="light"]) .hm-material-style-layer-floating-regular-fill-2 {
+  background-color: rgba(241, 243, 245, 0.10);
+  mix-blend-mode: plus-lighter;
+}
+
+:is(:root, [data-theme="light"]) .hm-material-style-layer-floating-regular-effect-1 {
+  backdrop-filter: blur(18px) saturate(120%);
+  -webkit-backdrop-filter: blur(18px) saturate(120%);
+}
+
+:is(:root, [data-theme="light"]) .hm-material-style-layer-floating-regular-effect-2 {
+  box-shadow: inset 0 10px 80px 0 rgba(197, 197, 197, 0.08);
+  mix-blend-mode: darken;
+}
+
+:is(:root, [data-theme="light"]) .hm-material-style-layer-floating-regular-effect-3 {
+  box-shadow: inset 0 -4px 40px 0 rgba(0, 0, 0, 0.03);
+  mix-blend-mode: normal;
+}
+
+:is(:root, [data-theme="light"]) .hm-material-style-layer-floating-regular-effect-4 {
+  box-shadow: inset 0.5px 0 0.5px 0 rgba(0, 0, 0, 0.20);
+  mix-blend-mode: multiply;
+}
+
+:is(:root, [data-theme="light"]) .hm-material-style-layer-floating-regular-effect-5 {
+  box-shadow: inset -0.5px 0 0.75px 0 rgba(40, 40, 40, 0.25);
+  mix-blend-mode: darken;
+}
+
+:is(:root, [data-theme="light"]) .hm-material-style-layer-floating-regular-effect-6 {
+  box-shadow: inset 0 -0.5px 0.5px 0 rgba(255, 255, 255, 0.40);
+  mix-blend-mode: plus-lighter;
+}
+
+:is(:root, [data-theme="light"]) .hm-material-style-layer-floating-regular-effect-7 {
+  box-shadow: inset 0 0.5px 0.75px 0 rgba(255, 255, 255, 0.60);
+  mix-blend-mode: plus-lighter;
+}
+
+:is(:root, [data-theme="light"]) .hm-material-style-layer-floating-regular-effect-8 {
+  box-shadow: 0 8px 48px 0 rgba(0, 0, 0, 0.08);
+  mix-blend-mode: normal;
+}
+
+:is(:root, [data-theme="light"]) .hm-material-style-layer-floating-thick-fill-1 {
+  background-color: rgba(241, 243, 245, 0.70);
+  mix-blend-mode: normal;
+}
+
+:is(:root, [data-theme="light"]) .hm-material-style-layer-floating-thick-fill-2 {
+  background-color: rgba(241, 243, 245, 0.10);
+  mix-blend-mode: plus-lighter;
+}
+
+:is(:root, [data-theme="light"]) .hm-material-style-layer-floating-thick-effect-1 {
+  backdrop-filter: blur(18px) saturate(120%);
+  -webkit-backdrop-filter: blur(18px) saturate(120%);
+}
+
+:is(:root, [data-theme="light"]) .hm-material-style-layer-floating-thick-effect-2 {
+  box-shadow: inset 0 10px 80px 0 rgba(197, 197, 197, 0.08);
+  mix-blend-mode: darken;
+}
+
+:is(:root, [data-theme="light"]) .hm-material-style-layer-floating-thick-effect-3 {
+  box-shadow: inset 0 -4px 40px 0 rgba(0, 0, 0, 0.03);
+  mix-blend-mode: normal;
+}
+
+:is(:root, [data-theme="light"]) .hm-material-style-layer-floating-thick-effect-4 {
+  box-shadow: inset 0.5px 0 0.5px 0 rgba(0, 0, 0, 0.20);
+  mix-blend-mode: multiply;
+}
+
+:is(:root, [data-theme="light"]) .hm-material-style-layer-floating-thick-effect-5 {
+  box-shadow: inset -0.5px 0 0.75px 0 rgba(40, 40, 40, 0.25);
+  mix-blend-mode: darken;
+}
+
+:is(:root, [data-theme="light"]) .hm-material-style-layer-floating-thick-effect-6 {
+  box-shadow: inset 0 -0.5px 0.5px 0 rgba(255, 255, 255, 0.40);
+  mix-blend-mode: plus-lighter;
+}
+
+:is(:root, [data-theme="light"]) .hm-material-style-layer-floating-thick-effect-7 {
+  box-shadow: inset 0 0.5px 0.75px 0 rgba(255, 255, 255, 0.60);
+  mix-blend-mode: plus-lighter;
+}
+
+:is(:root, [data-theme="light"]) .hm-material-style-layer-floating-thick-effect-8 {
+  box-shadow: 0 8px 48px 0 rgba(0, 0, 0, 0.08);
+  mix-blend-mode: normal;
+}
+
+:is(:root, [data-theme="light"]) .hm-material-style-layer-floating-thin-fill-1 {
+  background-color: rgba(255, 255, 255, 0.10);
+  mix-blend-mode: normal;
+}
+
+:is(:root, [data-theme="light"]) .hm-material-style-layer-floating-thin-fill-2 {
+  background-color: rgba(255, 255, 255, 0.10);
+  mix-blend-mode: plus-lighter;
+}
+
+:is(:root, [data-theme="light"]) .hm-material-style-layer-floating-thin-effect-1 {
+  box-shadow: 0 8px 48px 0 rgba(0, 0, 0, 0.08);
+  mix-blend-mode: normal;
+}
+
+:is(:root, [data-theme="light"]) .hm-material-style-layer-floating-thin-effect-2 {
+  backdrop-filter: blur(15px) saturate(120%);
+  -webkit-backdrop-filter: blur(15px) saturate(120%);
+}
+
+:is(:root, [data-theme="light"]) .hm-material-style-layer-floating-thin-effect-3 {
+  box-shadow: inset 0 10px 80px 0 rgba(0, 0, 0, 0.06);
+  mix-blend-mode: darken;
+}
+
+:is(:root, [data-theme="light"]) .hm-material-style-layer-floating-thin-effect-4 {
+  box-shadow: inset 0 -4px 40px 0 rgba(0, 0, 0, 0.03);
+  mix-blend-mode: normal;
+}
+
+:is(:root, [data-theme="light"]) .hm-material-style-layer-floating-thin-effect-5 {
+  box-shadow: inset 0.5px 0 0.5px 0 rgba(0, 0, 0, 0.20);
+  mix-blend-mode: multiply;
+}
+
+:is(:root, [data-theme="light"]) .hm-material-style-layer-floating-thin-effect-6 {
+  box-shadow: inset -0.5px 0 0.75px 0 rgba(40, 40, 40, 0.25);
+  mix-blend-mode: darken;
+}
+
+:is(:root, [data-theme="light"]) .hm-material-style-layer-floating-thin-effect-7 {
+  box-shadow: inset 0 -0.5px 0.5px 0 rgba(255, 255, 255, 0.40);
+  mix-blend-mode: plus-lighter;
+}
+
+:is(:root, [data-theme="light"]) .hm-material-style-layer-floating-thin-effect-8 {
+  box-shadow: inset 0 0.5px 0.75px 0 rgba(255, 255, 255, 0.70);
+  mix-blend-mode: plus-lighter;
+}
+
+:is(:root, [data-theme="light"]) .hm-material-style-layer-floating-ultra-thick-fill-1 {
+  background-color: rgba(241, 243, 245, 0.90);
+  mix-blend-mode: normal;
+}
+
+:is(:root, [data-theme="light"]) .hm-material-style-layer-floating-ultra-thick-effect-1 {
+  backdrop-filter: blur(20px) saturate(120%);
+  -webkit-backdrop-filter: blur(20px) saturate(120%);
+}
+
+:is(:root, [data-theme="light"]) .hm-material-style-layer-floating-ultra-thick-effect-2 {
+  box-shadow: inset 0 10px 80px 0 rgba(197, 197, 197, 0.08);
+  mix-blend-mode: darken;
+}
+
+:is(:root, [data-theme="light"]) .hm-material-style-layer-floating-ultra-thick-effect-3 {
+  box-shadow: inset 0 -4px 40px 0 rgba(0, 0, 0, 0.03);
+  mix-blend-mode: normal;
+}
+
+:is(:root, [data-theme="light"]) .hm-material-style-layer-floating-ultra-thick-effect-4 {
+  box-shadow: inset 0.5px 0 0.5px 0 rgba(0, 0, 0, 0.20);
+  mix-blend-mode: multiply;
+}
+
+:is(:root, [data-theme="light"]) .hm-material-style-layer-floating-ultra-thick-effect-5 {
+  box-shadow: inset -0.5px 0 0.75px 0 rgba(40, 40, 40, 0.25);
+  mix-blend-mode: darken;
+}
+
+:is(:root, [data-theme="light"]) .hm-material-style-layer-floating-ultra-thick-effect-6 {
+  box-shadow: inset 0 -0.5px 0.5px 0 rgba(255, 255, 255, 0.40);
+  mix-blend-mode: plus-lighter;
+}
+
+:is(:root, [data-theme="light"]) .hm-material-style-layer-floating-ultra-thick-effect-7 {
+  box-shadow: inset 0 0.5px 0.75px 0 rgba(255, 255, 255, 0.60);
+  mix-blend-mode: plus-lighter;
+}
+
+:is(:root, [data-theme="light"]) .hm-material-style-layer-floating-ultra-thick-effect-8 {
+  box-shadow: 0 8px 48px 0 rgba(0, 0, 0, 0.08);
+  mix-blend-mode: normal;
+}
+
+:is(:root, [data-theme="light"]) .hm-material-style-layer-floating-ultra-thin-fill-1 {
+  background-color: rgba(255, 255, 255, 0.05);
+  mix-blend-mode: plus-lighter;
+}
+
+:is(:root, [data-theme="light"]) .hm-material-style-layer-floating-ultra-thin-fill-2 {
+  background-color: rgba(255, 255, 255, 0.10);
+  mix-blend-mode: plus-lighter;
+}
+
+:is(:root, [data-theme="light"]) .hm-material-style-layer-floating-ultra-thin-effect-1 {
+  box-shadow: 0 8px 48px 0 rgba(0, 0, 0, 0.08);
+  mix-blend-mode: normal;
+}
+
+:is(:root, [data-theme="light"]) .hm-material-style-layer-floating-ultra-thin-effect-2 {
+  backdrop-filter: blur(8px) saturate(120%);
+  -webkit-backdrop-filter: blur(8px) saturate(120%);
+}
+
+:is(:root, [data-theme="light"]) .hm-material-style-layer-floating-ultra-thin-effect-3 {
+  box-shadow: inset 0 10px 80px 0 rgba(0, 0, 0, 0.06);
+  mix-blend-mode: darken;
+}
+
+:is(:root, [data-theme="light"]) .hm-material-style-layer-floating-ultra-thin-effect-4 {
+  box-shadow: inset 0 -4px 40px 0 rgba(0, 0, 0, 0.03);
+  mix-blend-mode: normal;
+}
+
+:is(:root, [data-theme="light"]) .hm-material-style-layer-floating-ultra-thin-effect-5 {
+  box-shadow: inset 0.5px 0 0.5px 0 rgba(0, 0, 0, 0.20);
+  mix-blend-mode: multiply;
+}
+
+:is(:root, [data-theme="light"]) .hm-material-style-layer-floating-ultra-thin-effect-6 {
+  box-shadow: inset -0.5px 0 0.75px 0 rgba(40, 40, 40, 0.25);
+  mix-blend-mode: darken;
+}
+
+:is(:root, [data-theme="light"]) .hm-material-style-layer-floating-ultra-thin-effect-7 {
+  box-shadow: inset 0 -0.5px 0.5px 0 rgba(255, 255, 255, 0.30);
+  mix-blend-mode: plus-lighter;
+}
+
+:is(:root, [data-theme="light"]) .hm-material-style-layer-floating-ultra-thin-effect-8 {
+  box-shadow: inset 0 0.5px 0.75px 0 rgba(255, 255, 255, 0.70);
+  mix-blend-mode: plus-lighter;
+}
+}
+
+/* ── 模糊不可用时的回退 ────────────────────────────────────────────────────
+ * floating-thin 填充只有 10% 白，所以可读性完全依赖
+ * 模糊。在太旧、无法实现 backdrop-filter 的浏览器上，导航栏
+ * 会退化成透明条，正文文字直接透出。给
+ * 承载模糊的规则加一个半透明底色，在模糊可用时几乎看不出来，
+ * 在不可用时则保持文字可读。
+ *
+ * 旧引擎是全部理由。`@supports` 检测的是该属性
+ * 是否被理解，而不是它是否有效果，所以玻璃失效的另一种方式 ——
+ * `filter`/`transform`/`will-change` 祖先截断背景
+ * 链 —— 从未走到这个分支，也永远走不到，无论这里的选择器是什么。
+ * 不要把它描述为由本块覆盖。
+ *
+ * 这个列表是上面所有声明 backdrop-filter 且不绘制
+ * 其他内容的规则；check-glass 从本文件推导出同一集合，缺一条就
+ * 失败。`.hm-material-floating-ultra-thick` 不在其中，因为它承载
+ * 自己的表面。regular 与 thick 各自在 ::before 上有填充，
+ * 没有本块也可读，但它们仍是只靠模糊的 *规则*，给它们
+ * 垫一层没有代价：整块在每个 browserslist 中的引擎上
+ * 都是惰性的。 */
+/* 这四个复合材质类刻意保持无层。本块是
+ * 没有 backdrop-filter 的引擎的最后手段表面，它必须
+ * 压过消费方的 `bg-transparent`（一条 utilities 层声明），否则
+ * 回退填充本身会被抹掉。它们的绘制钩子位于
+ * @layer components，但这个回退不在。 */
+@supports not (backdrop-filter: blur(1px)) {
+  .hm-material-floating-thin,
+  .hm-material-floating-regular,
+  .hm-material-floating-thick,
+  .hm-material-floating-ultra-thin {
+    background-color: color-mix(in srgb, var(--harmony-background-primary, #fff) 82%, transparent);
+  }
+}
+
+/* 样式层钩子遵循与上面各自规则相同的开放原则：
+ * 它们是组合原语，所以这层垫底应位于 @layer components，
+ * 让调用方的工具类可以覆盖它。 */
+@layer components {
+  @supports not (backdrop-filter: blur(1px)) {
+    .hm-material-style-layer-floating-thin-effect-2,
+    .hm-material-style-layer-floating-regular-effect-1,
+    .hm-material-style-layer-floating-thick-effect-1,
+    .hm-material-style-layer-floating-ultra-thin-effect-2,
+    .hm-material-style-layer-floating-ultra-thick-effect-1 {
+      background-color: color-mix(in srgb, var(--harmony-background-primary, #fff) 82%, transparent);
+    }
+  }
+}
+
+/* ── 让标准属性存活（不要删除） ────────────────────────────────────────────
+ * 实测行为：在 Vite 默认构建目标下，Lightning CSS 会把规则中的
+ * 标准 `backdrop-filter` 当作「已被 -webkit- 前缀覆盖」
+ * 而丢弃，输出里只留下 `-webkit-backdrop-filter`。
+ * Chrome 149 只认标准属性 —— 于是玻璃消失了，
+ * 浮动导航渲染成完全透明的条（设备截图
+ * 与 CSSOM 都已确认）。
+ * 压缩器不会跨 @supports 边界合并声明，所以这里重新声明
+ * 这些属性以便它们存活。
+ *
+ * 与上面的绘制钩子一起位于 @layer components。材质类
+ * 提供的是默认模糊，而不是禁止：调用方的 `backdrop-blur-*`
+ * 工具类（utilities 层）必须能够覆盖它。源码顺序仍会让
+ * 这些重新声明在同一层内压过钩子。
+ * check:glass 断言这些无前缀声明在生产构建后
+ * 仍然存在，这就是本块不能删除的原因。 */
+@layer components {
+  @supports (backdrop-filter: blur(1px)) {
+  .hm-material-floating-thin { backdrop-filter: var(--harmony-floating-thin-backdrop); }
+  .hm-material-floating-regular { backdrop-filter: var(--harmony-floating-regular-backdrop); }
+  .hm-material-floating-thick { backdrop-filter: var(--harmony-floating-thick-backdrop); }
+  .hm-material-floating-ultra-thin { backdrop-filter: var(--harmony-floating-ultra-thin-backdrop); }
+  .hm-material-floating-ultra-thick { backdrop-filter: var(--harmony-floating-ultra-thick-backdrop); }
+  .hm-material-tabs { backdrop-filter: var(--harmony-comp-background-material-tabs-blur); }
+  :is(:root, [data-theme="light"]) .hm-material-style-layer-floating-regular-effect-1 { backdrop-filter: blur(18px) saturate(120%); }
+  :is(:root, [data-theme="light"]) .hm-material-style-layer-floating-thick-effect-1 { backdrop-filter: blur(18px) saturate(120%); }
+  :is(:root, [data-theme="light"]) .hm-material-style-layer-floating-thin-effect-2 { backdrop-filter: blur(15px) saturate(120%); }
+  :is(:root, [data-theme="light"]) .hm-material-style-layer-floating-ultra-thick-effect-1 { backdrop-filter: blur(20px) saturate(120%); }
+  :is(:root, [data-theme="light"]) .hm-material-style-layer-floating-ultra-thin-effect-2 { backdrop-filter: blur(8px) saturate(120%); }
+  }
+}

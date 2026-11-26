@@ -1,0 +1,58 @@
+/* ============================================================================
+ * 本文件由 scripts/build-presets.ts 生成——请勿手动编辑。
+ *
+ * 预设 “default”——默认随附的 HarmonyOS 皮肤——种子色直接读取 harmony.css 的系统真值，不做任何覆盖。
+ * 推导：深色填充 #317af7 + 7% 黑 → #2c6ee0 · 深色文字 #5291ff + 8% 白 → #609bff · 浅色玻璃墨色 #0a59f7 + 12% 黑 → #074ad0 · 进度弧 rgba(134, 193, 255, 1) → rgba(37, 79, 247, 1)（harmony.css 真值）
+ *
+ * 这是一个未分层（unlayered）的覆盖层，作用域限定为系统 token 集：可穿戴设备的 token 集仍保留
+ * 各自的真值（它们的选择器优先级更高），harmony.css 始终
+ * 不会被改动。请在 harmony.css 与 bridge.css 之后再导入——集成
+ * 点是 styles/index.css，默认预设已在那里接入。
+ * ==========================================================================*/
+
+/* 浅色——系统 token 集（也是不带属性时的默认值）。 */
+:root:not([data-theme="dark"]):not([data-harmony-token-set="wearable"]),
+:root[data-harmony-token-set="system"][data-theme="light"],
+[data-harmony-token-set="system"][data-theme="light"] {
+  --harmony-brand: rgba(10, 89, 247, 1);
+  --harmony-font-emphasize: rgba(10, 89, 247, 1);
+  --harmony-icon-emphasize: rgba(10, 89, 247, 1);
+  --harmony-icon-sub-emphasize: rgba(10, 89, 247, 0.4);
+  --harmony-background-emphasize: rgba(10, 89, 247, 1);
+  --harmony-comp-background-emphasize: rgba(10, 89, 247, 1);
+  --harmony-comp-emphasize-secondary: rgba(10, 89, 247, 0.2);
+  --harmony-comp-emphasize-tertiary: rgba(10, 89, 247, 0.098039);
+  --harmony-interactive-focus: rgba(10, 89, 247, 1);
+  --harmony-interactive-active: rgba(10, 89, 247, 1);
+  --harmony-interactive-select: rgba(10, 89, 247, 0.2);
+  --harmony-progress-arc-from: rgba(134, 193, 255, 1);
+  --harmony-progress-arc-to: rgba(37, 79, 247, 1);
+  --glass-foreground: #074ad0;
+  --FABShadow: 0px 25px 30px -6px rgba(10, 89, 247, 0.30196078431372547);
+  --chart-accent: #0a59f7;
+}
+
+/* 深色——仅适用于系统 token 集。可穿戴设备的深色真值是另一种蓝色；
+ * 这些选择器无法触及它。 */
+:root[data-theme="dark"]:not([data-harmony-token-set="wearable"]),
+[data-harmony-token-set="system"][data-theme="dark"] {
+  --harmony-brand: rgba(82, 145, 255, 1);
+  --harmony-font-emphasize: rgba(82, 145, 255, 1);
+  --harmony-icon-emphasize: rgba(82, 145, 255, 1);
+  --harmony-icon-sub-emphasize: rgba(82, 145, 255, 0.4);
+  --harmony-background-emphasize: rgba(49, 122, 247, 1);
+  --harmony-comp-background-emphasize: rgba(49, 122, 247, 1);
+  --harmony-comp-emphasize-secondary: rgba(49, 122, 247, 0.2);
+  --harmony-comp-emphasize-tertiary: rgba(49, 122, 247, 0.098039);
+  --harmony-interactive-focus: rgba(49, 122, 247, 1);
+  --harmony-interactive-active: rgba(82, 145, 255, 1);
+  --harmony-interactive-select: rgba(82, 145, 255, 0.2);
+  --harmony-progress-arc-from: rgba(134, 193, 255, 1);
+  --harmony-progress-arc-to: rgba(37, 79, 247, 1);
+  --primary: #2c6ee0;
+  --sidebar-primary: #2c6ee0;
+  --accent-foreground: #609bff;
+  --sidebar-accent-foreground: #609bff;
+  --glass-foreground: #609bff;
+  --chart-accent: #609bff;
+}
