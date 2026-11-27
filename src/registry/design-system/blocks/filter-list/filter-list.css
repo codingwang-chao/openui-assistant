@@ -1,0 +1,10 @@
+/* ============================================================
+ * FilterList — 筛选页面列表 Block
+ * 基于 Pixso DSL item-id=79:57058 1:1 还原
+ * Token 引用遵循 src/styles/global.css 三层优先级
+ * ============================================================ */
+
+/* Avatar hover press effect */
+.filter-list-item:active .filter-list-item__avatar {
+  opacity: 0.8;
+}

@@ -48,7 +48,7 @@ walk = Tile("步行", "6,240 步 · 目标 8,000", "footprints", @ToAssistant("�
 water = Tile("喝水", "还差 3 杯", "droplet", @ToAssistant("记录一杯水"), "brand")
 focus = Tile("专注", "上午 2 小时", "timer", @ToAssistant("开始一次专注"), "neutral")
 add = Tile("记一笔", "早餐 ¥ 28", "plus", @ToAssistant("记录一笔支出"), "neutral")
-trend = Section([Card([SegmentedControl($range, ["周", "月", "年"]), spending], "plain", 3)], "支出趋势", "全部")
+trend = Section([Card([SegmentedControl($range, ["周", "月", "年"]), spending], "plain", 3)], "支出趋势")
 spending = Chart("bar", $range == "周" ? week : ($range == "月" ? month : year), "day", ["amount"], "number", false, 150)
 tip = EmptyState("还没有运动记录", "完成第一次运动后，这里会出现你的周报。", "activity", [Button("开始运动", @ToAssistant("开始一次运动"), "tonal")])
 $range = "周"
@@ -74,4 +74,11 @@ $guests2 = 2
 $roomType = ""
 $phone = ""
 $note2 = ""`,
+
+  `示例 4：一个音乐推荐页，主体直接放现成区块，不套 Section：
+
+root = AppShell([recommend, suggest, player], "音乐", "为你推荐")
+recommend = MusicRecommend("为你推荐", [{title: "夜行列车", popularity: "12.3 万"}, {title: "海边的雾", popularity: "9.8 万"}, {title: "凌晨三点", popularity: "7.2 万"}])
+suggest = MusicSuggestList([{title: "旧城散步", artist: "郑予安", soundTag: "臻品音质"}, {title: "候鸟路线", artist: "苏澜"}])
+player = MiniPlayer("夜行列车", "林靖宇")`,
 ];

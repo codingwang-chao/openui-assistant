@@ -1,0 +1,105 @@
+{
+  "variantOptions": {
+    "类型": ["Default", "Line", "Double Data", "Progress", "Multi Segment"],
+    "尺寸": ["Large", "Small", "Mini"]
+  },
+  "pixTreeNodes": [
+    {
+      "name": "Gauge-Ring",
+      "guid": "5308:19271",
+      "variants": {},
+      "childNode": [
+        {
+          "name": "类型=Default,尺寸=Large",
+          "guid": "5308:19134",
+          "variants": { "类型": "Default", "尺寸": "Large" },
+          "childNode": []
+        },
+        {
+          "name": "类型=Default,尺寸=Small",
+          "guid": "5308:19199",
+          "variants": { "类型": "Default", "尺寸": "Small" },
+          "childNode": []
+        },
+        {
+          "name": "类型=Default,尺寸=Mini",
+          "guid": "5308:19209",
+          "variants": { "类型": "Default", "尺寸": "Mini" },
+          "childNode": []
+        },
+        {
+          "name": "类型=Line,尺寸=Large",
+          "guid": "5308:19124",
+          "variants": { "类型": "Line", "尺寸": "Large" },
+          "childNode": []
+        },
+        {
+          "name": "类型=Line,尺寸=Small",
+          "guid": "5308:19188",
+          "variants": { "类型": "Line", "尺寸": "Small" },
+          "childNode": []
+        },
+        {
+          "name": "类型=Line,尺寸=Mini",
+          "guid": "5308:19219",
+          "variants": { "类型": "Line", "尺寸": "Mini" },
+          "childNode": []
+        },
+        {
+          "name": "类型=Double Data,尺寸=Large",
+          "guid": "5308:19101",
+          "variants": { "类型": "Double Data", "尺寸": "Large" },
+          "childNode": []
+        },
+        {
+          "name": "类型=Double Data,尺寸=Small",
+          "guid": "5308:19162",
+          "variants": { "类型": "Double Data", "尺寸": "Small" },
+          "childNode": []
+        },
+        {
+          "name": "类型=Double Data,尺寸=Mini",
+          "guid": "5308:19229",
+          "variants": { "类型": "Double Data", "尺寸": "Mini" },
+          "childNode": []
+        },
+        {
+          "name": "类型=Progress,尺寸=Large",
+          "guid": "5308:19110",
+          "variants": { "类型": "Progress", "尺寸": "Large" },
+          "childNode": []
+        },
+        {
+          "name": "类型=Progress,尺寸=Small",
+          "guid": "5308:19174",
+          "variants": { "类型": "Progress", "尺寸": "Small" },
+          "childNode": []
+        },
+        {
+          "name": "类型=Progress,尺寸=Mini",
+          "guid": "5308:19240",
+          "variants": { "类型": "Progress", "尺寸": "Mini" },
+          "childNode": []
+        },
+        {
+          "name": "类型=Multi Segment,尺寸=Large",
+          "guid": "5308:19086",
+          "variants": { "类型": "Multi Segment", "尺寸": "Large" },
+          "childNode": []
+        },
+        {
+          "name": "类型=Multi Segment,尺寸=Small",
+          "guid": "5308:19146",
+          "variants": { "类型": "Multi Segment", "尺寸": "Small" },
+          "childNode": []
+        },
+        {
+          "name": "类型=Multi Segment,尺寸=Mini",
+          "guid": "5308:19255",
+          "variants": { "类型": "Multi Segment", "尺寸": "Mini" },
+          "childNode": []
+        }
+      ]
+    }
+  ]
+}

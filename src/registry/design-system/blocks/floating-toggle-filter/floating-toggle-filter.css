@@ -1,0 +1,189 @@
+/* FloatingToggleFilter — 筛选浮动切换按钮 Block */
+/* Pixso: https://pixso.cn/app/design/f3YuUJ1DHBrZxJcUHOJeYg?item-id=79:57144 */
+
+.hm-floating-toggle-filter {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  width: 100%;
+  padding: 16px;
+  background-color: var(--harmony-background-secondary, #f1f3f5);
+  box-sizing: border-box;
+}
+
+.hm-floating-toggle-filter__row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  align-items: center;
+}
+
+/* ── Chip Base ─── */
+.hm-floating-toggle-filter__chip {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 72px;
+  height: 28px;
+  padding: 9px 16px;
+  border: none;
+  border-radius: 20px;
+  cursor: pointer;
+  line-height: 1;
+  letter-spacing: 0;
+  /* DSL: Light/font_primary → rgba(0,0,0,0.898) */
+  color: var(--harmony-font-primary, rgba(0, 0, 0, 0.898));
+  /* DSL: Font/Body_S/Regular → HarmonyHeiTi 12px/400 */
+  font-family: var(--button-harmony-font-family, "HarmonyHeiTi", "Geist Variable", sans-serif);
+  font-size: var(--harmony-font-size-body-s, 12px);
+  font-weight: var(--harmony-font-weight-body-s, 400);
+  font-style: normal;
+  background: transparent;
+  outline: none;
+  -webkit-tap-highlight-color: transparent;
+  transition: background-color 0.15s ease, color 0.15s ease;
+  box-sizing: border-box;
+  overflow: hidden;
+}
+
+/* Label must sit above material layers (absolute-positioned inset:0) */
+.hm-floating-toggle-filter__chip-label {
+  position: relative;
+  z-index: 1;
+}
+
+/* ─ Material Layers (FLOATING_THIN) ─── */
+.hm-floating-toggle-filter__chip::before,
+.hm-floating-toggle-filter__chip::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  pointer-events: none;
+}
+
+/* Fill Layer 1: rgba(255,255,255,0.1) normal */
+.hm-floating-toggle-filter__material-fill-1 {
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background-color: rgba(255, 255, 255, 0.1);
+  mix-blend-mode: normal;
+  pointer-events: none;
+}
+
+/* Fill Layer 2: rgba(255,255,255,0.1) plus-lighter */
+.hm-floating-toggle-filter__material-fill-2 {
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background-color: rgba(255, 255, 255, 0.1);
+  mix-blend-mode: plus-lighter;
+  pointer-events: none;
+}
+
+/* Effect Layer 1: backdrop blur */
+.hm-floating-toggle-filter__material-effect-1 {
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  backdrop-filter: blur(15px) saturate(120%);
+  -webkit-backdrop-filter: blur(15px) saturate(120%);
+  pointer-events: none;
+}
+
+/* Effect Layer 3: inner shadow top */
+.hm-floating-toggle-filter__material-effect-3 {
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  box-shadow: inset 0 10px 80px 0 rgba(0, 0, 0, 0.06);
+  mix-blend-mode: darken;
+  pointer-events: none;
+}
+
+/* Effect Layer 4: inner shadow bottom */
+.hm-floating-toggle-filter__material-effect-4 {
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  box-shadow: inset 0 -4px 40px 0 rgba(0, 0, 0, 0.03);
+  mix-blend-mode: normal;
+  pointer-events: none;
+}
+
+/* Effect Layer 5: inner shadow left */
+.hm-floating-toggle-filter__material-effect-5 {
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  box-shadow: inset 0.5px 0 0.5px 0 rgba(0, 0, 0, 0.2);
+  mix-blend-mode: multiply;
+  pointer-events: none;
+}
+
+/* Effect Layer 6: inner shadow right */
+.hm-floating-toggle-filter__material-effect-6 {
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  box-shadow: inset -0.5px 0 0.75px 0 rgba(40, 40, 40, 0.25);
+  mix-blend-mode: darken;
+  pointer-events: none;
+}
+
+/* Effect Layer 7: inner highlight bottom */
+.hm-floating-toggle-filter__material-effect-7 {
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  box-shadow: inset 0 -0.5px 0.5px 0 rgba(255, 255, 255, 0.4);
+  mix-blend-mode: plus-lighter;
+  pointer-events: none;
+}
+
+/* Effect Layer 8: inner highlight top */
+.hm-floating-toggle-filter__material-effect-8 {
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  box-shadow: inset 0 0.5px 0.75px 0 rgba(255, 255, 255, 0.7);
+  mix-blend-mode: plus-lighter;
+  pointer-events: none;
+}
+
+/* Drop shadow on the chip container */
+.hm-floating-toggle-filter__chip-shadow {
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  box-shadow: 0 8px 48px 0 rgba(0, 0, 0, 0.08);
+  pointer-events: none;
+}
+
+/* ── Active State ─── */
+/* DSL: Light/font_on_primary → rgba(255,255,255,1) */
+.hm-floating-toggle-filter__chip[data-active="true"] {
+  color: var(--harmony-font-on-primary, #fff);
+}
+
+.hm-floating-toggle-filter__chip[data-active="true"]
+  .hm-floating-toggle-filter__material-fill-1,
+.hm-floating-toggle-filter__chip[data-active="true"]
+  .hm-floating-toggle-filter__material-fill-2 {
+  background-color: rgba(255, 25, 73, 1);
+  mix-blend-mode: normal;
+}
+
+/* ── Hover / Press ─── */
+
+.hm-floating-toggle-filter__chip:active:not([data-active="true"]) {
+  background-color: var(--harmony-interactive-pressed, rgba(0, 0, 0, 0.098));
+}
+
+/* ── Focus Visible ─── */
+.hm-floating-toggle-filter__chip:focus-visible {
+  outline: 2px solid var(--harmony-interactive-focus, #0a59f7);
+  outline-offset: 2px;
+}

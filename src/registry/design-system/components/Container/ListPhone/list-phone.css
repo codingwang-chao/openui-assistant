@@ -1,0 +1,389 @@
+.list-phone {
+  --list-row-height: 48px;
+  --list-horizontal-padding: 12px;
+  --list-left-addon-width: 0px;
+  --list-left-addon-gap: 0px;
+  --list-right-max-width: 44%;
+  --list-right-text-max-width: 132px;
+  --list-divider-color: var(--harmony-comp-divider);
+  --list-divider-inset-start: 0px;
+  --list-divider-inset-end: 0px;
+  position: relative;
+  display: flex;
+  width: 100%;
+  min-width: 0;
+  /* 组合矩阵值作为视觉基线；长文案换行时行向下扩展，避免固定高度裁切/溢出重叠 */
+  min-height: var(--list-row-height);
+  align-items: center;
+  gap: 12px;
+  box-sizing: border-box;
+  padding: 0 var(--list-horizontal-padding);
+  background: transparent;
+  color: var(--harmony-font-primary);
+  font-family: "HarmonyHeiTi", "Geist Variable", sans-serif;
+}
+
+.list-phone[role="button"] {
+  cursor: pointer;
+}
+
+.list-phone[role="button"]:active {
+  background: var(--harmony-interactive-pressed);
+}
+
+.list-phone:focus-visible {
+  outline: 2px solid var(--harmony-interactive-focus);
+  outline-offset: -2px;
+}
+
+/* Resolved from ListPhone's composition matrix. Page CSS must not override this. */
+.list-phone[data-size="S"] {
+  --list-row-height: 48px;
+}
+
+.list-phone[data-size="M"] {
+  --list-row-height: 56px;
+}
+
+.list-phone[data-size="L"] {
+  --list-row-height: 64px;
+}
+
+.list-phone[data-size="XL"] {
+  --list-row-height: 72px;
+}
+
+.list-phone[data-size="XXL"] {
+  --list-row-height: 96px;
+}
+
+.list-phone__main {
+  position: relative;
+  display: flex;
+  min-width: 0;
+  flex: 1 1 auto;
+  height: 100%;
+  align-items: center;
+  gap: 12px;
+}
+
+.list-phone__main::after {
+  content: "";
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  height: 1px;
+  background: var(--list-divider-color);
+  transform: scaleY(0.5);
+  transform-origin: bottom;
+  pointer-events: none;
+}
+
+.list-phone[data-divider="hide"] .list-phone__main::after {
+  display: none;
+}
+
+.list-phone[data-divider-mode="full"] .list-phone__main::after {
+  left: calc(
+    (var(--list-horizontal-padding) + var(--list-left-addon-width) + var(--list-left-addon-gap)) * -1
+  );
+  right: calc(var(--list-horizontal-padding) * -1);
+}
+
+.list-phone[data-divider-mode="custom"] .list-phone__main::after {
+  left: var(--list-divider-inset-start);
+  right: var(--list-divider-inset-end);
+}
+
+/* contentSlot 行（整行自定义内容，如 slider/stepper）：无 left addon，__main 从
+ * 行 padding 起算。分割线仍要对齐"标题列"（行 padding + 图标 + gap），和有 left
+ * addon 的标准行一致，避免整行自定义行的分割线比标准行更靠左。fallback 保证
+ * 无 addon 时 calc 仍取标准 24dp 图标几何。 */
+.list-phone[data-content-slot="true"] .list-phone__main::after {
+  left: calc(
+    var(--list-horizontal-padding) +
+      var(--list-left-addon-width, 24px) +
+      var(--list-left-addon-gap, 12px)
+  );
+}
+
+.list-phone__content {
+  display: flex;
+  min-width: 0;
+  flex: 1 1 auto;
+  flex-direction: column;
+  justify-content: center;
+  gap: 2px;
+  height: 100%;
+  padding: 7px 0;
+  box-sizing: border-box;
+}
+
+.list-phone--lines-1 .list-phone__content {
+  padding: 13px 0;
+}
+
+.list-phone--lines-2 .list-phone__content {
+  padding: 8px 0;
+}
+
+.list-phone--lines-3 .list-phone__content {
+  padding: 7px 0;
+}
+
+.list-phone__title,
+.list-phone__subtitle,
+.list-phone__description,
+.list-phone__right-text,
+.list-phone__right-subtext {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  letter-spacing: 0;
+}
+
+.list-phone__title {
+  color: var(--harmony-font-primary);
+  display: block;
+  /* 21px line-height rounds to a 22px scroll box in Chromium/Pixso. */
+  flex: 0 0 22px;
+  block-size: 22px;
+  font-size: var(--harmony-font-size-body-l, 16px);
+  font-weight: var(--harmony-font-weight-subtitle-m, 500);
+  line-height: 21px;
+}
+
+.list-phone__subtitle,
+.list-phone__description {
+  color: var(--harmony-font-secondary);
+  font-size: var(--harmony-font-size-body-m, 14px);
+  font-weight: var(--harmony-font-weight-body-m, 400);
+  line-height: 19px;
+}
+
+.list-phone__right {
+  display: inline-flex;
+  max-width: var(--list-right-max-width);
+  height: 100%;
+  flex: 0 0 auto;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 4px;
+  color: var(--harmony-icon-secondary);
+}
+
+.list-phone__right-text {
+  max-width: var(--list-right-text-max-width);
+  color: var(--list-right-text-color, var(--harmony-font-secondary));
+  font-size: var(--harmony-font-size-body-m, 14px);
+  font-weight: var(--harmony-font-weight-body-m, 400);
+  line-height: 19px;
+  text-align: right;
+}
+
+.list-phone__right-two-line {
+  display: inline-flex;
+  min-width: 0;
+  max-width: var(--list-right-text-max-width);
+  flex-direction: column;
+  align-items: flex-end;
+  justify-content: center;
+  gap: 2px;
+}
+
+.list-phone__right-two-line .list-phone__right-text {
+  max-width: 100%;
+}
+
+.list-phone__right-subtext {
+  max-width: 100%;
+  color: var(--harmony-font-secondary);
+  font-size: var(--harmony-font-size-body-s, 12px);
+  font-weight: var(--harmony-font-weight-body-s, 400);
+  line-height: 16px;
+  text-align: right;
+}
+
+.list-phone__chevron {
+  display: inline-flex;
+  width: 24px;
+  height: 24px;
+  flex: 0 0 24px;
+  align-items: center;
+  justify-content: center;
+  color: var(--harmony-icon-secondary);
+}
+
+.list-phone__chevron--arrow {
+  width: 12px;
+  flex: 0 0 12px;
+}
+
+.list-phone__chevron--down .hm-symbol-icon {
+  transform: rotate(90deg);
+}
+
+.list-phone__chevron--up .hm-symbol-icon {
+  transform: rotate(-90deg);
+}
+
+.list-phone__left-addon {
+  display: inline-flex;
+  flex: 0 0 auto;
+  align-items: center;
+  justify-content: center;
+}
+
+.list-phone__left-slot {
+  min-width: 0;
+}
+
+.list-phone__dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 999px;
+  background: var(--harmony-comp-background-emphasize);
+}
+
+.list-phone__left-icon {
+  width: 40px;
+  height: 40px;
+  border-radius: var(--list-left-icon-radius, 12px);
+  background: var(--list-left-icon-background, var(--harmony-comp-background-secondary));
+  color: var(--list-left-icon-color, var(--harmony-icon-primary));
+}
+
+.list-phone__left-icon[data-list-phone-left-size="24"] {
+  width: 24px;
+  height: 24px;
+  border-radius: var(--list-left-icon-radius, 8px);
+  background: var(--list-left-icon-background, transparent);
+}
+
+.list-phone__left-icon[data-list-phone-left-size="48"] {
+  width: 48px;
+  height: 48px;
+  border-radius: var(--list-left-icon-radius, 14px);
+}
+
+.list-phone__left-icon--mini {
+  width: 16px;
+  height: 16px;
+  border-radius: var(--list-left-icon-radius, 999px);
+  background: var(--list-left-icon-background, var(--harmony-comp-background-emphasize));
+  color: var(--list-left-icon-color, var(--harmony-font-on-primary));
+}
+
+.list-phone__left-icon[data-list-phone-left-size="8"] {
+  width: 8px;
+  height: 8px;
+}
+
+.list-phone__mini-mark {
+  font-size: 10px;
+  font-weight: 500;
+  line-height: 1;
+}
+
+.list-phone__control-wrap {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex: 0 0 auto;
+}
+
+.list-phone__action-wrap {
+  display: inline-flex;
+  height: 100%;
+  min-width: 0;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 4px;
+  border-radius: 8px;
+  color: inherit;
+}
+
+.list-phone__action-wrap[role="button"] {
+  cursor: pointer;
+}
+
+.list-phone__action-wrap[role="button"]:focus-visible {
+  outline: 2px solid var(--harmony-interactive-focus);
+  outline-offset: 2px;
+}
+
+.list-phone__action-wrap[aria-disabled="true"] {
+  cursor: default;
+  opacity: 0.4;
+}
+
+.list-phone__control-wrap,
+.list-phone__control-wrap * {
+  cursor: pointer;
+}
+
+.list-phone__badge {
+  display: inline-flex;
+  max-width: 80px;
+  min-width: 18px;
+  height: 18px;
+  align-items: center;
+  justify-content: center;
+  border-radius: 999px;
+  box-sizing: border-box;
+  padding: 0 6px;
+  background: var(--harmony-warning);
+  color: var(--harmony-font-on-primary);
+  font-size: var(--harmony-font-size-caption-l, 12px);
+  font-weight: var(--harmony-font-weight-caption-l, 500);
+  line-height: 18px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.list-phone__image {
+  display: inline-flex;
+  width: 48px;
+  height: 48px;
+  flex: 0 0 48px;
+  align-items: center;
+  justify-content: center;
+  border-radius: 8px;
+  object-fit: cover;
+}
+
+.list-phone__image--placeholder {
+  background: var(--harmony-comp-background-secondary);
+  color: var(--harmony-icon-secondary);
+}
+
+.list-phone__spinner {
+  width: 20px;
+  height: 20px;
+  border: 2px solid var(--harmony-icon-fourth);
+  border-top-color: var(--harmony-icon-emphasize);
+  border-radius: 999px;
+  animation: list-phone-spin 0.9s linear infinite;
+}
+
+.list-phone__icon-set {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  color: var(--harmony-icon-secondary);
+}
+
+.list-phone__icon-set .hm-symbol-icon {
+  width: 24px;
+  height: 24px;
+  font-size: 24px;
+}
+
+@keyframes list-phone-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}

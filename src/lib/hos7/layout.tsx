@@ -11,7 +11,7 @@
  * 由它负责，模型只需要往里放内容，不必手写任何壳层。
  */
 import { defineComponent, useStateField } from "@openuidev/react-lang";
-import { ChevronLeft, ChevronRight, type LucideIcon } from "lucide-react";
+import { ChevronLeft, type LucideIcon } from "lucide-react";
 import { useState, type CSSProperties, type ReactNode } from "react";
 import { z } from "zod";
 
@@ -42,7 +42,14 @@ import {
   NavigationBarTitle,
 } from "../../registry/hos7/ui/navigation-bar";
 import { TabBar, TabBarLabel, TabBarTrigger } from "../../registry/hos7/ui/tab-bar";
-import { FieldShell, InlineText, useFieldRules, useFieldName, useRunAction } from "./runtime";
+import {
+  FieldShell,
+  InlineText,
+  NavigationActionContext,
+  useFieldRules,
+  useFieldName,
+  useRunAction,
+} from "./runtime";
 import { align, children as childrenSlot, justify, length, node, tone as toneEnum } from "./schema";
 import { resolveIcon } from "./theme";
 import { Hos7IconFamily } from "./icon-family";
@@ -206,7 +213,7 @@ function normalizeTab(tab: TabItem, index: number) {
 export const AppShell = defineComponent({
   name: "AppShell",
   description:
-    "一个完整的鸿蒙手机页面：状态栏、可选的顶部导航（返回、标题、操作）和底部标签栏由组件负责，children 放进 16px 页边距的可滚动内容区。每条回答都以它作为根。",
+    "一个完整的鸿蒙手机页面：状态栏、浮动的顶部标题栏（返回、标题、操作）和底部标签栏由组件负责，children 放进 16px 页边距的可滚动内容区。标题栏浮在内容上，滚动时出现蒙版。每条回答都以它作为根。",
   props: z.object({
     children: childrenSlot,
     title: z.string().optional().describe("页面标题；省略时是沉浸式页面，不画导航栏。"),
@@ -241,6 +248,9 @@ export const AppShell = defineComponent({
               // 浮在内容上、蒙版从标题栏一直铺到屏幕顶部。
               "--safe-top": floating ? "38px" : "0px",
               "--tab-bar-safe-area": "20px",
+              // 标签栏在 AppShellFooter 里绝对定位，不占内容高度；
+              // 内容区按这个值留出底部空白，滚到底时最后一项才不会被盖住。
+              "--hos7-tabbar-clearance": tabs.length > 0 ? "100px" : "0px",
             } as CSSProperties
           }
         >
@@ -268,12 +278,14 @@ export const AppShell = defineComponent({
                   </NavigationBarStart>
                 ) : null}
                 <NavigationBarTitle
-                  // 官方档位：20/35，带副标题时降为 18/27。本地快照还是旧的
-                  // 26/20，这里只覆盖字号，行高由 size 给出的档位负责。
+                  // 官方 FloatingTitleBar 的标题是 24/35（原稿 26/35，2026-11-17
+                  // 的裁定降到 24），带副标题时降为 20/27。本地快照的 --text-*
+                  // 阶梯比官方小一档（本地 --text-2xl 只有 20px），所以这里按官方
+                  // 像素写死公式，并保留 --seed-font-scale 跟随字号缩放。
                   className={
                     props.subtitle
-                      ? "text-[length:var(--text-xl)]"
-                      : "text-[length:var(--text-2xl)]"
+                      ? "text-[length:calc(1.25rem*var(--seed-font-scale))]"
+                      : "text-[length:calc(1.5rem*var(--seed-font-scale))]"
                   }
                   size={props.subtitle ? "sm" : "default"}
                 >
@@ -285,7 +297,11 @@ export const AppShell = defineComponent({
                 {/* 空槽会留出一个 0 宽但带 gap 的占位，标题的居中基准会偏，
                     没有动作时干脆不渲染。 */}
                 {Array.isArray(props.actions) && props.actions.length > 0 ? (
-                  <NavigationBarEnd>{renderNode(props.actions)}</NavigationBarEnd>
+                  <NavigationBarEnd>
+                    <NavigationActionContext.Provider value>
+                      {renderNode(props.actions)}
+                    </NavigationActionContext.Provider>
+                  </NavigationBarEnd>
                 ) : null}
               </NavigationBar>
             </AppShellHeader>
@@ -331,27 +347,18 @@ export const AppShell = defineComponent({
 export const Section = defineComponent({
   name: "Section",
   description:
-    "带标题的页面分区：标题行可带右侧动作文字，下面按 8px 间距堆叠内容。页面用 2 到 4 个 Section 组织，不要把所有东西塞进一张卡。",
+    "带标题的页面分区：只有标题，标题行固定 48px 高、文字垂直居中，下面直接接内容。不要用 Section 承载副标题，也不要在标题下先放 Caption 或说明文字。",
   props: z.object({
     children: childrenSlot,
     title: z.string().optional().describe("分区标题，例如 \"今日推荐\"。"),
-    action: z.string().optional().describe("标题右侧的文字动作，例如 \"全部\"。"),
-    description: z.string().optional().describe("标题下的一句说明。"),
   }),
   component: ({ props, renderNode }) => (
     <section className="hos7-section">
-      {props.title || props.action ? (
+      {props.title ? (
         <div className="hos7-section__head">
           <span className="hos7-section__title">{props.title}</span>
-          {props.action ? (
-            <span className="hos7-section__action">
-              {props.action}
-              <ChevronRight size={14} strokeWidth={2.2} />
-            </span>
-          ) : null}
         </div>
       ) : null}
-      {props.description ? <div className="hos7-section__desc">{props.description}</div> : null}
       <div className="hos7-section__body">{renderNode(props.children)}</div>
     </section>
   ),
@@ -360,7 +367,7 @@ export const Section = defineComponent({
 export const ListGroup = defineComponent({
   name: "ListGroup",
   description:
-    "把若干 ListRow、Switch、Stepper 或 Checkbox 收进一张 20px 圆角的列表卡，行间自带细分割线。可选的分组标题在卡片上方、说明在下方。",
+    "把若干 ListRow、Switch、Stepper 或 Checkbox 收进一张 20px 圆角的列表卡，行间自带细分割线。可选的分组标题在卡片上方、说明在下方；外面已经有 Section 标题时不要再写分组标题，避免两层标题。只放列表行，不要塞 Progress、Chart、Card 这类非列表内容。",
   props: z.object({
     children: childrenSlot,
     title: z.string().optional().describe("分组标题，例如 \"通知\"。"),
@@ -747,33 +754,6 @@ export const Badge = defineComponent({
       </OfficialBadge>
     );
   },
-});
-
-export const Stat = defineComponent({
-  name: "Stat",
-  description:
-    "一个指标：大号数值、说明标签和可选的同比变化。三个并排时用 Grid(…, 3)。",
-  props: z.object({
-    label: z.string(),
-    value: z.string(),
-    delta: z.string().optional(),
-    trend: z.enum(["up", "down", "neutral"]).optional(),
-  }),
-  component: ({ props }) => (
-    <div className="hos7-stat">
-      <span className="hos7-stat__value">{props.value}</span>
-      <span className="hos7-stat__label">{props.label}</span>
-      {props.delta ? (
-        <span
-          className={`hos7-stat__delta${
-            props.trend === "up" ? " hos7-stat__delta--up" : ""
-          }${props.trend === "down" ? " hos7-stat__delta--down" : ""}`}
-        >
-          {props.delta}
-        </span>
-      ) : null}
-    </div>
-  ),
 });
 
 /* ------------------------------------------------------------------ 内联字段外壳（供控件复用） */

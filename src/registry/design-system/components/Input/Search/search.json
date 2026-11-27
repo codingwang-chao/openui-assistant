@@ -1,0 +1,80 @@
+{
+  "variantOptions": {
+    "Search": ["OFF", "ON"],
+    "状态": ["Normal", "Hover", "Press", "Focus", "Actived", "Typing", "Output", "icon hover", "icon focus", "icon press"],
+    "通透度": ["标准", "强", "降档", "弱"],
+    "SearchIconButton_状态": ["Default", "Hover", "Pressed", "Focus"],
+    "SearchIconButton_圆角": ["circle", "rounded"]
+  },
+  "componentTypes": [
+    {
+      "name": "Search",
+      "description": "标准搜索框 (328×40, radius=24)",
+      "width": 328,
+      "height": 40,
+      "cornerRadius": 24,
+      "pixTreeNodes": [
+        { "name": "Search=ON,状态=icon press", "guid": "I2539:9930", "variants": { "Search": "ON", "状态": "icon press" }, "childNode": [] },
+        { "name": "Search=ON,状态=Focus", "guid": "I39:37997", "variants": { "Search": "ON", "状态": "Focus" }, "childNode": [] },
+        { "name": "Search=OFF,状态=Focus", "guid": "I39:34374", "variants": { "Search": "OFF", "状态": "Focus" }, "childNode": [] },
+        { "name": "Search=ON,状态=Typing", "guid": "I39:34354", "variants": { "Search": "ON", "状态": "Typing" }, "childNode": [] },
+        { "name": "Search=ON,状态=icon hover", "guid": "I2539:9896", "variants": { "Search": "ON", "状态": "icon hover" }, "childNode": [] },
+        { "name": "Search=ON,状态=Hover", "guid": "I39:37958", "variants": { "Search": "ON", "状态": "Hover" }, "childNode": [] },
+        { "name": "Search=ON,状态=Output", "guid": "I39:34368", "variants": { "Search": "ON", "状态": "Output" }, "childNode": [] },
+        { "name": "Search=ON,状态=icon focus", "guid": "I2539:9913", "variants": { "Search": "ON", "状态": "icon focus" }, "childNode": [] },
+        { "name": "Search=OFF,状态=Hover", "guid": "I39:34373", "variants": { "Search": "OFF", "状态": "Hover" }, "childNode": [] },
+        { "name": "Search=OFF,状态=Actived", "guid": "I39:34372", "variants": { "Search": "OFF", "状态": "Actived" }, "childNode": [] },
+        { "name": "Search=OFF,状态=Normal", "guid": "I39:34371", "variants": { "Search": "OFF", "状态": "Normal" }, "childNode": [] },
+        { "name": "Search=ON,状态=Press", "guid": "I39:34352", "variants": { "Search": "ON", "状态": "Press" }, "childNode": [] },
+        { "name": "Search=ON,状态=Normal", "guid": "I39:34369", "variants": { "Search": "ON", "状态": "Normal" }, "childNode": [] },
+        { "name": "Search=OFF,状态=Press", "guid": "I2539:9862", "variants": { "Search": "OFF", "状态": "Press" }, "childNode": [] },
+        { "name": "Search=ON,状态=Actived", "guid": "I39:34351", "variants": { "Search": "ON", "状态": "Actived" }, "childNode": [] },
+        { "name": "Search=OFF,状态=Output", "guid": "I39:34375", "variants": { "Search": "OFF", "状态": "Output" }, "childNode": [] },
+        { "name": "Search=OFF,状态=Typing", "guid": "I39:34376", "variants": { "Search": "OFF", "状态": "Typing" }, "childNode": [] }
+      ]
+    },
+    {
+      "name": "Search2in1",
+      "description": "紧凑双搜索框 (240×40, radius=8)",
+      "width": 240,
+      "height": 40,
+      "cornerRadius": 8,
+      "pixTreeNodes": [
+        { "name": "Search=ON,状态=Focus", "guid": "I2804:11299", "variants": { "Search": "ON", "状态": "Focus" }, "childNode": [] },
+        { "name": "Search=OFF,状态=Focus", "guid": "I2804:11330", "variants": { "Search": "OFF", "状态": "Focus" }, "childNode": [] },
+        { "name": "Search=ON,状态=Typing", "guid": "I2804:11304", "variants": { "Search": "ON", "状态": "Typing" }, "childNode": [] },
+        { "name": "Search=ON,状态=Hover", "guid": "I2804:11295", "variants": { "Search": "ON", "状态": "Hover" }, "childNode": [] },
+        { "name": "Search=ON,状态=Output", "guid": "I2804:11310", "variants": { "Search": "ON", "状态": "Output" }, "childNode": [] },
+        { "name": "Search=OFF,状态=Hover", "guid": "I2804:11326", "variants": { "Search": "OFF", "状态": "Hover" }, "childNode": [] },
+        { "name": "Search=OFF,状态=Actived", "guid": "I2804:11321", "variants": { "Search": "OFF", "状态": "Actived" }, "childNode": [] },
+        { "name": "Search=OFF,状态=Normal", "guid": "I2804:11318", "variants": { "Search": "OFF", "状态": "Normal" }, "childNode": [] },
+        { "name": "Search=ON,状态=Press", "guid": "I2804:11290", "variants": { "Search": "ON", "状态": "Press" }, "childNode": [] },
+        { "name": "Search=ON,状态=Normal", "guid": "I2804:11314", "variants": { "Search": "ON", "状态": "Normal" }, "childNode": [] },
+        { "name": "Search=OFF,状态=Press", "guid": "I2888:10036", "variants": { "Search": "OFF", "状态": "Press" }, "childNode": [] },
+        { "name": "Search=ON,状态=Actived", "guid": "I2804:11284", "variants": { "Search": "ON", "状态": "Actived" }, "childNode": [] },
+        { "name": "Search=OFF,状态=Output", "guid": "I2804:11334", "variants": { "Search": "OFF", "状态": "Output" }, "childNode": [] },
+        { "name": "Search=OFF,状态=Typing", "guid": "I2804:11338", "variants": { "Search": "OFF", "状态": "Typing" }, "childNode": [] }
+      ]
+    },
+    {
+      "name": "SearchIconButton",
+      "description": "图标按钮 (40×40, circle/rounded)",
+      "width": 40,
+      "height": 40,
+      "pixTreeNodes": [
+        { "name": "状态=Focus (circle)", "guid": "I4528:17328", "variants": { "状态": "Focus", "圆角": "circle" }, "childNode": [] },
+        { "name": "状态=Pressed (circle)", "guid": "I4528:17320", "variants": { "状态": "Pressed", "圆角": "circle" }, "childNode": [] },
+        { "name": "状态=Hover (circle)", "guid": "I4528:17312", "variants": { "状态": "Hover", "圆角": "circle" }, "childNode": [] },
+        { "name": "状态=Default (circle)", "guid": "I4528:17305", "variants": { "状态": "Default", "圆角": "circle" }, "childNode": [] },
+        { "name": "状态=Focus (circle-2)", "guid": "I39:38094", "variants": { "状态": "Focus", "圆角": "circle" }, "childNode": [] },
+        { "name": "状态=Pressed (circle-2)", "guid": "I39:38079", "variants": { "状态": "Pressed", "圆角": "circle" }, "childNode": [] },
+        { "name": "状态=Hover (circle-2)", "guid": "I39:38064", "variants": { "状态": "Hover", "圆角": "circle" }, "childNode": [] },
+        { "name": "状态=Default (circle-2)", "guid": "I39:38049", "variants": { "状态": "Default", "圆角": "circle" }, "childNode": [] },
+        { "name": "状态=Focus (rounded)", "guid": "I2804:11352", "variants": { "状态": "Focus", "圆角": "rounded" }, "childNode": [] },
+        { "name": "状态=Pressed (rounded)", "guid": "I2804:11349", "variants": { "状态": "Pressed", "圆角": "rounded" }, "childNode": [] },
+        { "name": "状态=Hover (rounded)", "guid": "I2804:11346", "variants": { "状态": "Hover", "圆角": "rounded" }, "childNode": [] },
+        { "name": "状态=Default (rounded)", "guid": "I2804:11344", "variants": { "状态": "Default", "圆角": "rounded" }, "childNode": [] }
+      ]
+    }
+  ]
+}

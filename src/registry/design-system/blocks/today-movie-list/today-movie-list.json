@@ -1,0 +1,93 @@
+{
+  "variantOptions": {
+    "色彩模式": ["dark", "light"],
+    "卡片数量": [1, 2, 3],
+    "信息标签类型": ["episode", "vip", "rating", "none"]
+  },
+  "pixTreeNodes": [
+    {
+      "name": "1xNgrids控件",
+      "guid": "47:12",
+      "variants": {},
+      "childNode": [
+        {
+          "name": "画板 83",
+          "guid": "47:326",
+          "variants": {},
+          "childNode": [
+            {
+              "name": "第一层",
+              "guid": "47:327",
+              "variants": {},
+              "childNode": [
+                {
+                  "name": ".宫格",
+                  "guid": "47:326",
+                  "variants": {},
+                  "childNode": [
+                    {
+                      "name": "14r+12r",
+                      "guid": "47:328",
+                      "variants": {},
+                      "childNode": [
+                        {
+                          "name": "Title",
+                          "guid": "47:330",
+                          "variants": { "textType": "title" },
+                          "childNode": []
+                        },
+                        {
+                          "name": "画板 10",
+                          "guid": "47:329",
+                          "variants": { "textType": "description" },
+                          "childNode": []
+                        }
+                      ]
+                    },
+                    {
+                      "name": "画板 9",
+                      "guid": "47:332",
+                      "variants": {},
+                      "childNode": [
+                        {
+                          "name": "实例 8",
+                          "guid": "47:333",
+                          "variants": { "imageType": "cover" },
+                          "childNode": []
+                        },
+                        {
+                          "name": ".信息标签",
+                          "guid": "47:334",
+                          "variants": { "labelType": "episode" },
+                          "childNode": []
+                        }
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "name": ".宫格",
+                  "guid": "47:391",
+                  "variants": {},
+                  "childNode": []
+                },
+                {
+                  "name": ".宫格",
+                  "guid": "47:261",
+                  "variants": {},
+                  "childNode": []
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "name": "SubHeader-Phone",
+          "guid": "47:13",
+          "variants": { "左侧类型": "2line", "右侧类型": "arrow" },
+          "childNode": []
+        }
+      ]
+    }
+  ]
+}

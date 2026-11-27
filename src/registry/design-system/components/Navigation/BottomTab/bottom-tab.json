@@ -1,0 +1,156 @@
+{
+  "variantOptions": {
+    "个数": ["2", "3", "4", "5"],
+    "land": ["OFF", "ON"],
+    "Activated": ["OFF", "ON"],
+    "Color Mode": ["Light", "Dark", "Transparent"]
+  },
+  "pixTreeNodes": [
+    {
+      "name": "BottomTab",
+      "guid": "5308:19547",
+      "variants": {},
+      "childNode": [
+        {
+          "name": "BottomTab-Phone",
+          "guid": "1:8559",
+          "variants": {
+            "个数": "2",
+            "land": "OFF"
+          },
+          "childNode": [
+            {
+              "name": "Port",
+              "guid": "1:8531",
+              "variants": {
+                "Activated": "OFF"
+              },
+              "childNode": []
+            },
+            {
+              "name": "Port",
+              "guid": "1:8522",
+              "variants": {
+                "Activated": "ON"
+              },
+              "childNode": []
+            },
+            {
+              "name": "2.Aibottombar",
+              "guid": "1:8516",
+              "variants": {
+                "Color Mode": "Light"
+              },
+              "childNode": []
+            }
+          ]
+        },
+        {
+          "name": "BottomTab-Phone",
+          "guid": "1:8564",
+          "variants": {
+            "个数": "3",
+            "land": "OFF"
+          },
+          "childNode": []
+        },
+        {
+          "name": "BottomTab-Phone",
+          "guid": "1:8570",
+          "variants": {
+            "个数": "4",
+            "land": "OFF"
+          },
+          "childNode": []
+        },
+        {
+          "name": "BottomTab-Phone",
+          "guid": "1:8577",
+          "variants": {
+            "个数": "5",
+            "land": "OFF"
+          },
+          "childNode": []
+        },
+        {
+          "name": "BottomTab-Phone",
+          "guid": "2782:9605",
+          "variants": {
+            "个数": "2",
+            "land": "ON"
+          },
+          "childNode": [
+            {
+              "name": "Land",
+              "guid": "1:8927",
+              "variants": {
+                "Activated": "OFF"
+              },
+              "childNode": []
+            },
+            {
+              "name": "Land",
+              "guid": "1:8932",
+              "variants": {
+                "Activated": "ON"
+              },
+              "childNode": []
+            },
+            {
+              "name": "2.Aibottombar",
+              "guid": "1:8516",
+              "variants": {
+                "Color Mode": "Light"
+              },
+              "childNode": []
+            }
+          ]
+        },
+        {
+          "name": "BottomTab-Phone",
+          "guid": "2782:9743",
+          "variants": {
+            "个数": "3",
+            "land": "ON"
+          },
+          "childNode": []
+        },
+        {
+          "name": "BottomTab-Phone",
+          "guid": "2782:10109",
+          "variants": {
+            "个数": "4",
+            "land": "ON"
+          },
+          "childNode": []
+        },
+        {
+          "name": "BottomTab-Phone",
+          "guid": "2782:10398",
+          "variants": {
+            "个数": "5",
+            "land": "ON"
+          },
+          "childNode": []
+        },
+        {
+          "name": "2.Aibottombar",
+          "guid": "1:8513",
+          "variants": {
+            "Color Mode": "Transparent"
+          },
+          "childNode": []
+        },
+        {
+          "name": "2.Aibottombar",
+          "guid": "1:8519",
+          "variants": {
+            "Color Mode": "Dark"
+          },
+          "childNode": []
+        }
+      ]
+    }
+  ]
+}
+

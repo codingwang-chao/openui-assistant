@@ -1,0 +1,43 @@
+{
+  "variantOptions": {
+    "类型": ["normal"],
+    "个数": ["2"]
+  },
+  "pixTreeNodes": [
+    {
+      "name": "FloatingPickerDialog-Phone",
+      "guid": "4:105",
+      "variants": {},
+      "childNode": [
+        {
+          "name": "容器 30262",
+          "guid": "4:106",
+          "variants": {},
+          "childNode": [
+            {
+              "name": "容器 30259",
+              "guid": "4:107",
+              "variants": {},
+              "childNode": []
+            },
+            {
+              "name": "容器 30258",
+              "guid": "4:129",
+              "variants": {},
+              "childNode": []
+            }
+          ]
+        },
+        {
+          "name": "实例 1",
+          "guid": "4:187",
+          "variants": {
+            "类型": "normal",
+            "个数": "2"
+          },
+          "childNode": []
+        }
+      ]
+    }
+  ]
+}

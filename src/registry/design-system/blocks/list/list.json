@@ -1,0 +1,34 @@
+{
+  "variantOptions": {
+    "variant": [
+      { "value": "card", "description": "328px wide, 16px border-radius — settings card style" },
+      { "value": "dropdown", "description": "12px border-radius — dropdown list style" },
+      { "value": "grouped", "description": "Full-width section with optional subtitle + body card + footnote" }
+    ],
+    "lines": [
+      { "value": "1", "description": "Title only (48px)" },
+      { "value": "2", "description": "Title + subtitle (min 64px)" },
+      { "value": "3", "description": "Title + subtitle + description" }
+    ],
+    "type": [
+      { "value": "switch", "description": "Toggle switch on the right" },
+      { "value": "navigate", "description": "Chevron-right navigation arrow" },
+      { "value": "dropdown", "description": "Value text + chevron-down" },
+      { "value": "text", "description": "Text value on the right" },
+      { "value": "expand", "description": "Expand with two-line text + chevron" },
+      { "value": "radio", "description": "Radio button selection" },
+      { "value": "checkbox", "description": "Checkbox selection" },
+      { "value": "none", "description": "No right-side control" }
+    ],
+    "theme": [
+      { "value": "light" },
+      { "value": "dark" }
+    ],
+    "dividerMode": [
+      { "value": "padding", "description": "Divider starts at ListPhone horizontal padding" },
+      { "value": "content", "description": "Divider starts after built-in left addon" },
+      { "value": "full", "description": "Divider spans the full row width" },
+      { "value": "custom", "description": "Divider uses dividerInsetStart/dividerInsetEnd" }
+    ]
+  }
+}

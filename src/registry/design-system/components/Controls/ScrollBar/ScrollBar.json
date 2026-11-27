@@ -1,0 +1,42 @@
+{
+  "variantOptions": {
+    "状态": ["normal", "press"]
+  },
+  "pixTreeNodes": {
+    "name": "ScrollBar",
+    "guid": "5410:23811",
+    "variants": {},
+    "childNode": [
+      {
+        "name": "状态=normal",
+        "guid": "5410:23806",
+        "variants": {
+          "状态": "normal"
+        },
+        "childNode": [
+          {
+            "name": "Rectangle 2",
+            "guid": "1:9780",
+            "variants": {},
+            "childNode": []
+          }
+        ]
+      },
+      {
+        "name": "状态=press",
+        "guid": "5410:23808",
+        "variants": {
+          "状态": "press"
+        },
+        "childNode": [
+          {
+            "name": "Rectangle 2",
+            "guid": "1:9783",
+            "variants": {},
+            "childNode": []
+          }
+        ]
+      }
+    ]
+  }
+}

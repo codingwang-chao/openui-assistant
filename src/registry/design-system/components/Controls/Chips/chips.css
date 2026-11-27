@@ -1,0 +1,161 @@
+/* ============================================================
+   Chips — 单个标签/芯片样式
+   1:1 还原自 Pixso DSL itemId=5313:49
+   ============================================================ */
+
+.chips {
+  /* Base layout — DSL autoLayout: HORIZONTAL, padding 4px 12px, gap 4px, height 28px */
+  --chips-bg: var(--harmony-comp-background-tertiary);
+  --chips-fg: var(--harmony-font-primary);
+  --chips-icon-fg: var(--harmony-icon-secondary);
+  --chips-height: 28px;
+  --chips-padding-x: 12px;
+  --chips-padding-y: 4px;
+  --chips-gap: 4px;
+  --chips-radius: 56px;
+
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  height: var(--chips-height);
+  min-width: max-content;
+  padding: var(--chips-padding-y) var(--chips-padding-x);
+  gap: var(--chips-gap);
+  margin: 0;
+  border: 0;
+  border-radius: var(--chips-radius);
+  appearance: none;
+  background: var(--chips-bg);
+  font-family: "HarmonyHeiTi", "Geist Variable", sans-serif;
+  color: var(--chips-fg);
+  box-sizing: border-box;
+  white-space: nowrap;
+  user-select: none;
+  cursor: pointer;
+  outline: none;
+  overflow: hidden;
+  flex-shrink: 0;
+  transition:
+    background-color 160ms ease,
+    color 160ms ease;
+}
+
+/* ---- Hover overlay (::before) — Light/interactive_hover on top of Enabled ---- */
+.chips::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background: var(--harmony-interactive-hover);
+  opacity: 0;
+  transition: opacity 160ms ease;
+  pointer-events: none;
+  z-index: 0;
+}
+
+/* ---- Pressed overlay (::after) — Light/interactive_click on top of hover ---- */
+.chips::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background: var(--harmony-interactive-pressed);
+  opacity: 0;
+  transition: opacity 160ms ease;
+  pointer-events: none;
+  z-index: 0;
+}
+
+/* State: Hover (declarative) — show hover overlay */
+.chips[data-state="Hover"]::before {
+  opacity: 1;
+}
+
+/* Real hover — show hover overlay */
+
+/* State: Pressed (declarative) — show pressed overlay */
+.chips[data-state="Pressed"]::after {
+  opacity: 1;
+}
+
+/* Real pressed/active — show pressed overlay */
+.chips:active:not(:disabled):not([data-state="Disabled"])::after {
+  opacity: 1;
+}
+
+/* ---- State: Focus — 2px brand stroke, 2px gap from edge per DSL (矩形 5, guid: 25:35989, -4px offset + 2px INSIDE stroke) ---- */
+.chips[data-state="Focus"] {
+  outline: 2px solid var(--harmony-interactive-focus);
+  outline-offset: 2px;
+}
+
+/* Real focus-visible — matches data-state="Focus" */
+.chips:focus-visible:not(:disabled):not([data-state="Disabled"]) {
+  outline: 2px solid var(--harmony-interactive-focus);
+  outline-offset: 2px;
+}
+
+/* ---- State: Disabled — opacity 0.4 per DSL (guid: 25:36024) ---- */
+.chips[data-state="Disabled"],
+.chips:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+  pointer-events: none;
+}
+
+/* ---- Leading icon wrapper (16×16, DSL guid: 2260:9754) ---- */
+.chips__icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  width: 16px;
+  height: 16px;
+  color: var(--chips-icon-fg);
+  position: relative;
+  z-index: 1;
+}
+
+.chips__icon-svg {
+  display: block;
+  width: 16px;
+  height: 16px;
+}
+
+/* ---- Text label (DSL: HarmonyHeiTi Regular 14px, line-height 19px) ---- */
+.chips__text {
+  font-size: 14px;
+  font-weight: 400;
+  line-height: 19px;
+  letter-spacing: 0;
+  flex-shrink: 0;
+  position: relative;
+  z-index: 1;
+}
+
+/* ---- Close button wrapper (16×16, DSL: .cancel guid 66:22740) ---- */
+.chips__close {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  width: 16px;
+  height: 16px;
+  color: var(--chips-icon-fg);
+  cursor: pointer;
+  border-radius: 50%;
+  outline: none;
+  position: relative;
+  z-index: 1;
+}
+
+.chips__close:focus-visible {
+  box-shadow: 0 0 0 2px var(--harmony-interactive-focus);
+}
+
+.chips__close-svg {
+  display: block;
+  width: 16px;
+  height: 16px;
+}

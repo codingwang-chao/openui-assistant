@@ -1,0 +1,110 @@
+{
+  "variantOptions": {
+    "尺寸": ["Small", "Medium", "Large"]
+  },
+  "pixTreeNodes": [
+    {
+      "name": "DataPanel-LinearGradient",
+      "guid": "5413:111",
+      "variants": {},
+      "childNode": [
+        {
+          "name": "尺寸=Large",
+          "guid": "5413:81",
+          "variants": { "尺寸": "Large" },
+          "childNode": [
+            {
+              "name": "Circle",
+              "guid": "1:12760",
+              "variants": {},
+              "childNode": [
+                {
+                  "name": "椭圆形备份 5",
+                  "guid": "1:12764",
+                  "variants": {},
+                  "childNode": []
+                },
+                {
+                  "name": "路径",
+                  "guid": "1:12762",
+                  "variants": {},
+                  "childNode": []
+                }
+              ]
+            },
+            {
+              "name": "Value Text",
+              "guid": "1:12775",
+              "variants": {},
+              "childNode": []
+            },
+            {
+              "name": "% Text",
+              "guid": "1:12773",
+              "variants": {},
+              "childNode": []
+            },
+            {
+              "name": "Subtitle Text",
+              "guid": "1:12771",
+              "variants": {},
+              "childNode": []
+            }
+          ]
+        },
+        {
+          "name": "尺寸=Medium",
+          "guid": "5413:93",
+          "variants": { "尺寸": "Medium" },
+          "childNode": [
+            {
+              "name": "Circle",
+              "guid": "1:13022",
+              "variants": {},
+              "childNode": [
+                {
+                  "name": "椭圆形",
+                  "guid": "1:13024",
+                  "variants": {},
+                  "childNode": []
+                }
+              ]
+            },
+            {
+              "name": "Value Text",
+              "guid": "1:13034",
+              "variants": {},
+              "childNode": []
+            },
+            {
+              "name": "% Text",
+              "guid": "1:13032",
+              "variants": {},
+              "childNode": []
+            }
+          ]
+        },
+        {
+          "name": "尺寸=Small",
+          "guid": "5413:103",
+          "variants": { "尺寸": "Small" },
+          "childNode": [
+            {
+              "name": "Circle",
+              "guid": "1:13036",
+              "variants": {},
+              "childNode": [
+                {
+                  "name": "椭圆形",
+                  "guid": "1:13038",
+                  "variants": {},
+                  "childNode": []
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

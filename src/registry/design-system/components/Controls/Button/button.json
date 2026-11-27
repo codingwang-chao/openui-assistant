@@ -1,0 +1,753 @@
+{
+  "variantOptions": {
+    "尺寸": [
+      "Medium",
+      "Small"
+    ],
+    "类型": [
+      "Emphasized",
+      "Normal",
+      "Warning",
+      "Text",
+      "Selected",
+      "Unselected"
+    ],
+    "状态": [
+      "Disabled",
+      "Loading",
+      "Enabled",
+      "Focus",
+      "Hover",
+      "Pressed"
+    ]
+  },
+  "pixTreeNodes": [
+    {
+      "name": "Button-Phone",
+      "guid": "5319:20057",
+      "variants": {},
+      "childNode": [
+        {
+          "name": "尺寸=Medium,类型=Emphasized,状态=Disabled",
+          "guid": "1:9152",
+          "variants": {
+            "尺寸": "Medium",
+            "类型": "Emphasized",
+            "状态": "Disabled"
+          },
+          "childNode": []
+        },
+        {
+          "name": "尺寸=Small,类型=Emphasized,状态=Disabled",
+          "guid": "1:9157",
+          "variants": {
+            "尺寸": "Small",
+            "类型": "Emphasized",
+            "状态": "Disabled"
+          },
+          "childNode": []
+        },
+        {
+          "name": "尺寸=Medium,类型=Emphasized,状态=Loading",
+          "guid": "1:9162",
+          "variants": {
+            "尺寸": "Medium",
+            "类型": "Emphasized",
+            "状态": "Loading"
+          },
+          "childNode": []
+        },
+        {
+          "name": "尺寸=Medium,类型=Emphasized,状态=Enabled",
+          "guid": "1:9168",
+          "variants": {
+            "尺寸": "Medium",
+            "类型": "Emphasized",
+            "状态": "Enabled"
+          },
+          "childNode": []
+        },
+        {
+          "name": "尺寸=Small,类型=Emphasized,状态=Enabled",
+          "guid": "1:9172",
+          "variants": {
+            "尺寸": "Small",
+            "类型": "Emphasized",
+            "状态": "Enabled"
+          },
+          "childNode": []
+        },
+        {
+          "name": "尺寸=Small,类型=Emphasized,状态=Loading",
+          "guid": "15:35847",
+          "variants": {
+            "尺寸": "Small",
+            "类型": "Emphasized",
+            "状态": "Loading"
+          },
+          "childNode": []
+        },
+        {
+          "name": "尺寸=Small,类型=Normal,状态=Loading",
+          "guid": "15:35873",
+          "variants": {
+            "尺寸": "Small",
+            "类型": "Normal",
+            "状态": "Loading"
+          },
+          "childNode": []
+        },
+        {
+          "name": "尺寸=Medium,类型=Emphasized,状态=Focus",
+          "guid": "1:9176",
+          "variants": {
+            "尺寸": "Medium",
+            "类型": "Emphasized",
+            "状态": "Focus"
+          },
+          "childNode": []
+        },
+        {
+          "name": "尺寸=Small,类型=Emphasized,状态=Focus",
+          "guid": "1:9184",
+          "variants": {
+            "尺寸": "Small",
+            "类型": "Emphasized",
+            "状态": "Focus"
+          },
+          "childNode": []
+        },
+        {
+          "name": "尺寸=Medium,类型=Emphasized,状态=Hover",
+          "guid": "1:9192",
+          "variants": {
+            "尺寸": "Medium",
+            "类型": "Emphasized",
+            "状态": "Hover"
+          },
+          "childNode": []
+        },
+        {
+          "name": "尺寸=Small,类型=Emphasized,状态=Hover",
+          "guid": "1:9197",
+          "variants": {
+            "尺寸": "Small",
+            "类型": "Emphasized",
+            "状态": "Hover"
+          },
+          "childNode": []
+        },
+        {
+          "name": "尺寸=Medium,类型=Emphasized,状态=Pressed",
+          "guid": "1:9203",
+          "variants": {
+            "尺寸": "Medium",
+            "类型": "Emphasized",
+            "状态": "Pressed"
+          },
+          "childNode": []
+        },
+        {
+          "name": "尺寸=Small,类型=Emphasized,状态=Pressed",
+          "guid": "1:9208",
+          "variants": {
+            "尺寸": "Small",
+            "类型": "Emphasized",
+            "状态": "Pressed"
+          },
+          "childNode": []
+        },
+        {
+          "name": "尺寸=Medium,类型=Normal,状态=Disabled",
+          "guid": "1:9214",
+          "variants": {
+            "尺寸": "Medium",
+            "类型": "Normal",
+            "状态": "Disabled"
+          },
+          "childNode": []
+        },
+        {
+          "name": "尺寸=Small,类型=Normal,状态=Disabled",
+          "guid": "1:9219",
+          "variants": {
+            "尺寸": "Small",
+            "类型": "Normal",
+            "状态": "Disabled"
+          },
+          "childNode": []
+        },
+        {
+          "name": "尺寸=Medium,类型=Normal,状态=Loading",
+          "guid": "1:9225",
+          "variants": {
+            "尺寸": "Medium",
+            "类型": "Normal",
+            "状态": "Loading"
+          },
+          "childNode": []
+        },
+        {
+          "name": "尺寸=Medium,类型=Warning,状态=Loading",
+          "guid": "11:38242",
+          "variants": {
+            "尺寸": "Medium",
+            "类型": "Warning",
+            "状态": "Loading"
+          },
+          "childNode": []
+        },
+        {
+          "name": "尺寸=Small,类型=Warning,状态=Loading",
+          "guid": "15:35955",
+          "variants": {
+            "尺寸": "Small",
+            "类型": "Warning",
+            "状态": "Loading"
+          },
+          "childNode": []
+        },
+        {
+          "name": "尺寸=Medium,类型=Text,状态=Loading",
+          "guid": "11:38261",
+          "variants": {
+            "尺寸": "Medium",
+            "类型": "Text",
+            "状态": "Loading"
+          },
+          "childNode": []
+        },
+        {
+          "name": "尺寸=Small,类型=Text,状态=Loading",
+          "guid": "15:35956",
+          "variants": {
+            "尺寸": "Small",
+            "类型": "Text",
+            "状态": "Loading"
+          },
+          "childNode": []
+        },
+        {
+          "name": "尺寸=Small,类型=Selected,状态=Loading",
+          "guid": "16:35829",
+          "variants": {
+            "尺寸": "Small",
+            "类型": "Selected",
+            "状态": "Loading"
+          },
+          "childNode": []
+        },
+        {
+          "name": "尺寸=Small,类型=Unselected,状态=Loading",
+          "guid": "16:35850",
+          "variants": {
+            "尺寸": "Small",
+            "类型": "Unselected",
+            "状态": "Loading"
+          },
+          "childNode": []
+        },
+        {
+          "name": "尺寸=Medium,类型=Selected,状态=Loading",
+          "guid": "12:36157",
+          "variants": {
+            "尺寸": "Medium",
+            "类型": "Selected",
+            "状态": "Loading"
+          },
+          "childNode": []
+        },
+        {
+          "name": "尺寸=Medium,类型=Normal,状态=Enabled",
+          "guid": "1:9232",
+          "variants": {
+            "尺寸": "Medium",
+            "类型": "Normal",
+            "状态": "Enabled"
+          },
+          "childNode": []
+        },
+        {
+          "name": "尺寸=Small,类型=Normal,状态=Enabled",
+          "guid": "1:9237",
+          "variants": {
+            "尺寸": "Small",
+            "类型": "Normal",
+            "状态": "Enabled"
+          },
+          "childNode": []
+        },
+        {
+          "name": "尺寸=Medium,类型=Normal,状态=Focus",
+          "guid": "1:9242",
+          "variants": {
+            "尺寸": "Medium",
+            "类型": "Normal",
+            "状态": "Focus"
+          },
+          "childNode": []
+        },
+        {
+          "name": "尺寸=Small,类型=Normal,状态=Focus",
+          "guid": "1:9251",
+          "variants": {
+            "尺寸": "Small",
+            "类型": "Normal",
+            "状态": "Focus"
+          },
+          "childNode": []
+        },
+        {
+          "name": "尺寸=Medium,类型=Normal,状态=Hover",
+          "guid": "1:9260",
+          "variants": {
+            "尺寸": "Medium",
+            "类型": "Normal",
+            "状态": "Hover"
+          },
+          "childNode": []
+        },
+        {
+          "name": "尺寸=Small,类型=Normal,状态=Hover",
+          "guid": "1:9266",
+          "variants": {
+            "尺寸": "Small",
+            "类型": "Normal",
+            "状态": "Hover"
+          },
+          "childNode": []
+        },
+        {
+          "name": "尺寸=Medium,类型=Normal,状态=Pressed",
+          "guid": "1:9271",
+          "variants": {
+            "尺寸": "Medium",
+            "类型": "Normal",
+            "状态": "Pressed"
+          },
+          "childNode": []
+        },
+        {
+          "name": "尺寸=Small,类型=Normal,状态=Pressed",
+          "guid": "1:9277",
+          "variants": {
+            "尺寸": "Small",
+            "类型": "Normal",
+            "状态": "Pressed"
+          },
+          "childNode": []
+        },
+        {
+          "name": "尺寸=Small,类型=Selected,状态=Disabled",
+          "guid": "1:9384",
+          "variants": {
+            "尺寸": "Small",
+            "类型": "Selected",
+            "状态": "Disabled"
+          },
+          "childNode": []
+        },
+        {
+          "name": "尺寸=Medium,类型=Selected,状态=Disabled",
+          "guid": "15:35803",
+          "variants": {
+            "尺寸": "Medium",
+            "类型": "Selected",
+            "状态": "Disabled"
+          },
+          "childNode": []
+        },
+        {
+          "name": "尺寸=Small,类型=Selected,状态=Enabled",
+          "guid": "1:9390",
+          "variants": {
+            "尺寸": "Small",
+            "类型": "Selected",
+            "状态": "Enabled"
+          },
+          "childNode": []
+        },
+        {
+          "name": "尺寸=Medium,类型=Selected,状态=Enabled",
+          "guid": "15:35804",
+          "variants": {
+            "尺寸": "Medium",
+            "类型": "Selected",
+            "状态": "Enabled"
+          },
+          "childNode": []
+        },
+        {
+          "name": "尺寸=Medium,类型=Selected,状态=Hover",
+          "guid": "15:35805",
+          "variants": {
+            "尺寸": "Medium",
+            "类型": "Selected",
+            "状态": "Hover"
+          },
+          "childNode": []
+        },
+        {
+          "name": "尺寸=Medium,类型=Selected,状态=Pressed",
+          "guid": "15:35806",
+          "variants": {
+            "尺寸": "Medium",
+            "类型": "Selected",
+            "状态": "Pressed"
+          },
+          "childNode": []
+        },
+        {
+          "name": "尺寸=Medium,类型=Selected,状态=Focus",
+          "guid": "15:35807",
+          "variants": {
+            "尺寸": "Medium",
+            "类型": "Selected",
+            "状态": "Focus"
+          },
+          "childNode": []
+        },
+        {
+          "name": "尺寸=Small,类型=Selected,状态=Focus",
+          "guid": "1:9396",
+          "variants": {
+            "尺寸": "Small",
+            "类型": "Selected",
+            "状态": "Focus"
+          },
+          "childNode": []
+        },
+        {
+          "name": "尺寸=Small,类型=Selected,状态=Hover",
+          "guid": "1:9406",
+          "variants": {
+            "尺寸": "Small",
+            "类型": "Selected",
+            "状态": "Hover"
+          },
+          "childNode": []
+        },
+        {
+          "name": "尺寸=Small,类型=Selected,状态=Pressed",
+          "guid": "1:9413",
+          "variants": {
+            "尺寸": "Small",
+            "类型": "Selected",
+            "状态": "Pressed"
+          },
+          "childNode": []
+        },
+        {
+          "name": "尺寸=Small,类型=Unselected,状态=Disabled",
+          "guid": "1:9420",
+          "variants": {
+            "尺寸": "Small",
+            "类型": "Unselected",
+            "状态": "Disabled"
+          },
+          "childNode": []
+        },
+        {
+          "name": "尺寸=Medium,类型=Unselected,状态=Disabled",
+          "guid": "15:35808",
+          "variants": {
+            "尺寸": "Medium",
+            "类型": "Unselected",
+            "状态": "Disabled"
+          },
+          "childNode": []
+        },
+        {
+          "name": "尺寸=Small,类型=Unselected,状态=Enabled",
+          "guid": "1:9425",
+          "variants": {
+            "尺寸": "Small",
+            "类型": "Unselected",
+            "状态": "Enabled"
+          },
+          "childNode": []
+        },
+        {
+          "name": "尺寸=Medium,类型=Unselected,状态=Enabled",
+          "guid": "15:35809",
+          "variants": {
+            "尺寸": "Medium",
+            "类型": "Unselected",
+            "状态": "Enabled"
+          },
+          "childNode": []
+        },
+        {
+          "name": "尺寸=Medium,类型=Unselected,状态=Focus",
+          "guid": "15:35810",
+          "variants": {
+            "尺寸": "Medium",
+            "类型": "Unselected",
+            "状态": "Focus"
+          },
+          "childNode": []
+        },
+        {
+          "name": "尺寸=Medium,类型=Unselected,状态=Loading",
+          "guid": "15:35811",
+          "variants": {
+            "尺寸": "Medium",
+            "类型": "Unselected",
+            "状态": "Loading"
+          },
+          "childNode": []
+        },
+        {
+          "name": "尺寸=Small,类型=Unselected,状态=Focus",
+          "guid": "1:9430",
+          "variants": {
+            "尺寸": "Small",
+            "类型": "Unselected",
+            "状态": "Focus"
+          },
+          "childNode": []
+        },
+        {
+          "name": "尺寸=Small,类型=Unselected,状态=Hover",
+          "guid": "1:9439",
+          "variants": {
+            "尺寸": "Small",
+            "类型": "Unselected",
+            "状态": "Hover"
+          },
+          "childNode": []
+        },
+        {
+          "name": "尺寸=Medium,类型=Unselected,状态=Hover",
+          "guid": "15:35812",
+          "variants": {
+            "尺寸": "Medium",
+            "类型": "Unselected",
+            "状态": "Hover"
+          },
+          "childNode": []
+        },
+        {
+          "name": "尺寸=Small,类型=Unselected,状态=Pressed",
+          "guid": "1:9445",
+          "variants": {
+            "尺寸": "Small",
+            "类型": "Unselected",
+            "状态": "Pressed"
+          },
+          "childNode": []
+        },
+        {
+          "name": "尺寸=Medium,类型=Unselected,状态=Pressed",
+          "guid": "15:35813",
+          "variants": {
+            "尺寸": "Medium",
+            "类型": "Unselected",
+            "状态": "Pressed"
+          },
+          "childNode": []
+        },
+        {
+          "name": "尺寸=Medium,类型=Text,状态=Disabled",
+          "guid": "1:9451",
+          "variants": {
+            "尺寸": "Medium",
+            "类型": "Text",
+            "状态": "Disabled"
+          },
+          "childNode": []
+        },
+        {
+          "name": "尺寸=Small,类型=Text,状态=Disabled",
+          "guid": "15:35957",
+          "variants": {
+            "尺寸": "Small",
+            "类型": "Text",
+            "状态": "Disabled"
+          },
+          "childNode": []
+        },
+        {
+          "name": "尺寸=Medium,类型=Text,状态=Enabled",
+          "guid": "1:9455",
+          "variants": {
+            "尺寸": "Medium",
+            "类型": "Text",
+            "状态": "Enabled"
+          },
+          "childNode": []
+        },
+        {
+          "name": "尺寸=Small,类型=Text,状态=Enabled",
+          "guid": "15:35958",
+          "variants": {
+            "尺寸": "Small",
+            "类型": "Text",
+            "状态": "Enabled"
+          },
+          "childNode": []
+        },
+        {
+          "name": "尺寸=Medium,类型=Text,状态=Focus",
+          "guid": "1:9459",
+          "variants": {
+            "尺寸": "Medium",
+            "类型": "Text",
+            "状态": "Focus"
+          },
+          "childNode": []
+        },
+        {
+          "name": "尺寸=Small,类型=Text,状态=Focus",
+          "guid": "15:35959",
+          "variants": {
+            "尺寸": "Small",
+            "类型": "Text",
+            "状态": "Focus"
+          },
+          "childNode": []
+        },
+        {
+          "name": "尺寸=Medium,类型=Text,状态=Hover",
+          "guid": "1:9465",
+          "variants": {
+            "尺寸": "Medium",
+            "类型": "Text",
+            "状态": "Hover"
+          },
+          "childNode": []
+        },
+        {
+          "name": "尺寸=Small,类型=Text,状态=Hover",
+          "guid": "15:35960",
+          "variants": {
+            "尺寸": "Small",
+            "类型": "Text",
+            "状态": "Hover"
+          },
+          "childNode": []
+        },
+        {
+          "name": "尺寸=Medium,类型=Text,状态=Pressed",
+          "guid": "1:9470",
+          "variants": {
+            "尺寸": "Medium",
+            "类型": "Text",
+            "状态": "Pressed"
+          },
+          "childNode": []
+        },
+        {
+          "name": "尺寸=Small,类型=Text,状态=Pressed",
+          "guid": "15:35961",
+          "variants": {
+            "尺寸": "Small",
+            "类型": "Text",
+            "状态": "Pressed"
+          },
+          "childNode": []
+        },
+        {
+          "name": "尺寸=Medium,类型=Warning,状态=Disabled",
+          "guid": "1:9475",
+          "variants": {
+            "尺寸": "Medium",
+            "类型": "Warning",
+            "状态": "Disabled"
+          },
+          "childNode": []
+        },
+        {
+          "name": "尺寸=Small,类型=Warning,状态=Disabled",
+          "guid": "15:35962",
+          "variants": {
+            "尺寸": "Small",
+            "类型": "Warning",
+            "状态": "Disabled"
+          },
+          "childNode": []
+        },
+        {
+          "name": "尺寸=Medium,类型=Warning,状态=Enabled",
+          "guid": "1:9480",
+          "variants": {
+            "尺寸": "Medium",
+            "类型": "Warning",
+            "状态": "Enabled"
+          },
+          "childNode": []
+        },
+        {
+          "name": "尺寸=Small,类型=Warning,状态=Enabled",
+          "guid": "15:35963",
+          "variants": {
+            "尺寸": "Small",
+            "类型": "Warning",
+            "状态": "Enabled"
+          },
+          "childNode": []
+        },
+        {
+          "name": "尺寸=Medium,类型=Warning,状态=Focus",
+          "guid": "1:9485",
+          "variants": {
+            "尺寸": "Medium",
+            "类型": "Warning",
+            "状态": "Focus"
+          },
+          "childNode": []
+        },
+        {
+          "name": "尺寸=Small,类型=Warning,状态=Focus",
+          "guid": "15:35964",
+          "variants": {
+            "尺寸": "Small",
+            "类型": "Warning",
+            "状态": "Focus"
+          },
+          "childNode": []
+        },
+        {
+          "name": "尺寸=Medium,类型=Warning,状态=Hover",
+          "guid": "1:9494",
+          "variants": {
+            "尺寸": "Medium",
+            "类型": "Warning",
+            "状态": "Hover"
+          },
+          "childNode": []
+        },
+        {
+          "name": "尺寸=Small,类型=Warning,状态=Hover",
+          "guid": "15:35965",
+          "variants": {
+            "尺寸": "Small",
+            "类型": "Warning",
+            "状态": "Hover"
+          },
+          "childNode": []
+        },
+        {
+          "name": "尺寸=Medium,类型=Warning,状态=Pressed",
+          "guid": "1:9501",
+          "variants": {
+            "尺寸": "Medium",
+            "类型": "Warning",
+            "状态": "Pressed"
+          },
+          "childNode": []
+        },
+        {
+          "name": "尺寸=Small,类型=Warning,状态=Pressed",
+          "guid": "15:35966",
+          "variants": {
+            "尺寸": "Small",
+            "类型": "Warning",
+            "状态": "Pressed"
+          },
+          "childNode": []
+        }
+      ]
+    }
+  ]
+}

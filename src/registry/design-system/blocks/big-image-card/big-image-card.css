@@ -1,0 +1,160 @@
+.pixso-big-image-card {
+  --card-width: 328px;
+  --card-height: 328px;
+  --card-radius: 20px;
+  --card-bg: #735631;
+  --card-padding-x: 12px;
+
+  /* Bottom content layout (verticalConstraint: MAX from DSL) */
+  --content-bottom-padding: 17px;
+  --location-row-height: 16px;
+  --location-to-rec-gap: 11px;
+  --rec-max-height: 32px;
+  --rec-to-title-gap: 2px;
+  --title-height: 27px;
+
+  /* Typography */
+  --title-font-size: 24px;
+  --title-font-weight: 700;
+  --title-color: rgba(255, 255, 255, 0.9);
+  --title-line-height: 27px;
+  --title-letter-spacing: 0;
+
+  --rec-font-size: 14px;
+  --rec-font-weight: 400;
+  --rec-color: rgba(255, 255, 255, 0.4);
+  --rec-line-height: 16px;
+  --rec-text-shadow: 0px 0px 2px rgba(0, 0, 0, 0.2);
+
+  --location-font-size: 12px;
+  --location-color-secondary: rgba(255, 255, 255, 0.6);
+  --location-color-primary: rgba(255, 255, 255, 0.9);
+  --location-line-height: 16px;
+
+  /* Gradient overlay — starts above image, reaches solid at image bottom edge */
+  --gradient-top: 60px;
+
+  /* Image */
+  --image-height: 246px;
+
+  position: relative;
+  width: var(--card-width);
+  height: var(--card-height);
+  border-radius: var(--card-radius);
+  overflow: hidden;
+  background-color: var(--card-bg);
+  font-family: "HarmonyHeiTi", "Geist Variable", sans-serif;
+  box-sizing: border-box;
+  flex-shrink: 0;
+}
+
+/* Background image layer */
+.pixso-big-image-card__image {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: var(--image-height);
+  object-fit: cover;
+  display: block;
+}
+
+/* Gradient overlay — reaches solid at image bottom (246px), then stays solid below */
+.pixso-big-image-card__gradient {
+  position: absolute;
+  top: var(--gradient-top);
+  left: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 1;
+  background: linear-gradient(
+    to bottom,
+    rgba(115, 86, 49, 0) 0%,
+    rgba(115, 86, 49, 0.05) 20%,
+    rgba(115, 86, 49, 0.25) 40%,
+    rgba(115, 86, 49, 1) 66%,
+    rgba(115, 86, 49, 1) 100%
+  );
+  pointer-events: none;
+}
+
+/* Bottom content block — pinned to card bottom per DSL verticalConstraint: MAX */
+.pixso-big-image-card__content {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  z-index: 2;
+  display: flex;
+  flex-direction: column;
+  padding: 0 var(--card-padding-x) var(--content-bottom-padding);
+}
+
+/* Title */
+.pixso-big-image-card__title {
+  font-size: var(--title-font-size);
+  font-weight: var(--title-font-weight);
+  color: var(--title-color);
+  line-height: var(--title-line-height);
+  letter-spacing: var(--title-letter-spacing);
+  height: var(--title-height);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+/* Recommendation text (max 2 lines) */
+.pixso-big-image-card__rec {
+  font-size: var(--rec-font-size);
+  font-weight: var(--rec-font-weight);
+  color: var(--rec-color);
+  line-height: var(--rec-line-height);
+  text-shadow: var(--rec-text-shadow);
+  max-height: var(--rec-max-height);
+  overflow: hidden;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  word-break: break-all;
+  margin-top: var(--rec-to-title-gap);
+}
+
+/* Location row */
+.pixso-big-image-card__location {
+  display: flex;
+  align-items: center;
+  height: var(--location-row-height);
+  margin-top: var(--location-to-rec-gap);
+}
+
+.pixso-big-image-card__location-icon {
+  width: 16px;
+  height: 16px;
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--location-color-secondary);
+}
+
+.pixso-big-image-card__location-icon svg {
+  width: 16px;
+  height: 16px;
+}
+
+.pixso-big-image-card__location-text {
+  font-size: var(--location-font-size);
+  line-height: var(--location-line-height);
+  color: var(--location-color-secondary);
+  font-weight: 400;
+  margin-left: 4px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.pixso-big-image-card__location-name {
+  font-weight: 600;
+  color: var(--location-color-primary);
+  margin-right: 2px;
+}

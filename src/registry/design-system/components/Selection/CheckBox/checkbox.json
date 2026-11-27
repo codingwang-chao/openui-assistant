@@ -1,0 +1,26 @@
+{
+  "variantOptions": {
+    "type": ["phone"],
+    "Selected": ["OFF", "ON"],
+    "状态": ["Enabled", "Hover", "Pressed", "Focus", "Disabled"]
+  },
+  "pixTreeNodes": [
+    {
+      "name": "CheckBox - 勾选 (phone: circle)",
+      "guid": "section-phone",
+      "variants": { "type": "phone" },
+      "childNode": [
+        { "name": "Selected=OFF, 状态=Enabled", "guid": "1:10061", "variants": { "Selected": "OFF", "状态": "Enabled" }, "childNode": [] },
+        { "name": "Selected=OFF, 状态=Hover", "guid": "1:10076", "variants": { "Selected": "OFF", "状态": "Hover" }, "childNode": [] },
+        { "name": "Selected=OFF, 状态=Pressed", "guid": "1:10084", "variants": { "Selected": "OFF", "状态": "Pressed" }, "childNode": [] },
+        { "name": "Selected=OFF, 状态=Focus", "guid": "1:10066", "variants": { "Selected": "OFF", "状态": "Focus" }, "childNode": [] },
+        { "name": "Selected=OFF, 状态=Disabled", "guid": "1:10054", "variants": { "Selected": "OFF", "状态": "Disabled" }, "childNode": [] },
+        { "name": "Selected=ON, 状态=Enabled", "guid": "1:10013", "variants": { "Selected": "ON", "状态": "Enabled" }, "childNode": [] },
+        { "name": "Selected=ON, 状态=Hover", "guid": "1:10034", "variants": { "Selected": "ON", "状态": "Hover" }, "childNode": [] },
+        { "name": "Selected=ON, 状态=Pressed", "guid": "1:10044", "variants": { "Selected": "ON", "状态": "Pressed" }, "childNode": [] },
+        { "name": "Selected=ON, 状态=Focus", "guid": "1:10022", "variants": { "Selected": "ON", "状态": "Focus" }, "childNode": [] },
+        { "name": "Selected=ON, 状态=Disabled", "guid": "1:10004", "variants": { "Selected": "ON", "状态": "Disabled" }, "childNode": [] }
+      ]
+    }
+  ]
+}

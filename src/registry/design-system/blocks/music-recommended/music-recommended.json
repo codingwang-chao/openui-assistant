@@ -1,0 +1,56 @@
+{
+  "variantOptions": {
+    "色彩模式": ["dark", "light"],
+    "卡片数量": [1, 2, 3, 4, 5, 6],
+    "播放信息": ["257W", "none"]
+  },
+  "pixTreeNodes": [
+    {
+      "name": "music-recommended Block",
+      "guid": "43:9393",
+      "variants": {},
+      "childNode": [
+        {
+          "name": "SubHeader",
+          "guid": "43:9393/subheader",
+          "variants": {
+            "左侧类型": "title",
+            "右侧类型": "arrow"
+          },
+          "childNode": []
+        },
+        {
+          "name": "MusicRecommendationList",
+          "guid": "43:9393/list",
+          "variants": {},
+          "childNode": [
+            {
+              "name": "MusicCard",
+              "guid": "43:9393/card-1",
+              "variants": {
+                "播放信息": "257W"
+              },
+              "childNode": []
+            },
+            {
+              "name": "MusicCard",
+              "guid": "43:9393/card-2",
+              "variants": {
+                "播放信息": "257W"
+              },
+              "childNode": []
+            },
+            {
+              "name": "MusicCard",
+              "guid": "43:9393/card-3",
+              "variants": {
+                "播放信息": "257W"
+              },
+              "childNode": []
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

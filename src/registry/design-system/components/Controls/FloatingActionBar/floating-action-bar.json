@@ -1,0 +1,144 @@
+{
+  "variantOptions": {
+    "Port": [
+      "ON",
+      "OFF"
+    ],
+    "个数": [
+      "3",
+      "5"
+    ],
+    "通透度": [
+      "标准",
+      "强",
+      "弱"
+    ]
+  },
+  "pixTreeNodes": {
+    "name": "FloatingActionbar-Phone",
+    "guid": "5371:21688",
+    "variants": {},
+    "childNode": [
+      {
+        "name": "Port=ON,个数=3,通透度=标准",
+        "guid": "5371:21335",
+        "variants": {
+          "Port": "ON",
+          "个数": "3",
+          "通透度": "标准"
+        },
+        "childNode": []
+      },
+      {
+        "name": "Port=OFF,个数=3,通透度=标准",
+        "guid": "5371:21352",
+        "variants": {
+          "Port": "OFF",
+          "个数": "3",
+          "通透度": "标准"
+        },
+        "childNode": []
+      },
+      {
+        "name": "Port=OFF,个数=5,通透度=标准",
+        "guid": "5371:21369",
+        "variants": {
+          "Port": "OFF",
+          "个数": "5",
+          "通透度": "标准"
+        },
+        "childNode": []
+      },
+      {
+        "name": "Port=ON,个数=5,通透度=标准",
+        "guid": "5371:21396",
+        "variants": {
+          "Port": "ON",
+          "个数": "5",
+          "通透度": "标准"
+        },
+        "childNode": []
+      },
+      {
+        "name": "Port=ON,个数=3,通透度=强",
+        "guid": "5371:21494",
+        "variants": {
+          "Port": "ON",
+          "个数": "3",
+          "通透度": "强"
+        },
+        "childNode": []
+      },
+      {
+        "name": "Port=OFF,个数=3,通透度=强",
+        "guid": "5371:21477",
+        "variants": {
+          "Port": "OFF",
+          "个数": "3",
+          "通透度": "强"
+        },
+        "childNode": []
+      },
+      {
+        "name": "Port=OFF,个数=5,通透度=强",
+        "guid": "5371:21450",
+        "variants": {
+          "Port": "OFF",
+          "个数": "5",
+          "通透度": "强"
+        },
+        "childNode": []
+      },
+      {
+        "name": "Port=ON,个数=5,通透度=强",
+        "guid": "5371:21423",
+        "variants": {
+          "Port": "ON",
+          "个数": "5",
+          "通透度": "强"
+        },
+        "childNode": []
+      },
+      {
+        "name": "Port=ON,个数=3,通透度=弱",
+        "guid": "5371:21599",
+        "variants": {
+          "Port": "ON",
+          "个数": "3",
+          "通透度": "弱"
+        },
+        "childNode": []
+      },
+      {
+        "name": "Port=OFF,个数=3,通透度=弱",
+        "guid": "5371:21616",
+        "variants": {
+          "Port": "OFF",
+          "个数": "3",
+          "通透度": "弱"
+        },
+        "childNode": []
+      },
+      {
+        "name": "Port=OFF,个数=5,通透度=弱",
+        "guid": "5371:21633",
+        "variants": {
+          "Port": "OFF",
+          "个数": "5",
+          "通透度": "弱"
+        },
+        "childNode": []
+      },
+      {
+        "name": "Port=ON,个数=5,通透度=弱",
+        "guid": "5371:21660",
+        "variants": {
+          "Port": "ON",
+          "个数": "5",
+          "通透度": "弱"
+        },
+        "childNode": []
+      }
+    ]
+  }
+}

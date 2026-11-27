@@ -1,0 +1,130 @@
+/* ============================================================
+   CheckBox — shared base ("phone" circle)
+   DSL source: item-id 44:35189 (Section "1.CheckBox - 勾选")
+   ============================================================ */
+
+.hm-checkbox {
+  --checkbox-off-fill: rgba(255, 255, 255, 0.2);
+  --checkbox-check-color: #ffffff;
+
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 24px;
+  height: 24px;
+  border: none;
+  padding: 0;
+  margin: 0;
+  background: transparent;
+  cursor: pointer;
+  outline: none;
+  transition: box-shadow 0.15s ease, opacity 0.15s ease;
+  flex-shrink: 0;
+  isolation: isolate;
+  -webkit-tap-highlight-color: transparent;
+}
+
+:root[data-theme="dark"] .hm-checkbox,
+[data-theme="dark"] .hm-checkbox {
+  --checkbox-off-fill: rgba(0, 0, 0, 0.2);
+  --checkbox-check-color: #e5e5e5;
+}
+
+/* ── Inner box (20×20 centered inside 24×24) ────────────── */
+.hm-checkbox__box {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 20px;
+  height: 20px;
+  z-index: 1;
+  flex-shrink: 0;
+}
+
+/* ── HM Symbol checkmark (18×17 + DSL drop-shadow) ── */
+.hm-checkbox__checkmark {
+  width: 18px;
+  height: 17px;
+  filter: drop-shadow(0 0.7px 1px rgba(0, 0, 0, 0.1));
+}
+
+/* ── Overlay (24×24 absolute, for Hover / Pressed visual states) ── */
+.hm-checkbox__overlay {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 24px;
+  height: 24px;
+  z-index: 0;
+  pointer-events: none;
+}
+
+/* ============================================================
+   Type "phone" — circle  (cornerRadius 12 / 10)
+   DSL Set 2: guids 1:10xxx / 44:35xxx
+   ============================================================ */
+
+.hm-checkbox--phone {
+  border-radius: 12px;
+}
+
+.hm-checkbox--phone .hm-checkbox__box {
+  border-radius: 10px;
+}
+
+.hm-checkbox--phone .hm-checkbox__overlay {
+  border-radius: 12px;
+}
+
+/* OFF — ring with border: strokeWeight:1 INSIDE icon_tertiary, fill fg_color_unchecked */
+.hm-checkbox--phone.hm-checkbox--off .hm-checkbox__box {
+  border: 1px solid var(--harmony-icon-tertiary);
+  background-color: var(--checkbox-off-fill);
+}
+
+/* ON — filled blue: comp_background_emphasize */
+.hm-checkbox--phone.hm-checkbox--on .hm-checkbox__box {
+  border: none;
+  background-color: var(--harmony-comp-background-emphasize);
+}
+
+/* Focus: 2px OUTSIDE stroke, interactive_focus (DSL strokeWeight:2, strokeAlign:OUTSIDE) */
+.hm-checkbox--phone.hm-checkbox--focus {
+  outline: 2px solid var(--harmony-interactive-focus);
+  outline-offset: 0;
+}
+
+/* ============================================================
+   Shared states
+   ============================================================ */
+
+/* Disabled: opacity 0.4 (DSL opacity: 0.4) */
+.hm-checkbox--disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+}
+
+/* ── Overlay fills for visual Hover / Pressed states ──── */
+.hm-checkbox__overlay--hover {
+  background-color: var(--harmony-interactive-hover);
+}
+
+.hm-checkbox__overlay--pressed {
+  background-color: var(--harmony-interactive-pressed);
+}
+
+/* ── Pseudo-class interactivity ─────────────────────────────
+   Browser-driven :active / :focus-visible
+   Only active when base state is Enabled and not Disabled.
+   ============================================================ */
+
+.hm-checkbox--enabled:not(.hm-checkbox--disabled):active {
+  box-shadow: inset 0 0 0 12px var(--harmony-interactive-pressed);
+}
+
+.hm-checkbox--phone.hm-checkbox--enabled:not(.hm-checkbox--disabled):focus-visible {
+  outline: 2px solid var(--harmony-interactive-focus);
+  outline-offset: 0;
+}

@@ -1,0 +1,46 @@
+{
+  "variantOptions": {
+    "类型": [
+      "default",
+      "Text below",
+      "Up and down"
+    ],
+    "步进器类型": [
+      "notation",
+      "arrows"
+    ]
+  },
+  "pixTreeNodes": [
+    {
+      "name": "Counter",
+      "guid": "5314:19754",
+      "variants": {},
+      "childNode": [
+        {
+          "name": "类型=default",
+          "guid": "1:9856",
+          "variants": {
+            "类型": "default"
+          },
+          "childNode": []
+        },
+        {
+          "name": "类型=Text below",
+          "guid": "1:9827",
+          "variants": {
+            "类型": "Text below"
+          },
+          "childNode": []
+        },
+        {
+          "name": "类型=Up and down",
+          "guid": "1:9807",
+          "variants": {
+            "类型": "Up and down"
+          },
+          "childNode": []
+        }
+      ]
+    }
+  ]
+}

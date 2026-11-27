@@ -1,0 +1,443 @@
+/* ── Menu ── */
+/* Source: Pixso node 18:36032 (3.Menu - 菜单), 65 component definitions */
+/* DSL 21:36xxx reports 344px width but that includes shadow/blur overflow. */
+/* Actual container width = 224px (confirmed by design spec). */
+
+/* ═══ Base ═══ */
+
+.hm-menu {
+  position: relative;
+  isolation: isolate;
+  display: flex;
+  flex-direction: column;
+  box-sizing: border-box;
+  overflow: hidden;
+  font-family: "HarmonyHeiTi", "HarmonyOS Sans SC", system-ui, sans-serif;
+}
+
+/* ═══════════════════════════════════════════════
+   Menu-Phone container (21:36xxx)
+   Width: 224px, cornerRadius: 20px
+   Fill: rgba(255,255,255,0.9) [616:9117]
+   BACKGROUND_BLUR: radius=54.37
+   DROP_SHADOW: 0 0 60px rgba(0,0,0,0.2)
+   Padding: T=4, B=4, L=16, R=16
+   Content area: 224 - 16 - 16 = 192px
+   ═══════════════════════════════════════════════ */
+
+.hm-menu--phone {
+  width: 224px;
+  border-radius: 20px;
+  background: rgba(255, 255, 255, 0.9);
+  backdrop-filter: blur(54px);
+  -webkit-backdrop-filter: blur(54px);
+  box-shadow: 0px 0px 60px 0px rgba(0, 0, 0, 0.2);
+}
+
+.hm-menu--phone > .hm-menu__inner {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 4px 16px;
+}
+
+.hm-menu--phone .hm-menu__group {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  width: 100%;
+}
+
+.hm-menu--phone .hm-menu__items {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  width: 100%;
+}
+
+/* Phone divider (.Divider 320:12395): 192×0.5px, fill rgba(0,0,0,0.2) */
+.hm-menu--phone .hm-menu__divider {
+  width: 192px;
+  flex-shrink: 0;
+}
+
+/* ═══════════════════════════════════════════════
+   Menu-PC container (320:12382~12392)
+   Width: 224px, cornerRadius: 8px
+   Stroke: 1px OUTSIDE rgba(0,0,0,0.1)
+   DROP_SHADOW: 0 0 16px rgba(0,0,0,0.2)
+   Inner items frame: pad T4 B4 L4 R4, gap=2
+   Content area: 224 - 4 - 4 = 216px
+   ═══════════════════════════════════════════════ */
+
+.hm-menu--pc {
+  width: 224px;
+  border-radius: 8px;
+  border: 1px solid rgba(0, 0, 0, 0.1);
+  box-shadow: 0px 0px 16px 0px rgba(0, 0, 0, 0.2);
+  background: var(--harmony-comp-background-primary, rgba(255, 255, 255, 1));
+}
+
+.hm-menu--pc > .hm-menu__inner {
+  display: flex;
+  flex-direction: column;
+  padding: 4px;
+}
+
+.hm-menu--pc .hm-menu__group {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+/* PC items list: gap=2 (from items 320:12369~17024) */
+.hm-menu--pc .hm-menu__items {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.hm-menu--pc .hm-menu__divider {
+  flex-shrink: 0;
+}
+
+/* subMenu (320:12387): 444×221, two-column */
+.hm-menu--pc-subMenu {
+  width: 444px;
+}
+
+/* ═══════════════════════════════════════════════
+   .Title (1:9548) — 192×48
+   HORIZONTAL, pad T12 B12, counterAlign=center
+   Text: Bold 18px/24px [602:9687 Subtitle_L/Bold]
+   Fill: rgba(0,0,0,0.898) [602:9446]
+   ═══════════════════════════════════════════════ */
+
+.hm-menu__title {
+  display: flex;
+  align-items: center;
+  width: 192px;
+  height: 48px;
+  padding: 12px 0;
+  box-sizing: border-box;
+  flex-shrink: 0;
+}
+
+.hm-menu__title-text {
+  font-size: 18px;
+  font-weight: 700;
+  line-height: 24px;
+  color: rgba(0, 0, 0, 0.898);
+}
+
+/* ═══════════════════════════════════════════════
+   Phone item (.Primary list 1:9552~1:9568)
+   192×48, HORIZONTAL, gap=8, pad T12 B12
+   counterAlign=center, minH=48
+
+   DSL children order (right→left in drawing):
+     .Arrow/.ok → text frame → .highlight
+   Flex order (left→right in rendering):
+     .highlight → text frame → .Arrow/.ok
+   ═══════════════════════════════════════════════ */
+
+.hm-menu__phone-item {
+  display: flex;
+  align-items: center;
+  width: 192px;
+  height: 48px;
+  min-height: 48px;
+  gap: 8px;
+  padding: 12px 0;
+  box-sizing: border-box;
+  flex-shrink: 0;
+  position: relative;
+  cursor: pointer;
+  user-select: none;
+  border: none;
+  background: transparent;
+  outline: none;
+  font-family: inherit;
+  text-align: left;
+}
+
+.hm-menu__phone-item--disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+}
+
+/* .highlight leading icon (24×24) — LEFT */
+.hm-menu__phone-item-icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 24px;
+  height: 24px;
+  flex-shrink: 0;
+  color: rgba(0, 0, 0, 0.898);
+}
+
+/* Text frame (画板 128×22): label + divider — CENTER */
+.hm-menu__phone-item-text-frame {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  position: relative;
+}
+
+/* Label: Subtitle_M/Medium 16px/21px [602:9689] */
+.hm-menu__phone-item-label {
+  font-size: 16px;
+  font-weight: 500;
+  line-height: 21px;
+  color: rgba(0, 0, 0, 0.898);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+/* Divider (Divider-Phone, 0.5px, absolute bottom) */
+.hm-menu__phone-item-divider {
+  position: absolute;
+  bottom: -0.5px;
+  left: 0;
+  right: 0;
+}
+
+/* .Arrow-right / .Arrow-bottom / .ok trailing (24×24) — RIGHT */
+.hm-menu__phone-item-trailing {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 24px;
+  height: 24px;
+  flex-shrink: 0;
+  color: rgba(0, 0, 0, 0.898);
+}
+
+/* selected: .ok uses emphasize color */
+.hm-menu__phone-item--selected .hm-menu__phone-item-trailing {
+  color: rgba(10, 89, 247, 1);
+}
+
+/* ═══════════════════════════════════════════════
+   PC item (.single line 320:12345~12366)
+   216×40, HORIZONTAL, counterAlign=center
+   Normal/selected: gap=8, pad L12 R12
+   right element/with select: gap=8, pad T8 B8 L12 R12
+   List title: gap=10, pad T13 B8 L12 R56
+   ═══════════════════════════════════════════════ */
+
+.hm-menu__pc-item {
+  position: relative;
+  display: flex;
+  align-items: center;
+  width: 216px;
+  height: 40px;
+  gap: 8px;
+  padding: 0 12px;
+  box-sizing: border-box;
+  flex-shrink: 0;
+  cursor: pointer;
+  user-select: none;
+  border: none;
+  background: transparent;
+  outline: none;
+  font-family: inherit;
+  text-align: left;
+}
+
+.hm-menu__pc-item--disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+}
+
+/* List title: gap=10, pad T13 B8 L12 R56 */
+.hm-menu__pc-item--List-title {
+  gap: 10px;
+  padding: 13px 56px 8px 12px;
+  height: auto;
+  min-height: 40px;
+  cursor: default;
+}
+
+/* .bg interaction layer (2831:10255~10259): absolute, r=4, STRETCH */
+.hm-menu__pc-item-bg {
+  position: absolute;
+  inset: 0;
+  border-radius: 4px;
+  pointer-events: none;
+  z-index: 0;
+}
+
+/* hover: rgba(0,0,0,0.047) [602:9466] */
+
+/* click: rgba(0,0,0,0.098) [602:9464] */
+.hm-menu__pc-item:active:not(:disabled) > .hm-menu__pc-item-bg {
+  background: rgba(0, 0, 0, 0.098);
+}
+
+/* focus: stroke 1px INSIDE rgba(10,89,247,1) [602:9465] */
+.hm-menu__pc-item:focus-visible > .hm-menu__pc-item-bg {
+  border: 1px solid rgba(10, 89, 247, 1);
+}
+
+/* .highlight icon (24×24) — LEFT */
+.hm-menu__pc-item-icon {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 24px;
+  height: 24px;
+  flex-shrink: 0;
+  color: rgba(0, 0, 0, 0.898);
+}
+
+/* Label: Body_L/Medium 16px/21px [602:9659] — CENTER */
+.hm-menu__pc-item-label {
+  position: relative;
+  z-index: 1;
+  flex: 1;
+  min-width: 0;
+  font-size: 16px;
+  font-weight: 500;
+  line-height: 21px;
+  height: 21px;
+  color: rgba(0, 0, 0, 0.898);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+/* List title label: Caption_L 12px/500 [602:9692] */
+.hm-menu__pc-item--List-title .hm-menu__pc-item-label {
+  font-size: 12px;
+  font-weight: 500;
+  line-height: 19px;
+  color: rgba(0, 0, 0, 0.6);
+}
+
+/* Subtitle inline */
+.hm-menu__pc-item-subtitle {
+  position: relative;
+  z-index: 1;
+  font-size: 12px;
+  font-weight: 400;
+  line-height: 16px;
+  color: rgba(0, 0, 0, 0.4);
+}
+
+/* Shortcut: Regular 16px/21px [602:9658], right-aligned */
+.hm-menu__pc-item-shortcut {
+  position: relative;
+  z-index: 1;
+  flex-shrink: 0;
+  font-size: 16px;
+  font-weight: 400;
+  line-height: 21px;
+  color: rgba(0, 0, 0, 0.6);
+  text-align: right;
+  white-space: nowrap;
+}
+
+/* .Arrow-right / .ok trailing (24×24) — RIGHT */
+.hm-menu__pc-item-trailing {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 24px;
+  height: 24px;
+  flex-shrink: 0;
+  color: rgba(0, 0, 0, 0.898);
+}
+
+/* selected / with select: .ok uses emphasize color */
+.hm-menu__pc-item--selected .hm-menu__pc-item-trailing,
+.hm-menu__pc-item--with-select .hm-menu__pc-item-trailing {
+  color: rgba(10, 89, 247, 1);
+}
+
+.hm-menu__pc-item--selected .hm-menu__pc-item-label {
+  color: rgba(10, 89, 247, 1);
+}
+
+/* ═══════════════════════════════════════════════
+   .Secondary list (1:9578) — 192×48
+   HORIZONTAL, gap=18, pad T13 B13 L8
+   Text: Regular 16px/21px [602:9658]
+   ═══════════════════════════════════════════════ */
+
+.hm-menu__secondary-item {
+  display: flex;
+  align-items: center;
+  width: 192px;
+  height: 48px;
+  min-height: 48px;
+  gap: 18px;
+  padding: 13px 0 13px 8px;
+  box-sizing: border-box;
+  flex-shrink: 0;
+}
+
+.hm-menu__secondary-item-label {
+  font-size: 16px;
+  font-weight: 400;
+  line-height: 21px;
+  color: rgba(0, 0, 0, 0.898);
+}
+
+/* ═══════════════════════════════════════════════
+   浮动 (floating / glass morphism)
+   位置 (331:13303~13325): r=8
+   fillStyle 616:9117: rgba(255,255,255,0.9)
+   BACKGROUND_BLUR: 54.37
+   DROP_SHADOW: 0 0 10px rgba(0,0,0,0.2)
+   Stroke: rgba(255,255,255,0.2) 1px INSIDE
+   ═══════════════════════════════════════════════ */
+
+.hm-menu--floating.hm-menu--pc {
+  background: rgba(255, 255, 255, 0.9);
+  backdrop-filter: blur(54px);
+  -webkit-backdrop-filter: blur(54px);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  box-shadow: 0px 0px 10px 0px rgba(0, 0, 0, 0.2);
+}
+
+/* 通透度 variants */
+.hm-menu--transparency-标准 { background: rgba(255, 255, 255, 0.9); }
+.hm-menu--transparency-高 { background: rgba(255, 255, 255, 0.8); }
+.hm-menu--transparency-降档 {
+  background: rgba(255, 255, 255, 1);
+  backdrop-filter: none;
+  -webkit-backdrop-filter: none;
+}
+.hm-menu--transparency-弱 {
+  background: rgba(255, 255, 255, 0.95);
+  backdrop-filter: blur(80px);
+  -webkit-backdrop-filter: blur(80px);
+}
+
+/* ═══ Dark mode ═══ */
+
+:root[data-theme="dark"] .hm-menu--phone {
+  background: rgba(32, 34, 36, 0.9);
+}
+
+:root[data-theme="dark"] .hm-menu--pc {
+  background: rgba(32, 34, 36, 1);
+  border-color: rgba(255, 255, 255, 0.1);
+}
+
+:root[data-theme="dark"] .hm-menu__phone-item-label,
+:root[data-theme="dark"] .hm-menu__title-text {
+  color: rgba(255, 255, 255, 0.9);
+}
+
+:root[data-theme="dark"] .hm-menu__pc-item:active:not(:disabled) > .hm-menu__pc-item-bg {
+  background: rgba(255, 255, 255, 0.1);
+}

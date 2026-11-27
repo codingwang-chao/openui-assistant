@@ -1,0 +1,24 @@
+{
+  "variantOptions": {
+    "类型": ["Default", "WithAction", "Spinner"],
+    "状态": ["Enabled", "Disabled"]
+  },
+  "pixTreeNodes": [
+    {
+      "name": "SubHeader-Phone",
+      "guid": "5409:23700",
+      "variants": {},
+      "childNode": [
+        {
+          "name": "SubHeader-Phone",
+          "guid": "5409:23694",
+          "variants": {
+            "类型": "WithAction",
+            "状态": "Enabled"
+          },
+          "childNode": []
+        }
+      ]
+    }
+  ]
+}

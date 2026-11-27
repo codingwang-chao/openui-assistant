@@ -1,0 +1,62 @@
+.hm-toggle {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  height: 28px;
+  padding: 4px 8px;
+  border-radius: 8px;
+  font-family: "HarmonyHeiTi", "Geist Variable", sans-serif;
+  font-size: 14px;
+  font-weight: 400;
+  line-height: 20px;
+  letter-spacing: 0;
+  border: none;
+  cursor: pointer;
+  transition: box-shadow 0.15s ease, opacity 0.15s ease;
+  outline: none;
+  color: var(--harmony-font-primary);
+  white-space: nowrap;
+}
+
+/* Type: Unselected */
+.hm-toggle--unselected {
+  background-color: var(--harmony-comp-background-tertiary);
+}
+
+/* Type: Selected */
+.hm-toggle--selected {
+  background-color: rgba(10, 89, 247, 0.2);
+}
+
+/* State: Hover — overlay via box-shadow */
+.hm-toggle--hover {
+  box-shadow: inset 0 0 0 999px var(--harmony-interactive-hover);
+}
+
+/* State: Pressed — overlay via box-shadow */
+.hm-toggle--pressed {
+  box-shadow: inset 0 0 0 999px var(--harmony-interactive-pressed);
+}
+
+/* State: Focus — outline with 2px offset (matches DSL vector at top:-2, left:-2, 78×34 vs 72×28) */
+.hm-toggle--focus {
+  outline: 1px solid var(--harmony-interactive-focus);
+  outline-offset: 2px;
+}
+
+/* State: Disabled */
+.hm-toggle--disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+}
+
+/* CSS pseudo-class interactivity when state is Enabled */
+
+.hm-toggle--enabled:active:not(.hm-toggle--disabled) {
+  box-shadow: inset 0 0 0 999px var(--harmony-interactive-pressed);
+}
+
+.hm-toggle--enabled:focus-visible:not(.hm-toggle--disabled) {
+  outline: 1px solid var(--harmony-interactive-focus);
+  outline-offset: 2px;
+}

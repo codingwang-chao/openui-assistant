@@ -1,0 +1,56 @@
+{
+  "variantOptions": {
+    "类型": ["normal"],
+    "个数": ["2"]
+  },
+  "pixTreeNodes": [
+    {
+      "name": "time picker dialog",
+      "guid": "2:779",
+      "variants": {},
+      "childNode": [
+        {
+          "name": "FloatingPickerDialog-Phone",
+          "guid": "2:780",
+          "variants": {},
+          "childNode": [
+            {
+              "name": "容器 32",
+              "guid": "2:782",
+              "variants": {},
+              "childNode": [
+                {
+                  "name": "Picker-Date-Phone",
+                  "guid": "2:783",
+                  "variants": {},
+                  "childNode": []
+                },
+                {
+                  "name": "Picker-Date-Phone",
+                  "guid": "2:799",
+                  "variants": {},
+                  "childNode": []
+                },
+                {
+                  "name": "Picker-Date-Phone",
+                  "guid": "2:814",
+                  "variants": {},
+                  "childNode": []
+                }
+              ]
+            },
+            {
+              "name": "实例 3",
+              "guid": "2:829",
+              "variants": {
+                "类型": "normal",
+                "个数": "2"
+              },
+              "childNode": []
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

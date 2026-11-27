@@ -1,0 +1,58 @@
+{
+  "variantOptions": {
+    "缓存": [false, true]
+  },
+  "pixTreeNodes": {
+    "name": "ProgressBar",
+    "guid": "5410:23706",
+    "variants": {},
+    "childNode": [
+      {
+        "name": "Cache= OFF",
+        "guid": "1:13061",
+        "variants": { "缓存": false },
+        "childNode": [
+          {
+            "name": "Control/seekbar",
+            "guid": "36:34897",
+            "variants": {},
+            "childNode": [
+              {
+                "name": "Rectangle (Progress)",
+                "guid": "1:13064",
+                "variants": {},
+                "childNode": []
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "name": "Cache= ON",
+        "guid": "1:13065",
+        "variants": { "缓存": true },
+        "childNode": [
+          {
+            "name": "Control/seekbar",
+            "guid": "36:34905",
+            "variants": {},
+            "childNode": [
+              {
+                "name": "Rectangle (Cache)",
+                "guid": "1:13069",
+                "variants": {},
+                "childNode": []
+              },
+              {
+                "name": "Rectangle (Progress)",
+                "guid": "1:13070",
+                "variants": {},
+                "childNode": []
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  }
+}

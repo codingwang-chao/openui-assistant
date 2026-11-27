@@ -1,0 +1,56 @@
+{
+  "variantOptions": {
+    "色彩模式": ["dark", "light"],
+    "卡片数量": [1, 2, 3, 4, 5, 6],
+    "追看标签": ["您正在追", "none"]
+  },
+  "pixTreeNodes": [
+    {
+      "name": "我的电影续看 Block",
+      "guid": "43:8902",
+      "variants": {},
+      "childNode": [
+        {
+          "name": "SubHeader-Phone",
+          "guid": "43:8902/subheader",
+          "variants": {
+            "左侧类型": "title",
+            "右侧类型": "arrow"
+          },
+          "childNode": []
+        },
+        {
+          "name": "ContinueWatchingCardList",
+          "guid": "43:8902/cards",
+          "variants": {},
+          "childNode": [
+            {
+              "name": "MovieCard",
+              "guid": "43:8902/card-1",
+              "variants": {
+                "追看标签": "您正在追"
+              },
+              "childNode": []
+            },
+            {
+              "name": "MovieCard",
+              "guid": "43:8902/card-2",
+              "variants": {
+                "追看标签": "您正在追"
+              },
+              "childNode": []
+            },
+            {
+              "name": "MovieCard",
+              "guid": "43:8902/card-3",
+              "variants": {
+                "追看标签": "none"
+              },
+              "childNode": []
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

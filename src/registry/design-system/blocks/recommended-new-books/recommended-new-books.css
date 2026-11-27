@@ -1,0 +1,203 @@
+.recommended-new-books {
+  --recommended-new-books-primary: rgba(255, 255, 255, 0.9);
+  --recommended-new-books-tertiary: rgba(255, 255, 255, 0.4);
+  --recommended-new-books-divider: rgba(255, 255, 255, 0.2);
+  box-sizing: border-box;
+  width: 328px;
+  height: 372px;
+  color: var(--recommended-new-books-primary);
+  font-family: "HarmonyHeiTi", "PingFang SC", "Microsoft YaHei", sans-serif;
+  overflow: hidden;
+  position: relative;
+}
+
+.recommended-new-books[data-color-mode="light"] {
+  --recommended-new-books-primary: rgba(0, 0, 0, 0.9);
+  --recommended-new-books-tertiary: rgba(0, 0, 0, 0.4);
+  --recommended-new-books-divider: rgba(0, 0, 0, 0.2);
+}
+
+.recommended-new-books__header {
+  align-items: flex-start;
+  display: flex;
+  height: 72px;
+  justify-content: space-between;
+  padding: 15px 12px 0;
+}
+
+.recommended-new-books__heading {
+  min-width: 0;
+  width: 233px;
+}
+
+.recommended-new-books__title {
+  color: var(--recommended-new-books-primary);
+  font-family: "Source Han Serif CN", "Noto Serif CJK SC", "Songti SC", serif;
+  font-size: 24px;
+  font-weight: 700;
+  letter-spacing: 0;
+  line-height: 32px;
+  margin: 0;
+}
+
+.recommended-new-books__description {
+  color: var(--recommended-new-books-tertiary);
+  font-size: 12px;
+  font-weight: 500;
+  letter-spacing: 0;
+  line-height: 16px;
+  margin: 5px 0 0;
+}
+
+.recommended-new-books__more {
+  align-items: center;
+  background: transparent;
+  border: 0;
+  color: var(--recommended-new-books-primary);
+  cursor: pointer;
+  display: inline-flex;
+  height: 24px;
+  justify-content: center;
+  margin-top: 15px;
+  padding: 0;
+  width: 12px;
+}
+
+.recommended-new-books__more:active {
+  opacity: 0.56;
+}
+
+.recommended-new-books__list {
+  display: flex;
+  flex-direction: column;
+  height: 288px;
+  left: 12px;
+  position: absolute;
+  top: 80px;
+  width: 304px;
+}
+
+.recommended-new-books__item {
+  box-sizing: border-box;
+  display: grid;
+  grid-template-columns: 51px 1fr;
+  height: 96px;
+  position: relative;
+}
+
+.recommended-new-books__cover-stack {
+  height: 79px;
+  position: relative;
+  top: 14px;
+  width: 51px;
+}
+
+.recommended-new-books__cover-wrap {
+  border-radius: 2px;
+  box-shadow:
+    0 -2px 5px -2px rgba(0, 0, 0, 0.14),
+    -3px 0 5px -2px rgba(0, 0, 0, 0.18),
+    3px 0 5px -2px rgba(0, 0, 0, 0.16);
+  height: 68px;
+  overflow: hidden;
+  position: relative;
+  width: 51px;
+}
+
+.recommended-new-books__cover {
+  display: block;
+  height: 100%;
+  object-fit: cover;
+  width: 100%;
+}
+
+.recommended-new-books__spine {
+  background: linear-gradient(
+    90deg,
+    rgba(0, 0, 0, 0.22) 0%,
+    rgba(255, 255, 255, 0.12) 18%,
+    rgba(0, 0, 0, 0.05) 38%,
+    transparent 100%
+  );
+  inset: 0;
+  pointer-events: none;
+  position: absolute;
+}
+
+.recommended-new-books__cover-shadow {
+  background: linear-gradient(
+    180deg,
+    rgba(0, 0, 0, 0) 0%,
+    rgba(0, 0, 0, 0.18) 48%,
+    rgba(0, 0, 0, 0.36) 100%
+  );
+  display: block;
+  height: 17px;
+  left: 0;
+  pointer-events: none;
+  position: absolute;
+  top: 62px;
+  width: 51px;
+}
+
+.recommended-new-books__copy {
+  height: 57px;
+  margin-left: 12px;
+  margin-top: 19.5px;
+  min-width: 0;
+  width: 211.75px;
+}
+
+.recommended-new-books__book-title,
+.recommended-new-books__author,
+.recommended-new-books__meta {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.recommended-new-books__book-title {
+  color: var(--recommended-new-books-primary);
+  font-size: 16px;
+  font-weight: 500;
+  letter-spacing: 0;
+  line-height: 21px;
+  margin: 0;
+}
+
+.recommended-new-books__author {
+  color: var(--recommended-new-books-tertiary);
+  font-size: 12px;
+  font-weight: 400;
+  letter-spacing: 0;
+  line-height: 16px;
+  margin: 2px 0 0;
+}
+
+.recommended-new-books__meta {
+  align-items: center;
+  color: var(--recommended-new-books-tertiary);
+  display: flex;
+  font-size: 12px;
+  font-weight: 400;
+  gap: 4px;
+  letter-spacing: 0;
+  line-height: 16px;
+  margin: 2px 0 0;
+}
+
+.recommended-new-books__rating {
+  align-items: center;
+  display: inline-flex;
+  gap: 2px;
+}
+
+.recommended-new-books__rating svg {
+  color: currentColor;
+  flex: 0 0 auto;
+}
+
+.recommended-new-books__divider {
+  flex: 0 0 auto;
+  height: 9px;
+}

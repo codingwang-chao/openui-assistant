@@ -1,0 +1,55 @@
+{
+  "variantOptions": {
+    "语言": ["中文", "英文"],
+    "尺寸": [40, 32, 28]
+  },
+  "pixTreeNodes": [
+    {
+      "name": "Textselection",
+      "guid": "5311:19644",
+      "variants": {},
+      "childNode": [
+        {
+          "name": "语言=中文",
+          "guid": "1:9608",
+          "variants": {
+            "语言": "中文"
+          },
+          "childNode": []
+        },
+        {
+          "name": "语言=英文",
+          "guid": "3317:10394",
+          "variants": {
+            "语言": "英文"
+          },
+          "childNode": []
+        },
+        {
+          "name": "尺寸=40",
+          "guid": "1:8089",
+          "variants": {
+            "尺寸": 40
+          },
+          "childNode": []
+        },
+        {
+          "name": "尺寸=32",
+          "guid": "43:34167",
+          "variants": {
+            "尺寸": 32
+          },
+          "childNode": []
+        },
+        {
+          "name": "尺寸=28",
+          "guid": "43:34217",
+          "variants": {
+            "尺寸": 28
+          },
+          "childNode": []
+        }
+      ]
+    }
+  ]
+}

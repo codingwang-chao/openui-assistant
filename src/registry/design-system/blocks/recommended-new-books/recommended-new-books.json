@@ -1,0 +1,50 @@
+{
+  "variantOptions": {
+    "色彩模式": ["dark", "light"],
+    "书籍数量": ["3"],
+    "书封比例": ["3:4"]
+  },
+  "pixTreeNodes": {
+    "name": "#illustration_书海漫游备份 5",
+    "guid": "67:56856",
+    "width": 328,
+    "height": 372,
+    "childNode": [
+      {
+        "name": "header",
+        "guid": "67:56859",
+        "height": 72,
+        "childNode": [
+          {
+            "name": "title",
+            "guid": "67:56874",
+            "text": "新书强推"
+          },
+          {
+            "name": "description",
+            "guid": "67:56873",
+            "text": "最新品质好书等你来读！"
+          },
+          {
+            "name": "arrow",
+            "guid": "67:56863",
+            "component": "ic/12x24/Light/Public_arrow/right_grey"
+          }
+        ]
+      },
+      {
+        "name": "book-list",
+        "guid": "67:56875",
+        "width": 304,
+        "height": 288,
+        "left": 12,
+        "top": 80,
+        "itemComponent": "list",
+        "itemSize": {
+          "width": 304,
+          "height": 96
+        }
+      }
+    ]
+  }
+}

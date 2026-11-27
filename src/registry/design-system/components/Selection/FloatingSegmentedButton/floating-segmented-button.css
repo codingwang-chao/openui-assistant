@@ -1,0 +1,90 @@
+.hm-floating-segmented-button {
+  isolation: isolate;
+  position: relative;
+  display: flex;
+  width: 328px;
+  max-width: 100%;
+  height: auto;
+  padding: 4px;
+  border-radius: 20px;
+  box-sizing: border-box;
+  font-family: "HarmonyHeiTi", "Geist Variable", sans-serif;
+}
+
+.hm-floating-segmented-button__rail {
+  position: relative;
+  z-index: 1;
+  display: grid;
+  width: 100%;
+  height: auto;
+  gap: 0;
+}
+
+.hm-floating-segmented-button__item {
+  position: relative;
+  display: inline-flex;
+  min-width: 0;
+  height: auto;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  padding: 4px 12px;
+  border: 0;
+  border-radius: 18px;
+  background: transparent;
+  color: var(--harmony-font-secondary, rgba(0, 0, 0, 0.6));
+  font: inherit;
+  box-sizing: border-box;
+  cursor: pointer;
+  transition:
+    background 160ms ease,
+    box-shadow 160ms ease,
+    color 160ms ease;
+}
+
+.hm-floating-segmented-button__item[data-state="Enable"] {
+  background: transparent;
+  color: var(--harmony-font-secondary, rgba(0, 0, 0, 0.6));
+  box-shadow: none;
+}
+
+.hm-floating-segmented-button__item[data-selected="true"],
+.hm-floating-segmented-button__item[data-state="activated"] {
+  background: var(--harmony-comp-background-secondary, rgba(0, 0, 0, 0.098039));
+  color: var(--harmony-font-primary, rgba(0, 0, 0, 0.9));
+  box-shadow: 0 0 3px rgba(0, 0, 0, 0.2);
+}
+
+.hm-floating-segmented-button__item[data-state="Selected"] {
+  background: var(--harmony-comp-background-emphasize, rgba(10, 89, 247, 1));
+  color: var(--harmony-font-on-primary, #fff);
+  box-shadow: 0 0 3px rgba(0, 0, 0, 0.2);
+}
+
+.hm-floating-segmented-button__item:focus-visible {
+  outline: 2px solid var(--harmony-interactive-focus, rgba(10, 89, 247, 1));
+  outline-offset: 2px;
+}
+
+.hm-floating-segmented-button__icon {
+  display: inline-flex;
+  width: 24px;
+  height: 24px;
+  flex: 0 0 auto;
+  align-items: center;
+  justify-content: center;
+  color: currentColor;
+}
+
+.hm-floating-segmented-button__label {
+  max-width: 100%;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font-size: 14px;
+  font-weight: 500;
+  line-height: 20px;
+  letter-spacing: 0;
+  text-align: center;
+}

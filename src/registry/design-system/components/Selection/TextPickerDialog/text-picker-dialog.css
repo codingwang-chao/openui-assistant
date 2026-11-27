@@ -1,0 +1,143 @@
+.hm-text-picker-dialog,
+.hm-text-picker-dialog *,
+.hm-text-picker-dialog *::before,
+.hm-text-picker-dialog *::after {
+  box-sizing: border-box;
+}
+
+.hm-text-picker-dialog {
+  position: relative;
+  display: flex;
+  width: 328px;
+  height: 299px;
+  flex-direction: column;
+  overflow: hidden;
+  border-radius: 32px;
+  background:
+    linear-gradient(90deg, rgba(241, 243, 245, 0.1), rgba(241, 243, 245, 0.1)),
+    rgba(255, 255, 255, 0.7);
+  background-blend-mode: plus-lighter, normal;
+  box-shadow:
+    inset 0 10px 80px rgba(197, 197, 197, 0.08),
+    inset 0 -4px 40px rgba(0, 0, 0, 0.03),
+    inset 0.5px 0 0.5px rgba(0, 0, 0, 0.2),
+    inset -0.5px 0 0.75px rgba(40, 40, 40, 0.25),
+    inset 0 -0.5px 0.5px rgba(255, 255, 255, 0.4),
+    inset 0 0.5px 0.75px rgba(255, 255, 255, 0.6),
+    0 8px 48px rgba(0, 0, 0, 0.08);
+  color: var(--harmony-font-primary);
+  font-family: var(--harmony-font-family);
+  isolation: isolate;
+}
+
+.hm-text-picker-dialog::before {
+  position: absolute;
+  z-index: -1;
+  inset: 0;
+  border-radius: inherit;
+  backdrop-filter: blur(18px) saturate(102%);
+  content: "";
+  -webkit-backdrop-filter: blur(18px) saturate(102%);
+}
+
+.hm-text-picker-dialog__content {
+  height: 243px;
+}
+
+.hm-text-picker-dialog__header {
+  display: grid;
+  width: 212px;
+  height: 51px;
+  grid-template-columns: repeat(3, 60px);
+  column-gap: 16px;
+  margin: 0 auto;
+}
+
+.hm-text-picker-dialog__title {
+  display: grid;
+  height: 51px;
+  margin: 0;
+  place-items: center;
+  color: var(--harmony-font-primary);
+  font-size: 16px;
+  font-weight: 500;
+  letter-spacing: 0;
+  line-height: 19px;
+  text-align: center;
+}
+
+.hm-text-picker-dialog__wheels {
+  position: relative;
+  display: grid;
+  width: 212px;
+  height: 184px;
+  grid-template-columns: repeat(3, 60px);
+  column-gap: 16px;
+  margin: 0 auto;
+}
+
+.hm-text-picker-dialog__selection-band {
+  position: absolute;
+  z-index: -1;
+  top: 72px;
+  left: -34px;
+  width: 280px;
+  height: 40px;
+  border-radius: 8px;
+  background: rgba(0, 0, 0, 0.05);
+}
+
+.hm-text-picker-dialog__wheel {
+  display: grid;
+  height: 184px;
+  grid-template-rows: 12px 24px 36px 40px 36px 24px 12px;
+  overflow: hidden;
+}
+
+.hm-text-picker-dialog__option {
+  display: block;
+  width: 60px;
+  height: 100%;
+  object-fit: fill;
+  user-select: none;
+}
+
+.hm-text-picker-dialog__action:focus-visible {
+  outline: 2px solid var(--harmony-interactive-focus);
+  outline-offset: 2px;
+}
+
+.hm-text-picker-dialog__actions {
+  display: flex;
+  height: 56px;
+  align-items: flex-start;
+  justify-content: space-between;
+  padding: 0 16px 16px;
+}
+
+.hm-text-picker-dialog__action {
+  width: 140px;
+  height: 40px;
+  padding: 0;
+  border: 0;
+  border-radius: 20px;
+  background: transparent;
+  color: var(--harmony-font-emphasize);
+  cursor: pointer;
+  font-family: inherit;
+  font-size: 16px;
+  font-weight: 500;
+  letter-spacing: 0;
+  line-height: 21px;
+}
+
+.hm-text-picker-dialog__action:active {
+  background: var(--harmony-interactive-pressed);
+}
+
+.hm-text-picker-dialog__action-divider {
+  width: 1px;
+  height: 24px;
+  margin-top: 8px;
+  background: rgba(0, 0, 0, 0.04);
+}

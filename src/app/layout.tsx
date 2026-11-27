@@ -5,6 +5,11 @@ import { ThemeSync } from "@/components/theme-sync";
 import "./hos7-tokens.css";
 import "./globals.css";
 import "./hos7.css";
+// design-system Block 的 token 是作用域版（只作用于 .ds-scope），
+// 不会覆盖上面 HOS7 的 --background / --foreground。
+import "@/registry/design-system/styles/harmony-heiti-fallback.css";
+import "@/registry/design-system/styles/tokens-scoped.css";
+import "@/registry/design-system/styles/scope.css";
 
 // 使用可变字重的 Inter（不指定固定字重），这样主题中介于两者之间的
 // Medium（560）也能按设定渲染。

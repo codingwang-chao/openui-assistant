@@ -1,0 +1,62 @@
+{
+  "variantOptions": {},
+  "pixTreeNodes": [
+    {
+      "name": "大图卡片-两列",
+      "guid": "29:12267",
+      "variants": {},
+      "childNode": [
+        {
+          "name": "img_pic_911759197857 1",
+          "guid": "29:12254",
+          "variants": {},
+          "childNode": []
+        },
+        {
+          "name": "矩形",
+          "guid": "29:12286",
+          "variants": {},
+          "childNode": []
+        },
+        {
+          "name": "标题文本",
+          "guid": "29:12259",
+          "variants": {},
+          "childNode": []
+        },
+        {
+          "name": "star_fill",
+          "guid": "29:12262",
+          "variants": {},
+          "childNode": [
+            {
+              "name": "组合 31254",
+              "guid": "29:12264",
+              "variants": {},
+              "childNode": []
+            }
+          ]
+        },
+        {
+          "name": "评分文本",
+          "guid": "29:12261",
+          "variants": {},
+          "childNode": []
+        },
+        {
+          "name": "距离文本",
+          "guid": "29:12266",
+          "variants": {},
+          "childNode": []
+        }
+      ]
+    }
+  ],
+  "_mcp_evidence": {
+    "get_node_dsl": "Success (itemId=29:12267)",
+    "get_screenshot": "Success (itemId=29:12267)",
+    "get_variants": "{} — 非组件集节点，无变体属性",
+    "get_all_components": "[] — 无可枚举组件集",
+    "design_to_code": "Cache expired — 样式基于 DSL + 截图手工还原"
+  }
+}

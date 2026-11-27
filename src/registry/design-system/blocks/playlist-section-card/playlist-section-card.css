@@ -1,0 +1,174 @@
+/* ─── Playlist Section Card Block ─── */
+.mine-zhibanji__playlist-section {
+  position: relative;
+  width: 328px;
+  background-color: var(--harmony-background-primary, rgba(255, 255, 255, 1));
+  border-radius: 16px;
+  overflow: hidden;
+}
+
+.mine-zhibanji__playlist-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 24px 12px 8px;
+}
+
+.mine-zhibanji__playlist-header-text {
+  display: flex;
+  align-items: baseline;
+  gap: 6px;
+}
+
+.mine-zhibanji__playlist-header-title {
+  font-size: 18px;
+  font-weight: 600;
+  line-height: 24px;
+  color: var(--harmony-font-primary, rgba(0, 0, 0, 0.9));
+}
+
+.mine-zhibanji__playlist-header-count {
+  font-size: 18px;
+  font-weight: 600;
+  line-height: 24px;
+  color: var(--harmony-font-primary, rgba(0, 0, 0, 0.9));
+}
+
+.mine-zhibanji__playlist-header-title--fav,
+.mine-zhibanji__playlist-header-count--fav {
+  color: var(--harmony-font-tertiary, rgba(0, 0, 0, 0.4));
+}
+
+.mine-zhibanji__playlist-header-divider {
+  height: 10px;
+  flex-shrink: 0;
+}
+
+.mine-zhibanji__playlist-header-actions {
+  display: flex;
+  gap: 4px;
+}
+
+.mine-zhibanji__playlist-header-action {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 32px;
+  height: 32px;
+  border: none;
+  background: transparent;
+  cursor: pointer;
+  color: var(--harmony-icon-tertiary, rgba(0, 0, 0, 0.4));
+  border-radius: 50%;
+  transition: background-color 0.15s;
+}
+
+.mine-zhibanji__playlist-header-action svg {
+  width: 20px;
+  height: 20px;
+}
+
+/* Playlist List */
+.mine-zhibanji__playlist-list {
+  padding: 0 12px;
+}
+
+.mine-zhibanji__playlist-item {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  height: 72px;
+  cursor: pointer;
+  position: relative;
+}
+
+.mine-zhibanji__playlist-item-divider {
+  position: absolute;
+  bottom: 0;
+  left: 68px;
+  right: 0;
+}
+
+.mine-zhibanji__playlist-item-cover {
+  width: 56px;
+  height: 56px;
+  border-radius: 8px;
+  flex-shrink: 0;
+  position: relative;
+  overflow: hidden;
+}
+
+.mine-zhibanji__playlist-item-cover::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.2);
+  border-radius: inherit;
+}
+
+.mine-zhibanji__playlist-item-play {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background-color: rgba(0, 0, 0, 0.3);
+  border-radius: 8px;
+}
+
+.mine-zhibanji__playlist-item-play svg {
+  width: 20px;
+  height: 20px;
+}
+
+.mine-zhibanji__playlist-item-info {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.mine-zhibanji__playlist-item-title {
+  font-size: 15px;
+  font-weight: 500;
+  line-height: 20px;
+  color: var(--harmony-font-primary, rgba(0, 0, 0, 0.9));
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.mine-zhibanji__playlist-item-count {
+  font-size: 12px;
+  font-weight: 400;
+  line-height: 16px;
+  color: var(--harmony-font-tertiary, rgba(0, 0, 0, 0.4));
+}
+
+.mine-zhibanji__playlist-item-arrow {
+  flex-shrink: 0;
+  width: 16px;
+  height: 16px;
+  color: var(--harmony-icon-tertiary, rgba(0, 0, 0, 0.4));
+}
+
+/* More button */
+.mine-zhibanji__playlist-more-btn {
+  display: block;
+  width: 120px;
+  height: 40px;
+  margin: 8px auto 4px;
+  border-radius: 20px;
+  border: none;
+  background: transparent;
+  color: rgba(255, 25, 73, 1);
+  font-size: 14px;
+  font-weight: 500;
+  line-height: 40px;
+  text-align: center;
+  font-family: "HarmonyHeiTi", "Geist_Variable", sans-serif;
+  cursor: pointer;
+  transition: background-color 0.15s;
+}

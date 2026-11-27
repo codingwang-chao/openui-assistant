@@ -1,0 +1,56 @@
+.pixso-rating-card {
+  --card-bg: var(--harmony-comp-background-primary, #ffffff);
+  --card-radius: 20px;
+  --card-height: 72px;
+  --card-padding-x: 12px;
+
+  --score-font-size: 38px;
+  --score-font-weight: 700;
+  --score-color: var(--harmony-font-primary, rgba(0, 0, 0, 0.898));
+  --score-opacity: 0.9;
+
+  --count-font-size: 12px;
+  --count-font-weight: 400;
+  --count-color: var(--harmony-font-secondary, rgba(0, 0, 0, 0.6));
+
+  display: flex;
+  align-items: center;
+  width: 328px;
+  height: var(--card-height);
+  padding: 0 var(--card-padding-x);
+  background: var(--card-bg);
+  border-radius: var(--card-radius);
+  box-sizing: border-box;
+  font-family: "HarmonyHeiTi", "Geist Variable", sans-serif;
+}
+
+.pixso-rating-card__score {
+  font-size: var(--score-font-size);
+  font-weight: var(--score-font-weight);
+  color: var(--score-color);
+  opacity: var(--score-opacity);
+  line-height: 1;
+  flex-shrink: 0;
+}
+
+.pixso-rating-card__right {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 10px;
+  margin-left: 8px;
+}
+
+/* Override RatingPhone star size to match DSL card spec (16px) */
+.pixso-rating-card__right .pixso-rating-phone {
+  --rating-star-active: #ed6f21;
+}
+
+.pixso-rating-card__count {
+  font-size: var(--count-font-size);
+  font-weight: var(--count-font-weight);
+  color: var(--count-color);
+  line-height: 1;
+  white-space: nowrap;
+  margin-left: 2px;
+}

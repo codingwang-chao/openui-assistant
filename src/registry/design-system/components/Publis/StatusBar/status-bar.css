@@ -1,0 +1,94 @@
+.hm-status-bar {
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: row;
+  justify-content: space-between;
+  align-items: center;
+  width: 100%;
+  height: 36px;
+  padding: 8px 24px;
+  font-family: "HarmonyHeiTi", "Geist Variable", sans-serif;
+}
+
+/* Light mode */
+.hm-status-bar--light {
+  color: var(--harmony-font-primary);
+}
+
+.hm-status-bar--light .hm-status-bar__time {
+  color: var(--harmony-font-primary);
+}
+
+.hm-status-bar--light .hm-status-bar__icon {
+  color: var(--harmony-icon-primary);
+}
+
+/* Dark mode */
+.hm-status-bar--dark {
+  color: var(--harmony-font-on-primary);
+}
+
+.hm-status-bar--dark .hm-status-bar__time {
+  color: var(--harmony-font-on-primary);
+}
+
+.hm-status-bar--dark .hm-status-bar__icon {
+  color: var(--harmony-icon-on-primary);
+}
+
+/* Time text */
+.hm-status-bar__time {
+  font-family: "HarmonyHeiTi", "Geist Variable", sans-serif;
+  font-size: 15px;
+  font-weight: 500;
+  line-height: 20px;
+  letter-spacing: 0;
+  flex-shrink: 0;
+  height: 20px;
+}
+
+/* Icons group */
+.hm-status-bar__icons {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  gap: 0;
+  width: 96px;
+  height: 13px;
+  flex-shrink: 0;
+  position: relative;
+}
+
+/* Individual icon sizing (matching DSL dimensions) */
+.hm-status-bar__icon {
+  flex-shrink: 0;
+  position: absolute;
+}
+
+.hm-status-bar__icon--wifi {
+  width: 15.34px;
+  height: 12px;
+  left: 0.4px;
+  top: 0.5px;
+}
+
+.hm-status-bar__icon--single-card {
+  width: 21.5px;
+  height: 12px;
+  left: 21.4px;
+  top: 0.5px;
+}
+
+.hm-status-bar__icon--dual-card {
+  width: 17.5px;
+  height: 12px;
+  left: 47.4px;
+  top: 0.5px;
+}
+
+.hm-status-bar__icon--cell {
+  width: 25.75px;
+  height: 13px;
+  left: 70.25px;
+  top: 0;
+}

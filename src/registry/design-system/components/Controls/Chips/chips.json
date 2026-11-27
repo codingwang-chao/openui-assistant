@@ -1,0 +1,46 @@
+{
+  "variantOptions": {
+    "状态": ["Enabled", "Hover", "Pressed", "Focus", "Disabled"],
+    "Close": [true, false],
+    "icon": [true, false]
+  },
+  "pixTreeNodes": [
+    {
+      "name": "状态=Enabled",
+      "guid": "5313:1",
+      "variants": { "状态": "Enabled", "Close": true, "icon": true },
+      "childNode": []
+    },
+    {
+      "name": "状态=Hover",
+      "guid": "5313:20",
+      "variants": { "状态": "Hover", "Close": true, "icon": true },
+      "childNode": []
+    },
+    {
+      "name": "状态=Pressed",
+      "guid": "5313:30",
+      "variants": { "状态": "Pressed", "Close": true, "icon": true },
+      "childNode": []
+    },
+    {
+      "name": "状态=Focus",
+      "guid": "5313:10",
+      "variants": { "状态": "Focus", "Close": true, "icon": true },
+      "childNode": []
+    },
+    {
+      "name": "状态=Disabled",
+      "guid": "5313:40",
+      "variants": { "状态": "Disabled", "Close": true, "icon": true },
+      "childNode": []
+    }
+  ],
+  "meta": {
+    "pixsoUrl": "https://pixso.cn/app/design/HA_e8I2mE7Oa0b5ZoeokSA?item-id=5313:49",
+    "itemId": "5313:49",
+    "get_node_dsl": "Success (itemId=5313:49)",
+    "get_variants": "Empty — variant tree rebuilt from pixComponentTreeDslNodes childNode names",
+    "get_screenshot": "Success"
+  }
+}

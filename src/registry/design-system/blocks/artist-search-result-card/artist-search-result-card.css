@@ -1,0 +1,207 @@
+/* Artist Search Result Card — Pixso item-id: 138:53 */
+
+.artist-search-result-card {
+  --artist-card-width: 656px;
+  --artist-card-height: 242px;
+  --artist-card-avatar-size: 48px;
+  --artist-card-cover-size: 104px;
+  --artist-card-gap: 8px;
+  --artist-card-pink: #c85d7f;
+  --artist-card-label-bg: linear-gradient(90deg, rgba(0, 0, 0, 0.3) 0%, rgba(0, 0, 0, 0.3) 100%), rgba(255, 255, 255, 0.3);
+
+  background: transparent;
+  box-sizing: border-box;
+  color: #fff;
+  font-family: "HarmonyHeiTi", "HarmonyOS Sans", "PingFang SC", system-ui, sans-serif;
+  height: var(--artist-card-height);
+  overflow: hidden;
+  position: relative;
+  width: var(--artist-card-width);
+}
+
+.artist-search-result-card,
+.artist-search-result-card * {
+  box-sizing: border-box;
+}
+
+.artist-search-result-card__eyebrow {
+  color: #b6b6b6;
+  font-size: 13px;
+  font-weight: 400;
+  left: 0;
+  letter-spacing: 0;
+  line-height: 18px;
+  position: absolute;
+  top: 0;
+}
+
+.artist-search-result-card__avatar {
+  border-radius: 50%;
+  display: block;
+  height: var(--artist-card-avatar-size);
+  object-fit: cover;
+  position: absolute;
+  top: 36px;
+  width: var(--artist-card-avatar-size);
+}
+
+.artist-search-result-card__avatar--left {
+  left: 0;
+}
+
+.artist-search-result-card__avatar--right {
+  left: 336px;
+}
+
+.artist-search-result-card__artist {
+  color: #15161a;
+  position: absolute;
+}
+
+.artist-search-result-card__artist--left {
+  left: 60px;
+  top: 47px;
+}
+
+.artist-search-result-card__artist--right {
+  left: 396px;
+  top: 47px;
+}
+
+.artist-search-result-card__artist-name {
+  align-items: baseline;
+  display: flex;
+  font-size: 16px;
+  font-weight: 500;
+  gap: 4px;
+  letter-spacing: 0;
+  line-height: 21px;
+  white-space: nowrap;
+}
+
+.artist-search-result-card__artist-meta {
+  color: rgba(0, 0, 0, 0.4);
+  font-size: 12px;
+  font-weight: 400;
+  letter-spacing: 0;
+  line-height: 16px;
+  white-space: nowrap;
+}
+
+.artist-search-result-card__albums {
+  display: flex;
+  gap: var(--artist-card-gap);
+  left: 0;
+  position: absolute;
+  top: 96px;
+  width: max-content;
+}
+
+.artist-search-result-card__album-item {
+  display: block;
+  flex: 0 0 var(--artist-card-cover-size);
+  width: var(--artist-card-cover-size);
+}
+
+.artist-search-result-card__album {
+  background: transparent;
+  border: 0;
+  border-radius: 8px;
+  color: inherit;
+  cursor: pointer;
+  display: block;
+  flex: 0 0 auto;
+  height: var(--artist-card-cover-size);
+  overflow: hidden;
+  padding: 0;
+  position: relative;
+  width: var(--artist-card-cover-size);
+}
+
+.artist-search-result-card__album::after {
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0) 0%, rgba(0, 0, 0, 0.4) 100%);
+  border-radius: 0 0 8px 8px;
+  bottom: 0;
+  content: "";
+  height: 40px;
+  left: 0;
+  pointer-events: none;
+  position: absolute;
+  right: 0;
+  z-index: 1;
+}
+
+.artist-search-result-card__album-title {
+  color: #15161a;
+  display: -webkit-box;
+  font-size: 14px;
+  font-weight: 400;
+  letter-spacing: 0;
+  line-height: 19px;
+  margin-top: 4px;
+  min-height: 38px;
+  overflow: hidden;
+  text-align: left;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+}
+
+.artist-search-result-card__album:active {
+  opacity: 0.88;
+}
+
+.artist-search-result-card__album-image {
+  display: block;
+  height: 100%;
+  object-fit: cover;
+  position: relative;
+  width: 100%;
+  z-index: 0;
+}
+
+.artist-search-result-card__type-badge.harmony-badge {
+  --badge-bg: var(--artist-card-label-bg);
+  --badge-fg: #ffffff;
+  --badge-height: 16px;
+  --badge-min-width: 28px;
+  --badge-padding-x: 4px;
+  --badge-padding-y: 1px;
+  --badge-radius: 2px 6px 2px 6px;
+  --badge-font-size: 10px;
+  --badge-font-weight: 500;
+  --badge-line-height: 14px;
+  letter-spacing: 0;
+  overflow: hidden;
+  position: absolute;
+  right: 2px;
+  top: 2px;
+  z-index: 2;
+}
+
+.artist-search-result-card__play-count {
+  align-items: center;
+  bottom: 4px;
+  color: #ffffff;
+  display: inline-flex;
+  font-size: 10px;
+  font-weight: 500;
+  gap: 2px;
+  left: 4px;
+  letter-spacing: 0;
+  line-height: 14px;
+  position: absolute;
+  text-shadow: 0 1px 3px rgba(0, 0, 0, 0.28);
+  white-space: nowrap;
+  z-index: 2;
+}
+
+.artist-search-result-card__play-icon {
+  align-items: center;
+  background: rgba(255, 255, 255, 0.95);
+  border-radius: 50%;
+  color: var(--artist-card-pink);
+  display: inline-flex;
+  height: 20px;
+  justify-content: center;
+  width: 20px;
+}

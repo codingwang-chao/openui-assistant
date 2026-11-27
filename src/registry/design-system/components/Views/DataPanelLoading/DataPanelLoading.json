@@ -1,0 +1,121 @@
+{
+  "variantOptions": {
+    "尺寸": ["Small", "Medium", "Large"]
+  },
+  "pixTreeNodes": {
+    "name": "DataPanel-Loading",
+    "guid": "5413:78",
+    "variants": {},
+    "childNode": [
+      {
+        "name": "尺寸=Small",
+        "guid": "5413:74",
+        "variants": { "尺寸": "Small" },
+        "childNode": [
+          {
+            "name": "circle",
+            "guid": "27:34793",
+            "variants": {},
+            "childNode": [
+              {
+                "name": "蓝色圈",
+                "guid": "27:34795",
+                "variants": {},
+                "childNode": []
+              },
+              {
+                "name": "灰色圈",
+                "guid": "27:34791",
+                "variants": {},
+                "childNode": []
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "name": "尺寸=Medium",
+        "guid": "5413:68",
+        "variants": { "尺寸": "Medium" },
+        "childNode": [
+          {
+            "name": "Text",
+            "guid": "66:22893",
+            "variants": {},
+            "childNode": []
+          },
+          {
+            "name": "value",
+            "guid": "66:22892",
+            "variants": {},
+            "childNode": []
+          },
+          {
+            "name": "circle",
+            "guid": "27:34768",
+            "variants": {},
+            "childNode": [
+              {
+                "name": "蓝色圈",
+                "guid": "27:34785",
+                "variants": {},
+                "childNode": []
+              },
+              {
+                "name": "灰色圈",
+                "guid": "27:34766",
+                "variants": {},
+                "childNode": []
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "name": "尺寸=Large",
+        "guid": "5413:49",
+        "variants": { "尺寸": "Large" },
+        "childNode": [
+          {
+            "name": "Text",
+            "guid": "1:12758",
+            "variants": {},
+            "childNode": []
+          },
+          {
+            "name": "HarmonyOS",
+            "guid": "27:34745",
+            "variants": {},
+            "childNode": [
+              {
+                "name": "HarmonyOS",
+                "guid": "1:12744",
+                "variants": {},
+                "childNode": []
+              }
+            ]
+          },
+          {
+            "name": "circle",
+            "guid": "1:12739",
+            "variants": {},
+            "childNode": [
+              {
+                "name": "蓝色圈",
+                "guid": "1:12742",
+                "variants": {},
+                "childNode": []
+              },
+              {
+                "name": "灰色圈",
+                "guid": "1:12741",
+                "variants": {},
+                "childNode": []
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  }
+}

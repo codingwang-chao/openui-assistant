@@ -1,0 +1,190 @@
+.hm-button-2in1 {
+  --button-2in1-bg: transparent;
+  --button-2in1-fg: var(--button-harmony-blue);
+  --button-2in1-overlay: transparent;
+  --button-2in1-ring-opacity: 0;
+  --button-2in1-opacity: 1;
+  --button-2in1-font-size: 16px;
+  --button-2in1-font-weight: 500;
+  --button-2in1-line-height: 21px;
+  --button-2in1-height: 40px;
+  --button-2in1-radius: 8px;
+  --button-2in1-padding-x: 16px;
+  --button-2in1-gap: 10px;
+  --button-2in1-width: 120px;
+  --button-2in1-label-opacity: 1;
+  position: relative;
+  display: inline-flex;
+  width: var(--button-2in1-width);
+  min-width: var(--button-2in1-width);
+  max-width: var(--button-2in1-width);
+  min-height: var(--button-2in1-height);
+  align-items: center;
+  justify-content: center;
+  border: 0;
+  border-radius: var(--button-2in1-radius);
+  background: var(--button-2in1-bg);
+  padding: 0 var(--button-2in1-padding-x);
+  box-sizing: border-box;
+  color: var(--button-2in1-fg);
+  font-family: var(--button-harmony-font-family);
+  font-size: var(--button-2in1-font-size);
+  font-style: normal;
+  font-weight: var(--button-2in1-font-weight);
+  line-height: var(--button-2in1-line-height);
+  letter-spacing: 0;
+  opacity: var(--button-2in1-opacity);
+  white-space: nowrap;
+  user-select: none;
+  cursor: pointer;
+}
+
+.hm-button-2in1::before {
+  content: "";
+  position: absolute;
+  inset: -2px;
+  border: 1px solid var(--button-harmony-ring);
+  border-radius: calc(var(--button-2in1-radius) + 2px);
+  opacity: var(--button-2in1-ring-opacity);
+  pointer-events: none;
+  box-sizing: border-box;
+}
+
+.hm-button-2in1::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background: var(--button-2in1-overlay);
+  pointer-events: none;
+}
+
+.hm-button-2in1__content {
+  position: relative;
+  z-index: 1;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--button-2in1-gap);
+}
+
+.hm-button-2in1__label {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  opacity: var(--button-2in1-label-opacity);
+}
+
+.hm-button-2in1__spinner {
+  flex-shrink: 0;
+  overflow: visible;
+}
+
+.hm-button-2in1--medium {
+  --button-2in1-font-size: 16px;
+  --button-2in1-line-height: 21px;
+  --button-2in1-height: 40px;
+  --button-2in1-padding-x: 16px;
+  --button-2in1-gap: 10px;
+  --button-2in1-width: 120px;
+}
+
+.hm-button-2in1--small {
+  --button-2in1-font-size: 14px;
+  --button-2in1-line-height: 20px;
+  --button-2in1-height: 28px;
+  --button-2in1-padding-x: 8px;
+  --button-2in1-gap: 10px;
+  --button-2in1-width: 72px;
+}
+
+.hm-button-2in1--state-loading {
+  --button-2in1-gap: 8px;
+}
+
+.hm-button-2in1--medium.hm-button-2in1--state-loading {
+  --button-2in1-width: 128px;
+}
+
+.hm-button-2in1--small.hm-button-2in1--state-loading {
+  --button-2in1-width: 86px;
+}
+
+.hm-button-2in1--type-emphasized {
+  --button-2in1-bg: var(--button-harmony-blue);
+  --button-2in1-fg: var(--button-harmony-on-primary);
+}
+
+.hm-button-2in1--type-normal {
+  --button-2in1-bg: var(--button-harmony-tertiary);
+  --button-2in1-fg: var(--button-harmony-blue);
+}
+
+.hm-button-2in1--type-warning {
+  --button-2in1-bg: var(--button-harmony-tertiary);
+  --button-2in1-fg: var(--button-harmony-warning);
+}
+
+.hm-button-2in1--type-text {
+  --button-2in1-bg: transparent;
+  --button-2in1-fg: var(--button-harmony-blue);
+}
+
+.hm-button-2in1--state-hover {
+  --button-2in1-overlay: var(--button-harmony-hover);
+}
+
+.hm-button-2in1--state-pressed {
+  --button-2in1-overlay: var(--button-harmony-pressed);
+}
+
+.hm-button-2in1--type-text.hm-button-2in1--state-hover {
+  --button-2in1-bg: var(--button-harmony-tertiary);
+  --button-2in1-overlay: transparent;
+}
+
+.hm-button-2in1--type-text.hm-button-2in1--state-pressed {
+  --button-2in1-bg: var(--button-harmony-tertiary);
+}
+
+.hm-button-2in1--state-focus {
+  --button-2in1-ring-opacity: 1;
+}
+
+.hm-button-2in1--state-disable:not(.hm-button-2in1--type-text) {
+  --button-2in1-opacity: 0.4;
+}
+
+.hm-button-2in1--small.hm-button-2in1--type-emphasized.hm-button-2in1--state-disable {
+  --button-2in1-width: 80px;
+  --button-2in1-padding-x: 12px;
+}
+
+.hm-button-2in1--text-disabled {
+  --button-2in1-label-opacity: 0.4;
+}
+
+.hm-button-2in1:disabled {
+  cursor: default;
+}
+
+.hm-button-2in1:active:not(:disabled):not(.hm-button-2in1--state-pressed) {
+  --button-2in1-overlay: var(--button-harmony-pressed);
+}
+
+.hm-button-2in1:active:not(:disabled):not(.hm-button-2in1--state-pressed)::after {
+  background: var(--button-harmony-pressed);
+}
+
+.hm-button-2in1.hm-button-2in1--type-text:active:not(:disabled):not(.hm-button-2in1--state-pressed) {
+  --button-2in1-bg: var(--button-harmony-tertiary);
+  --button-2in1-overlay: transparent;
+}
+
+.hm-button-2in1.hm-button-2in1--type-text:active:not(:disabled):not(.hm-button-2in1--state-pressed)::after {
+  background: transparent;
+}
+
+.hm-button-2in1:focus-visible:not(:disabled):not(.hm-button-2in1--state-focus) {
+  --button-2in1-ring-opacity: 1;
+}

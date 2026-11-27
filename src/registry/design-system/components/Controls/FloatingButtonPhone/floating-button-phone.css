@@ -1,0 +1,257 @@
+.hm-floating-button-phone {
+  --floating-button-width: 120px;
+  --floating-button-height: 40px;
+  --floating-button-padding-x: 16px;
+  --floating-button-gap: 8px;
+  --floating-button-radius: 20px;
+  --floating-button-font-size: 16px;
+  --floating-button-line-height: 21px;
+  --floating-button-font-weight: 500;
+  --floating-button-surface: var(--FLOATING_THIN_fill);
+  --floating-button-backdrop: blur(30px) saturate(1.2);
+  --floating-button-shadow:
+    0 8px 48px rgba(0, 0, 0, 0.08),
+    inset 0 10px 80px rgba(0, 0, 0, 0.06),
+    inset 0 -4px 40px rgba(0, 0, 0, 0.03),
+    inset 0.5px 0 0.5px rgba(0, 0, 0, 0.2),
+    inset -0.5px 0 0.75px rgba(40, 40, 40, 0.25),
+    inset 0 -0.5px 0.5px rgba(255, 255, 255, 0.4),
+    inset 0 0.5px 0.75px rgba(255, 255, 255, 0.7);
+  --floating-button-overlay: transparent;
+  --floating-button-outline-opacity: 0;
+  --floating-button-label-opacity: 1;
+  --floating-button-label-offset-y: 0;
+  --floating-button-border: transparent;
+  --floating-button-bg: var(--floating-button-surface);
+  --floating-button-bg-blend-mode: normal;
+  --floating-button-fg: var(--harmony-font-primary);
+
+  position: relative;
+  display: inline-flex;
+  width: var(--floating-button-width);
+  min-width: var(--floating-button-width);
+  min-height: var(--floating-button-height);
+  align-items: center;
+  justify-content: center;
+  gap: var(--floating-button-gap);
+  border: 1px solid var(--floating-button-border);
+  border-radius: var(--floating-button-radius);
+  appearance: none;
+  background: var(--floating-button-bg);
+  background-blend-mode: var(--floating-button-bg-blend-mode);
+  box-shadow: var(--floating-button-shadow);
+  color: var(--floating-button-fg);
+  padding: 0 var(--floating-button-padding-x);
+  backdrop-filter: var(--floating-button-backdrop);
+  -webkit-backdrop-filter: var(--floating-button-backdrop);
+  font-family: "HarmonyHeiTi", "Geist Variable", sans-serif;
+  font-size: var(--floating-button-font-size);
+  font-style: normal;
+  font-weight: var(--floating-button-font-weight);
+  line-height: var(--floating-button-line-height);
+  letter-spacing: 0;
+  white-space: nowrap;
+  user-select: none;
+  box-sizing: border-box;
+  cursor: pointer;
+}
+
+.hm-floating-button-phone::before {
+  content: "";
+  position: absolute;
+  inset: -4px;
+  border-radius: 999px;
+  padding: 2px;
+  background: var(--Floating_backgrount_emphasize_fill);
+  background-blend-mode: var(--floating-button-bg-blend-mode);
+  box-shadow: var(--floating-button-shadow);
+  backdrop-filter: var(--floating-button-backdrop);
+  -webkit-backdrop-filter: var(--floating-button-backdrop);
+  -webkit-mask:
+    linear-gradient(#fff 0 0) content-box,
+    linear-gradient(#fff 0 0);
+  -webkit-mask-composite: xor;
+  mask:
+    linear-gradient(#fff 0 0) content-box,
+    linear-gradient(#fff 0 0);
+  mask-composite: exclude;
+  opacity: var(--floating-button-outline-opacity);
+  pointer-events: none;
+  box-sizing: border-box;
+}
+
+.hm-floating-button-phone::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  border-radius: inherit;
+  background: var(--floating-button-overlay);
+  pointer-events: none;
+}
+
+.hm-floating-button-phone__content {
+  position: relative;
+  z-index: 1;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: inherit;
+}
+
+.hm-floating-button-phone__label {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  opacity: var(--floating-button-label-opacity);
+  transform: translateY(var(--floating-button-label-offset-y));
+}
+
+.hm-floating-button-phone__spinner {
+  flex-shrink: 0;
+  width: 24px;
+  height: 24px;
+}
+
+.hm-floating-button-phone--small .hm-floating-button-phone__spinner {
+  width: 16px;
+  height: 16px;
+}
+
+.hm-floating-button-phone--small {
+  --floating-button-width: 72px;
+  --floating-button-height: 28px;
+  --floating-button-padding-x: 8px;
+  --floating-button-gap: 4px;
+  --floating-button-radius: 14px;
+  --floating-button-font-size: 14px;
+  --floating-button-line-height: 20px;
+}
+
+.hm-floating-button-phone--medium.hm-floating-button-phone--state-Loading {
+  --floating-button-width: 128px;
+}
+
+.hm-floating-button-phone--small.hm-floating-button-phone--state-Loading {
+  --floating-button-width: 92px;
+}
+
+/* 标准 — Light/Blur/FLOATING_THIN 多层材质（不含 Emphasized / Selected） */
+.hm-floating-button-phone--opacity-standard:not(
+    .hm-floating-button-phone--type-Emphasized
+  ):not(.hm-floating-button-phone--type-Selected) {
+  isolation: isolate;
+  --floating-button-surface: transparent;
+  --floating-button-backdrop: none;
+  --floating-button-shadow: none;
+  --floating-button-bg: transparent;
+}
+
+.hm-floating-button-phone--opacity-standard:not(
+    .hm-floating-button-phone--type-Emphasized
+  ):not(.hm-floating-button-phone--type-Selected)
+  > .hm-material-style-layer {
+  z-index: -1;
+}
+
+/* 标准 + Emphasized / Selected — 沿用原 token 方案，不叠材质层 */
+.hm-floating-button-phone--opacity-standard.hm-floating-button-phone--type-Emphasized,
+.hm-floating-button-phone--opacity-standard.hm-floating-button-phone--type-Selected {
+  --floating-button-surface: var(--FLOATING_THIN_fill);
+  --floating-button-backdrop: blur(30px) saturate(1.2);
+}
+
+.hm-floating-button-phone--opacity-standard.hm-floating-button-phone--type-Emphasized
+  > .hm-material-style-layer,
+.hm-floating-button-phone--opacity-standard.hm-floating-button-phone--type-Selected
+  > .hm-material-style-layer {
+  display: none;
+}
+
+.hm-floating-button-phone--opacity-strong {
+  --floating-button-surface: var(--Material_background_ULTRA_THIN_fill);
+  --floating-button-backdrop: blur(8px);
+  --floating-button-shadow: 0 8px 48px rgba(0, 0, 0, 0.08);
+}
+
+.hm-floating-button-phone--opacity-downshift {
+  --floating-button-surface: var(--comp_background_color_floating_smooth_fill);
+  --floating-button-backdrop: none;
+  --floating-button-border: var(--Floating_background_line_fill);
+  --floating-button-shadow: 0 8px 48px rgba(0, 0, 0, 0.08);
+}
+
+.hm-floating-button-phone--opacity-weak {
+  --floating-button-surface: var(--Floating_background_weak_fill);
+  --floating-button-backdrop: blur(20px) saturate(1.08);
+  --floating-button-shadow:
+    0 8px 48px rgba(0, 0, 0, 0.08),
+    inset 0 0 0 0.5px rgba(255, 255, 255, 0.35),
+    inset 0 1px 1px rgba(255, 255, 255, 0.3);
+}
+
+.hm-floating-button-phone--type-Emphasized {
+  --floating-button-bg: var(--Floating_backgrount_emphasize_fill);
+  --floating-button-bg-blend-mode: normal, normal;
+  --floating-button-fg: var(--harmony-font-on-primary);
+}
+
+.hm-floating-button-phone--type-Normal {
+  --floating-button-fg: var(--harmony-font-emphasize);
+}
+
+.hm-floating-button-phone--type-Warning {
+  --floating-button-fg: var(--harmony-warning);
+}
+
+.hm-floating-button-phone--type-Selected {
+  --floating-button-bg: var(--Floating_backgrount_emphasize_secondary_fill);
+  --floating-button-bg-blend-mode: var(--Floating_backgrount_emphasize_secondary_fill_blend_mode);
+  --floating-button-fg: var(--harmony-font-primary);
+  --floating-button-font-weight: 400;
+  --floating-button-label-offset-y: 1px;
+}
+
+.hm-floating-button-phone--medium.hm-floating-button-phone--type-Selected {
+  --floating-button-height: 28px;
+  --floating-button-radius: 14px;
+}
+
+.hm-floating-button-phone--type-Unselected {
+  --floating-button-fg: var(--harmony-font-primary);
+  --floating-button-font-weight: 400;
+  --floating-button-label-offset-y: 1px;
+}
+
+.hm-floating-button-phone--medium.hm-floating-button-phone--type-Unselected {
+  --floating-button-height: 28px;
+  --floating-button-radius: 14px;
+}
+
+.hm-floating-button-phone--state-Hover {
+  --floating-button-overlay: var(--harmony-interactive-hover);
+}
+
+.hm-floating-button-phone--state-Pressed {
+  --floating-button-overlay: var(--harmony-interactive-click);
+}
+
+.hm-floating-button-phone--state-Focus {
+  --floating-button-outline-opacity: 1;
+}
+
+.hm-floating-button-phone--state-Disabled {
+  --floating-button-label-opacity: 0.4;
+}
+
+.hm-floating-button-phone:disabled {
+  cursor: default;
+}
+
+.hm-floating-button-phone:active:not(:disabled):not(.hm-floating-button-phone--state-Pressed) {
+  --floating-button-overlay: var(--harmony-interactive-click);
+}
+
+.hm-floating-button-phone:focus-visible:not(:disabled):not(.hm-floating-button-phone--state-Focus) {
+  --floating-button-outline-opacity: 1;
+}

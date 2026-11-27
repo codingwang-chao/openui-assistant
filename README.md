@@ -37,18 +37,18 @@ LangGraph 脚手架则把实现放在 `src/agent.ts` 中。
 
 ## 智能 UI 回答
 
-`src/lib/library.ts` 从 `@openuidev/intelligent-ui-library`（固定为 `0.0.2`）
-重新导出 `library` 和 `promptOptions`。回答以 `Col` 开头，
-并使用 `Title`、`Text`、`Table`、`Chart` 和 `Form` 等组件。
-起始提示会使用这套组件演示表格、交互式图表和表单。
+`src/lib/library.ts` 从 `src/lib/hos7` 重新导出 `library` 和 `promptOptions`。
+回答以 `AppShell` 开头，里面用 `Section`、`ListGroup`、`Card`、`Chart`、`Form`
+等 HOS7 组件组织页面。组件库按 9 组注册：页面结构、布局、文本、交互与表单、
+媒体与图表、反馈与浮层，以及 design-system 的 3 组现成区块，共 82 个组件。
 
 `npm run generate` 会先执行 `openui generate src/lib/library.ts --spec --out src/generated/spec.json`，
-再运行 `node scripts/localize-spec.mjs` 把基础组件、分组说明和内置函数的英文介绍替换为中文。
+再运行 `node scripts/localize-spec.mjs` 把组件、分组说明和内置函数的英文介绍替换为中文。
 它会在 `npm run dev` 之前自动运行。修改组件库或 prompt 选项后，
 在 `npm run build` 之前也需要运行它。已提交的 spec 会作为组件库和
 prompt 选项传给 `generateSystemPrompt({ library, promptOptions })`（本地生成，
 不经过 OpenUI Gateway）。基础规则和示例的中文版本在 `src/lib/base-prompt-zh.ts`，
-旅行规则和示例在 `src/lib/library.ts`；新增基础组件或函数时，请在
+页面规范在 `src/lib/page-spec-zh.ts`；新增组件或函数时，请在
 `scripts/localize-spec.mjs` 中补充对应中文描述，脚本会对未翻译的条目打印警告。
 
 聊天仍然使用 `@openuidev/react-ui` 中的 `AgentInterface`、适配器、主题和样式。
@@ -56,24 +56,24 @@ prompt 选项传给 `generateSystemPrompt({ library, promptOptions })`（本地�
 因此回答既会跟随系统偏好，也会跟随页脚的浅色/深色切换。
 以前使用旧组件名保存的回答无法用这个组件库渲染；请开始新的对话。
 
-## 旅行组件（Wayfarer）
+## design-system 现成区块
 
-`src/lib/travel/travel-components.tsx` 在智能 UI 组件集之上添加了六个领域组件：
+`src/registry/design-system/` 是从 `C:\workspace\design-system` 复制过来的 Harmony
+组件库与 42 个 Block（音乐、影视、榜单、筛选、阅读等整块页面区块）。42 个 Block
+已经全部接进 Lang，组件定义在 `src/lib/ds/blocks.tsx`，分组和说明在
+`src/lib/ds/index.ts`。
 
-| 组件              | 用途                                                              |
-| ----------------- | ----------------------------------------------------------------- |
-| `TripSummary`     | 开篇卡片：目的地、日期、出行人数、预算和节奏。                     |
-| `ItineraryDay`    | 计划中的一天，带有时间线轨道和子块。                               |
-| `PlaceCard`       | 景点、餐厅、住宿、公园、场馆或商店，含费用/评分。                  |
-| `TransportLeg`    | 两地之间的航班、火车、巴士、汽车、渡轮或步行。                     |
-| `BudgetBreakdown` | 堆叠条形图预算，带图例和各项占比。                                 |
-| `PackingList`     | 交互式清单，自带勾选状态和进度。                                   |
+- 每个 Block 只做一层薄绑定：英文 prop 映射到原稿的中文 prop，外面包 `.ds-scope`。
+- 360px 宽的区块用负边距抵消 AppShell 的 16px 页边距；656px 的 `ArtistResultCard`
+  等比缩到 0.5；`RankingBanner` 隐藏自带的重复状态栏/标题栏。
+- 这些区块已经自带标题、间距和深色背景，一个页面选 1 到 3 个就够，不要和
+  HOS7 组件逐像素混搭。
+- 来源、体积、对源码做的 5 类兼容改动和完整 Block 清单见
+  `src/registry/design-system/README.md`。
 
-`src/lib/library.ts` 用这套组件扩展了 `library`，并把旅行规则、前言和
-完整示例追加到 `promptOptions`。修改这两个文件中的任意一个后，请运行
-`npm run generate`；服务端发给模型的是已提交的 `src/generated/spec.json`。
-生成后 `scripts/localize-spec.mjs` 会把 spec 中的说明文字统一为中文。
-组件读取 `--openui-intelligent-*` 主题变量，因此会跟随聊天的浅色/深色模式。
+**代价**：组件数从 40 增加到 82，`src/generated/spec.json` 从约 118 KB 增到约
+185 KB。prompt 变长后，模型选组件的准确率可能下降，所以每组的说明都限制了
+使用场景。
 
 ## 界面语言
 
@@ -166,7 +166,7 @@ API 支持的 provider 工具。
 ## SDK 包
 
 - `@openuidev/lang-core` — `/api/chat` 路由使用的 `generateSystemPrompt({ library, promptOptions })`。
-- `@openuidev/intelligent-ui-library` — 回答组件、prompt 选项和回答主题。
+- `@openuidev/react-lang` — `defineComponent`、`createLibrary` 和 `<Renderer>`。
 - `@openuidev/react-ui` — 聊天 UI 运行时
   （`AgentInterface`、`fetchLLM`、`ModelSwitcher`、存储/流式契约）。
 

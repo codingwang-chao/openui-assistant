@@ -1,0 +1,284 @@
+.snackbar-root {
+  position: relative;
+  display: inline-flex;
+  min-width: 328px;
+  max-width: 400px;
+  align-items: center;
+  gap: 8px;
+  overflow: visible;
+  border-radius: 18px;
+  padding-left: 12px;
+  padding-right: 8px;
+  box-sizing: border-box;
+  background-color: var(
+    --COMPONENT_ULTRA_THICK_fill,
+    var(--harmony-comp-background-primary)
+  );
+  backdrop-filter: blur(40px);
+  -webkit-backdrop-filter: blur(40px);
+  box-shadow: 0px 10px 60px 0px rgba(0, 0, 0, 0.2);
+}
+
+.snackbar-root[data-left-region="1"] {
+  min-height: 48px;
+}
+
+.snackbar-root[data-left-region="2"] {
+  min-height: 54px;
+}
+
+/* ── 左侧区域 ── */
+.snackbar-left,
+.snackbar-right {
+  position: relative;
+  z-index: 1;
+}
+
+.snackbar-left {
+  display: inline-flex;
+  width: 196px;
+  min-width: 0;
+  flex: 0 0 196px;
+  align-items: center;
+  gap: 12px;
+}
+
+.snackbar-root[data-left-region="1"] .snackbar-left {
+  padding-top: 12px;
+  padding-bottom: 12px;
+}
+
+/* Region 1 + image: padT=8 padB=8 (Pixso 属性1=image, 48px single-line) */
+.snackbar-root[data-left-region="1"][data-left-icon-type="image"] .snackbar-left {
+  padding-top: 8px;
+  padding-bottom: 8px;
+}
+
+.snackbar-root[data-left-region="2"] .snackbar-left {
+  padding-top: 8px;
+  padding-bottom: 8px;
+}
+
+.snackbar-icon {
+  display: inline-flex;
+  flex: 0 0 auto;
+  align-items: center;
+  justify-content: center;
+  color: var(--harmony-icon-primary);
+}
+
+/* ── Image variant — Pixso 属性 1=image, 32×32, cornerRadius=8 ── */
+.snackbar-image {
+  display: inline-flex;
+  flex: 0 0 32px;
+  width: 32px;
+  height: 32px;
+  align-items: center;
+  justify-content: center;
+  border-radius: 8px;
+  overflow: hidden;
+}
+
+.snackbar-image > img {
+  width: 32px;
+  height: 32px;
+  object-fit: cover;
+  border-radius: 8px;
+}
+
+.snackbar-image-placeholder {
+  width: 32px;
+  height: 32px;
+  border-radius: 8px;
+  background: var(--harmony-interactive-hover, rgba(0, 0, 0, 0.047));
+}
+
+.snackbar-copy {
+  display: inline-flex;
+  min-width: 0;
+  flex: 1 1 auto;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 2px;
+}
+
+.snackbar-title,
+.snackbar-subtitle {
+  min-width: 0;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  font-family: "HarmonyHeiTi", "Noto Sans SC", "Geist Variable", sans-serif;
+  letter-spacing: 0;
+}
+
+.snackbar-title {
+  color: var(--harmony-font-primary);
+  font-size: 14px;
+  font-style: normal;
+  font-weight: 500;
+  line-height: 20px;
+}
+
+.snackbar-title--single {
+  flex: 1 1 auto;
+  font-weight: 400;
+  line-height: 22px;
+}
+
+.snackbar-subtitle {
+  color: var(--harmony-font-secondary);
+  font-size: 12px;
+  font-style: normal;
+  font-weight: 400;
+  line-height: 16px;
+}
+
+/* ── 右侧区域 ── */
+.snackbar-right {
+  margin-left: auto;
+  display: inline-flex;
+  flex: 0 0 auto;
+  align-items: center;
+}
+
+/* Right variant: button+arrow — Pixso gap=10 */
+.snackbar-right--button-arrow {
+  gap: 10px;
+}
+
+/* Right variant: smallbutton+cancel — Pixso gap=8 */
+.snackbar-right--smallbutton-cancel {
+  gap: 8px;
+}
+
+/* Right variant: cancel — Pixso gap=0 */
+.snackbar-right--cancel {
+  gap: 0;
+}
+
+/* Right variant: text button — Pixso gap=0 */
+.snackbar-right--text-button {
+  gap: 0;
+}
+
+/* Right variant: text+cancel — Pixso gap=0 */
+.snackbar-right--text-cancel {
+  gap: 0;
+}
+
+/* ── Text button (Pixso: Nomal/Hover/Pressed/Disable) ── */
+.snackbar-text-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  height: 32px;
+  min-width: 72px;
+  padding: 6px 8px;
+  border: 0;
+  border-radius: 16px;
+  background: transparent;
+  color: var(--harmony-font-emphasize, #0a59f7);
+  font-family: "HarmonyHeiTi", "Noto Sans SC", "Geist Variable", sans-serif;
+  font-size: 14px;
+  font-weight: 400;
+  line-height: 20px;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: background 0.15s ease, opacity 0.15s ease;
+}
+
+/* Nomal (default) — transparent bg, blue text */
+.snackbar-text-btn--Nomal {
+  background: transparent;
+}
+
+/* Hover — Light/interactive_hover */
+.snackbar-text-btn--Hover {
+  background: var(--harmony-interactive-hover, rgba(0, 0, 0, 0.047));
+}
+
+/* Pressed — Light/interactive_pressed */
+.snackbar-text-btn--Pressed {
+  background: var(--harmony-interactive-pressed, rgba(0, 0, 0, 0.098));
+}
+
+/* Disable — opacity 0.4, no pointer */
+.snackbar-text-btn--Disable {
+  opacity: 0.4;
+  cursor: not-allowed;
+}
+
+/* ── Action button for button+arrow variant ── */
+.snackbar-action-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: var(--harmony-font-emphasize);
+  font-family: "HarmonyHeiTi", "Noto Sans SC", "Geist Variable", sans-serif;
+  font-size: 14px;
+  font-weight: 400;
+  line-height: 20px;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: opacity 0.2s ease;
+}
+.snackbar-action-btn:active { opacity: 0.6; }
+
+.snackbar-action-text {
+  white-space: nowrap;
+}
+
+/* ── Arrow icon in button+arrow ── */
+.snackbar-arrow {
+  width: 12px;
+  height: 24px;
+  flex: 0 0 12px;
+  color: currentColor;
+}
+
+/* ── Emphasized Button-Phone for smallbutton+cancel ── */
+.snackbar-emphasized-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: auto;
+  min-width: auto;
+  height: 28px;
+  padding: 0 8px;
+  border: 0;
+  border-radius: 14px;
+  background: var(--harmony-font-emphasize, #0a59f7);
+  color: #fff;
+  font-family: "HarmonyHeiTi", "Noto Sans SC", "Geist Variable", sans-serif;
+  font-size: 14px;
+  font-weight: 500;
+  line-height: 20px;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: opacity 0.2s ease;
+}
+.snackbar-emphasized-btn:active { opacity: 0.7; }
+
+/* ── Close button ── */
+.snackbar-close-btn {
+  display: inline-flex;
+  height: 32px;
+  width: 32px;
+  align-items: center;
+  justify-content: center;
+  border: 0;
+  border-radius: 16px;
+  background: transparent;
+  color: var(--harmony-icon-primary);
+  cursor: pointer;
+  padding: 0;
+  transition: background-color 150ms ease;
+}
+
+.snackbar-close-btn:active {
+  background: rgba(0, 0, 0, 0.0980392173);
+}

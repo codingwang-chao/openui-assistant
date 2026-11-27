@@ -1,0 +1,490 @@
+/* ============================================
+   recommended-new-games Block
+   Pixso source: item-id=38:7806
+   Title (SubHeader) + featured 328×328 card + 2×(160×248) small cards
+   Vertical layout, dark theme
+   Gradient overlay: PNG image per card (no backdrop-filter blur)
+   ============================================ */
+
+.recommended-new-games {
+  --rng-primary: rgba(255, 255, 255, 0.9);
+  --rng-secondary: rgba(255, 255, 255, 0.7);
+  --rng-tertiary: rgba(255, 255, 255, 0.6);
+  --rng-divider: rgba(255, 255, 255, 0.2);
+
+  --rng-width: 328px;
+
+  /* Featured card */
+  --rng-featured-width: 328px;
+  --rng-featured-height: 328px;
+  --rng-featured-radius: 20px;
+  --rng-featured-logo-size: 40px;
+  --rng-featured-bottom-bar-height: 64px;
+  --rng-featured-bottom-bar-color: rgba(0, 0, 0, 0.1);
+  --rng-featured-info-height: 40px;
+  --rng-featured-info-px: 12px;
+  --rng-featured-info-gap: 12px;
+
+  /* Content section (Pixso 容器 2 304×63) */
+  --rng-content-width: 304px;
+  --rng-content-gap: 2px;
+  --rng-content-px: 12px;
+  --rng-content-bottom: 68px;
+  --rng-content-tag-font-size: 12px;
+  --rng-content-tag-weight: 400;
+  --rng-content-tag-line: 16px;
+  --rng-content-title-font-size: 20px;
+  --rng-content-title-weight: 500;
+  --rng-content-title-line: 28px;
+  --rng-content-desc-font-size: 12px;
+  --rng-content-desc-weight: 400;
+  --rng-content-desc-line: 16px;
+
+  /* Info row (Pixso 容器 3 304×40) */
+  --rng-info-title-size: 16px;
+  --rng-info-title-weight: 500;
+  --rng-info-title-line: 21px;
+  --rng-info-category-size: 12px;
+  --rng-info-category-weight: 400;
+  --rng-info-category-line: 16px;
+
+  /* Small cards */
+  --rng-small-width: 160px;
+  --rng-small-height: 248px;
+  --rng-small-radius: 20px;
+  --rng-small-logo-size: 40px;
+  --rng-small-copy-px: 12px;
+  --rng-small-copy-bottom: 67px; /* Pixso: category bottom = 248-181=67px */
+  --rng-small-title-size: 16px;
+  --rng-small-title-weight: 500;
+  --rng-small-title-line: 21px;
+  --rng-small-category-size: 12px;
+  --rng-small-category-weight: 400;
+  --rng-small-category-line: 16px;
+  --rng-small-play-icon-top: 67px;
+  --rng-small-play-icon-left: 62px;
+
+  /* Grid & gaps */
+  --rng-card-gap: 8px;
+  --rng-featured-to-small-gap: 8px;
+
+  /* Play button (Pixso Buttons/Small/Normal/Enabled 60×28) */
+  --rng-play-btn-min-width: 60px;
+  --rng-play-btn-height: 28px;
+  --rng-play-btn-radius: 14px;
+  --rng-play-btn-px: 16px;
+  --rng-play-btn-py: 4px;
+  --rng-play-btn-font-size: 14px;
+  --rng-play-btn-font-weight: 500;
+  --rng-play-btn-fill: rgba(255, 255, 255, 0.1);
+  --rng-play-btn-text: rgba(255, 255, 255, 0.9);
+
+  /* Play icon circle (Pixso 组合 29614 36×36) */
+  --rng-play-icon-circle-size: 36px;
+  --rng-play-icon-circle-blur: 10px;
+  --rng-play-icon-circle-fill: rgba(0, 0, 0, 0.2);
+  --rng-play-icon-circle-stroke-from: rgba(255, 255, 255, 0.2);
+  --rng-play-icon-circle-stroke-to: rgba(255, 255, 255, 0.05);
+
+  position: relative;
+  width: var(--rng-width);
+  box-sizing: border-box;
+  color: var(--rng-primary);
+  font-family: "HarmonyHeiTi", "HarmonyOS Sans", "PingFang SC", sans-serif;
+  overflow: hidden;
+}
+
+.recommended-new-games,
+.recommended-new-games * {
+  box-sizing: border-box;
+}
+
+/* ---- Light mode ---- */
+.recommended-new-games[data-color-mode="light"] {
+  --rng-primary: rgba(0, 0, 0, 0.9);
+  --rng-secondary: rgba(0, 0, 0, 0.6);
+  --rng-tertiary: rgba(0, 0, 0, 0.4);
+  --rng-divider: rgba(0, 0, 0, 0.15);
+  --rng-play-btn-fill: rgba(0, 0, 0, 0.1);
+  --rng-play-btn-text: rgba(0, 0, 0, 0.9);
+  --rng-play-icon-circle-fill: rgba(255, 255, 255, 0.2);
+  --rng-play-icon-circle-stroke-from: rgba(0, 0, 0, 0.2);
+  --rng-play-icon-circle-stroke-to: rgba(0, 0, 0, 0.05);
+  --rng-featured-bottom-bar-color: rgba(255, 255, 255, 0.1);
+}
+
+/* ============================================
+   SubHeader dark-theme裁剪 — 复用 SubHeader Component
+   SubHeader 默认为 Light 主题（18px sans-serif）
+   我们裁剪为 Dark 游戏主题：24px serif + 12px 副标题
+   ============================================ */
+
+.recommended-new-games__subheader {
+  /* 暗色主题色彩覆盖 */
+  background: transparent;
+}
+
+.recommended-new-games__subheader .subheader__title {
+  font-size: 18px;
+  font-weight: 700;
+  line-height: 24px;
+  color: var(--rng-primary);
+}
+
+.recommended-new-games__subheader .subheader__subtitle {
+  font-size: 14px;
+  font-weight: 500;
+  line-height: 18px;
+  color: var(--rng-tertiary);
+}
+
+.recommended-new-games__subheader .subheader__action--emphasize {
+  color: var(--rng-secondary);
+}
+
+/* Light mode SubHeader overrides */
+.recommended-new-games[data-color-mode="light"] .recommended-new-games__subheader .subheader__title {
+  color: var(--rng-primary);
+}
+
+.recommended-new-games[data-color-mode="light"] .recommended-new-games__subheader .subheader__subtitle {
+  color: var(--rng-tertiary);
+}
+
+.recommended-new-games[data-color-mode="light"] .recommended-new-games__subheader .subheader__action--emphasize {
+  color: var(--rng-secondary);
+}
+
+/* ---- Featured card 328×328 ---- */
+.recommended-new-games__featured {
+  position: relative;
+  width: var(--rng-featured-width);
+  height: var(--rng-featured-height);
+  border-radius: var(--rng-featured-radius);
+  overflow: hidden;
+  clip-path: inset(0 round var(--rng-featured-radius));
+  background: #1a1a1a;
+  margin-bottom: var(--rng-featured-to-small-gap);
+}
+
+.recommended-new-games__featured-bg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  border-radius: inherit;
+  object-fit: cover;
+  display: block;
+  z-index: 0;
+}
+
+/* 模糊层 — 覆盖底部 182px，mask 控制透明度 */
+.recommended-new-games__featured-gradient-blur {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 100%;
+  height: 182px;
+  border-radius: 0 0 var(--rng-featured-radius) var(--rng-featured-radius);
+  z-index: 1;
+  pointer-events: none;
+  -webkit-backdrop-filter: blur(40px);
+  backdrop-filter: blur(40px);
+}
+
+/* 颜色渐变层 — 用 mask 同时控制颜色和背景模糊的透明度，避免硬切线 */
+.recommended-new-games__featured-gradient-tint {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 100%;
+  height: 182px;
+  border-radius: 0 0 var(--rng-featured-radius) var(--rng-featured-radius);
+  z-index: 2;
+  pointer-events: none;
+  background: #0b2417;
+  -webkit-mask-image: linear-gradient(
+    180deg,
+    rgba(0, 0, 0, 0) 0%,
+    rgba(0, 0, 0, 0.8) 60%,
+    rgba(0, 0, 0, 1) 100%
+  );
+  mask-image: linear-gradient(
+    180deg,
+    rgba(0, 0, 0, 0) 0%,
+    rgba(0, 0, 0, 0.8) 60%,
+    rgba(0, 0, 0, 1) 100%
+  );
+  -webkit-backdrop-filter: blur(70px) saturate(130%);
+  backdrop-filter: blur(70px) saturate(130%);
+}
+
+/* 半透明底栏 — Pixso 矩形 542370 (328×64) rgba(0,0,0,0.1) */
+.recommended-new-games__featured-bottom-bar {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 100%;
+  height: var(--rng-featured-bottom-bar-height);
+  border-radius: 0 0 var(--rng-featured-radius) var(--rng-featured-radius);
+  background: var(--rng-featured-bottom-bar-color);
+  z-index: 3;
+}
+
+.recommended-new-games__featured-badge {
+  position: absolute;
+  top: 8px;
+  left: 8px;
+  z-index: 6;
+}
+
+/* ---- Content section (Pixso 容器 2 304×63) ---- */
+.recommended-new-games__featured-content {
+  position: absolute;
+  width: var(--rng-content-width);
+  bottom: var(--rng-content-bottom);
+  left: var(--rng-content-px);
+  z-index: 4;
+  display: flex;
+  flex-direction: column;
+  gap: var(--rng-content-gap);
+}
+
+.recommended-new-games__content-tag {
+  font-size: var(--rng-content-tag-font-size);
+  font-weight: var(--rng-content-tag-weight);
+  line-height: var(--rng-content-tag-line);
+  color: rgba(255, 255, 255, 0.9);
+}
+
+.recommended-new-games[data-color-mode="light"] .recommended-new-games__content-tag {
+  color: rgba(0, 0, 0, 0.9);
+}
+
+.recommended-new-games__content-title {
+  font-size: var(--rng-content-title-font-size);
+  font-weight: var(--rng-content-title-weight);
+  line-height: var(--rng-content-title-line);
+  color: rgba(255, 255, 255, 0.9);
+}
+
+.recommended-new-games[data-color-mode="light"] .recommended-new-games__content-title {
+  color: rgba(0, 0, 0, 0.9);
+}
+
+.recommended-new-games__content-description {
+  font-size: var(--rng-content-desc-font-size);
+  font-weight: var(--rng-content-desc-weight);
+  line-height: var(--rng-content-desc-line);
+  color: rgba(255, 255, 255, 0.9);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.recommended-new-games[data-color-mode="light"] .recommended-new-games__content-description {
+  color: rgba(0, 0, 0, 0.9);
+}
+
+/* ---- Info row (Pixso 容器 3 304×40) ---- */
+.recommended-new-games__featured-info {
+  position: absolute;
+  bottom: 12px;
+  left: var(--rng-featured-info-px);
+  right: var(--rng-featured-info-px);
+  height: var(--rng-featured-info-height);
+  z-index: 5;
+  display: flex;
+  align-items: center;
+  gap: var(--rng-featured-info-gap);
+}
+
+.recommended-new-games__featured-logo {
+  width: var(--rng-featured-logo-size);
+  height: var(--rng-featured-logo-size);
+  border-radius: 8px;
+  object-fit: cover;
+  flex-shrink: 0;
+  background: rgba(0, 0, 0, 0.3);
+}
+
+.recommended-new-games__featured-text {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.recommended-new-games__featured-title {
+  color: var(--rng-primary);
+  font-size: var(--rng-info-title-size);
+  font-weight: var(--rng-info-title-weight);
+  line-height: var(--rng-info-title-line);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.recommended-new-games__featured-category {
+  color: var(--rng-tertiary);
+  font-size: var(--rng-info-category-size);
+  font-weight: var(--rng-info-category-weight);
+  line-height: var(--rng-info-category-line);
+}
+
+/* ---- Play button (Pixso Buttons/Small/Normal/Enabled 60×28 r=14) ---- */
+.recommended-new-games__play-btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-width: var(--rng-play-btn-min-width);
+  height: var(--rng-play-btn-height);
+  padding: var(--rng-play-btn-py) var(--rng-play-btn-px);
+  border: none;
+  border-radius: var(--rng-play-btn-radius);
+  background: var(--rng-play-btn-fill);
+  color: var(--rng-play-btn-text);
+  font-family: "HarmonyHeiTi", "HarmonyOS Sans", sans-serif;
+  font-size: var(--rng-play-btn-font-size);
+  font-weight: var(--rng-play-btn-font-weight);
+  cursor: pointer;
+  flex-shrink: 0;
+  white-space: nowrap;
+  transition: background 0.2s;
+}
+
+
+/* ---- Small card grid ---- */
+.recommended-new-games__small-grid {
+  display: flex;
+  gap: var(--rng-card-gap);
+}
+
+/* ---- Small card 160×248 ---- */
+.recommended-new-games__small {
+  position: relative;
+  width: var(--rng-small-width);
+  height: var(--rng-small-height);
+  border-radius: var(--rng-small-radius);
+  overflow: hidden;
+  clip-path: inset(0 round var(--rng-small-radius));
+  background: #1a1a1a;
+  flex-shrink: 0;
+}
+
+.recommended-new-games__small-bg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  border-radius: inherit;
+  object-fit: cover;
+  display: block;
+  z-index: 0;
+}
+
+/* 模糊渐变 blur 层 — 覆盖底部 155px，mask 控制透明度 */
+.recommended-new-games__small-gradient-blur {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 100%;
+  height: 155px;
+  border-radius: 0 0 var(--rng-small-radius) var(--rng-small-radius);
+  z-index: 1;
+  pointer-events: none;
+  -webkit-backdrop-filter: blur(40px);
+  backdrop-filter: blur(40px);
+}
+
+.recommended-new-games__small-badge {
+  position: absolute;
+  top: 6px;
+  left: 6px;
+  z-index: 4;
+}
+
+/* HM Symbol play icon — 毛玻璃圆圈 (36×36) + play_fill icon (24px) */
+.recommended-new-games__play-icon-circle {
+  position: absolute;
+  width: var(--rng-play-icon-circle-size);
+  height: var(--rng-play-icon-circle-size);
+  top: var(--rng-small-play-icon-top);
+  left: var(--rng-small-play-icon-left);
+  z-index: 3;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  /* Glass effect: background blur (Pixso radius=20 → CSS 20/2=10) + semi-transparent fill */
+  background: var(--rng-play-icon-circle-fill);
+  -webkit-backdrop-filter: blur(var(--rng-play-icon-circle-blur));
+  backdrop-filter: blur(var(--rng-play-icon-circle-blur));
+  /* Gradient stroke: linear-gradient from rgba(255,255,255,0.2) to rgba(255,255,255,0.05) */
+  border: 0.6px solid transparent;
+  background-image:
+    var(--rng-play-icon-circle-fill),
+    linear-gradient(to bottom, var(--rng-play-icon-circle-stroke-from), var(--rng-play-icon-circle-stroke-to));
+  background-origin: border-box;
+  background-clip: padding-box, border-box;
+}
+
+.recommended-new-games__play-icon {
+  color: rgba(255, 255, 255, 0.9);
+  line-height: 1;
+}
+
+.recommended-new-games[data-color-mode="light"] .recommended-new-games__play-icon {
+  color: rgba(0, 0, 0, 0.9);
+}
+
+.recommended-new-games__small-logo {
+  position: absolute;
+  bottom: 12px;
+  left: var(--rng-small-copy-px);
+  width: var(--rng-small-logo-size);
+  height: var(--rng-small-logo-size);
+  border-radius: 8px;
+  object-fit: cover;
+  z-index: 3;
+  background: rgba(0, 0, 0, 0.3);
+}
+
+.recommended-new-games__small-copy {
+  position: absolute;
+  bottom: var(--rng-small-copy-bottom);
+  left: var(--rng-small-copy-px);
+  right: var(--rng-small-copy-px);
+  z-index: 2;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.recommended-new-games__small-title {
+  color: var(--rng-primary);
+  font-size: var(--rng-small-title-size);
+  font-weight: var(--rng-small-title-weight);
+  line-height: var(--rng-small-title-line);
+  margin: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.recommended-new-games__small-category {
+  color: var(--rng-tertiary);
+  font-size: var(--rng-small-category-size);
+  font-weight: var(--rng-small-category-weight);
+  line-height: var(--rng-small-category-line);
+  margin: 0;
+}
+
+/* Small card play button — variant */
+.recommended-new-games__play-btn--small {
+  position: absolute;
+  bottom: 18px;
+  right: 12px;
+  z-index: 4;
+}

@@ -1,0 +1,158 @@
+/* QRCode — Harmony shadcn component
+ * Pixso source: https://pixso.cn/app/design/H81fph4IPxYjDA3GCQmGGQ?item-id=5413:349
+ * Variants: 类型 (Routine|Avatar|Icon|Default) × 状态 (Default|Error|Loading)
+ */
+
+.qrcode-container {
+  position: relative;
+  width: 240px;
+  height: 240px;
+  border-radius: 12px;
+  background-color: var(--harmony-comp-background-primary);
+  overflow: hidden;
+}
+
+/* QR code area: 206×206 centered within the 240×240 container (17px padding) */
+.qrcode-area {
+  position: absolute;
+  top: 17px;
+  left: 17px;
+  width: 206px;
+  height: 206px;
+}
+
+.qrcode-svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.qrcode-svg__background {
+  fill: var(--harmony-comp-background-primary);
+}
+
+.qrcode-svg__modules {
+  fill: var(--harmony-comp-foreground-primary);
+}
+
+/* Faded QR for Error/Loading states */
+.qrcode-area--dimmed {
+  opacity: 0.1;
+}
+
+/* ─── Avatar overlay (类型=Avatar) ─── */
+
+.qrcode-avatar-layer {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  pointer-events: none;
+}
+
+.qrcode-avatar-placeholder {
+  width: 56px;
+  height: 56px;
+  border-radius: 50%;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background-color: var(--harmony-comp-foreground-primary);
+}
+
+.qrcode-avatar-placeholder img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+/* ─── App Icon overlay (类型=Icon) ─── */
+
+.qrcode-icon-layer {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  pointer-events: none;
+}
+
+.qrcode-icon-placeholder {
+  width: 56px;
+  height: 56px;
+  border-radius: 14px;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background-color: var(--harmony-comp-foreground-primary);
+}
+
+.qrcode-icon-placeholder img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+/* ─── Error state overlay ─── */
+
+.qrcode-error-layer {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 0;
+}
+
+.qrcode-refresh-icon {
+  width: 40px;
+  height: 40px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--harmony-icon-primary);
+  background: none;
+  border: none;
+  cursor: pointer;
+  padding: 0;
+  margin-bottom: 8px;
+}
+
+.qrcode-error-text {
+  font-family: "HarmonyHeiTi", "Noto Sans SC", sans-serif;
+  font-weight: 500;
+  font-size: 16px;
+  line-height: 22px;
+  letter-spacing: 0;
+  text-align: center;
+  color: var(--harmony-font-primary);
+  max-width: 206px;
+  padding: 0 8px;
+}
+
+/* ─── Loading state overlay ─── */
+
+.qrcode-loading-layer {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--harmony-icon-secondary);
+}

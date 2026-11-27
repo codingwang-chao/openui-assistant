@@ -1,0 +1,23 @@
+.hm-loading-progress-bar {
+  width: 328px;
+  height: 24px;
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  background: transparent;
+}
+
+.hm-loading-progress-bar__segment {
+  height: 2px;
+  flex: 1 1 0;
+  min-width: 0;
+  border-radius: 3.125px;
+  background-color: var(--harmony-icon-on-fourth);
+}
+
+.hm-loading-progress-bar__segment[data-active="true"] {
+  opacity: 0.9000000358;
+  background-color: var(--harmony-icon-on-primary);
+}

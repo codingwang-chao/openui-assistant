@@ -1,0 +1,365 @@
+.hm-floating-title-bar {
+  --hm-floating-title-bar-height: 92px;
+  --hm-floating-title-bar-surface-height: 124px;
+  --hm-floating-title-bar-gradient-fill: var(
+    --comp_background_gradient_smooth_fill,
+    rgba(241, 243, 245, 0.95)
+  );
+  --hm-floating-title-bar-title-color: var(
+    --harmony-font-primary,
+    rgba(0, 0, 0, 0.898039)
+  );
+  --hm-floating-title-bar-subtitle-color: var(
+    --harmony-font-secondary,
+    rgba(0, 0, 0, 0.6)
+  );
+  --hm-floating-title-bar-icon-color: var(
+    --harmony-icon-primary,
+    rgba(0, 0, 0, 0.898039)
+  );
+  --hm-floating-title-bar-gradient-strong: var(--hm-floating-title-bar-gradient-fill);
+  --hm-floating-title-bar-gradient-standard-mid: color-mix(
+    in srgb,
+    var(--hm-floating-title-bar-gradient-fill) 92%,
+    transparent
+  );
+  --hm-floating-title-bar-gradient-standard-low: color-mix(
+    in srgb,
+    var(--hm-floating-title-bar-gradient-fill) 55%,
+    transparent
+  );
+  --hm-floating-title-bar-gradient-smooth-mid: color-mix(
+    in srgb,
+    var(--hm-floating-title-bar-gradient-fill) 82%,
+    transparent
+  );
+  --hm-floating-title-bar-gradient-smooth-low: color-mix(
+    in srgb,
+    var(--hm-floating-title-bar-gradient-fill) 44%,
+    transparent
+  );
+  --hm-floating-title-bar-gradient-downgrade-mid: color-mix(
+    in srgb,
+    var(--hm-floating-title-bar-gradient-fill) 67%,
+    transparent
+  );
+  --hm-floating-title-bar-gradient-downgrade-low: color-mix(
+    in srgb,
+    var(--hm-floating-title-bar-gradient-fill) 27%,
+    transparent
+  );
+  --hm-floating-title-bar-gradient-weak-mid: color-mix(
+    in srgb,
+    var(--hm-floating-title-bar-gradient-fill) 53%,
+    transparent
+  );
+  --hm-floating-title-bar-gradient-weak-low: color-mix(
+    in srgb,
+    var(--hm-floating-title-bar-gradient-fill) 19%,
+    transparent
+  );
+  position: relative;
+  box-sizing: border-box;
+  width: 360px;
+  height: var(--hm-floating-title-bar-height);
+  overflow: visible;
+  color: var(--harmony-font-primary, rgba(0, 0, 0, 0.898039));
+  font-family: "HarmonyHeiTi", "Geist Variable", sans-serif;
+  isolation: isolate;
+}
+
+/* Mask: dark */
+.hm-floating-title-bar[data-mask="dark"] {
+  --hm-floating-title-bar-gradient-fill: rgba(0, 0, 0, 0.6);
+  --hm-floating-title-bar-title-color: var(
+    --harmony-font-on-primary,
+    rgba(255, 255, 255, 0.898039)
+  );
+  --hm-floating-title-bar-subtitle-color: var(
+    --harmony-font-on-secondary,
+    rgba(255, 255, 255, 0.6)
+  );
+  --hm-floating-title-bar-icon-color: var(
+    --harmony-icon-on-primary,
+    rgba(255, 255, 255, 0.898039)
+  );
+  color: var(--hm-floating-title-bar-title-color);
+}
+
+.hm-floating-title-bar *,
+.hm-floating-title-bar *::before,
+.hm-floating-title-bar *::after {
+  box-sizing: border-box;
+}
+
+.hm-floating-title-bar[data-title-type="Big"] {
+  --hm-floating-title-bar-height: 173px;
+  --hm-floating-title-bar-surface-height: 205px;
+}
+
+.hm-floating-title-bar[data-title-type="Normal"] {
+  --hm-floating-title-bar-height: 92px;
+}
+
+.hm-floating-title-bar[data-title-type="Secondary"],
+.hm-floating-title-bar[data-title-type="Drawer"] {
+  --hm-floating-title-bar-height: 92px;
+}
+
+.hm-floating-title-bar__surface {
+  position: absolute;
+  inset: 0 0 auto;
+  z-index: 0;
+  height: var(--hm-floating-title-bar-surface-height);
+  pointer-events: none;
+}
+
+.hm-floating-title-bar__surface::before {
+  position: absolute;
+  inset: 0;
+  background:
+    linear-gradient(
+      180deg,
+      var(--hm-floating-title-bar-gradient-strong) 0%,
+      var(--hm-floating-title-bar-gradient-standard-mid) 35%,
+      var(--hm-floating-title-bar-gradient-standard-low) 64%,
+      transparent 100%
+    );
+  content: "";
+}
+
+.hm-floating-title-bar__surface::after {
+  position: absolute;
+  inset: 0;
+  background: none;
+  content: "";
+}
+
+.hm-floating-title-bar[data-transparency="强"] .hm-floating-title-bar__surface::before {
+  background:
+    linear-gradient(
+      180deg,
+      var(--hm-floating-title-bar-gradient-strong) 0%,
+      var(--hm-floating-title-bar-gradient-smooth-mid) 34%,
+      var(--hm-floating-title-bar-gradient-smooth-low) 64%,
+      transparent 100%
+    );
+}
+
+.hm-floating-title-bar[data-transparency="降档"] .hm-floating-title-bar__surface::before {
+  background:
+    linear-gradient(
+      180deg,
+      var(--hm-floating-title-bar-gradient-strong) 0%,
+      var(--hm-floating-title-bar-gradient-downgrade-mid) 36%,
+      var(--hm-floating-title-bar-gradient-downgrade-low) 66%,
+      transparent 100%
+    );
+}
+
+.hm-floating-title-bar[data-transparency="弱"] .hm-floating-title-bar__surface::before {
+  background:
+    linear-gradient(
+      180deg,
+      var(--hm-floating-title-bar-gradient-strong) 0%,
+      var(--hm-floating-title-bar-gradient-weak-mid) 35%,
+      var(--hm-floating-title-bar-gradient-weak-low) 65%,
+      transparent 100%
+    );
+}
+
+.hm-floating-title-bar__status {
+  position: absolute;
+  inset: 0 0 auto;
+  z-index: 1;
+}
+
+.hm-floating-title-bar__content {
+  position: absolute;
+  inset: 36px 0 auto;
+  z-index: 2;
+  height: 56px;
+}
+
+.hm-floating-title-bar[data-title-type="Big"] .hm-floating-title-bar__content {
+  height: 137px;
+}
+
+.hm-floating-title-bar__row {
+  display: flex;
+  width: 100%;
+  height: 56px;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding-inline: 16px;
+}
+
+.hm-floating-title-bar__left {
+  display: flex;
+  min-width: 0;
+  flex: 1 1 auto;
+  align-items: center;
+  gap: 8px;
+}
+
+.hm-floating-title-bar__text {
+  display: flex;
+  min-width: 0;
+  flex: 1 1 auto;
+  flex-direction: column;
+  justify-content: center;
+}
+
+.hm-floating-title-bar__large-title {
+  position: absolute;
+  left: 16px;
+  top: 78px;
+  display: flex;
+  width: 232px;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.hm-floating-title-bar__title {
+  margin: 0;
+  overflow: hidden;
+  color: var(--hm-floating-title-bar-title-color);
+  font-family: "HarmonyHeiTi", "Geist Variable", sans-serif;
+  font-size: 26px;
+  font-weight: 700;
+  letter-spacing: 0;
+  line-height: 35px;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.hm-floating-title-bar__title--large {
+  font-size: 30px;
+  line-height: 40px;
+}
+
+.hm-floating-title-bar[data-title-type="Secondary"] .hm-floating-title-bar__title {
+  font-size: 20px;
+  line-height: 27px;
+}
+
+.hm-floating-title-bar__subtitle {
+  margin: 0;
+  overflow: hidden;
+  color: var(--hm-floating-title-bar-subtitle-color);
+  font-family: "HarmonyHeiTi", "Geist Variable", sans-serif;
+  font-size: 14px;
+  font-weight: 400;
+  letter-spacing: 0;
+  line-height: 19px;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.hm-floating-title-bar__actions {
+  display: flex;
+  flex: 0 0 auto;
+  align-items: center;
+  gap: 8px;
+}
+
+.hm-floating-title-bar__actions--top {
+  position: absolute;
+  top: 8px;
+  right: 16px;
+}
+
+.hm-floating-title-bar__icon-button {
+  position: relative;
+  display: inline-flex;
+  width: 40px;
+  height: 40px;
+  flex: 0 0 40px;
+  align-items: center;
+  justify-content: center;
+  border: 0;
+  border-radius: 999px;
+  appearance: none;
+  background-color: transparent;
+  color: var(--hm-floating-title-bar-icon-color);
+  cursor: pointer;
+  outline: none;
+  padding: 0;
+}
+
+.hm-floating-title-bar__icon-button > .hm-material-style-layer {
+  z-index: 0;
+}
+
+.hm-floating-title-bar__icon-button:active:not(:disabled) {
+  background-color: var(--harmony-interactive-click, rgba(0, 0, 0, 0.098039));
+}
+
+.hm-floating-title-bar__icon-button:focus-visible {
+  box-shadow: 0 0 0 2px var(--harmony-interactive-focus, rgba(10, 89, 247, 1));
+}
+
+.hm-floating-title-bar__icon-button:disabled {
+  cursor: default;
+  opacity: 0.4;
+}
+
+.hm-floating-title-bar__icon-glyph {
+  position: relative;
+  z-index: 1;
+  display: inline-flex;
+  width: 24px;
+  height: 24px;
+  align-items: center;
+  justify-content: center;
+}
+
+.hm-floating-title-bar__icon-glyph svg {
+  width: 24px;
+  height: 24px;
+  flex: 0 0 24px;
+}
+
+/* Icon Button 尺寸: 40 (default) */
+.hm-floating-title-bar[data-icon-button-size="40"] .hm-floating-title-bar__icon-button {
+  width: 40px;
+  height: 40px;
+  flex: 0 0 40px;
+}
+
+/* Icon Button 尺寸: 32 */
+.hm-floating-title-bar[data-icon-button-size="32"] .hm-floating-title-bar__icon-button {
+  width: 32px;
+  height: 32px;
+  flex: 0 0 32px;
+}
+
+.hm-floating-title-bar[data-icon-button-size="32"] .hm-floating-title-bar__icon-glyph {
+  width: 20px;
+  height: 20px;
+}
+
+.hm-floating-title-bar[data-icon-button-size="32"] .hm-floating-title-bar__icon-glyph svg {
+  width: 20px;
+  height: 20px;
+  flex: 0 0 20px;
+}
+
+/* Icon Button 尺寸: 28 */
+.hm-floating-title-bar[data-icon-button-size="28"] .hm-floating-title-bar__icon-button {
+  width: 28px;
+  height: 28px;
+  flex: 0 0 28px;
+}
+
+.hm-floating-title-bar[data-icon-button-size="28"] .hm-floating-title-bar__icon-glyph {
+  width: 16px;
+  height: 16px;
+}
+
+.hm-floating-title-bar[data-icon-button-size="28"] .hm-floating-title-bar__icon-glyph svg {
+  width: 16px;
+  height: 16px;
+  flex: 0 0 16px;
+}

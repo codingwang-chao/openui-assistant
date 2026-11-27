@@ -1,0 +1,343 @@
+/* ── Counter — Harmony Design System ── */
+/* Pixso source: https://pixso.cn/app/design/HA_e8I2mE7Oa0b5ZoeokSA?item-id=5314:19754 */
+
+/* ── Shared tokens (mapped from Pixso DSL local styles) ── */
+/* Fill → --harmony-icon-primary: rgba(0,0,0,0.898) — 602:9459 */
+/* Fill → --harmony-font-primary: rgba(0,0,0,0.898) — 602:9446 */
+/* Fill → --harmony-comp-background-tertiary: rgba(0,0,0,0.047) — 602:9420 */
+/* Fill → --harmony-comp-background-secondary: rgba(0,0,0,0.098) — 602:9419 */
+/* Fill → --harmony-comp-divider: rgba(0,0,0,0.2) — 602:9422 */
+
+.counter {
+  display: inline-flex;
+  width: fit-content;
+  height: fit-content;
+}
+
+/* ── Icon button (circular) ── */
+.counter-icon-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  width: 32px;
+  height: 32px;
+  border-radius: 800px;
+  border: none;
+  padding: 0;
+  cursor: pointer;
+  background-color: var(--harmony-comp-background-tertiary, rgba(0, 0, 0, 0.047));
+  color: var(--harmony-icon-primary, rgba(0, 0, 0, 0.898));
+  transition: background-color 0.15s ease;
+}
+
+.counter-icon-btn--sm {
+  width: 28px;
+  height: 28px;
+  border-radius: 700px;
+}
+
+.counter-icon-btn:active:not(:disabled) {
+  background-color: var(--harmony-interactive-pressed, rgba(0, 0, 0, 0.098));
+}
+
+.counter-icon-btn:disabled {
+  cursor: not-allowed;
+  opacity: 0.4;
+}
+
+/* ── type: default (360×48, horizontal, label + stepper) ── */
+.counter--type-default {
+  width: auto;
+  height: auto;
+  min-width: 360px;
+}
+
+.counter-default {
+  display: flex;
+  flex-direction: row;
+  gap: 18px;
+  align-items: center;
+  justify-content: flex-start;
+  padding: 0 24px;
+  width: 100%;
+  min-height: 48px;
+}
+
+.counter-default__label-wrapper {
+  position: relative;
+  flex: 1 1 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-start;
+  align-items: flex-start;
+  padding: 13px 0;
+}
+
+.counter-default__label-divider {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+}
+
+.counter-default__label {
+  font-family: "HarmonyHeiTi", "PingFang SC", "Microsoft YaHei", sans-serif;
+  font-size: 16px;
+  font-weight: 500;
+  font-style: normal;
+  line-height: 22px;
+  letter-spacing: 0px;
+  color: var(--harmony-font-primary, rgba(0, 0, 0, 0.898));
+  white-space: nowrap;
+}
+
+.counter-default__stepper {
+  display: flex;
+  flex-direction: row;
+  gap: 8px;
+  align-items: center;
+  justify-content: flex-start;
+  flex-shrink: 0;
+}
+
+.counter-default__value {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 40px;
+  text-align: center;
+  font-family: "HarmonyHeiTi", "PingFang SC", "Microsoft YaHei", sans-serif;
+  font-size: 16px;
+  font-weight: 500;
+  font-style: normal;
+  line-height: 21px;
+  letter-spacing: 0px;
+  color: var(--harmony-font-primary, rgba(0, 0, 0, 0.898));
+  flex-shrink: 0;
+}
+
+/* ── type: Text below (120×62, vertical, centered) ── */
+.counter--type-Text\ below {
+  width: auto;
+  height: auto;
+}
+
+.counter-text-below {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  align-items: center;
+  justify-content: center;
+}
+
+.counter-text-below__pill {
+  display: inline-flex;
+  flex-direction: row;
+  gap: 10px;
+  align-items: center;
+  justify-content: center;
+  padding: 2px;
+  border-radius: 16px;
+  border: 1px solid var(--harmony-comp-background-secondary, rgba(0, 0, 0, 0.098));
+  flex-shrink: 0;
+}
+
+.counter-text-below__value {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 40px;
+  text-align: center;
+  font-family: "HarmonyHeiTi", "PingFang SC", "Microsoft YaHei", sans-serif;
+  font-size: 16px;
+  font-weight: 500;
+  font-style: normal;
+  line-height: 21px;
+  letter-spacing: 0px;
+  color: var(--harmony-font-primary, rgba(0, 0, 0, 0.898));
+  flex-shrink: 0;
+}
+
+.counter-text-below__label {
+  width: 100%;
+  text-align: center;
+  font-family: "HarmonyHeiTi", "PingFang SC", "Microsoft YaHei", sans-serif;
+  font-size: 16px;
+  font-weight: 500;
+  font-style: normal;
+  line-height: 22px;
+  letter-spacing: 0px;
+  color: var(--harmony-font-primary, rgba(0, 0, 0, 0.898));
+  flex-shrink: 0;
+}
+
+/* ── type: Up and down (197×32, horizontal, label + box with arrows) ── */
+.counter--type-Up\ and\ down {
+  width: auto;
+  height: auto;
+}
+
+.counter-up-down {
+  display: flex;
+  flex-direction: row;
+  gap: 12px;
+  align-items: center;
+  justify-content: flex-start;
+}
+
+.counter-up-down__label {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  text-align: center;
+  white-space: nowrap;
+  flex-shrink: 0;
+  font-family: "HarmonyHeiTi", "PingFang SC", "Microsoft YaHei", sans-serif;
+  font-size: 16px;
+  font-weight: 500;
+  font-style: normal;
+  color: var(--harmony-font-primary, rgba(0, 0, 0, 0.898));
+}
+
+.counter-up-down__box {
+  display: inline-flex;
+  flex-direction: row;
+  gap: 10px;
+  align-items: center;
+  justify-content: flex-start;
+  height: 32px;
+  padding-left: 12px;
+  border-radius: 8px;
+  border: 1px solid var(--harmony-comp-background-secondary, rgba(0, 0, 0, 0.098));
+  flex-shrink: 0;
+}
+
+.counter-up-down__value {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 66px;
+  text-align: center;
+  font-family: "HarmonyHeiTi", "PingFang SC", "Microsoft YaHei", sans-serif;
+  font-size: 16px;
+  font-weight: 500;
+  font-style: normal;
+  line-height: 21px;
+  letter-spacing: 0px;
+  color: var(--harmony-font-primary, rgba(0, 0, 0, 0.898));
+}
+
+.counter-up-down__arrows {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  width: 32px;
+  height: 30px;
+  gap: 1.5px;
+  padding: 1px;
+  flex-shrink: 0;
+}
+
+.counter-up-down__box-divider {
+  height: 30px;
+}
+
+.counter-up-down__arrow-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 24px;
+  height: 12px;
+  border: none;
+  padding: 0;
+  cursor: pointer;
+  background: none;
+  color: var(--harmony-icon-primary, rgba(0, 0, 0, 0.898));
+  flex-shrink: 0;
+}
+
+.counter-up-down__arrow-btn:disabled {
+  cursor: not-allowed;
+  opacity: 0.4;
+}
+
+.counter-up-down__arrow-btn:active:not(:disabled) {
+  opacity: 0.5;
+}
+
+.counter-up-down__arrow-divider {
+  width: 100%;
+  flex-shrink: 0;
+}
+
+/* ── Editable value — always render both, toggle via CSS ── */
+.counter-value-cell {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.counter-value-cell .counter-value-text {
+  cursor: text;
+  outline: none;
+  border-radius: 2px;
+  visibility: visible;
+}
+
+/* input hidden by default, absolutely positioned to not affect layout width */
+.counter-value-cell .counter-value-input {
+  position: absolute;
+  inset: 0;
+  display: none;
+}
+
+/* editing mode — hide text, show input */
+.counter-value-cell--editing .counter-value-text {
+  visibility: hidden;
+}
+
+.counter-value-cell--editing .counter-value-input {
+  position: absolute;
+  inset: 0;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  border: none;
+  outline: none;
+  padding: 0 2px;
+  margin: 0;
+  background: transparent;
+  font-family: "HarmonyHeiTi", "PingFang SC", "Microsoft YaHei", sans-serif;
+  font-size: 16px;
+  font-weight: 500;
+  font-style: normal;
+  line-height: 21px;
+  letter-spacing: 0px;
+  color: var(--harmony-font-primary, rgba(0, 0, 0, 0.898));
+  border-radius: 2px;
+  width: 100%;
+  min-width: 0;
+}
+
+.counter-value-cell--editing .counter-value-input::selection {
+  background-color: var(--harmony-interactive-select, rgba(10, 89, 247, 0.2));
+  color: inherit;
+}
+
+/* ── Disabled state ── */
+.counter[data-disabled] {
+  pointer-events: none;
+}
+
+.counter[data-disabled] .counter-default__label,
+.counter[data-disabled] .counter-default__value,
+.counter[data-disabled] .counter-text-below__label,
+.counter[data-disabled] .counter-text-below__value,
+.counter[data-disabled] .counter-up-down__label,
+.counter[data-disabled] .counter-up-down__value {
+  opacity: 0.4;
+}

@@ -1,0 +1,96 @@
+.pixso-big-image-card-two-column-normal {
+  /* Card geometry — DSL 22:12423 Frame 160×213, radius 20 */
+  --bictcn-width: 160px;
+  --bictcn-height: 213px;
+  --bictcn-radius: 20px;
+
+  /* Gradient overlay — DSL 22:12425, 160×106, top=107 */
+  --bictcn-gradient-top: 107px;
+  --bictcn-gradient-height: 106px;
+
+  /* Content padding — DSL left=12 */
+  --bictcn-content-padding-x: 12px;
+
+  /* Category label typography — DSL 22:12428, 10px Medium, white 60% */
+  --bictcn-category-font-size: 10px;
+  --bictcn-category-font-weight: 500;
+  --bictcn-category-color: rgba(255, 255, 255, 0.6);
+  --bictcn-category-line-height: 14px;
+
+  /* Title typography — DSL 22:12426, 16px Bold, white 90%, max 2 lines */
+  --bictcn-title-font-size: 16px;
+  --bictcn-title-font-weight: 700;
+  --bictcn-title-color: rgba(255, 255, 255, 0.9);
+  --bictcn-title-line-height: 24px;
+  --bictcn-title-max-lines: 2;
+
+  /* Layout */
+  position: relative;
+  width: var(--bictcn-width);
+  height: var(--bictcn-height);
+  border-radius: var(--bictcn-radius);
+  overflow: hidden;
+  background-color: #132408;
+  font-family: "HarmonyHeiTi", "Geist Variable", sans-serif;
+  box-sizing: border-box;
+  flex-shrink: 0;
+}
+
+/* Background image — DSL 22:12424, 160×213, covers entire card */
+.pixso-big-image-card-two-column-normal__image {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+/* Gradient overlay — DSL 22:12425 VECTOR, 160×106, top=107
+ * Gradient: rgba(19,36,8,0) → rgba(19,36,8,0.8) at 40% → rgba(19,36,8,1) at 100%
+ * DSL blendMode: NORMAL on gradient stops, LINEAR_DODGE on text nodes */
+.pixso-big-image-card-two-column-normal__gradient {
+  position: absolute;
+  top: var(--bictcn-gradient-top);
+  left: 0;
+  right: 0;
+  height: var(--bictcn-gradient-height);
+  background: linear-gradient(
+    to bottom,
+    rgba(19, 36, 8, 0) 0%,
+    rgba(19, 36, 8, 0.8) 40%,
+    rgba(19, 36, 8, 1) 100%
+  );
+  pointer-events: none;
+}
+
+/* Category label — DSL 22:12428, top=137, left=12 */
+.pixso-big-image-card-two-column-normal__category {
+  position: absolute;
+  top: 137px;
+  left: var(--bictcn-content-padding-x);
+  font-size: var(--bictcn-category-font-size);
+  font-weight: var(--bictcn-category-font-weight);
+  color: var(--bictcn-category-color);
+  line-height: var(--bictcn-category-line-height);
+  mix-blend-mode: plus-lighter;
+}
+
+/* Title — DSL 22:12426, top=153, left=12, width=136, maxLines=2 */
+.pixso-big-image-card-two-column-normal__title {
+  position: absolute;
+  top: 153px;
+  left: var(--bictcn-content-padding-x);
+  width: calc(100% - var(--bictcn-content-padding-x) * 2);
+  font-size: var(--bictcn-title-font-size);
+  font-weight: var(--bictcn-title-font-weight);
+  color: var(--bictcn-title-color);
+  line-height: var(--bictcn-title-line-height);
+  overflow: hidden;
+  display: -webkit-box;
+  -webkit-line-clamp: var(--bictcn-title-max-lines);
+  -webkit-box-orient: vertical;
+  word-break: break-all;
+  mix-blend-mode: plus-lighter;
+}

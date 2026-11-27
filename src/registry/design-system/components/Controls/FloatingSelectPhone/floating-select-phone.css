@@ -1,0 +1,186 @@
+.hm-floating-select-phone-root {
+  position: relative;
+  display: inline-flex;
+}
+
+.hm-floating-select-phone-root__menu {
+  position: absolute;
+  top: calc(100% + 4px);
+  left: 0;
+  z-index: 50;
+  min-width: 100%;
+}
+
+.hm-floating-select-phone {
+  --floating-select-width: 95px;
+  --floating-select-height: 40px;
+  --floating-select-radius: 20px;
+  --floating-select-padding-top: 8px;
+  --floating-select-padding-right: 8px;
+  --floating-select-padding-bottom: 8px;
+  --floating-select-padding-left: 16px;
+  --floating-select-gap: 2px;
+  --floating-select-font-size: 16px;
+  --floating-select-line-height: 21px;
+  --floating-select-label-width: auto;
+  --floating-select-surface: var(--harmony-comp-background-tertiary, rgba(0, 0, 0, 0.047));
+  --floating-select-surface-blend: normal;
+  --floating-select-shadow: none;
+  --floating-select-backdrop: none;
+  --floating-select-highlight: transparent;
+  --floating-select-highlight-blend: normal;
+  --floating-select-overlay: transparent;
+  --floating-select-border-width: 0px;
+  --floating-select-border-color: transparent;
+  --floating-select-content-opacity: 1;
+  --floating-select-text-overflow: ellipsis;
+
+  position: relative;
+  display: inline-flex;
+  width: var(--floating-select-width);
+  min-width: var(--floating-select-width);
+  height: var(--floating-select-height);
+  min-height: var(--floating-select-height);
+  align-items: center;
+  justify-content: center;
+  padding: var(--floating-select-padding-top) var(--floating-select-padding-right)
+    var(--floating-select-padding-bottom) var(--floating-select-padding-left);
+  border: 0;
+  border-radius: var(--floating-select-radius);
+  appearance: none;
+  background: var(--floating-select-surface);
+  background-blend-mode: var(--floating-select-surface-blend);
+  box-shadow: var(--floating-select-shadow);
+  backdrop-filter: var(--floating-select-backdrop);
+  -webkit-backdrop-filter: var(--floating-select-backdrop);
+  box-sizing: border-box;
+  isolation: isolate;
+  border: var(--floating-select-border-width) solid var(--floating-select-border-color);
+  color: var(--harmony-font-primary);
+  cursor: pointer;
+  font-family: "HarmonyHeiTi", "Geist Variable", sans-serif;
+  opacity: var(--floating-select-content-opacity);
+  outline: none;
+  user-select: none;
+}
+
+.hm-floating-select-phone::before,
+.hm-floating-select-phone::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  pointer-events: none;
+}
+
+.hm-floating-select-phone::before {
+  background: var(--floating-select-highlight);
+  mix-blend-mode: var(--floating-select-highlight-blend);
+}
+
+.hm-floating-select-phone::after {
+  background: var(--floating-select-overlay);
+}
+
+.hm-floating-select-phone__content {
+  position: relative;
+  z-index: 1;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--floating-select-gap);
+}
+
+.hm-floating-select-phone__label {
+  width: var(--floating-select-label-width);
+  box-sizing: border-box;
+  overflow: hidden;
+  color: var(--harmony-font-primary);
+  font-size: var(--floating-select-font-size);
+  font-style: normal;
+  font-weight: 500;
+  line-height: var(--floating-select-line-height);
+  letter-spacing: 0;
+  text-align: left;
+  text-overflow: var(--floating-select-text-overflow);
+  white-space: nowrap;
+}
+
+.hm-floating-select-phone__arrow {
+  position: relative;
+  z-index: 1;
+  width: 24px;
+  height: 24px;
+  flex-shrink: 0;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--harmony-icon-primary);
+}
+
+.hm-floating-select-phone--size-small {
+  --floating-select-width: 62px;
+  --floating-select-height: 28px;
+  --floating-select-radius: 20px;
+  --floating-select-padding-top: 2px;
+  --floating-select-padding-right: 0px;
+  --floating-select-padding-bottom: 2px;
+  --floating-select-padding-left: 8px;
+  --floating-select-gap: 0px;
+  --floating-select-font-size: 14px;
+  --floating-select-line-height: 19px;
+  --floating-select-label-width: 30px;
+  --floating-select-text-overflow: clip;
+}
+
+.hm-floating-select-phone--opacity-weak {
+  --floating-select-shadow: 0 8px 48px rgba(0, 0, 0, 0.08);
+  --floating-select-backdrop: blur(120px);
+}
+
+.hm-floating-select-phone--opacity-downgraded {
+  --floating-select-border-width: 1px;
+  --floating-select-border-color: rgba(0, 0, 0, 0.1);
+}
+
+.hm-floating-select-phone--opacity-high {
+  --floating-select-surface: var(--harmony-comp-background-tertiary, rgba(0, 0, 0, 0.047));
+}
+
+.hm-floating-select-phone--opacity-standard {
+  --floating-select-surface: transparent;
+  --floating-select-shadow: none;
+  --floating-select-backdrop: none;
+}
+
+.hm-floating-select-phone--opacity-standard > .hm-material-style-layer {
+  z-index: 0;
+}
+
+.hm-floating-select-phone--state-hover {
+  --floating-select-overlay: var(--harmony-interactive-hover);
+}
+
+.hm-floating-select-phone--state-pressed {
+  --floating-select-overlay: var(--harmony-interactive-click);
+}
+
+.hm-floating-select-phone--state-focus,
+.hm-floating-select-phone--state-focused {
+  --floating-select-border-width: 2px;
+  --floating-select-border-color: var(--harmony-interactive-focus, #0a59f7);
+}
+
+.hm-floating-select-phone--state-disabled {
+  --floating-select-content-opacity: 0.4;
+  cursor: default;
+}
+
+.hm-floating-select-phone:active:not(:disabled):not(.hm-floating-select-phone--state-pressed) {
+  --floating-select-overlay: var(--harmony-interactive-click);
+}
+
+.hm-floating-select-phone:focus-visible:not(:disabled):not(.hm-floating-select-phone--state-focus) {
+  --floating-select-border-width: 2px;
+  --floating-select-border-color: var(--harmony-interactive-focus, #0a59f7);
+}

@@ -1,0 +1,155 @@
+/* ============================================================
+ * SegmentedButton — 分段按钮
+ * Pixso: https://pixso.cn/app/design/QeDttX-H4qVEUZXJjNfTCw?item-id=594:14854
+ *
+ * OFF 容器: 328×64(icon on) / 328×40(icon off), cr=20, fill=tertiary, pad=2px
+ * OFF 子项: 72×60, cr=18, pad=6px 12px, VERTICAL gap=4
+ * ON  容器: 328×64(icon on) / 328×40(icon off), cr=20, transparent, gap=1px, pad=0
+ * ON  子项: 80×64, cr=0, pad=8px 12px, VERTICAL gap=4
+ *
+ * .highlight: HMSymbolIcon U+F012F, 24×24
+ * Text: Font/Body_M/Medium fs=14 fw=500 lh=20
+ * ============================================================ */
+
+/* ── 容器通用 ── */
+.segmented-button {
+  display: flex;
+  flex-direction: row;
+  justify-content: center;
+  align-items: center;
+  box-sizing: border-box;
+  width: 328px;
+  font-family: "HarmonyHeiTi", "Geist Variable", sans-serif;
+}
+
+/* ── OFF 单选容器: 328×64, cr=20, tertiary bg, pad=2px ── */
+.segmented-button--off {
+  height: 64px;
+  border-radius: 20px;
+  background: var(--harmony-comp-background-tertiary);
+  padding: 2px;
+  gap: 0;
+}
+
+/* ── ON 多选容器: 328×64, cr=20, transparent, gap=1px ── */
+.segmented-button--on {
+  height: 64px;
+  border-radius: 20px;
+  background: transparent;
+  overflow: hidden;
+  padding: 0;
+  gap: 1px;
+}
+
+/* ── Icon=off: 无图标紧凑高度 40px ── */
+.segmented-button--icon-off {
+  height: 40px;
+}
+
+/* ── 子项通用: VERTICAL, gap=4, center/center ── */
+.segmented-button__item {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  justify-content: center;
+  align-items: center;
+  flex: 1 1 0;
+  min-width: 0;
+  border: none;
+  cursor: pointer;
+  user-select: none;
+  font-family: inherit;
+  transition: background-color 0.15s ease, color 0.15s ease, box-shadow 0.15s ease;
+  box-sizing: border-box;
+}
+
+/* ── OFF 子项: cr=18, pad=6px 12px ── */
+.segmented-button--off .segmented-button__item {
+  height: 100%;
+  padding: 6px 12px;
+  border-radius: 18px;
+  background: transparent;
+}
+
+.segmented-button--off.segmented-button--icon-off .segmented-button__item {
+  padding: 8px 12px;
+}
+
+/* OFF Enable: transparent, font_secondary */
+.segmented-button--off .segmented-button__item--state-enable {
+  color: var(--harmony-font-secondary);
+}
+
+/* OFF activated: primary-contrary-secondary bg + DROP_SHADOW(r=3), font_primary */
+.segmented-button--off .segmented-button__item--state-activated {
+  background: var(--harmony-comp-background-primary-contrary-secondary);
+  color: var(--harmony-font-primary);
+  box-shadow: 0px 0px 3px 0px rgba(0, 0, 0, 0.2);
+}
+
+/* OFF Selected: brand bg + DROP_SHADOW(r=3), font_on_primary */
+.segmented-button--off .segmented-button__item--state-selected {
+  background: var(--harmony-comp-background-emphasize);
+  color: var(--harmony-font-on-primary);
+  box-shadow: 0px 0px 3px 0px rgba(0, 0, 0, 0.2);
+}
+
+/* ── ON 子项: cr=0, pad=8px 12px ── */
+.segmented-button--on .segmented-button__item {
+  height: 100%;
+  padding: 8px 12px;
+  border-radius: 0;
+  background: var(--harmony-comp-background-tertiary);
+}
+
+.segmented-button--on.segmented-button--icon-off .segmented-button__item {
+  padding: 10px 12px;
+}
+
+/* ON Enable */
+.segmented-button--on .segmented-button__item--state-enable {
+  color: var(--harmony-font-secondary);
+}
+
+/* ON Selected: brand bg, white text */
+.segmented-button--on .segmented-button__item--state-selected {
+  background: var(--harmony-comp-background-emphasize);
+  color: var(--harmony-font-on-primary);
+}
+
+/* ── .highlight 指示器: 24×24 HMSymbolIcon ──
+ * Enable → icon_secondary rgba(0,0,0,0.6) — 继承 currentColor
+ * activated → icon_primary rgba(0,0,0,0.9) — 继承 currentColor
+ * Selected → icon_on_primary white — 需要覆盖
+ */
+.segmented-button__indicator {
+  flex-shrink: 0;
+}
+
+/* Selected 态: 指示器白色 */
+.segmented-button__item--state-selected .segmented-button__indicator {
+  color: var(--harmony-icon-on-primary);
+}
+
+/* activated 态: 指示器跟随 font_primary (currentColor) — 无需额外规则 */
+
+/* Enable 态: 指示器跟随 font_secondary (currentColor) — 无需额外规则 */
+
+/* ── 图标 slot: 24×24 ── */
+.segmented-button__icon {
+  width: 24px;
+  height: 24px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+/* ── 文字标签: Font/Body_M/Medium fs=14 fw=500 lh=20 ── */
+.segmented-button__label {
+  font-size: 14px;
+  font-weight: 500;
+  line-height: 20px;
+  text-align: center;
+  letter-spacing: 0;
+}

@@ -1,0 +1,71 @@
+{
+  "variantOptions": {
+    "类型": [
+      "content",
+      "content+button",
+      "title+content_single line",
+      "title+content_2lines",
+      "title+content+2 button",
+      "title+content+3 button",
+      "progress bar",
+      "progress bar+button"
+    ],
+    "通透度": ["标准"]
+  },
+  "pixTreeNodes": [
+    {
+      "name": "类型=content, 通透度=标准",
+      "guid": "5441:19171",
+      "variants": { "类型": "content", "通透度": "标准" },
+      "childNode": []
+    },
+    {
+      "name": "类型=content+button, 通透度=标准",
+      "guid": "5441:19174",
+      "variants": { "类型": "content+button", "通透度": "标准" },
+      "childNode": []
+    },
+    {
+      "name": "类型=title+content_single line, 通透度=标准",
+      "guid": "5441:19187",
+      "variants": { "类型": "title+content_single line", "通透度": "标准" },
+      "childNode": []
+    },
+    {
+      "name": "类型=title+content_2lines, 通透度=标准",
+      "guid": "5441:19180",
+      "variants": { "类型": "title+content_2lines", "通透度": "标准" },
+      "childNode": []
+    },
+    {
+      "name": "类型=title+content+2 button, 通透度=标准",
+      "guid": "5441:19192",
+      "variants": { "类型": "title+content+2 button", "通透度": "标准" },
+      "childNode": []
+    },
+    {
+      "name": "类型=title+content+3 button, 通透度=标准",
+      "guid": "5441:19203",
+      "variants": { "类型": "title+content+3 button", "通透度": "标准" },
+      "childNode": []
+    },
+    {
+      "name": "类型=progress bar, 通透度=标准",
+      "guid": "5441:19216",
+      "variants": { "类型": "progress bar", "通透度": "标准" },
+      "childNode": []
+    },
+    {
+      "name": "类型=progress bar+button, 通透度=标准",
+      "guid": "5441:19229",
+      "variants": { "类型": "progress bar+button", "通透度": "标准" },
+      "childNode": []
+    }
+  ],
+  "mcp": {
+    "get_node_dsl": "success: guid=5441:19170",
+    "get_screenshot": "success: guid=5441:19170, image/png 766x914",
+    "get_variants": "returned empty object {}; variant tree rebuilt from get_node_dsl pixTreeNodes names",
+    "design_to_code": "failed: status code 500"
+  }
+}

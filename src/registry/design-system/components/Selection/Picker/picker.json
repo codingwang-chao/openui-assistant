@@ -1,0 +1,137 @@
+{
+  "variantOptions": {
+    "类型": ["Time", "Year with date", "Date with time"],
+    "SlideRule类型": ["Mini", "Small", "Medium"]
+  },
+  "pixTreeNodes": [
+    {
+      "name": "Picker",
+      "guid": "5322:727",
+      "variants": {},
+      "childNode": [
+        {
+          "name": "类型=Time",
+          "guid": "5322:693",
+          "variants": { "类型": "Time" },
+          "childNode": [
+            {
+              "name": "PickerColumn-Hour",
+              "guid": "57:34929",
+              "variants": { "列宽": "102" },
+              "childNode": []
+            },
+            {
+              "name": "PickerColumn-Minute",
+              "guid": "57:35029",
+              "variants": { "列宽": "78" },
+              "childNode": []
+            },
+            {
+              "name": "PickerColumn-Second",
+              "guid": "57:35051",
+              "variants": { "列宽": "50" },
+              "childNode": []
+            }
+          ]
+        },
+        {
+          "name": "类型=Year with date",
+          "guid": "5322:614",
+          "variants": { "类型": "Year with date" },
+          "childNode": [
+            {
+              "name": "PickerColumn-Year",
+              "guid": "",
+              "variants": { "列宽": "102" },
+              "childNode": []
+            },
+            {
+              "name": "PickerColumn-Month",
+              "guid": "",
+              "variants": { "列宽": "78" },
+              "childNode": []
+            },
+            {
+              "name": "PickerColumn-Day",
+              "guid": "",
+              "variants": { "列宽": "50" },
+              "childNode": []
+            }
+          ]
+        },
+        {
+          "name": "类型=Date with time",
+          "guid": "5322:648",
+          "variants": { "类型": "Date with time" },
+          "childNode": [
+            {
+              "name": "PickerColumn-Year",
+              "guid": "",
+              "variants": { "列宽": "102" },
+              "childNode": []
+            },
+            {
+              "name": "PickerColumn-Month",
+              "guid": "",
+              "variants": { "列宽": "78" },
+              "childNode": []
+            },
+            {
+              "name": "PickerColumn-Day",
+              "guid": "",
+              "variants": { "列宽": "50" },
+              "childNode": []
+            },
+            {
+              "name": "PickerColumn-Hour",
+              "guid": "",
+              "variants": { "列宽": "50" },
+              "childNode": []
+            },
+            {
+              "name": "PickerColumn-Minute",
+              "guid": "",
+              "variants": { "列宽": "50" },
+              "childNode": []
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "_design_specs": {
+    "容器": {
+      "宽度": "280px",
+      "高度": "200px",
+      "背景": "transparent"
+    },
+    "选中指示器": {
+      "高度": "56px",
+      "上边框": "0.25px solid var(--harmony-comp-divider)",
+      "下边框": "0.25px solid var(--harmony-comp-divider)"
+    },
+    "列宽": {
+      "第一列": "102px",
+      "第二列": "78px",
+      "其余列": "50px"
+    },
+    "项目尺寸": {
+      "Medium": { "高度": "56px", "字号": "20px", "字重": "500", "颜色": "brand" },
+      "Small": { "高度": "36px", "字号": "16px", "字重": "400", "颜色": "font_primary" },
+      "Mini": { "高度": "36px", "字号": "14px", "字重": "400", "颜色": "font_primary + 渐变透明" }
+    },
+    "字体": {
+      "家族": "HarmonyHeiTi",
+      "Medium_行高": "27px (Pixso Title_S/Medium 20px 文字节点高度)",
+      "Small_行高": "21px (Pixso Body_L/Regular 16px 文字节点高度)",
+      "Mini_行高": "19px (Pixso Body_M/Regular 14px 文字节点高度)",
+      "字间距": "0px"
+    }
+  },
+  "_mcp_evidence": {
+    "get_node_dsl": "Success (itemId=5322:727) — 完整 DSL 返回，含 Time/Year with date/Date with time 三个变体实例",
+    "get_variants": "Failed — returned {}; variant tree reconstructed from get_node_dsl child node names + 实例树结构",
+    "get_screenshot": "Success — Time(5322:693) 和 Year with date(5322:614) 截图已获取",
+    "get_all_components": "Partial — 仅返回 ColorPicker-Tablet/.color picker/Picker-Date-Phone，不含主 Picker 变体集"
+  }
+}

@@ -1,0 +1,233 @@
+.hm-floating-chips-tab-phone {
+  --hm-floating-chip-fade-mask: linear-gradient(
+    90deg,
+    rgba(0, 0, 0, 1) 0%,
+    rgba(0, 0, 0, 1) 42%,
+    rgba(0, 0, 0, 0.72) 64%,
+    rgba(0, 0, 0, 0.28) 84%,
+    rgba(0, 0, 0, 0) 100%
+  );
+
+  position: relative;
+  display: flex;
+  align-items: center;
+  width: 360px;
+  height: 56px;
+  padding: 10px 12px;
+  box-sizing: border-box;
+}
+
+.hm-floating-chips-tab-phone__viewport {
+  position: relative;
+  display: flex;
+  align-items: center;
+  flex: 1;
+  min-width: 0;
+  overflow-x: auto;
+  overflow-y: hidden;
+  -webkit-overflow-scrolling: touch;
+  scrollbar-width: none;
+}
+
+.hm-floating-chips-tab-phone__viewport::-webkit-scrollbar {
+  display: none;
+}
+
+/* Right-side fade mask */
+.hm-floating-chips-tab-phone__viewport--fade {
+  -webkit-mask-image: linear-gradient(
+    90deg,
+    rgba(0, 0, 0, 1) calc(100% - 48px),
+    rgba(0, 0, 0, 0) 100%
+  );
+  mask-image: linear-gradient(
+    90deg,
+    rgba(0, 0, 0, 1) calc(100% - 48px),
+    rgba(0, 0, 0, 0) 100%
+  );
+}
+
+/* tab with icon: mask fades chips before the more button area (right 52px) */
+.hm-floating-chips-tab-phone__viewport--fade-300 {
+  -webkit-mask-image: linear-gradient(
+    90deg,
+    rgba(0, 0, 0, 1) calc(100% - 60px),
+    rgba(0, 0, 0, 0) calc(100% - 52px)
+  );
+  mask-image: linear-gradient(
+    90deg,
+    rgba(0, 0, 0, 1) calc(100% - 60px),
+    rgba(0, 0, 0, 0) calc(100% - 52px)
+  );
+}
+
+.hm-floating-chips-tab-phone__rail {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-shrink: 0;
+}
+
+.hm-floating-chips-tab-phone[data-type="tab with icon"] .hm-floating-chips-tab-phone__rail {
+  flex: 1 1 auto;
+  min-width: 0;
+}
+
+.hm-floating-chips-tab-phone__icon-layout {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-shrink: 0;
+}
+
+.hm-floating-chips-tab-phone__chip,
+.hm-floating-chips-tab-phone__more {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  height: 36px;
+  border-radius: 20px;
+  box-sizing: border-box;
+}
+
+.hm-floating-chips-tab-phone__chip {
+  padding: 8px 16px;
+  gap: 6px;
+  margin: 0;
+  border: 0;
+  appearance: none;
+  background: transparent;
+  color: var(--harmony-font-secondary);
+  font-family: "HarmonyHeiTi", "Geist Variable", sans-serif;
+  font-size: 14px;
+  font-weight: 400;
+  line-height: 20px;
+  white-space: nowrap;
+  cursor: pointer;
+  outline: none;
+}
+
+.hm-floating-chips-tab-phone[data-type="icontab"] .hm-floating-chips-tab-phone__chip {
+  justify-content: flex-start;
+  padding-left: 16px;
+}
+
+.hm-floating-chips-tab-phone__chip--disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+  pointer-events: none;
+}
+
+.hm-floating-chips-tab-phone__chip--active {
+  background: var(--harmony-brand);
+  color: var(--harmony-font-on-primary);
+}
+
+.hm-floating-chips-tab-phone__chip--fade-out {
+  isolation: isolate;
+  -webkit-mask-image: linear-gradient(
+    90deg,
+    rgba(0, 0, 0, 1) 0%,
+    rgba(0, 0, 0, 0.92) 12%,
+    rgba(0, 0, 0, 0.72) 34%,
+    rgba(0, 0, 0, 0.42) 58%,
+    rgba(0, 0, 0, 0.16) 78%,
+    rgba(0, 0, 0, 0) 100%
+  );
+  mask-image: linear-gradient(
+    90deg,
+    rgba(0, 0, 0, 1) 0%,
+    rgba(0, 0, 0, 0.92) 12%,
+    rgba(0, 0, 0, 0.72) 34%,
+    rgba(0, 0, 0, 0.42) 58%,
+    rgba(0, 0, 0, 0.16) 78%,
+    rgba(0, 0, 0, 0) 100%
+  );
+  -webkit-mask-mode: alpha;
+  mask-mode: alpha;
+  -webkit-mask-repeat: no-repeat;
+  mask-repeat: no-repeat;
+  -webkit-mask-size: 100% 100%;
+  mask-size: 100% 100%;
+}
+
+.hm-floating-chips-tab-phone__chip-icon {
+  position: relative;
+  display: inline-flex;
+  width: 16px;
+  height: 16px;
+  flex-shrink: 0;
+  align-items: center;
+  justify-content: center;
+  color: currentColor;
+}
+
+.hm-floating-chips-tab-phone__chip-label {
+  position: relative;
+  font-family: "HarmonyHeiTi", "Geist Variable", sans-serif;
+  font-size: 14px;
+  font-weight: 400;
+  line-height: 20px;
+  letter-spacing: 0;
+}
+
+.hm-floating-chips-tab-phone__chip--active .hm-floating-chips-tab-phone__chip-label {
+  font-weight: 500;
+}
+
+.hm-floating-chips-tab-phone__text-group {
+  display: inline-flex;
+  align-items: center;
+  gap: 2px;
+  flex-shrink: 0;
+}
+
+.hm-floating-chips-tab-phone__num {
+  font-size: 12px;
+  font-weight: 400;
+  line-height: 16px;
+  letter-spacing: 0;
+  color: var(--harmony-font-tertiary);
+}
+
+.hm-floating-chips-tab-phone__chip--active .hm-floating-chips-tab-phone__num {
+  color: var(--harmony-font-on-tertiary);
+}
+
+.hm-floating-chips-tab-phone__more {
+  position: absolute;
+  top: 10px;
+  right: 16px;
+  width: 36px;
+  height: 36px;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  appearance: none;
+  background: rgba(255, 255, 255, 0.5);
+  color: var(--harmony-icon-primary);
+  cursor: pointer;
+}
+
+.hm-floating-chips-tab-phone__more-icon {
+  position: relative;
+  display: inline-flex;
+}
+
+.hm-floating-chips-tab-phone__fade {
+  pointer-events: none;
+  position: absolute;
+  top: 0;
+  right: 0;
+  width: 68px;
+  height: 56px;
+  background: currentColor;
+  color: transparent;
+  -webkit-mask-image: var(--hm-floating-chip-fade-mask);
+  mask-image: var(--hm-floating-chip-fade-mask);
+  -webkit-mask-repeat: no-repeat;
+  mask-repeat: no-repeat;
+  -webkit-mask-size: 100% 100%;
+  mask-size: 100% 100%;
+}

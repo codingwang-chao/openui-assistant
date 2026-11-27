@@ -1,0 +1,148 @@
+.hm-select-root {
+  position: relative;
+  display: inline-flex;
+}
+
+.hm-select-root__menu {
+  position: absolute;
+  top: calc(100% + 4px);
+  left: 0;
+  z-index: 50;
+  min-width: 100%;
+}
+
+/* ── Chip base ── */
+.hm-select-phone {
+  display: inline-flex;
+  flex-direction: row;
+  align-items: center;
+  justify-content: center;
+  border-radius: 20px;
+  border: none;
+  background-color: rgba(0, 0, 0, 0.047);
+  font-family: "HarmonyHeiTi", "Geist Variable", sans-serif;
+  cursor: pointer;
+  user-select: none;
+  transition: background-color 0.2s;
+  outline: none;
+  position: relative;
+}
+
+/* ── Size: Medium (95×40) ── */
+.hm-select-phone--medium {
+  width: 95px;
+  height: 40px;
+  padding: 8px 8px 8px 16px;
+  gap: 2px;
+}
+
+.hm-select-phone--medium .hm-select-phone__label {
+  font-size: 16px;
+  font-weight: 500;
+  line-height: 21px;
+  letter-spacing: 0;
+}
+
+/* ── Size: Small (62×28) ── */
+.hm-select-phone--small {
+  width: 62px;
+  height: 28px;
+  padding: 4.5px 0 4.5px 8px;
+  gap: 0;
+}
+
+.hm-select-phone--small .hm-select-phone__label {
+  width: 30px;
+  box-sizing: border-box;
+  font-size: 14px;
+  font-weight: 500;
+  line-height: 19px;
+  letter-spacing: 0;
+  overflow: hidden;
+  text-overflow: clip;
+  white-space: nowrap;
+}
+
+/* ── Label ── */
+.hm-select-phone__label {
+  color: var(--harmony-font-primary, rgba(0, 0, 0, 0.898));
+  font-family: "HarmonyHeiTi", "Geist Variable", sans-serif;
+  white-space: nowrap;
+}
+
+/* ── Arrow icon ── */
+.hm-select-phone__arrow {
+  width: 24px;
+  height: 24px;
+  flex-shrink: 0;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--harmony-icon-primary, rgba(0, 0, 0, 0.898));
+}
+
+/* ── Interactive pseudo-classes ── */
+
+.hm-select-phone:active:not(:disabled) {
+  background-color: var(--harmony-comp-background-tertiary, rgba(0, 0, 0, 0.047));
+}
+.hm-select-phone:active:not(:disabled)::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: 20px;
+  background-color: rgba(0, 0, 0, 0.098);
+  pointer-events: none;
+}
+
+.hm-select-phone:focus-visible {
+  outline: 2px solid var(--harmony-brand, #0a59f7);
+  outline-offset: -2px;
+}
+
+/* ── States ── */
+
+/* Enabled (default) */
+.hm-select-phone--state-enabled {
+  background-color: var(--harmony-comp-background-tertiary, rgba(0, 0, 0, 0.047));
+}
+
+/* Hover */
+.hm-select-phone--state-hover {
+  background-color: var(--harmony-comp-background-tertiary, rgba(0, 0, 0, 0.047));
+}
+.hm-select-phone--state-hover::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: 20px;
+  background-color: rgba(0, 0, 0, 0.047);
+  pointer-events: none;
+}
+
+/* Pressed */
+.hm-select-phone--state-pressed {
+  background-color: var(--harmony-comp-background-tertiary, rgba(0, 0, 0, 0.047));
+}
+.hm-select-phone--state-pressed::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: 20px;
+  background-color: rgba(0, 0, 0, 0.098);
+  pointer-events: none;
+}
+
+/* Focused — blue ring with 2px gap from background */
+.hm-select-phone--state-focused {
+  background-color: var(--harmony-comp-background-tertiary, rgba(0, 0, 0, 0.047));
+  outline: 2px solid var(--harmony-brand, #0a59f7);
+  outline-offset: -2px;
+}
+
+/* Disabled */
+.hm-select-phone--state-disabled {
+  background-color: var(--harmony-comp-background-tertiary, rgba(0, 0, 0, 0.047));
+  opacity: 0.4;
+  cursor: not-allowed;
+}

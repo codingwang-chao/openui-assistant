@@ -1,0 +1,129 @@
+.hm-side-bar-container-phone,
+.hm-side-bar-container-phone *,
+.hm-side-bar-container-phone *::before,
+.hm-side-bar-container-phone *::after {
+  box-sizing: border-box;
+}
+
+.hm-side-bar-container-phone {
+  position: relative;
+  display: flex;
+  width: 360px;
+  height: 792px;
+  overflow: hidden;
+  font-family: "HarmonyHeiTi", "Geist Variable", sans-serif;
+}
+
+.hm-side-bar-container-phone__phone {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  background: var(--harmony-background-secondary);
+}
+
+.hm-side-bar-container-phone__panel {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  width: 304px;
+  height: 792px;
+  flex: 0 0 304px;
+  flex-direction: column;
+  border-right: 1px solid rgba(0, 0, 0, 0.047059);
+  background: var(--harmony-background-secondary);
+  color: var(--harmony-font-primary);
+}
+
+.hm-side-bar-container-phone__scrim {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  background: rgba(0, 0, 0, 0.2);
+  pointer-events: none;
+}
+
+.hm-side-bar-container-phone__title-bar {
+  display: flex;
+  height: 92px;
+  align-items: center;
+  padding: 36px 16px 0;
+}
+
+.hm-side-bar-container-phone__icon-button {
+  display: inline-flex;
+  width: 40px;
+  height: 40px;
+  align-items: center;
+  justify-content: center;
+  border: 0;
+  border-radius: 1000px;
+  background: var(--harmony-comp-background-tertiary);
+  color: var(--harmony-icon-primary);
+}
+
+button.hm-side-bar-container-phone__icon-button {
+  cursor: pointer;
+}
+
+.hm-side-bar-container-phone__subheader {
+  display: flex;
+  height: 24px;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 16px;
+}
+
+.hm-side-bar-container-phone__subheading-text {
+  display: block;
+  width: 134px;
+  overflow: hidden;
+  color: var(--harmony-font-secondary);
+  font-family: "HarmonyHeiTi-Medium", "HarmonyHeiTi", sans-serif;
+  font-size: 14px;
+  font-weight: 400;
+  letter-spacing: 0;
+  line-height: 20px;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.hm-side-bar-container-phone__subheader-arrow {
+  color: var(--harmony-font-primary);
+}
+
+.hm-side-bar-container-phone__add-list {
+  display: flex;
+  height: 56px;
+  align-items: center;
+  gap: 8px;
+  margin-top: auto;
+  padding: 0 16px;
+  border: 0;
+  background: transparent;
+  color: var(--harmony-font-primary);
+  font: inherit;
+  text-align: left;
+}
+
+.hm-side-bar-container-phone__add-list-text {
+  width: 224px;
+  overflow: hidden;
+  color: var(--harmony-font-primary);
+  font-family: "HarmonyHeiTi-Medium", "HarmonyHeiTi", sans-serif;
+  font-size: 16px;
+  font-weight: 400;
+  font-feature-settings: "locl" 0;
+  letter-spacing: 0;
+  line-height: 22px;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.hm-side-bar-container-phone__add-list:focus-visible,
+button.hm-side-bar-container-phone__icon-button:focus-visible {
+  outline: 2px solid var(--harmony-brand);
+  outline-offset: 2px;
+}

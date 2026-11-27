@@ -1,0 +1,466 @@
+/* ── FloatingSearchPhone base ── */
+.hm-floating-search-phone {
+  --fsp-width: 328px;
+  --fsp-height: 40px;
+  --fsp-radius: 24px;
+  --fsp-gap: 8px;
+  --fsp-pad-top: 9px;
+  --fsp-pad-right: 12px;
+  --fsp-pad-bottom: 9px;
+  --fsp-pad-left: 12px;
+  --fsp-surface: var(--FLOATING_THIN_fill);
+  --fsp-backdrop: blur(30px) saturate(80%);
+  --fsp-shadow: var(--harmony-floating-thin-shadow);
+  --fsp-highlight: var(--harmony-floating-thin-highlight);
+  --fsp-highlight-blend-mode: var(--harmony-floating-thin-highlight-blend-mode, plus-lighter);
+  --fsp-border: transparent;
+  --fsp-overlay: transparent;
+  --fsp-outline-opacity: 0;
+  --fsp-text-color: var(--harmony-font-secondary, rgba(0, 0, 0, 0.6));
+  --fsp-icon-color: var(--harmony-icon-secondary, rgba(0, 0, 0, 0.6));
+
+  position: relative;
+  display: inline-flex;
+  flex-direction: row;
+  align-items: center;
+  width: var(--fsp-width);
+  height: var(--fsp-height);
+  gap: var(--fsp-gap);
+  padding: var(--fsp-pad-top) var(--fsp-pad-right) var(--fsp-pad-bottom) var(--fsp-pad-left);
+  border-radius: var(--fsp-radius);
+  border: 1px solid var(--fsp-border);
+  background: var(--fsp-surface);
+  box-shadow: var(--fsp-shadow);
+  backdrop-filter: var(--fsp-backdrop);
+  -webkit-backdrop-filter: var(--fsp-backdrop);
+  font-family: "HarmonyHeiTi", "Geist Variable", sans-serif;
+  box-sizing: border-box;
+  cursor: text;
+  transition: box-shadow 0.2s, background 0.2s;
+  text-align: left;
+  -webkit-tap-highlight-color: transparent;
+}
+
+/* Highlight overlay (::before) */
+.hm-floating-search-phone::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background: var(--fsp-highlight);
+  background-blend-mode: var(--fsp-highlight-blend-mode);
+  pointer-events: none;
+  z-index: 0;
+}
+
+/* Focus outline (::after ring) */
+.hm-floating-search-phone::after {
+  content: "";
+  position: absolute;
+  inset: -3px;
+  border: 2px solid var(--harmony-interactive-focus, rgba(10, 89, 247, 1));
+  border-radius: calc(var(--fsp-radius) + 3px);
+  opacity: var(--fsp-outline-opacity);
+  pointer-events: none;
+  box-sizing: border-box;
+}
+
+/* State overlay (inner ::after for hover/press) */
+.hm-floating-search-phone > .hm-fsp__overlay {
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background: var(--fsp-overlay);
+  pointer-events: none;
+  z-index: 1;
+}
+
+/* ── Search icon (left) ── */
+.hm-fsp__icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  width: 16px;
+  height: 16px;
+  color: var(--fsp-icon-color);
+  position: relative;
+  z-index: 2;
+  cursor: pointer;
+}
+
+/* ── Input field ── */
+.hm-fsp__input {
+  flex: 1;
+  min-width: 0;
+  height: 24px;
+  padding: 0;
+  margin: 0;
+  border: none;
+  outline: none;
+  background: transparent;
+  font-family: "HarmonyHeiTi", "Geist Variable", sans-serif;
+  font-size: 16px;
+  font-weight: 400;
+  line-height: 24px;
+  letter-spacing: 0;
+  color: var(--fsp-text-color);
+  caret-color: var(--harmony-brand, rgba(10, 89, 247, 1));
+  position: relative;
+  z-index: 2;
+}
+
+.hm-fsp__input::placeholder {
+  color: var(--fsp-text-color);
+  opacity: 1;
+}
+
+.hm-fsp__input:focus {
+  outline: none;
+}
+
+/* ── Cancel/close button (Typing state, Search=OFF) ── */
+.hm-fsp__cancel {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  width: 32px;
+  height: 32px;
+  border-radius: 16px;
+  color: var(--harmony-icon-secondary, rgba(0, 0, 0, 0.6));
+  cursor: pointer;
+  position: relative;
+  z-index: 2;
+}
+
+.hm-fsp__cancel::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background: transparent;
+  pointer-events: none;
+  transition: background 0.15s;
+}
+
+.hm-fsp__cancel:active::after {
+  background: var(--harmony-interactive-pressed, rgba(0, 0, 0, 0.098));
+}
+
+/* ── Search action button (ON) ── */
+.hm-fsp__action {
+  display: inline-flex;
+  flex-direction: row;
+  align-items: center;
+  gap: 4px;
+  height: 32px;
+  flex-shrink: 0;
+  position: relative;
+  z-index: 2;
+}
+
+.hm-fsp__action-voice {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  width: 32px;
+  height: 32px;
+  border-radius: 16px;
+  color: var(--harmony-icon-secondary, rgba(0, 0, 0, 0.6));
+  cursor: pointer;
+  position: relative;
+}
+
+.hm-fsp__action-voice::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background: transparent;
+  pointer-events: none;
+  transition: background 0.15s;
+}
+
+.hm-fsp__action-voice:active::after {
+  background: var(--harmony-interactive-pressed, rgba(0, 0, 0, 0.098));
+}
+
+.hm-fsp__action-divider {
+  height: 12px;
+  flex-shrink: 0;
+}
+
+.hm-fsp__action-button {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 32px;
+  padding: 6px 12px;
+  border-radius: 18px;
+  font-family: "HarmonyHeiTi", "Geist Variable", sans-serif;
+  font-size: 14px;
+  font-weight: 500;
+  line-height: 19px;
+  letter-spacing: 0;
+  color: var(--harmony-font-emphasize, rgba(10, 89, 247, 1));
+  background: transparent;
+  white-space: nowrap;
+  flex-shrink: 0;
+  cursor: pointer;
+  position: relative;
+}
+
+.hm-fsp__action-button::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background: transparent;
+  pointer-events: none;
+  transition: background 0.15s;
+}
+
+.hm-fsp__action-button:active::after {
+  background: var(--harmony-interactive-pressed, rgba(0, 0, 0, 0.098));
+}
+
+/* ═══════════════════════════════════════
+   Search=ON: padding override for compact layout (search button space)
+   ═══════════════════════════════════════ */
+.hm-floating-search-phone[data-search="ON"] {
+  --fsp-pad-top: 4px;
+  --fsp-pad-right: 4px;
+  --fsp-pad-bottom: 4px;
+  --fsp-pad-left: 12px;
+}
+
+/* Search=OFF Typing/Actived: 8px top/bottom (Pixso DSL) */
+.hm-floating-search-phone[data-search="OFF"][data-state="typing"],
+.hm-floating-search-phone[data-search="OFF"][data-state="actived"] {
+  --fsp-pad-top: 8px;
+  --fsp-pad-bottom: 8px;
+}
+
+/* ═══════════════════════════════════════
+   States
+   ═══════════════════════════════════════ */
+
+/* Hover — floating elevated effect */
+.hm-floating-search-phone[data-search="OFF"][data-state="hover"] {
+  --fsp-surface: var(--FLOATING_REGULAR_fill);
+  --fsp-backdrop: blur(30px) saturate(80%);
+  --fsp-shadow:
+    0px 4px 10px 0px rgba(0, 0, 0, 0.1),
+    inset 0px 10px 80px 0px rgba(0, 0, 0, 0.06),
+    inset 0px -4px 40px 0px rgba(0, 0, 0, 0.03),
+    inset 0.5px 0px 0.5px 0px rgba(0, 0, 0, 0.2),
+    inset -0.5px 0px 0.75px 0px rgba(40, 40, 40, 0.25),
+    inset 0px -0.5px 0.5px 0px rgba(255, 255, 255, 0.4),
+    inset 0px 0.5px 0.75px 0px rgba(255, 255, 255, 0.7);
+  --fsp-highlight:
+    linear-gradient(180deg, rgba(255, 255, 255, 0.42) 0%, rgba(255, 255, 255, 0.12) 18%, rgba(255, 255, 255, 0) 52%),
+    linear-gradient(90deg, rgba(255, 255, 255, 0.14) 0%, rgba(255, 255, 255, 0) 22%, rgba(255, 255, 255, 0) 78%, rgba(255, 255, 255, 0.18) 100%);
+}
+
+/* Press — interactive pressed (only Search=OFF affects container) */
+.hm-floating-search-phone[data-search="OFF"][data-state="press"] {
+  --fsp-overlay: var(--harmony-interactive-pressed, rgba(0, 0, 0, 0.098));
+}
+
+/* Focus — blue border (only Search=OFF affects container) */
+.hm-floating-search-phone[data-search="OFF"][data-state="focus"] {
+  --fsp-border: var(--harmony-interactive-focus, rgba(10, 89, 247, 1));
+  border-width: 2px;
+}
+
+/* Typing — primary text color (Search=OFF only affects input text) */
+.hm-floating-search-phone[data-search="OFF"][data-state="typing"] {
+  --fsp-text-color: var(--harmony-font-primary, rgba(0, 0, 0, 0.898));
+}
+
+/* Output — primary text color (Search=OFF only) */
+.hm-floating-search-phone[data-search="OFF"][data-state="output"] {
+  --fsp-text-color: var(--harmony-font-primary, rgba(0, 0, 0, 0.898));
+}
+
+/* Actived — text stays secondary (Search=OFF only) */
+.hm-floating-search-phone[data-search="OFF"][data-state="actived"] {
+  --fsp-text-color: var(--harmony-font-secondary, rgba(0, 0, 0, 0.6));
+}
+
+/* Icon states (Search=ON only) — handled in Search=ON section below */
+
+/* ═══════════════════════════════════════
+   通透度 (Opacity/Material) variants
+   ═══════════════════════════════════════ */
+
+/* 标准 (Standard) — Light/Blur/FLOATING_THIN 多层材质 */
+.hm-floating-search-phone[data-transparency="标准"] {
+  isolation: isolate;
+  --fsp-surface: transparent;
+  --fsp-backdrop: none;
+  --fsp-shadow: none;
+  --fsp-highlight: none;
+}
+
+.hm-floating-search-phone[data-transparency="标准"]::before {
+  content: none;
+}
+
+.hm-floating-search-phone[data-transparency="标准"] > .hm-material-style-layer {
+  z-index: 0;
+}
+
+.hm-floating-search-phone[data-search="OFF"][data-transparency="标准"][data-state="hover"]
+  > .hm-material-style-layer {
+  display: none;
+}
+
+.hm-floating-search-phone[data-search="OFF"][data-transparency="标准"][data-state="hover"]::before {
+  content: "";
+}
+
+/* 强 (Strong) — Material THIN, minimal shadow */
+.hm-floating-search-phone[data-transparency="强"] {
+  --fsp-surface: var(--Material_background_THIN_fill);
+  --fsp-backdrop: blur(8px);
+  --fsp-shadow: 0 8px 48px rgba(0, 0, 0, 0.08);
+  --fsp-highlight: none;
+}
+
+/* 降档 (Downshift) — smooth opaque fill, subtle border, shadow */
+.hm-floating-search-phone[data-transparency="降档"] {
+  --fsp-surface: var(--comp_background_color_floating_smooth_fill, rgba(241, 243, 245, 0.95));
+  --fsp-backdrop: none;
+  --fsp-border: var(--Floating_background_line_fill, rgba(0, 0, 0, 0.1));
+  --fsp-shadow: 0 8px 48px rgba(0, 0, 0, 0.08);
+  --fsp-highlight: none;
+}
+
+/* 弱 (Weak) — floating weak, semi-transparent + blur + shadow */
+.hm-floating-search-phone[data-transparency="弱"] {
+  --fsp-surface: var(--Floating_background_weak_fill);
+  --fsp-backdrop: blur(20px) saturate(1.08);
+  --fsp-shadow:
+    0 8px 48px rgba(0, 0, 0, 0.08),
+    inset 0 0 0 0.5px rgba(255, 255, 255, 0.35),
+    inset 0 1px 1px rgba(255, 255, 255, 0.3);
+  --fsp-highlight: none;
+}
+
+/* ═══════════════════════════════════════
+   Hover/Actived override per opacity
+   ═══════════════════════════════════════ */
+
+/* When Hover + 标准 (Search=OFF): use FLOATING_REGULAR elevated */
+.hm-floating-search-phone[data-search="OFF"][data-transparency="标准"][data-state="hover"] {
+  --fsp-surface: var(--FLOATING_REGULAR_fill);
+  --fsp-shadow:
+    0px 4px 10px 0px rgba(0, 0, 0, 0.1),
+    inset 0px 10px 80px 0px rgba(0, 0, 0, 0.06),
+    inset 0px -4px 40px 0px rgba(0, 0, 0, 0.03),
+    inset 0.5px 0px 0.5px 0px rgba(0, 0, 0, 0.2),
+    inset -0.5px 0px 0.75px 0px rgba(40, 40, 40, 0.25),
+    inset 0px -0.5px 0.5px 0px rgba(255, 255, 255, 0.4),
+    inset 0px 0.5px 0.75px 0px rgba(255, 255, 255, 0.7);
+  --fsp-highlight:
+    linear-gradient(180deg, rgba(255, 255, 255, 0.42) 0%, rgba(255, 255, 255, 0.12) 18%, rgba(255, 255, 255, 0) 52%),
+    linear-gradient(90deg, rgba(255, 255, 255, 0.14) 0%, rgba(255, 255, 255, 0) 22%, rgba(255, 255, 255, 0) 78%, rgba(255, 255, 255, 0.18) 100%);
+}
+
+/* When Hover + 强 (Search=OFF): slight elevation */
+.hm-floating-search-phone[data-search="OFF"][data-transparency="强"][data-state="hover"] {
+  --fsp-shadow:
+    0px 4px 10px 0px rgba(0, 0, 0, 0.1),
+    inset 0px 10px 80px 0px rgba(0, 0, 0, 0.06),
+    inset 0px -4px 40px 0px rgba(0, 0, 0, 0.03),
+    inset 0.5px 0px 0.5px 0px rgba(0, 0, 0, 0.2),
+    inset -0.5px 0px 0.75px 0px rgba(40, 40, 40, 0.25),
+    inset 0px -0.5px 0.5px 0px rgba(255, 255, 255, 0.4),
+    inset 0px 0.5px 0.75px 0px rgba(255, 255, 255, 0.7);
+  --fsp-highlight:
+    linear-gradient(180deg, rgba(255, 255, 255, 0.42) 0%, rgba(255, 255, 255, 0.12) 18%, rgba(255, 255, 255, 0) 52%),
+    linear-gradient(90deg, rgba(255, 255, 255, 0.14) 0%, rgba(255, 255, 255, 0) 22%, rgba(255, 255, 255, 0) 78%, rgba(255, 255, 255, 0.18) 100%);
+}
+
+/* ═══════════════════════════════════════
+   Search=ON: states affect specific child elements
+   ═══════════════════════════════════════ */
+
+/* Hover → search text button */
+.hm-floating-search-phone[data-search="ON"][data-state="hover"] .hm-fsp__action-button::after {
+  background: var(--harmony-interactive-hover, rgba(0, 0, 0, 0.047));
+}
+
+/* Press → search text button */
+.hm-floating-search-phone[data-search="ON"][data-state="press"] .hm-fsp__action-button::after {
+  background: var(--harmony-interactive-pressed, rgba(0, 0, 0, 0.098));
+}
+
+/* Focus → search text button: focus ring */
+.hm-floating-search-phone[data-search="ON"][data-state="focus"] .hm-fsp__action-button {
+  box-shadow: inset 0 0 0 2px var(--harmony-interactive-focus, rgba(10, 89, 247, 1));
+}
+
+/* icon hover → voice icon: primary color */
+.hm-floating-search-phone[data-search="ON"][data-state="icon-hover"] .hm-fsp__action-voice::after {
+  background: var(--harmony-interactive-hover, rgba(0, 0, 0, 0.047));
+}
+
+.hm-floating-search-phone[data-search="ON"][data-state="icon-hover"] .hm-fsp__action-voice {
+  color: var(--harmony-icon-primary, rgba(0, 0, 0, 0.898));
+}
+
+/* icon press → voice icon: secondary color + press overlay */
+.hm-floating-search-phone[data-search="ON"][data-state="icon-press"] .hm-fsp__action-voice::after {
+  background: var(--harmony-interactive-pressed, rgba(0, 0, 0, 0.098));
+}
+
+.hm-floating-search-phone[data-search="ON"][data-state="icon-press"] .hm-fsp__action-voice {
+  color: var(--harmony-icon-secondary, rgba(0, 0, 0, 0.6));
+}
+
+/* icon focus → voice icon: secondary color + focus ring */
+.hm-floating-search-phone[data-search="ON"][data-state="icon-focus"] .hm-fsp__action-voice {
+  color: var(--harmony-icon-secondary, rgba(0, 0, 0, 0.6));
+  box-shadow: inset 0 0 0 2px var(--harmony-interactive-focus, rgba(10, 89, 247, 1));
+}
+
+/* Actived → input text secondary */
+.hm-floating-search-phone[data-search="ON"][data-state="actived"] {
+  --fsp-text-color: var(--harmony-font-secondary, rgba(0, 0, 0, 0.6));
+}
+
+/* Typing → input text primary */
+.hm-floating-search-phone[data-search="ON"][data-state="typing"] {
+  --fsp-text-color: var(--harmony-font-primary, rgba(0, 0, 0, 0.898));
+}
+
+/* Output → input text primary */
+.hm-floating-search-phone[data-search="ON"][data-state="output"] {
+  --fsp-text-color: var(--harmony-font-primary, rgba(0, 0, 0, 0.898));
+}
+
+/* ═══════════════════════════════════════
+   Disabled
+   ═══════════════════════════════════════ */
+.hm-floating-search-phone[aria-disabled="true"] {
+  opacity: 0.4;
+  cursor: not-allowed;
+  pointer-events: none;
+}
+
+/* ═══════════════════════════════════════
+   Interactive hover/active (CSS pseudo)
+   ═══════════════════════════════════════ */
+
+.hm-floating-search-phone[data-search="OFF"]:active:not([aria-disabled="true"]) > .hm-fsp__overlay {
+  background: var(--harmony-interactive-pressed, rgba(0, 0, 0, 0.098));
+}
+
+/* Focus-within: show focus ring when input inside is focused (Search=OFF only, not Actived/Typing) */
+.hm-floating-search-phone[data-search="OFF"]:focus-within:not([aria-disabled="true"]):not([data-state="actived"]):not([data-state="typing"]) {
+  --fsp-outline-opacity: 1;
+}

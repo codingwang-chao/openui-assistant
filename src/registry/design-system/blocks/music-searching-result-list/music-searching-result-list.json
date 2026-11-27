@@ -1,0 +1,132 @@
+{
+  "$schema": "../../../blocks-specs/schemas/blocks.schema.json",
+  "variantOptions": {
+    "结果列表": ["10 song rows", "custom rows"],
+    "右侧符号": ["favorite", "more"]
+  },
+  "pixTreeNodes": [
+    {
+      "name": "music-searching-result-list",
+      "guid": "122:59244",
+      "variants": {},
+      "childNode": [
+        {
+          "name": "visible song result row x10",
+          "guid": "122:59244:rows",
+          "variants": {
+            "count": "10",
+            "rowHeight": "66px",
+            "rowGap": "0px"
+          },
+          "childNode": [
+            {
+              "name": "song name",
+              "guid": "122:59244:song-name",
+              "variants": {
+                "examples": "不能说的秘密 / Mojito（莫吉托） / 错过的烟火 / 说好不哭 / 等你下课",
+                "fontSize": "16px",
+                "fontWeight": "700",
+                "lineHeight": "22px"
+              },
+              "childNode": []
+            },
+            {
+              "name": "VIP",
+              "guid": "122:59244:vip",
+              "variants": {
+                "sourceItemId": "138:131",
+                "size": "24×16",
+                "fontSize": "10px",
+                "fontWeight": "700",
+                "lineHeight": "16px",
+                "background": "rgba(199, 158, 99, 0.2)",
+                "color": "#806540",
+                "radius": "4px"
+              },
+              "childNode": []
+            },
+            {
+              "name": "空间音频",
+              "guid": "122:59244:spatial-audio",
+              "variants": {
+                "sourceItemId": "138:131",
+                "size": "48×16",
+                "fontSize": "10px",
+                "fontWeight": "700",
+                "lineHeight": "16px",
+                "background": "rgba(199, 158, 99, 0.2)",
+                "color": "#806540",
+                "radius": "4px"
+              },
+              "childNode": []
+            },
+            {
+              "name": "周杰伦",
+              "guid": "122:59244:artist",
+              "variants": {
+                "color": "#FF1949",
+                "fontSize": "12px",
+                "fontWeight": "400",
+                "lineHeight": "16px"
+              },
+              "childNode": []
+            },
+            {
+              "name": "subtitle",
+              "guid": "122:59244:subtitle",
+              "variants": {
+                "examples": "不能说的秘密 / Mojito / 最伟大的作品",
+                "fontSize": "12px",
+                "fontWeight": "400",
+                "lineHeight": "16px"
+              },
+              "childNode": []
+            },
+            {
+              "name": "heart",
+              "guid": "122:59244:favorite",
+              "variants": {
+                "source": "Huawei HarmonyOS Symbol",
+                "symbolName": "heart",
+                "size": "20×20"
+              },
+              "childNode": []
+            },
+            {
+              "name": "dot_grid_1x2",
+              "guid": "122:59244:more",
+              "variants": {
+                "source": "Huawei HarmonyOS Symbol",
+                "symbolName": "dot_grid_1x2",
+                "size": "20×20"
+              },
+              "childNode": []
+            },
+            {
+              "name": "row divider",
+              "guid": "122:59244:divider",
+              "variants": {},
+              "childNode": []
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "_meta": {
+    "source": "Pixso node URL: https://pixso.cn/app/design/KXylddm-EMqGBCzGr6ZZgQ?item-id=122:59244",
+    "mcp_calls": [
+      "design_to_code(clientFrameworks=react, guids=[122:59244]) → timed out after 300s",
+      "take_screenshot(nodeId=122:59244) → success, image/png; effective visible crop implemented as 360×640 without block-owned background",
+      "get_node_dsl(clientFrameworks=react, guid=122:59244) → timed out after 300s",
+      "get_screenshot(clientFrameworks=react, guid=138:35) → timed out after 300s",
+      "get_node_dsl(clientFrameworks=react, guid=138:35) → timed out after 300s",
+      "get_screenshot(clientFrameworks=react, guid=138:131) → timed out after 300s",
+      "get_node_dsl(clientFrameworks=react, guid=138:131) → timed out after 300s",
+      "get_screenshot(clientFrameworks=react, guid=122:59411) → timed out after 300s",
+      "get_node_dsl(clientFrameworks=react, guid=122:59411) → timed out after 300s"
+    ],
+    "reconstruction_basis": "Pixso screenshot truth for item-id=122:59244 plus user-provided annotated screenshots. Per user correction, the visible block is implemented as a 360×678 clipped transparent list with 10 repeated song rows and no block-owned backplate color. Each row starts at x=16, first top=18, row height=66. The expanded 678px height is derived from row group top 18px + 10 rows × 66px, matching the user-provided untruncated item-id=122:59411 visual state. Visible row content includes song name, VIP badge, 空间音频 badge, #FF1949 周杰伦, grey subtitle, right-side 20×20 Huawei HarmonyOS Symbol heart and dot_grid_1x2 icons, and a bottom divider. Typography is calibrated from user-provided child unit node item-id=138:35. VIP and 空间音频 badge sizing is calibrated from user-provided label node item-id=138:131.",
+    "fallback_note": "Pixso design_to_code/get_node_dsl for 122:59244, get_screenshot/get_node_dsl for 138:35, get_screenshot/get_node_dsl for 138:131, and get_screenshot/get_node_dsl for 122:59411 timed out; variant tree, typography, label styling, and untruncated height are reconstructed from available screenshots and user-provided annotated visual state rather than direct DSL."
+  }
+}

@@ -1,0 +1,120 @@
+{
+  "variantOptions": {
+    "状态": ["默认", "选中"],
+    "通透度": ["弱", "标准", "强"]
+  },
+  "pixTreeNodes": {
+    "name": "容器 29974",
+    "guid": "79:57144",
+    "variants": {},
+    "childNode": [
+      {
+        "name": "组合 576",
+        "guid": "79:57506",
+        "variants": {},
+        "childNode": [
+          {
+            "name": "Frame Row 1",
+            "guid": "2:68493",
+            "variants": {},
+            "childNode": [
+              {
+                "name": "Chip 全部 (active)",
+                "guid": "2:68494",
+                "variants": { "状态": "选中" },
+                "childNode": [
+                  {
+                    "name": "Text",
+                    "guid": "2:68491",
+                    "variants": {},
+                    "childNode": []
+                  }
+                ]
+              },
+              {
+                "name": "Chip 国语",
+                "guid": "2:68495",
+                "variants": { "状态": "默认" },
+                "childNode": []
+              },
+              {
+                "name": "Chip 欧美",
+                "guid": "2:68496",
+                "variants": { "状态": "默认" },
+                "childNode": []
+              },
+              {
+                "name": "Chip 日本",
+                "guid": "2:68497",
+                "variants": { "状态": "默认" },
+                "childNode": []
+              }
+            ]
+          },
+          {
+            "name": "Frame Row 2",
+            "guid": "2:68500",
+            "variants": {},
+            "childNode": [
+              {
+                "name": "Chip 全部 (active)",
+                "guid": "2:68501",
+                "variants": { "状态": "选中" },
+                "childNode": []
+              },
+              {
+                "name": "Chip 男歌手",
+                "guid": "2:68502",
+                "variants": { "状态": "默认" },
+                "childNode": []
+              },
+              {
+                "name": "Chip 女歌手",
+                "guid": "2:68503",
+                "variants": { "状态": "默认" },
+                "childNode": []
+              },
+              {
+                "name": "Chip 组合",
+                "guid": "2:68504",
+                "variants": { "状态": "默认" },
+                "childNode": []
+              }
+            ]
+          },
+          {
+            "name": "Frame Row 3",
+            "guid": "2:68506",
+            "variants": {},
+            "childNode": [
+              {
+                "name": "Chip 全部",
+                "guid": "2:68507",
+                "variants": { "状态": "默认" },
+                "childNode": []
+              },
+              {
+                "name": "Chip 说唱",
+                "guid": "2:68508",
+                "variants": { "状态": "默认" },
+                "childNode": []
+              },
+              {
+                "name": "Chip 流行 (active)",
+                "guid": "2:68509",
+                "variants": { "状态": "选中" },
+                "childNode": []
+              },
+              {
+                "name": "Chip 民谣",
+                "guid": "2:68510",
+                "variants": { "状态": "默认" },
+                "childNode": []
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  }
+}

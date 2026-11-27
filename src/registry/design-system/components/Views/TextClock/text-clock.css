@@ -1,0 +1,46 @@
+.hm-text-clock {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  font-family: HarmonyHeiTi, sans-serif;
+  width: 360px;
+}
+
+/* ===== 类型=Number ===== */
+.hm-text-clock--number {
+  padding: 24px 12px;
+  gap: 4px;
+}
+
+.hm-text-clock__time {
+  font-size: var(--harmony-font-size-display-m, 48px);
+  font-weight: 500;
+  line-height: 64px;
+  letter-spacing: 0;
+  color: var(--harmony-font-primary);
+  text-align: center;
+  width: 100%;
+}
+
+.hm-text-clock__date {
+  font-size: var(--harmony-font-size-body-l, 16px);
+  font-weight: 500;
+  line-height: 21px;
+  letter-spacing: 0;
+  color: var(--harmony-font-secondary);
+  text-align: center;
+  width: 100%;
+}
+
+/* ===== 类型=Center / Center with simplify date ===== */
+.hm-text-clock--center,
+.hm-text-clock--center-simplify {
+  padding: 5px 12px;
+  gap: 10px;
+}
+
+/* Center/Center-simplify 变体日期文本色 = Light/font_primary (DSL inheritFillStyleID: 602:9446) */
+.hm-text-clock--center .hm-text-clock__date,
+.hm-text-clock--center-simplify .hm-text-clock__date {
+  color: var(--harmony-font-primary);
+}

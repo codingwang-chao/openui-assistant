@@ -1,0 +1,144 @@
+{
+  "variantOptions": {
+    "类型": ["Phone", "Tablet", "Foldable"],
+    "Land": ["OFF", "ON"]
+  },
+  "pixTreeNodes": [
+    {
+      "name": "Size-Phone",
+      "guid": "5311:19582",
+      "variants": {},
+      "childNode": [
+        {
+          "name": "1.Phone (Land=OFF)",
+          "guid": "5311:19274",
+          "variants": { "Land": "OFF" },
+          "childNode": [
+            {
+              "name": "1.StatusBar",
+              "guid": "5314:16286",
+              "variants": {},
+              "childNode": []
+            },
+            {
+              "name": "2.Aibottombar",
+              "guid": "5314:16345",
+              "variants": {},
+              "childNode": []
+            }
+          ]
+        },
+        {
+          "name": "1.Phone (Land=ON)",
+          "guid": "5311:19212",
+          "variants": { "Land": "ON" },
+          "childNode": [
+            {
+              "name": "1.StatusBar",
+              "guid": "5314:16225",
+              "variants": {},
+              "childNode": []
+            },
+            {
+              "name": "2.Aibottombar",
+              "guid": "5314:16284",
+              "variants": {},
+              "childNode": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Size-Tablet",
+      "guid": "5316:19975",
+      "variants": {},
+      "childNode": [
+        {
+          "name": "3.Tablet (Land=OFF)",
+          "guid": "5316:19851",
+          "variants": { "Land": "OFF" },
+          "childNode": [
+            {
+              "name": "1.StatusBar",
+              "guid": "5316:19854",
+              "variants": {},
+              "childNode": []
+            },
+            {
+              "name": "2.Aibottombar",
+              "guid": "5316:19852",
+              "variants": {},
+              "childNode": []
+            }
+          ]
+        },
+        {
+          "name": "3.Tablet (Land=ON)",
+          "guid": "5316:19913",
+          "variants": { "Land": "ON" },
+          "childNode": [
+            {
+              "name": "1.StatusBar",
+              "guid": "5316:19914",
+              "variants": {},
+              "childNode": []
+            },
+            {
+              "name": "2.Aibottombar",
+              "guid": "5316:19973",
+              "variants": {},
+              "childNode": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Size-Foldable",
+      "guid": "5316:19575",
+      "variants": {},
+      "childNode": [
+        {
+          "name": "2.Foldable",
+          "guid": "5316:19513",
+          "variants": {},
+          "childNode": [
+            {
+              "name": "1.StatusBar",
+              "guid": "5316:19514",
+              "variants": {},
+              "childNode": []
+            },
+            {
+              "name": "2.Aibottombar",
+              "guid": "5316:19573",
+              "variants": {},
+              "childNode": []
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "_mcp_evidence": {
+    "Size-Phone": {
+      "get_node_dsl": "Success (itemId=5311:19582)",
+      "get_export_image": "Success (itemId=5311:19582)",
+      "design_to_code": "Success (itemId=5311:19582, react)",
+      "get_variants": "Failed — returned {}; variant tree reconstructed from get_node_dsl child frames (5311:19274 portrait, 5311:19212 landscape) + design_to_code Phone.tsx Land prop"
+    },
+    "Size-Tablet": {
+      "get_node_dsl": "Success (itemId=5316:19975)",
+      "get_export_image": "Success (itemId=5316:19975, PNG)",
+      "design_to_code": "Success (itemId=5316:19975, react)",
+      "get_variants": "Failed — returned {}; variant tree reconstructed from get_node_dsl child frames (5316:19851 portrait, 5316:19913 landscape) + design_to_code Tablet.tsx Land prop"
+    },
+    "Size-Foldable": {
+      "get_node_dsl": "Success (itemId=5316:19575)",
+      "get_screenshot": "Success (itemId=5316:19575)",
+      "design_to_code": "Success (itemId=5316:19575, react)",
+      "get_variants": "Failed — returned {}; component has no variants (single size 740x834)"
+    }
+  }
+}

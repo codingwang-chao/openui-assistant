@@ -1,0 +1,126 @@
+{
+  "variantOptions": {
+    "尺寸": ["Large", "Medium", "Small"]
+  },
+  "pixTreeNodes": {
+    "name": "DataPanel-ProgressCircle",
+    "guid": "5413:34",
+    "variants": {},
+    "childNode": [
+      {
+        "name": "尺寸=Large",
+        "guid": "1:12699",
+        "variants": { "尺寸": "Large" },
+        "childNode": [
+          {
+            "name": "value",
+            "guid": "1:12711",
+            "variants": {},
+            "childNode": []
+          },
+          {
+            "name": "Text (%)",
+            "guid": "1:12709",
+            "variants": {},
+            "childNode": []
+          },
+          {
+            "name": "Text (version)",
+            "guid": "1:12707",
+            "variants": {},
+            "childNode": []
+          },
+          {
+            "name": "circle",
+            "guid": "1:12701",
+            "variants": {},
+            "childNode": [
+              {
+                "name": "蓝色圈",
+                "guid": "1:12705",
+                "variants": {},
+                "childNode": []
+              },
+              {
+                "name": "投影",
+                "guid": "1:12704",
+                "variants": {},
+                "childNode": []
+              },
+              {
+                "name": "灰色圈",
+                "guid": "1:12703",
+                "variants": {},
+                "childNode": []
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "name": "尺寸=Medium",
+        "guid": "1:12728",
+        "variants": { "尺寸": "Medium" },
+        "childNode": [
+          {
+            "name": "value",
+            "guid": "1:12736",
+            "variants": {},
+            "childNode": []
+          },
+          {
+            "name": "Text (%)",
+            "guid": "1:12734",
+            "variants": {},
+            "childNode": []
+          },
+          {
+            "name": "Circle",
+            "guid": "1:12729",
+            "variants": {},
+            "childNode": [
+              {
+                "name": "路径",
+                "guid": "1:12732",
+                "variants": {},
+                "childNode": []
+              },
+              {
+                "name": "椭圆形",
+                "guid": "1:12731",
+                "variants": {},
+                "childNode": []
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "name": "尺寸=Small",
+        "guid": "1:12712",
+        "variants": { "尺寸": "Small" },
+        "childNode": [
+          {
+            "name": "Circle",
+            "guid": "1:12713",
+            "variants": {},
+            "childNode": [
+              {
+                "name": "路径",
+                "guid": "1:12716",
+                "variants": {},
+                "childNode": []
+              },
+              {
+                "name": "椭圆形",
+                "guid": "1:12715",
+                "variants": {},
+                "childNode": []
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  }
+}

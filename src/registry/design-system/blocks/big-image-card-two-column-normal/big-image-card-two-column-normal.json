@@ -1,0 +1,42 @@
+{
+  "variantOptions": {},
+  "pixTreeNodes": [
+    {
+      "name": "大图卡片-两列-普通",
+      "guid": "22:12423",
+      "variants": {},
+      "childNode": [
+        {
+          "name": "矩形 6",
+          "guid": "22:12424",
+          "variants": {},
+          "childNode": []
+        },
+        {
+          "name": "矩形 7",
+          "guid": "22:12425",
+          "variants": {},
+          "childNode": []
+        },
+        {
+          "name": "分类标签",
+          "guid": "22:12428",
+          "variants": {},
+          "childNode": []
+        },
+        {
+          "name": "标题文本",
+          "guid": "22:12426",
+          "variants": {},
+          "childNode": []
+        }
+      ]
+    }
+  ],
+  "_mcp_evidence": {
+    "get_node_dsl": "Success (itemId=22:12423)",
+    "get_screenshot": "Success (itemId=22:12423)",
+    "get_variants": "{} — 非组件集节点，无变体属性",
+    "design_to_code": "Cache expired — 样式基于 DSL + 截图手工还原"
+  }
+}

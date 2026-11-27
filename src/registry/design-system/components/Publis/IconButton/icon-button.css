@@ -1,0 +1,106 @@
+.hm-icon-button,
+.hm-icon {
+  display: inline-flex;
+  max-width: 100%;
+  align-items: center;
+  justify-content: flex-end;
+}
+
+.hm-icon-button__button,
+.hm-icon__button {
+  position: relative;
+  isolation: isolate;
+  display: inline-flex;
+  flex: 0 0 auto;
+  align-items: center;
+  justify-content: center;
+  border-radius: 999px;
+  color: var(--harmony-icon-primary);
+}
+
+/* ── Size: 40px (default) ── */
+.hm-icon-button--size-40 {
+  width: 136px;
+  gap: 8px;
+  padding-block: 8px;
+}
+
+.hm-icon-button--size-40 .hm-icon-button__button,
+.hm-icon-button--size-40 .hm-icon__button {
+  width: 40px;
+  height: 40px;
+}
+
+/* ── Size: 32px ── */
+.hm-icon-button--size-32 {
+  width: 108px;
+  gap: 6px;
+  padding-block: 6px;
+}
+
+.hm-icon-button--size-32 .hm-icon-button__button,
+.hm-icon-button--size-32 .hm-icon__button {
+  width: 32px;
+  height: 32px;
+}
+
+/* ── Size: 28px ── */
+.hm-icon-button--size-28 {
+  width: 96px;
+  gap: 6px;
+  padding-block: 6px;
+}
+
+.hm-icon-button--size-28 .hm-icon-button__button,
+.hm-icon-button--size-28 .hm-icon__button {
+  width: 28px;
+  height: 28px;
+}
+
+.hm-icon-button__button > .hm-material-style-layer,
+.hm-icon__button > .hm-material-style-layer {
+  z-index: 0;
+}
+
+.hm-icon-button__content,
+.hm-icon__content {
+  position: relative;
+  z-index: 1;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  color: inherit;
+}
+
+.hm-icon-button__glyph,
+.hm-icon__glyph {
+  filter: none;
+}
+
+.hm-icon-button--material-standard .hm-icon-button__button,
+.hm-icon-button--material-standard .hm-icon__button,
+.hm-icon--material-standard .hm-icon-button__button,
+.hm-icon--material-standard .hm-icon__button {
+  background: transparent;
+}
+
+.hm-icon-button--material-downgraded .hm-icon-button__button,
+.hm-icon-button--material-downgraded .hm-icon__button,
+.hm-icon--material-downgraded .hm-icon-button__button,
+.hm-icon--material-downgraded .hm-icon__button {
+  background: var(--comp_background_color_floating_smooth_fill, rgba(241, 243, 245, 0.95));
+  border: 1px solid var(--Floating_background_line_fill, rgba(0, 0, 0, 0.1));
+  box-shadow: 0 8px 48px rgba(0, 0, 0, 0.08);
+}
+
+.hm-icon-button--material-strong .hm-icon-button__button,
+.hm-icon-button--material-strong .hm-icon__button,
+.hm-icon--material-strong .hm-icon-button__button,
+.hm-icon--material-strong .hm-icon__button {
+  background:
+    var(--Floating_background_weak_fill, rgba(255, 255, 255, 0.7));
+  box-shadow:
+    0 8px 48px rgba(0, 0, 0, 0.08),
+    inset 0 -1px 0 rgba(255, 255, 255, 0.28);
+  backdrop-filter: blur(16px) saturate(120%);
+}

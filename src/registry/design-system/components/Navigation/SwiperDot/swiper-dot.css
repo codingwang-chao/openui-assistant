@@ -1,0 +1,74 @@
+.swiper-dot {
+  --swiper-dot-gap: 8px;
+
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 12px 0;
+}
+
+.swiper-dot,
+.swiper-dot * {
+  box-sizing: border-box;
+}
+
+.swiper-dot__dots {
+  display: flex;
+  align-items: center;
+  gap: var(--swiper-dot-gap);
+}
+
+.swiper-dot__indicator,
+.swiper-dot__indicator-btn {
+  flex: 0 0 auto;
+  border-radius: 4px;
+  background: var(--harmony-comp-background-secondary);
+}
+
+.swiper-dot__indicator-btn {
+  padding: 0;
+  border: none;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+}
+
+/* ---- Size variants (from DSL) ---- */
+
+/* Active XL: 12×6, brand blue */
+.swiper-dot__indicator--active {
+  width: 12px;
+  height: 6px;
+  border-radius: 4px;
+  background: var(--harmony-comp-background-emphasize);
+}
+
+/* Large: 6×6, default color */
+.swiper-dot__indicator--large {
+  width: 6px;
+  height: 6px;
+  border-radius: 4px;
+}
+
+/* Medium: 4×4, default color */
+.swiper-dot__indicator--medium {
+  width: 4px;
+  height: 4px;
+  border-radius: 4px;
+}
+
+/* Small: 2×2, default color */
+.swiper-dot__indicator--small {
+  width: 2px;
+  height: 2px;
+  border-radius: 4px;
+}
+
+/* ---- Symbol icon ---- */
+.swiper-dot__symbol {
+  margin-left: 10px;
+  font-family: "HarmonyHeiTi", "Geist Variable", sans-serif;
+  font-size: 8px;
+  font-weight: 400;
+  line-height: 10px;
+  color: var(--harmony-comp-background-secondary);
+}

@@ -1,0 +1,38 @@
+{
+  "variantOptions": {
+    "尺寸": ["0.5", "8"]
+  },
+  "pixTreeNodes": {
+    "name": "Divider",
+    "guid": "5410:23710",
+    "variants": {},
+    "childNode": [
+      {
+        "name": "尺寸=0.5",
+        "guid": "5410:23707",
+        "variants": { "尺寸": "0.5" },
+        "childNode": [
+          {
+            "name": "vector",
+            "guid": "1:13045",
+            "variants": {},
+            "childNode": []
+          }
+        ]
+      },
+      {
+        "name": "尺寸=8",
+        "guid": "5410:23709",
+        "variants": { "尺寸": "8" },
+        "childNode": [
+          {
+            "name": "Rectangle",
+            "guid": "1:13224",
+            "variants": {},
+            "childNode": []
+          }
+        ]
+      }
+    ]
+  }
+}

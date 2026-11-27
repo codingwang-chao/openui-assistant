@@ -45,7 +45,7 @@ import {
 import { Slider as OfficialSlider } from "../../registry/hos7/ui/slider";
 import { Switch as OfficialSwitch } from "../../registry/hos7/ui/switch";
 import { Textarea as OfficialTextarea } from "../../registry/hos7/ui/textarea";
-import { FieldShell, useFieldName, useFieldRules, useRunAction } from "./runtime";
+import { FieldShell, useFieldName, useFieldRules, useNavigationAction, useRunAction } from "./runtime";
 import {
   children as childrenSlot,
   color as colorSchema,
@@ -133,12 +133,14 @@ export const IconButton = defineComponent({
   component: function IconButtonView({ props }) {
     const run = useRunAction();
     const streaming = useIsStreaming();
+    const inNavAction = useNavigationAction();
     const Glyph = resolveIcon(props.icon);
     const label = props.label || String(props.icon ?? "");
     return (
       <OfficialButton
         aria-label={label}
         disabled={streaming}
+        material={inNavAction ? "ultra-thin" : undefined}
         size={props.size === "sm" ? "icon" : "icon-lg"}
         title={props.label || undefined}
         // 顶部栏和列表行的图标按钮都应该是中性墨色；不写 tone 时

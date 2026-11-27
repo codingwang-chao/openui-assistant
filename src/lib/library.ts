@@ -4,8 +4,9 @@ import { library } from "./hos7";
 import { pageSpecZh } from "./page-spec-zh";
 
 /**
- * 聊天的组件库：HOS7 —— 按鸿蒙移动端规范设计的 41 个组件，
- * 以 AppShell 为根。浏览器用这个库渲染，生成的 spec 也用它来提示模型，
+ * 聊天的组件库：HOS7 —— 按鸿蒙移动端规范设计的组件，加上 design-system
+ * 归档的 42 个现成 Block，共 83 个组件，以 AppShell 为根。
+ * 浏览器用这个库渲染，生成的 spec 也用它来提示模型，
  * 因此两边始终保持同步。
  */
 export { library };

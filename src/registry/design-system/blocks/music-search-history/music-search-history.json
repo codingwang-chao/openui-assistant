@@ -1,0 +1,80 @@
+{
+  "$schema": "../../../blocks-specs/schemas/blocks.schema.json",
+  "variantOptions": {
+    "状态": ["with-history", "empty"],
+    "标题": ["hidden", "visible"],
+    "展开按钮": ["visible", "hidden"]
+  },
+  "pixTreeNodes": [
+    {
+      "name": "music search history",
+      "guid": "100:59860",
+      "type": "GROUP",
+      "width": 328,
+      "height": 88,
+      "variants": {},
+      "childNode": [
+        {
+          "name": "标题",
+          "type": "TEXT",
+          "guid": "100:59861/2:64142",
+          "text": "搜索历史",
+          "left": 0,
+          "top": 24,
+          "width": 176,
+          "height": 24,
+          "fontSize": 18,
+          "fontWeight": 700
+        },
+        {
+          "name": "删除入口",
+          "type": "SYMBOL",
+          "guid": "2:68333",
+          "sourceComponent": "Public/ic_public_delete",
+          "left": 304,
+          "top": 24,
+          "width": 24,
+          "height": 24,
+          "color": "rgba(0, 0, 0, 0.6000000238)"
+        },
+        {
+          "name": "历史词条",
+          "guid": "100:59906",
+          "type": "GROUP",
+          "sourceComponent": "chips",
+          "left": 0,
+          "top": 60,
+          "width": 328,
+          "height": 28,
+          "childNode": [
+            { "name": "实例 54", "guid": "100:59907", "sourceComponent": "Controls/Toggle/Phone/Button/Unselected/Enabled", "text": "少年", "left": 0, "top": 0, "width": 40, "height": 28 },
+            { "name": "实例 55", "guid": "100:59912", "sourceComponent": "Controls/Toggle/Phone/Button/Unselected/Enabled", "text": "世间的美好回忆", "left": 48, "top": 0, "width": 100, "height": 28 },
+            { "name": "实例 56", "guid": "100:59917", "sourceComponent": "Controls/Toggle/Phone/Button/Unselected/Enabled", "text": "ColdPlay", "left": 156, "top": 0, "width": 64, "height": 28 },
+            { "name": "实例 57", "guid": "100:59922", "sourceComponent": "Controls/Toggle/Phone/Button/Unselected/Enabled", "text": "以父之名", "left": 228, "top": 0, "width": 64, "height": 28 }
+          ]
+        },
+        {
+          "name": "展开入口",
+          "type": "BUTTON",
+          "guid": "100:59927",
+          "sourceComponent": "Button / Public/ic_public_arrow_down_0",
+          "left": 300,
+          "top": 60,
+          "width": 28,
+          "height": 28,
+          "background": "rgba(0, 0, 0, 0.0509803928)",
+          "iconColor": "rgba(0, 0, 0, 0.9019607902)"
+        }
+      ]
+    }
+  ],
+  "_meta": {
+    "source": "Pixso node URL supplied by user: https://pixso.cn/app/design/KXylddm-EMqGBCzGr6ZZgQ?item-id=100:59860",
+    "mcp_calls": [
+      "get_node_dsl(guid=100:59860, clientFrameworks=react)",
+      "get_screenshot(guid=100:59860)"
+    ],
+    "reconstruction_basis": "Corrected from Pixso get_node_dsl for item-id=100:59860: root GROUP #illustration_编组 2 is 328×88 and has no fillPaints/background; subheader instance 100:59861 is 328×56 at top 0; search history group 100:59906 is 328×28 at top 60; expand button 100:59927 is 28×28 at left 300.",
+    "reuse_policy": "History keyword pills reuse src/components/Chips with icon=false and Close=false. Clear and expand controls use HMSymbolIcon mapped from DSL symbol components Public/ic_public_delete and Public/ic_public_arrow_down_0."
+  }
+}

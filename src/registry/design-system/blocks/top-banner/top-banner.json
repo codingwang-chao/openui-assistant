@@ -1,0 +1,209 @@
+{
+  "variantOptions": {
+    "页数": ["2", "3", "4", "5", "6"],
+    "内容": ["默认", "自定义文案"],
+    "图片": ["默认", "自定义背景与书封"]
+  },
+  "pixTreeNodes": {
+    "name": "top banner",
+    "guid": "71:770",
+    "type": "FRAME",
+    "width": 360,
+    "height": 450,
+    "childNode": [
+      {
+        "name": "Top Banner/资源图片/4C/高宽比<2",
+        "guid": "71:893",
+        "type": "FRAME",
+        "width": 360,
+        "height": 450,
+        "childNode": [
+          {
+            "name": ".比例保持器",
+            "guid": "71:932",
+            "type": "FRAME",
+            "width": 440,
+            "height": 402.9999694824219,
+            "childNode": [
+              {
+                "name": "矩形",
+                "guid": "71:933",
+                "type": "RECTANGLE",
+                "width": 359,
+                "height": 403,
+                "asset": "assets/forest-background.png",
+                "originalImageWidth": 1920,
+                "originalImageHeight": 1080
+              },
+              {
+                "name": "超级线",
+                "guid": "71:934",
+                "type": "VECTOR",
+                "width": 363.8421630859375,
+                "height": 247.58982849121094,
+                "top": 77.74639892578125
+              }
+            ]
+          },
+          {
+            "name": ".蒙层",
+            "guid": "71:940",
+            "type": "FRAME",
+            "width": 360,
+            "height": 450.0000305175781,
+            "childNode": [
+              {
+                "name": "容器 3",
+                "guid": "71:941",
+                "type": "FRAME",
+                "width": 360,
+                "height": 450.0000305175781
+              }
+            ]
+          },
+          {
+            "name": ".背景智能取渐变色",
+            "type": "RECTANGLE",
+            "width": 360,
+            "height": 160,
+            "top": 450,
+            "left": 0,
+            "sourceNode": ".蒙层 / 实例 85",
+            "sourceGuid": "71:946",
+            "styleID": "2:69649",
+            "styleName": "取渐变色_青",
+            "fillPaints": [
+              {
+                "type": "GRADIENT_LINEAR",
+                "gradientTransform": {
+                  "m00": 0,
+                  "m01": 1.0000001192092896,
+                  "m02": 2.167441515155133e-8,
+                  "m10": -1,
+                  "m11": 0,
+                  "m12": 1
+                },
+                "stops": [
+                  {
+                    "position": 0,
+                    "color": {
+                      "r": 21,
+                      "g": 51,
+                      "b": 45,
+                      "a": 1
+                    }
+                  },
+                  {
+                    "position": 0.9996193051338196,
+                    "color": {
+                      "r": 21,
+                      "g": 51,
+                      "b": 45,
+                      "a": 0
+                    }
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "name": "信息区",
+            "guid": "71:894",
+            "type": "FRAME",
+            "width": 360,
+            "height": 272.6295471191406,
+            "top": 189.37045288085938,
+            "childNode": [
+              {
+                "name": "画板 34",
+                "guid": "71:895",
+                "type": "FRAME",
+                "width": 328,
+                "height": 178.86656188964844,
+                "left": 16,
+                "top": 42.762977600097656,
+                "childNode": [
+                  {
+                    "name": "实例 68",
+                    "guid": "71:896",
+                    "type": "INSTANCE",
+                    "width": 360,
+                    "height": 114.07939147949219,
+                    "top": 0,
+                    "left": 0,
+                    "componentNormName": "C",
+                    "props": [
+                      {
+                        "name": ".前景图/4C",
+                        "componentId": "2:69556",
+                        "pathString": "2:69556",
+                        "type": "SYMBOL",
+                        "width": 328,
+                        "height": 118.86656188964844,
+                        "top": 0,
+                        "left": 0
+                      },
+                      {
+                        "name": "4C",
+                        "componentId": "2:69670",
+                        "pathString": "2:69557",
+                        "type": "SYMBOL",
+                        "width": 164,
+                        "height": 118.86656188964844,
+                        "top": 0,
+                        "left": 0
+                      },
+                      {
+                        "name": "书封资产",
+                        "componentId": "2:69671",
+                        "pathString": "2:69557/2:69671",
+                        "type": "RECTANGLE",
+                        "width": 163.9999542236328,
+                        "height": 118.97489166259766,
+                        "asset": "src/blocks/top-banner/assets/book8.png"
+                      }
+                    ]
+                  },
+                  {
+                    "name": "实例 68",
+                    "guid": "71:905",
+                    "componentNormName": "Component_2_69678",
+                    "text": "南方有嘉木",
+                    "width": 328,
+                    "height": 44
+                  }
+                ]
+              },
+              {
+                "name": "信息区",
+                "guid": "71:907",
+                "type": "FRAME",
+                "width": 328,
+                "height": 43,
+                "left": 16,
+                "top": 229.62954711914062,
+                "childNode": [
+                  {
+                    "name": "实例 68",
+                    "guid": "71:908",
+                    "componentNormName": "TopBanner",
+                    "text": "三级阶梯顺序，呈现出荒原到人间的变化",
+                    "tag": "文学"
+                  },
+                  {
+                    "name": "实例 121",
+                    "guid": "71:915",
+                    "componentNormName": "Component_2_69539",
+                    "segments": 5,
+                    "segmentWidth": 62.400001525878906,
+                    "segmentHeight": 2
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  }
+}

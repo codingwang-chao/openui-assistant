@@ -1,0 +1,110 @@
+.floating-swiper-dot-phone {
+  --floating-swiper-dot-phone-gap: 8px;
+
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 360px;
+  padding: 12px 0;
+  font-family: var(--button-harmony-font-family);
+  color: var(--button-harmony-primary-text);
+}
+
+.floating-swiper-dot-phone,
+.floating-swiper-dot-phone * {
+  box-sizing: border-box;
+}
+
+.floating-swiper-dot-phone__surface {
+  position: relative;
+  isolation: isolate;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 32px;
+  padding: 10px 12px;
+  border-radius: 16px;
+}
+
+.floating-swiper-dot-phone__surface > .hm-material-style-layer {
+  z-index: 0;
+}
+
+.floating-swiper-dot-phone__content {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+}
+
+.floating-swiper-dot-phone[data-type="带symbol"] .floating-swiper-dot-phone__content {
+  justify-content: flex-start;
+  gap: 8px;
+}
+
+.floating-swiper-dot-phone__dots {
+  display: flex;
+  align-items: center;
+  gap: var(--floating-swiper-dot-phone-gap);
+}
+
+.floating-swiper-dot-phone__indicator,
+.floating-swiper-dot-phone__indicator-btn {
+  flex: 0 0 auto;
+  border-radius: 4px;
+  background: var(--harmony-comp-background-secondary);
+}
+
+.floating-swiper-dot-phone__indicator-btn {
+  padding: 0;
+  border: none;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.floating-swiper-dot-phone__indicator--active {
+  width: 12px;
+  height: 6px;
+  border-radius: 4px;
+  background: var(--harmony-comp-background-emphasize);
+}
+
+.floating-swiper-dot-phone__indicator--large {
+  width: 6px;
+  height: 6px;
+  border-radius: 4px;
+}
+
+.floating-swiper-dot-phone__indicator--medium {
+  width: 4px;
+  height: 4px;
+  border-radius: 4px;
+}
+
+.floating-swiper-dot-phone__indicator--small {
+  width: 2px;
+  height: 2px;
+  border-radius: 4px;
+}
+
+.floating-swiper-dot-phone__symbol {
+  width: 8px;
+  height: 10px;
+  flex-shrink: 0;
+}
+
+/* ---- 状态颜色覆盖（配合 data-state，使 尺寸 与 状态 可独立组合）---- */
+
+.floating-swiper-dot-phone[data-state="Active"] .floating-swiper-dot-phone__indicator,
+.floating-swiper-dot-phone[data-state="Active"] .floating-swiper-dot-phone__indicator-btn {
+  background: var(--harmony-comp-background-emphasize);
+}
+
+.floating-swiper-dot-phone[data-state="Defaults"] .floating-swiper-dot-phone__indicator,
+.floating-swiper-dot-phone[data-state="Defaults"] .floating-swiper-dot-phone__indicator-btn,
+.floating-swiper-dot-phone[data-state="Indicator"] .floating-swiper-dot-phone__indicator,
+.floating-swiper-dot-phone[data-state="Indicator"] .floating-swiper-dot-phone__indicator-btn {
+  background: var(--harmony-comp-background-secondary);
+}

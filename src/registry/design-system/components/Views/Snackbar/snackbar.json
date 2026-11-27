@@ -1,0 +1,26 @@
+{
+  "variantOptions": {
+    "左侧区域": ["1", "2"]
+  },
+  "pixTreeNodes": [
+    {
+      "name": "Snackbar",
+      "guid": "5410:23844",
+      "variants": {},
+      "childNode": [
+        {
+          "name": "左侧区域=1",
+          "guid": "5410:23822",
+          "variants": { "左侧区域": "1" },
+          "childNode": []
+        },
+        {
+          "name": "左侧区域=2",
+          "guid": "5410:23832",
+          "variants": { "左侧区域": "2" },
+          "childNode": []
+        }
+      ]
+    }
+  ]
+}

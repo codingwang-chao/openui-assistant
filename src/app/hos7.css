@@ -245,7 +245,9 @@
   display: flex;
   flex-direction: column;
   gap: 16px;
-  padding-block: 4px 20px;
+  /* 有底部标签栏时 --hos7-tabbar-clearance 会被设成 100px，
+   * 让内容能滚到标签栏上方，最后一项不会永远被盖住。 */
+  padding-block: 4px calc(20px + var(--hos7-tabbar-clearance, 0px));
 }
 
 /* 底部导航条：鸿蒙的横条约 134×5、居中、离屏幕底 7–8px。 */
@@ -331,15 +333,13 @@
 .hos7-section {
   display: flex;
   flex-direction: column;
-  gap: 8px;
   min-width: 0;
 }
 
 .hos7-section__head {
   display: flex;
-  align-items: baseline;
-  justify-content: space-between;
-  gap: 8px;
+  align-items: center;
+  min-height: 48px;
   padding-inline: 4px;
 }
 
@@ -350,22 +350,6 @@
   font-size: var(--text-lg);
   font-weight: 700;
   line-height: var(--leading-24);
-}
-
-.hos7-section__action {
-  display: inline-flex;
-  flex: none;
-  align-items: center;
-  gap: 2px;
-  color: var(--hos7-brand);
-  font-size: var(--text-xs);
-  font-weight: 500;
-}
-
-.hos7-section__desc {
-  padding-inline: 4px;
-  color: var(--hos7-text-2);
-  font-size: var(--text-xs);
 }
 
 .hos7-section__body {
@@ -547,40 +531,6 @@
   font-weight: 500;
 }
 
-.hos7-stat {
-  display: flex;
-  flex-direction: column;
-  gap: 2px;
-  min-width: 0;
-}
-
-.hos7-stat__value {
-  color: var(--hos7-text);
-  font-family: var(--font-title);
-  font-size: var(--text-3xl);
-  font-weight: 700;
-  line-height: 1.2;
-  font-variant-numeric: tabular-nums;
-}
-
-.hos7-stat__label {
-  color: var(--hos7-text-2);
-  font-size: var(--text-2xs);
-}
-
-.hos7-stat__delta {
-  font-size: var(--text-2xs);
-  font-weight: 500;
-}
-
-.hos7-stat__delta--up {
-  color: var(--hos7-success);
-}
-
-.hos7-stat__delta--down {
-  color: var(--hos7-danger);
-}
-
 /* ------------------------------------------------------------------ 字段 */
 
 .hos7-field {
@@ -741,6 +691,14 @@
 
 .hos7-progress__value {
   font-variant-numeric: tabular-nums;
+}
+
+/*
+ * ListGroup 只应该放列表行。模型如果仍把 Progress 塞进 ListGroup，
+ * 卡片本身没有内边距，进度条会贴到圆角边缘；这里补回缩进兜底。
+ */
+.hos7-group__card .hos7-progress {
+  padding: 12px 16px 16px;
 }
 
 .hos7-empty {

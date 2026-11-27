@@ -1,0 +1,22 @@
+@font-face {
+  font-family: "HMSymbol";
+  src: url("../../assets/hmsymbol/HMSymbolVF.ttf") format("truetype");
+  font-style: normal;
+  font-weight: 400;
+}
+
+.hm-symbol-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-family: "HMSymbol", sans-serif;
+  font-style: normal;
+  font-weight: 400;
+  line-height: 1;
+  color: currentColor;
+  text-rendering: geometricPrecision;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  font-variation-settings: "FILL" 1, "wght" 400, "GRAD" 0, "opsz" 24;
+}
+

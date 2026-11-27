@@ -1,0 +1,168 @@
+{
+  "variantOptions": {
+    "状态": ["activated", "enable"],
+    "通透度": ["默认", "材质-标准", "材质-弱", "材质-强", "材质-降档"],
+    "类型": ["tab", "tab with icon", "icontab"],
+    "栏通透度": ["强", "弱", "标准", "降档"]
+  },
+  "pixTreeNodes": [
+    {
+      "name": "ChipsTab-Phone",
+      "guid": "5336:20300",
+      "variants": { "类型": "tab with icon", "栏通透度": "标准" },
+      "childNode": [
+        {
+          "name": "蒙版",
+          "guid": "5337:33895",
+          "variants": {},
+          "childNode": []
+        },
+        {
+          "name": "3.Icon Button",
+          "guid": "5337:33890",
+          "variants": {},
+          "childNode": []
+        }
+      ]
+    },
+    {
+      "name": "状态=activated, 通透度=默认",
+      "guid": "1:9658",
+      "variants": { "状态": "activated", "通透度": "默认" },
+      "childNode": []
+    },
+    {
+      "name": "状态=enable, 通透度=默认",
+      "guid": "1:9638",
+      "variants": { "状态": "enable", "通透度": "默认" },
+      "childNode": []
+    },
+    {
+      "name": "状态=activated, 通透度=材质-标准",
+      "guid": "4968:177",
+      "variants": { "状态": "activated", "通透度": "材质-标准" },
+      "childNode": []
+    },
+    {
+      "name": "状态=enable, 通透度=材质-标准",
+      "guid": "4968:167",
+      "variants": { "状态": "enable", "通透度": "材质-标准" },
+      "childNode": []
+    },
+    {
+      "name": "状态=activated, 通透度=材质-弱",
+      "guid": "4968:227",
+      "variants": { "状态": "activated", "通透度": "材质-弱" },
+      "childNode": []
+    },
+    {
+      "name": "状态=enable, 通透度=材质-弱",
+      "guid": "4968:237",
+      "variants": { "状态": "enable", "通透度": "材质-弱" },
+      "childNode": []
+    },
+    {
+      "name": "状态=activated, 通透度=材质-强",
+      "guid": "4968:187",
+      "variants": { "状态": "activated", "通透度": "材质-强" },
+      "childNode": []
+    },
+    {
+      "name": "状态=enable, 通透度=材质-强",
+      "guid": "4968:197",
+      "variants": { "状态": "enable", "通透度": "材质-强" },
+      "childNode": []
+    },
+    {
+      "name": "状态=activated, 通透度=材质-降档",
+      "guid": "4968:217",
+      "variants": { "状态": "activated", "通透度": "材质-降档" },
+      "childNode": []
+    },
+    {
+      "name": "状态=enable, 通透度=材质-降档",
+      "guid": "4968:207",
+      "variants": { "状态": "enable", "通透度": "材质-降档" },
+      "childNode": []
+    },
+    {
+      "name": "类型=tab, 通透度=强",
+      "guid": "5012:24196",
+      "variants": { "类型": "tab", "栏通透度": "强" },
+      "childNode": []
+    },
+    {
+      "name": "类型=tab, 通透度=弱",
+      "guid": "5012:25130",
+      "variants": { "类型": "tab", "栏通透度": "弱" },
+      "childNode": []
+    },
+    {
+      "name": "类型=tab, 通透度=标准",
+      "guid": "5012:25120",
+      "variants": { "类型": "tab", "栏通透度": "标准" },
+      "childNode": []
+    },
+    {
+      "name": "类型=tab, 通透度=降档",
+      "guid": "5012:25110",
+      "variants": { "类型": "tab", "栏通透度": "降档" },
+      "childNode": []
+    },
+    {
+      "name": "类型=tab with icon, 通透度=强",
+      "guid": "5012:24259",
+      "variants": { "类型": "tab with icon", "栏通透度": "强" },
+      "childNode": []
+    },
+    {
+      "name": "类型=tab with icon, 通透度=弱",
+      "guid": "5012:24269",
+      "variants": { "类型": "tab with icon", "栏通透度": "弱" },
+      "childNode": []
+    },
+    {
+      "name": "类型=tab with icon, 通透度=标准",
+      "guid": "5012:24249",
+      "variants": { "类型": "tab with icon", "栏通透度": "标准" },
+      "childNode": []
+    },
+    {
+      "name": "类型=tab with icon, 通透度=降档",
+      "guid": "5012:24239",
+      "variants": { "类型": "tab with icon", "栏通透度": "降档" },
+      "childNode": []
+    },
+    {
+      "name": "类型=icontab, 通透度=强",
+      "guid": "5012:24300",
+      "variants": { "类型": "icontab", "栏通透度": "强" },
+      "childNode": []
+    },
+    {
+      "name": "类型=icontab, 通透度=弱",
+      "guid": "5012:24310",
+      "variants": { "类型": "icontab", "栏通透度": "弱" },
+      "childNode": []
+    },
+    {
+      "name": "类型=icontab, 通透度=标准",
+      "guid": "4968:360",
+      "variants": { "类型": "icontab", "栏通透度": "标准" },
+      "childNode": []
+    },
+    {
+      "name": "类型=icontab, 通透度=降档",
+      "guid": "5012:24320",
+      "variants": { "类型": "icontab", "栏通透度": "降档" },
+      "childNode": []
+    }
+  ],
+  "meta": {
+    "pixsoUrl": "https://pixso.cn/app/design/QeDttX-H4qVEUZXJjNfTCw?item-id=5336:20452",
+    "itemId": "5336:20452",
+    "get_node_dsl": "Success (itemId=5336:20452)",
+    "get_variants": "Empty — variant tree rebuilt from pixComponentTreeDslNodes",
+    "get_screenshot": "Skipped — user declined MCP screenshot"
+  }
+}

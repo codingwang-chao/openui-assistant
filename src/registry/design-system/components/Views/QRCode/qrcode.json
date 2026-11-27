@@ -1,0 +1,69 @@
+{
+  "variantOptions": {
+    "类型": [
+      "Routine",
+      "Avatar",
+      "Icon",
+      "Default"
+    ],
+    "状态": [
+      "Default",
+      "Error",
+      "Loading"
+    ]
+  },
+  "pixTreeNodes": [
+    {
+      "name": "QRCode",
+      "guid": "5413:349",
+      "variants": {},
+      "childNode": [
+        {
+          "name": "类型=Routine,状态=Default",
+          "guid": "5413:343",
+          "variants": {
+            "类型": "Routine",
+            "状态": "Default"
+          },
+          "childNode": []
+        },
+        {
+          "name": "类型=Avatar,状态=Default",
+          "guid": "5413:334",
+          "variants": {
+            "类型": "Avatar",
+            "状态": "Default"
+          },
+          "childNode": []
+        },
+        {
+          "name": "类型=Icon,状态=Default",
+          "guid": "5413:322",
+          "variants": {
+            "类型": "Icon",
+            "状态": "Default"
+          },
+          "childNode": []
+        },
+        {
+          "name": "类型=Default,状态=Error",
+          "guid": "5413:311",
+          "variants": {
+            "类型": "Default",
+            "状态": "Error"
+          },
+          "childNode": []
+        },
+        {
+          "name": "类型=Default,状态=Loading",
+          "guid": "5413:298",
+          "variants": {
+            "类型": "Default",
+            "状态": "Loading"
+          },
+          "childNode": []
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,148 @@
+.pixso-big-image-card-two-column-rating {
+  /* Card geometry — DSL 29:12267 Frame 146×200, radius 16 */
+  --bictcr-width: 146px;
+  --bictcr-height: 200px;
+  --bictcr-radius: 16px;
+
+  /* Image — DSL 29:12254, 146×156 */
+  --bictcr-image-height: 156px;
+
+  /* Gradient overlay — from image bottom (solid) upward 1/3 of image to transparent */
+  --bictcr-gradient-top: 104px;
+  --bictcr-gradient-height: 52px;
+
+  /* Content padding — DSL 29:12259 left=12 */
+  --bictcr-content-padding-x: 12px;
+
+  /* Title typography — DSL 29:12259, 12px Bold, white 90% */
+  --bictcr-title-font-size: 12px;
+  --bictcr-title-font-weight: 700;
+  --bictcr-title-color: rgba(255, 255, 255, 0.9);
+  --bictcr-title-line-height: 16px;
+  --bictcr-title-max-lines: 2;
+
+  /* Rating typography — DSL 29:12261, 10px Semibold, #F9A01E */
+  --bictcr-rating-font-size: 10px;
+  --bictcr-rating-font-weight: 600;
+  --bictcr-rating-color: #f9a01e;
+
+  /* Distance typography — DSL 29:12266, 10px Regular, white 60% */
+  --bictcr-distance-font-size: 10px;
+  --bictcr-distance-font-weight: 400;
+  --bictcr-distance-color: rgba(255, 255, 255, 0.6);
+
+  /* Meta row positioning — DSL y≈174 */
+  --bictcr-meta-top: 174px;
+  --bictcr-meta-line-height: 14px;
+
+  /* Layout */
+  position: relative;
+  width: var(--bictcr-width);
+  height: var(--bictcr-height);
+  border-radius: var(--bictcr-radius);
+  overflow: hidden;
+  background-color: #59422d;
+  font-family: "HarmonyHeiTi", "HarmonyOS Sans", "Geist Variable", sans-serif;
+  box-sizing: border-box;
+  flex-shrink: 0;
+}
+
+/* Background image — DSL 29:12254, 146×156, full-width top portion */
+.pixso-big-image-card-two-column-rating__image {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: var(--bictcr-image-height);
+  object-fit: cover;
+  display: block;
+}
+
+/* Placeholder when no image is provided */
+.pixso-big-image-card-two-column-rating__placeholder {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: var(--bictcr-image-height);
+  background: rgba(89, 66, 45, 0.5);
+}
+
+/* Gradient overlay — smooth fade from transparent to card bg color */
+/* Gradient overlay — from image bottom (solid) fading upward to transparent */
+.pixso-big-image-card-two-column-rating__gradient {
+  position: absolute;
+  top: var(--bictcr-gradient-top);
+  left: 0;
+  right: 0;
+  height: var(--bictcr-gradient-height);
+  background: linear-gradient(
+    to bottom,
+    rgba(89, 66, 45, 0) 0%,
+    rgba(89, 66, 45, 1) 100%
+  );
+  pointer-events: none;
+}
+
+/* Title — absolute positioned per DSL coordinates (12, 138) */
+.pixso-big-image-card-two-column-rating__title {
+  position: absolute;
+  top: 138px;
+  left: var(--bictcr-content-padding-x);
+  width: calc(100% - var(--bictcr-content-padding-x) * 2);
+  font-size: var(--bictcr-title-font-size);
+  font-weight: var(--bictcr-title-font-weight);
+  color: var(--bictcr-title-color);
+  line-height: var(--bictcr-title-line-height);
+  overflow: hidden;
+  display: -webkit-box;
+  -webkit-line-clamp: var(--bictcr-title-max-lines);
+  -webkit-box-orient: vertical;
+  word-break: break-all;
+}
+
+/* Meta row: star + rating + distance — DSL y≈174, left=12 */
+.pixso-big-image-card-two-column-rating__meta {
+  position: absolute;
+  top: var(--bictcr-meta-top);
+  left: var(--bictcr-content-padding-x);
+  display: flex;
+  align-items: center;
+  height: var(--bictcr-meta-line-height);
+  line-height: var(--bictcr-meta-line-height);
+}
+
+/* Star icon — DSL 29:12262, 10×10 */
+.pixso-big-image-card-two-column-rating__star {
+  width: 10px;
+  height: 10px;
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.pixso-big-image-card-two-column-rating__star svg {
+  width: 10px;
+  height: 10px;
+}
+
+/* Rating score — DSL 29:12261, 10px Semibold, #F9A01E */
+.pixso-big-image-card-two-column-rating__rating {
+  font-size: var(--bictcr-rating-font-size);
+  font-weight: var(--bictcr-rating-font-weight);
+  color: var(--bictcr-rating-color);
+  line-height: var(--bictcr-meta-line-height);
+  margin-left: 0px;
+}
+
+/* Distance text — DSL 29:12266, 10px Regular, white 60% */
+.pixso-big-image-card-two-column-rating__distance {
+  font-size: var(--bictcr-distance-font-size);
+  font-weight: var(--bictcr-distance-font-weight);
+  color: var(--bictcr-distance-color);
+  line-height: var(--bictcr-meta-line-height);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}

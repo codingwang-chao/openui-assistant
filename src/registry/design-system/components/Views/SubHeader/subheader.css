@@ -1,0 +1,199 @@
+/* ════════════════════════════════════════════════════════════════
+   SubHeader — 1:1 restored from Pixso
+   5335:66 (overall) / 5335:273 (left) / 5335:440 (right)
+   Icon ref: 5337:164 (icon group variants)
+
+   Color sources (Pixso localStyleMap):
+     Light/font_primary    → rgba(0,0,0,0.898)
+     Light/font_secondary  → rgba(0,0,0,0.6)
+     Light/font_emphasize  → #0A59F7
+     Light/icon_primary    → rgba(0,0,0,0.898)
+     Light/icon_tertiary   → rgba(0,0,0,0.4)
+   ════════════════════════════════════════════════════════════════ */
+
+/* ── Root ── */
+
+.subheader {
+  width: 328px;
+  min-width: 328px;
+  /* 变体高度矩阵（紧凑化，shadcn 风格；偏离 Pixso 24-28px padding，对 agent 友好）：
+   *   2line   → min-height 72px（双行 18+24+2+20+8 恰好填满，保持）
+   *   title   → 自然 ~44px（pt 12 + line 24 + pb 8）
+   *   text    → 自然 ~40px（pt 12 + line 20 + pb 8）
+   *   Spinner → 自然 ~52px（pt 8 + select 40 + pb 4）
+   * 根 min-height 40px 是单行兜底；2line 单独提到 72px。 */
+  min-height: 40px;
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+  gap: 10px;
+  background: transparent;
+  box-sizing: border-box;
+}
+
+/* 2line 双行变体保持 72px（内容恰好填满，是 height 的唯一合法主人）*/
+.subheader--left-2line {
+  min-height: 72px;
+}
+
+/* ── Left side ── */
+
+.subheader__left {
+  display: flex;
+  flex: 1 1 auto;
+  min-width: 0;
+  box-sizing: border-box;
+}
+
+/* Left / 2line — Pixso .left/2line: VERTICAL, gap=2, pt=18, pb=8 */
+.subheader--left-2line .subheader__left {
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 2px;
+  padding-top: 18px;
+  padding-bottom: 8px;
+}
+
+/* Left / title — HORIZONTAL, pt=12, pb=8, cnt=center */
+.subheader--left-title .subheader__left {
+  flex-direction: row;
+  align-items: center;
+  padding-top: 12px;
+  padding-bottom: 8px;
+}
+
+/* Left / text — HORIZONTAL, pt=12, pb=8, cnt=flex-start */
+.subheader--left-text .subheader__left {
+  flex-direction: row;
+  align-items: flex-start;
+  padding-top: 12px;
+  padding-bottom: 8px;
+}
+
+/* Left / Spinner — HORIZONTAL, gap=10, pt=8, pb=4, cnt=flex-end */
+.subheader--left-Spinner .subheader__left {
+  flex-direction: row;
+  align-items: flex-end;
+  gap: 10px;
+  padding-top: 8px;
+  padding-bottom: 4px;
+}
+
+/* ── Typography ── */
+
+.subheader__title {
+  font-family: "HarmonyHeiTi", "Geist Variable", sans-serif;
+  font-size: 18px;
+  font-weight: 700;
+  line-height: 24px;
+  color: var(--harmony-font-primary, rgba(0, 0, 0, 0.9));
+  letter-spacing: 0;
+}
+
+/* 2line subtitle — Pixso Font/Subtitle_S/Regular: 14px Regular */
+.subheader__subtitle {
+  font-family: "HarmonyHeiTi", "Geist Variable", sans-serif;
+  font-size: 14px;
+  font-weight: 400;
+  line-height: 20px;
+  color: var(--harmony-font-secondary, rgba(0, 0, 0, 0.6));
+  letter-spacing: 0;
+}
+
+/* standalone subtitle — Pixso Font/Subtitle_S/Medium: 14px Medium */
+.subheader__subtitle-text {
+  font-family: "HarmonyHeiTi", "Geist Variable", sans-serif;
+  font-size: 14px;
+  font-weight: 500;
+  line-height: 20px;
+  color: var(--harmony-font-secondary, rgba(0, 0, 0, 0.6));
+  letter-spacing: 0;
+}
+
+/* ── Right side ── */
+
+.subheader__right {
+  display: flex;
+  flex: 0 0 auto;
+  align-items: center;
+  box-sizing: border-box;
+}
+
+/* Right padding — 紧凑化（与 left padding-top 同步减到 12，保持视觉中线对齐）*/
+.subheader--right-text .subheader__right    { padding-top: 12px; padding-bottom: 8px; }
+.subheader--right-arrow .subheader__right,
+.subheader--right-arrow-up .subheader__right { padding-top: 12px; padding-bottom: 6px; }
+.subheader--right-icon .subheader__right {
+  padding-top: 12px;
+  padding-bottom: 8px;
+}
+
+/* ── Action button base ── */
+
+.subheader__action {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 0;
+  font-family: "HarmonyHeiTi", "Geist Variable", sans-serif;
+  font-size: 14px;
+  font-weight: 500;
+  line-height: 20px;
+  background: transparent;
+  border: none;
+  cursor: pointer;
+  white-space: nowrap;
+  text-align: right;
+  transition: opacity 0.2s ease;
+}
+.subheader__action:active:not(:disabled) { opacity: 0.6; }
+
+.subheader__action:disabled {
+  color: var(--harmony-font-fourth, rgba(0, 0, 0, 0.2));
+  cursor: not-allowed;
+}
+
+/* Action / emphasize — Pixso .right/text + .right/icon text: Light/font_emphasize */
+.subheader__action--emphasize {
+  font-weight: 500;
+  color: var(--harmony-font-emphasize, #0a59f7);
+}
+
+/* Action / secondary — Pixso .right/arrow + .right/arrow up text: Light/font_secondary */
+.subheader__action--secondary {
+  font-weight: 400;
+  color: var(--harmony-font-secondary, rgba(0, 0, 0, 0.6));
+}
+
+/* ── Arrow icons — Pixso Light/icon_tertiary ── */
+
+.subheader__arrow-icon {
+  flex: 0 0 auto;
+  color: var(--harmony-icon-tertiary, rgba(0, 0, 0, 0.4));
+}
+
+/* ── Icon group — Pixso .right/icon: 3×.share icons, gap=16 ── */
+
+.subheader__icon-group {
+  display: inline-flex;
+  align-items: center;
+  gap: 16px;
+}
+
+.subheader__share-icon {
+  flex: 0 0 24px;
+  width: 24px;
+  height: 24px;
+  color: var(--harmony-icon-primary, rgba(0, 0, 0, 0.9));
+}
+
+/* ── State: Disabled ── */
+
+.subheader--state-Disabled {
+  opacity: 0.4;
+  pointer-events: none;
+}
+
+/* ── Hidden right ── */
+
+.subheader--right-off .subheader__right { display: none; }

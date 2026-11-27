@@ -1,0 +1,61 @@
+{
+  "variantOptions": {},
+  "pixTreeNodes": [
+    {
+      "name": "大图卡片-首屏大卡片",
+      "guid": "22:12739",
+      "variants": {},
+      "childNode": [
+        {
+          "name": "精选指南",
+          "guid": "22:12740",
+          "variants": {},
+          "childNode": [
+            {
+              "name": "image 425",
+              "guid": "22:12741",
+              "variants": {},
+              "childNode": []
+            },
+            {
+              "name": "矩形 967",
+              "guid": "29:12271",
+              "variants": {},
+              "childNode": []
+            },
+            {
+              "name": "实例 108",
+              "guid": "22:12745",
+              "variants": {},
+              "childNode": []
+            },
+            {
+              "name": "推荐语",
+              "guid": "22:12746",
+              "variants": {},
+              "childNode": []
+            },
+            {
+              "name": "local",
+              "guid": "22:12747",
+              "variants": {},
+              "childNode": []
+            },
+            {
+              "name": "地点文案",
+              "guid": "22:12752",
+              "variants": {},
+              "childNode": []
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "_mcp_evidence": {
+    "get_node_dsl": "Success (itemId=22:12739)",
+    "get_screenshot": "Success (itemId=22:12739)",
+    "get_variants": "{} — 非组件集节点，无变体",
+    "design_to_code": "Cache expired — 样式基于 DSL + 截图手工还原"
+  }
+}

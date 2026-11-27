@@ -1,0 +1,111 @@
+{
+  "variantOptions": {
+    "category": ["normal-phone", "secondary page-phone", "title with icons-phone", "drawer-phone"],
+    "Icon": ["1", "2", "3"],
+    "通透度": ["默认", "材质-标准", "材质-强", "材质-降档", "材质-弱"],
+    "属性1": ["icon with title", "icon with head"],
+    "titleLeftSize": ["big title+subtitle"]
+  },
+  "pixTreeNodes": [
+    {
+      "name": "TitleBar",
+      "guid": "5308:19178",
+      "variants": {},
+      "childNode": [
+        {
+          "name": "normal-phone",
+          "guid": "5308:19152",
+          "variants": {
+            "category": "normal-phone"
+          },
+          "childNode": [
+            {
+              "name": ".Items (Icon=3, 通透度=默认)",
+              "guid": "5314:20276",
+              "variants": { "Icon": "3", "通透度": "默认" },
+              "childNode": []
+            },
+            {
+              "name": ".title normal",
+              "guid": "5314:20273",
+              "variants": {},
+              "childNode": []
+            }
+          ]
+        },
+        {
+          "name": "title with icons-phone",
+          "guid": "5308:19126",
+          "variants": {
+            "category": "title with icons-phone",
+            "Icon": "3",
+            "通透度": "默认",
+            "titleLeftSize": "big title+subtitle"
+          },
+          "childNode": [
+            {
+              "name": ".title-left",
+              "guid": "5314:20095",
+              "variants": { "titleLeftSize": "big title+subtitle" },
+              "childNode": []
+            },
+            {
+              "name": ".Items (Icon=3)",
+              "guid": "5314:20073",
+              "variants": { "Icon": "3" },
+              "childNode": []
+            }
+          ]
+        },
+        {
+          "name": "drawer-phone",
+          "guid": "5308:19104",
+          "variants": {
+            "category": "drawer-phone"
+          },
+          "childNode": [
+            {
+              "name": ".Items (drawer toggle, Icon=1)",
+              "guid": "5314:19794",
+              "variants": { "Icon": "1" },
+              "childNode": []
+            },
+            {
+              "name": ".title normal",
+              "guid": "5314:19791",
+              "variants": {},
+              "childNode": []
+            },
+            {
+              "name": ".Items (close, Icon=1)",
+              "guid": "5314:19782",
+              "variants": { "Icon": "1" },
+              "childNode": []
+            }
+          ]
+        },
+        {
+          "name": "secondary page-phone",
+          "guid": "5308:19086",
+          "variants": {
+            "category": "secondary page-phone"
+          },
+          "childNode": [
+            {
+              "name": ".icon left (属性1=icon with head)",
+              "guid": "5314:20048",
+              "variants": { "属性1": "icon with head", "Icon": "1" },
+              "childNode": []
+            },
+            {
+              "name": "Left (title + chevron_backward)",
+              "guid": "5314:20039",
+              "variants": {},
+              "childNode": []
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

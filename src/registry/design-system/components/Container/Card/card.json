@@ -1,0 +1,78 @@
+{
+  "variantOptions": {
+    "尺寸": ["Max", "Larger", "Medium", "Small", "Mini"]
+  },
+  "pixTreeNodes": [
+    {
+      "name": "尺寸=Max",
+      "guid": "1:11537",
+      "variants": { "尺寸": "Max" },
+      "childNode": [
+        {
+          "name": "Icon Button",
+          "guid": "61:35503",
+          "variants": { "尺寸": "32" },
+          "childNode": []
+        }
+      ]
+    },
+    {
+      "name": "尺寸=Larger",
+      "guid": "1:11527",
+      "variants": { "尺寸": "Larger" },
+      "childNode": [
+        {
+          "name": "Icon Button",
+          "guid": "61:35516",
+          "variants": { "尺寸": "32" },
+          "childNode": []
+        }
+      ]
+    },
+    {
+      "name": "尺寸=Medium",
+      "guid": "1:11530",
+      "variants": { "尺寸": "Medium" },
+      "childNode": [
+        {
+          "name": "Icon Button",
+          "guid": "61:35542",
+          "variants": { "尺寸": "32" },
+          "childNode": []
+        }
+      ]
+    },
+    {
+      "name": "尺寸=Small",
+      "guid": "1:11540",
+      "variants": { "尺寸": "Small" },
+      "childNode": [
+        {
+          "name": "Icon Button",
+          "guid": "61:35529",
+          "variants": { "尺寸": "32" },
+          "childNode": []
+        }
+      ]
+    },
+    {
+      "name": "尺寸=Mini",
+      "guid": "1:11533",
+      "variants": { "尺寸": "Mini" },
+      "childNode": [
+        {
+          "name": "Icon Button",
+          "guid": "61:35555",
+          "variants": { "尺寸": "32" },
+          "childNode": []
+        },
+        {
+          "name": "Icon Button",
+          "guid": "61:35568",
+          "variants": { "尺寸": "32" },
+          "childNode": []
+        }
+      ]
+    }
+  ]
+}

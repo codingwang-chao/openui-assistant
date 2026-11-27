@@ -14,6 +14,8 @@ const eslintConfig = defineConfig([
     "next-env.d.ts",
     // 官方 HOS7 源码：按原样引入，不按本项目的规则重写。
     "src/registry/hos7/**",
+    // design-system 的 Block 归档：依赖未补齐，只作参考。
+    "src/registry/design-system/**",
   ]),
 ]);
 

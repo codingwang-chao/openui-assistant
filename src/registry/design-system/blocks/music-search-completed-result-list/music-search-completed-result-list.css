@@ -1,0 +1,275 @@
+/* Music Search Completed Result List — Pixso item-id: 143:59576 */
+
+.music-search-completed-result-list {
+  --music-search-completed-bottom-inset: 0px;
+  background: transparent;
+  box-sizing: border-box;
+  color: var(--harmony-font-primary);
+  display: flex;
+  flex-direction: column;
+  font-family: "HarmonyHeiTi", "HarmonyOS Sans", "PingFang SC", system-ui, sans-serif;
+  height: 450px;
+  overflow-x: hidden;
+  overflow-y: auto;
+  overscroll-behavior-y: contain;
+  padding-bottom: var(--music-search-completed-bottom-inset);
+  position: relative;
+  scrollbar-width: none;
+  touch-action: pan-y;
+  -webkit-overflow-scrolling: touch;
+  width: 328px;
+}
+
+.music-search-completed-result-list::-webkit-scrollbar {
+  display: none;
+}
+
+.music-search-completed-result-list,
+.music-search-completed-result-list * {
+  box-sizing: border-box;
+}
+
+.music-search-completed-result-list__header {
+  align-items: center;
+  display: flex;
+  gap: 8px;
+  height: 48px;
+  padding: 12px 0 4px;
+  width: 328px;
+}
+
+.music-search-completed-result-list__title {
+  color: var(--harmony-font-primary);
+  font-size: 18px;
+  font-weight: 700;
+  letter-spacing: 0;
+  line-height: 24px;
+  margin: 0;
+  white-space: nowrap;
+}
+
+.music-search-completed-result-list__play-all {
+  align-items: center;
+  background: var(--harmony-music-search-brand);
+  border: 0;
+  border-radius: 50%;
+  color: var(--harmony-font-on-primary);
+  cursor: pointer;
+  display: inline-flex;
+  height: 32px;
+  justify-content: center;
+  padding: 0;
+  width: 32px;
+}
+
+.music-search-completed-result-list__play-symbol.hm-symbol-icon {
+  color: var(--harmony-font-on-primary);
+  flex: 0 0 auto;
+}
+
+.music-search-completed-result-list__play-all:active,
+.music-search-completed-result-list__row:active {
+  opacity: 0.88;
+}
+
+.music-search-completed-result-list__rows {
+  flex: 0 0 auto;
+  height: 402px;
+  position: relative;
+  width: 328px;
+}
+
+.music-search-completed-result-list__row {
+  align-items: center;
+  background: transparent;
+  border: 0;
+  color: inherit;
+  cursor: pointer;
+  display: flex;
+  gap: 20px;
+  height: 64px;
+  left: 0;
+  min-height: 64px;
+  padding: 12px 0;
+  position: absolute;
+  text-align: left;
+  width: 328px;
+}
+
+.music-search-completed-result-list__row:nth-child(1) {
+  top: 0;
+}
+
+.music-search-completed-result-list__row:nth-child(2) {
+  top: 82px;
+}
+
+.music-search-completed-result-list__row:nth-child(3) {
+  top: 146px;
+}
+
+.music-search-completed-result-list__row:nth-child(4) {
+  top: 210px;
+}
+
+.music-search-completed-result-list__row:nth-child(5) {
+  top: 274px;
+}
+
+.music-search-completed-result-list__row:nth-child(6) {
+  top: 338px;
+}
+
+.music-search-completed-result-list__row--expanded {
+  height: 83px;
+  padding: 12px 0;
+}
+
+.music-search-completed-result-list__copy {
+  display: flex;
+  flex: 1 1 0;
+  flex-direction: column;
+  gap: 2px;
+  justify-content: center;
+  min-width: 0;
+}
+
+.music-search-completed-result-list__song {
+  color: var(--harmony-font-primary);
+  display: block;
+  font-size: 16px;
+  font-weight: 500;
+  height: 21px;
+  letter-spacing: 0;
+  line-height: 21px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.music-search-completed-result-list__row--expanded .music-search-completed-result-list__song {
+  color: var(--harmony-music-search-brand);
+}
+
+.music-search-completed-result-list__meta {
+  align-items: center;
+  display: flex;
+  gap: 4px;
+  height: 16px;
+  min-width: 0;
+  overflow: hidden;
+}
+
+.music-search-completed-result-list__downloaded {
+  align-items: center;
+  background: var(--harmony-comp-background-secondary);
+  border-radius: 50%;
+  display: inline-flex;
+  flex: 0 0 16px;
+  height: 16px;
+  justify-content: center;
+  overflow: hidden;
+  width: 16px;
+}
+
+.music-search-completed-result-list__downloaded-symbol {
+  display: block;
+  flex: 0 0 auto;
+  height: 5.36px;
+  overflow: visible;
+  position: relative;
+  width: 8.34px;
+}
+
+.music-search-completed-result-list__downloaded-checkmark.hm-symbol-icon {
+  color: rgba(0, 0, 0, 0.4);
+  display: block;
+  font-size: 16px;
+  height: 16px;
+  left: 50%;
+  line-height: 16px;
+  position: absolute;
+  top: 50%;
+  transform: translate(-50%, -50%);
+  width: 16px;
+}
+
+.music-search-completed-result-list__vip.harmony-badge,
+.music-search-completed-result-list__source.harmony-badge {
+  --badge-height: 16px;
+  --badge-min-width: 0;
+  --badge-padding-x: 0;
+  --badge-padding-y: 0;
+  --badge-radius: 4px;
+  --badge-font-size: 10px;
+  --badge-font-weight: 500;
+  --badge-line-height: 14px;
+  display: inline-flex;
+  flex: 0 0 auto;
+  letter-spacing: 0;
+}
+
+.music-search-completed-result-list__vip.harmony-badge {
+  --badge-bg: var(--harmony-music-vip-bg);
+  --badge-fg: var(--harmony-music-vip-text);
+  width: 24px;
+}
+
+.music-search-completed-result-list__source.harmony-badge {
+  --badge-bg: var(--harmony-music-search-brand-soft);
+  --badge-fg: var(--harmony-music-search-brand);
+  width: 28px;
+}
+
+.music-search-completed-result-list__artist-album {
+  color: var(--harmony-font-tertiary);
+  display: block;
+  flex: 1 1 auto;
+  font-size: 12px;
+  font-weight: 400;
+  height: 16px;
+  letter-spacing: 0;
+  line-height: 16px;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.music-search-completed-result-list__versions {
+  align-items: center;
+  color: var(--harmony-font-tertiary);
+  display: inline-flex;
+  font-size: 12px;
+  font-weight: 400;
+  gap: 2px;
+  height: 18px;
+  line-height: 16px;
+  padding-top: 2px;
+  white-space: nowrap;
+}
+
+.music-search-completed-result-list__versions-icon {
+  color: var(--harmony-font-tertiary);
+  flex: 0 0 auto;
+}
+
+.music-search-completed-result-list__actions {
+  align-items: flex-start;
+  color: var(--harmony-icon-tertiary);
+  display: flex;
+  flex: 0 0 auto;
+  gap: 20px;
+  height: 20px;
+  width: 60px;
+}
+
+.music-search-completed-result-list__divider {
+  bottom: 0;
+  left: 0;
+  opacity: 0.25;
+  position: absolute;
+  transform-origin: bottom;
+  pointer-events: none;
+  width: 328px;
+}

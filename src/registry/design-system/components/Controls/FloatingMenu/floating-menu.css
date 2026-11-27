@@ -1,0 +1,231 @@
+/* ── FloatingMenu ── */
+/* Source: Pixso node 5373:1165 (组合 1) */
+
+/* ═══ Container ═══ */
+.hm-floating-menu {
+  --fm-content-width: 192px;
+  --fm-container-width: 224px;
+  --fm-dark-downgrade-fill: rgba(32, 34, 36, 0.9);
+  --fm-dark-weak-fill:
+    linear-gradient(90deg, rgba(255, 255, 255, 0.05) 0%, rgba(255, 255, 255, 0.05) 100%),
+    rgba(32, 34, 36, 0.58);
+  --fm-dark-floating-thick-fill:
+    linear-gradient(90deg, rgba(255, 255, 255, 0.1) 0%, rgba(255, 255, 255, 0.1) 100%),
+    linear-gradient(90deg, rgba(0, 0, 0, 0.1) 0%, rgba(0, 0, 0, 0.1) 100%),
+    rgba(32, 34, 36, 0.8);
+  --fm-dark-high-fill: rgba(32, 34, 36, 0.95);
+  --fm-dark-weak-shadow:
+    inset 0 6px 48px 0 rgba(255, 255, 255, 0.035),
+    inset 0 -2px 24px 0 rgba(0, 0, 0, 0.03),
+    inset 0 0.5px 0.5px 0 rgba(255, 255, 255, 0.28),
+    0 8px 48px 0 rgba(0, 0, 0, 0.08);
+  --fm-dark-floating-thick-shadow:
+    inset 0 10px 80px 0 rgba(255, 255, 255, 0.06),
+    inset 0 -4px 40px 0 rgba(0, 0, 0, 0.03),
+    inset 0.5px 0 0.5px 0 rgba(0, 0, 0, 0.2),
+    inset -0.5px 0 0.75px 0 rgba(40, 40, 40, 0.25),
+    inset 0 -0.5px 0.5px 0 rgba(255, 255, 255, 0.4),
+    inset 0 0.5px 0.75px 0 rgba(255, 255, 255, 0.6),
+    0 8px 48px 0 rgba(0, 0, 0, 0.08);
+  --fm-dark-high-shadow:
+    inset 0 10px 80px 0 rgba(255, 255, 255, 0.08),
+    inset 0 -4px 40px 0 rgba(0, 0, 0, 0.04),
+    inset 0.5px 0 0.5px 0 rgba(0, 0, 0, 0.25),
+    inset -0.5px 0 0.75px 0 rgba(40, 40, 40, 0.28),
+    inset 0 -0.5px 0.5px 0 rgba(255, 255, 255, 0.45),
+    inset 0 0.5px 0.75px 0 rgba(255, 255, 255, 0.7),
+    0 20px 80px 0 rgba(0, 0, 0, 0.24);
+
+  position: relative;
+  isolation: isolate;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  width: var(--fm-container-width);
+  padding: 4px 16px;
+  border-radius: 20px;
+  box-sizing: border-box;
+}
+
+/* ═══ Material layers ═══ */
+/* 通透度 prop 取值已被忽略，材质固定为标准档 Light/Blur/FLOATING_THICK。
+   每层效果由独立子元素承载 mix-blend-mode；effect-1 含 backdrop-filter，
+   受层叠上下文限制，只能挂在容器自身。 */
+
+.hm-floating-menu > .hm-material-style-layer {
+  z-index: 0;
+}
+
+:root[data-theme="dark"] .hm-floating-menu.hm-material-style-layer-floating-thick-effect-1,
+[data-theme="dark"] .hm-floating-menu.hm-material-style-layer-floating-thick-effect-1 {
+  backdrop-filter: blur(30px) saturate(60%);
+  -webkit-backdrop-filter: blur(30px) saturate(60%);
+}
+
+:root[data-theme="dark"]
+  .hm-floating-menu
+  > .hm-material-style-layer-floating-thick-fill-1,
+[data-theme="dark"]
+  .hm-floating-menu
+  > .hm-material-style-layer-floating-thick-fill-1 {
+  background:
+    linear-gradient(90deg, rgba(0, 0, 0, 0.1) 0%, rgba(0, 0, 0, 0.1) 100%),
+    rgba(32, 34, 36, 0.8);
+  mix-blend-mode: normal;
+}
+
+:root[data-theme="dark"]
+  .hm-floating-menu
+  > .hm-material-style-layer-floating-thick-fill-2,
+[data-theme="dark"]
+  .hm-floating-menu
+  > .hm-material-style-layer-floating-thick-fill-2 {
+  background: rgba(255, 255, 255, 0.1);
+  mix-blend-mode: normal;
+}
+
+:root[data-theme="dark"]
+  .hm-floating-menu
+  > .hm-material-style-layer-floating-thick-effect-2,
+[data-theme="dark"]
+  .hm-floating-menu
+  > .hm-material-style-layer-floating-thick-effect-2 {
+  box-shadow: inset 0 10px 80px 0 rgba(255, 255, 255, 0.06);
+  mix-blend-mode: normal;
+}
+
+.hm-floating-menu__content {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  width: 100%;
+  flex-direction: column;
+  align-items: center;
+}
+
+/* ═══ Title row ═══ */
+.hm-floating-menu__title {
+  display: flex;
+  align-items: center;
+  width: var(--fm-content-width);
+  height: 48px;
+  padding: 12px 0;
+  box-sizing: border-box;
+  flex-shrink: 0;
+}
+
+.hm-floating-menu__title-text {
+  font-family: "HarmonyHeiTi", "HarmonyOS Sans SC", system-ui, sans-serif;
+  font-size: 18px;
+  line-height: 24px;
+  font-weight: 700;
+  color: var(--harmony-font-primary);
+}
+
+/* ═══ Menu item row ═══ */
+.hm-floating-menu__group {
+  display: flex;
+  width: var(--fm-content-width);
+  flex-direction: column;
+  align-items: stretch;
+  flex-shrink: 0;
+}
+
+.hm-floating-menu__item {
+  display: flex;
+  align-items: center;
+  width: var(--fm-content-width);
+  height: 48px;
+  gap: 8px;
+  padding: 12px 0;
+  box-sizing: border-box;
+  flex-shrink: 0;
+  position: relative;
+  cursor: pointer;
+  user-select: none;
+  border: none;
+  background: transparent;
+  outline: none;
+}
+
+/* Interactive states */
+
+.hm-floating-menu__item:active {
+  background: var(--harmony-interactive-pressed);
+}
+
+.hm-floating-menu__submenu {
+  display: flex;
+  width: var(--fm-content-width);
+  flex-direction: column;
+  align-items: stretch;
+}
+
+.hm-floating-menu__submenu-item {
+  display: flex;
+  align-items: center;
+  width: var(--fm-content-width);
+  height: 48px;
+  padding: 12px 0 12px 20px;
+  border: 0;
+  background: transparent;
+  box-sizing: border-box;
+  cursor: pointer;
+  outline: none;
+}
+
+.hm-floating-menu__submenu-item:active {
+  background: var(--harmony-interactive-pressed);
+}
+
+.hm-floating-menu__submenu-text {
+  min-width: 0;
+  overflow: hidden;
+  color: var(--harmony-font-primary);
+  font-family: "HarmonyHeiTi", "HarmonyOS Sans SC", system-ui, sans-serif;
+  font-size: 16px;
+  font-weight: 400;
+  height: 21px;
+  line-height: 21px;
+  text-align: left;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+/* ═══ Item leading icon ═══ */
+.hm-floating-menu__item-icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 24px;
+  height: 24px;
+  flex-shrink: 0;
+  color: var(--harmony-icon-primary);
+}
+
+/* ═══ Item text ═══ */
+.hm-floating-menu__item-text {
+  flex: 1;
+  min-width: 0;
+  font-family: "HarmonyHeiTi", "HarmonyOS Sans SC", system-ui, sans-serif;
+  font-size: 16px;
+  line-height: 21px;
+  height: 21px;
+  font-weight: 400;
+  color: var(--harmony-font-primary);
+  text-align: left;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+/* ═══ Item trailing indicator ═══ */
+.hm-floating-menu__item-trailing {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 24px;
+  height: 24px;
+  flex-shrink: 0;
+  color: var(--harmony-icon-primary);
+}

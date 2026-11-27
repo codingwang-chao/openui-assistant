@@ -1,0 +1,288 @@
+.top-banner-2 {
+  --top-banner-2-bg: none;
+  --top-banner-2-smart-color: #332F15;
+  --top-banner-2-smart-color-mid: rgba(51, 47, 21, 0.5);
+  --top-banner-2-smart-color-zero: rgba(51, 47, 21, 0);
+  --top-banner-2-veil-top: rgba(51, 47, 21, 0.4);
+  --top-banner-2-veil-bottom: #332F15;
+
+  position: relative;
+  width: 360px;
+  height: 450px;
+  overflow: visible;
+  background: #332F15;
+  color: #fff;
+  font-family: "HarmonyHeiTi", "HarmonyOS Sans", "PingFang SC", sans-serif;
+  isolation: isolate;
+}
+
+.top-banner-2[data-scene="music"] {
+  --top-banner-2-smart-color-mid: rgba(59, 27, 12, 0.5);
+  --top-banner-2-smart-color-zero: rgba(59, 27, 12, 0);
+  --top-banner-2-veil-top: rgba(59, 27, 12, 0.34);
+  --top-banner-2-veil-bottom: #3B1B0C;
+  background: #3B1B0C;
+}
+
+.top-banner-2[data-scene="movie"] {
+  --top-banner-2-smart-color-mid: rgba(16, 33, 32, 0.5);
+  --top-banner-2-smart-color-zero: rgba(16, 33, 32, 0);
+  --top-banner-2-veil-top: rgba(16, 33, 32, 0.42);
+  --top-banner-2-veil-bottom: #102120;
+  background: #102120;
+}
+
+.top-banner-2,
+.top-banner-2 * {
+  box-sizing: border-box;
+}
+
+.top-banner-2__media {
+  position: absolute;
+  inset: 0 0 auto;
+  width: 360px;
+  height: 403px;
+  background-image: var(--top-banner-2-bg);
+  background-position: center top;
+  background-size: cover;
+  opacity: 1;
+  z-index: 0;
+}
+
+.top-banner-2[data-scene="music"] .top-banner-2__media {
+  background-position: center top;
+}
+
+.top-banner-2[data-scene="movie"] .top-banner-2__media {
+  background-position: center top;
+}
+
+.top-banner-2__smart-gradient {
+  position: absolute;
+  left: 0;
+  top: 450px;
+  width: 360px;
+  height: 160px;
+  background: linear-gradient(180deg, var(--top-banner-2-smart-color) 0%, var(--top-banner-2-smart-color-mid) 50%, var(--top-banner-2-smart-color-zero) 100%);
+  pointer-events: none;
+  z-index: 1;
+}
+
+.top-banner-2__veil {
+  position: absolute;
+  inset: 0;
+  width: 360px;
+  height: 450px;
+  pointer-events: none;
+  z-index: 2;
+}
+
+.top-banner-2__veil::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(0deg, rgba(20, 18, 8, 0.7), rgba(20, 18, 8, 0));
+}
+
+.top-banner-2__veil::after {
+  content: "";
+  position: absolute;
+  inset: auto 0 0;
+  height: 160px;
+  background: linear-gradient(180deg, var(--top-banner-2-smart-color-zero), var(--top-banner-2-veil-bottom) 68%);
+}
+
+.top-banner-2__veil-layer {
+  position: absolute;
+  left: 0;
+  width: 360px;
+  height: 150px;
+  background: linear-gradient(180deg, var(--top-banner-2-veil-top), var(--top-banner-2-smart-color-zero));
+}
+
+.top-banner-2__veil-layer--top {
+  top: 0;
+}
+
+.top-banner-2__veil-layer--bottom {
+  bottom: -1px;
+  transform: rotate(180deg);
+}
+
+.top-banner-2__super-line {
+  position: absolute;
+  left: -2px;
+  top: 78px;
+  width: 364px;
+  height: 248px;
+  background:
+    linear-gradient(175deg, transparent 0 60%, rgba(255, 255, 255, 0.12) 60.3%, transparent 60.6%),
+    linear-gradient(173deg, transparent 0 67%, rgba(255, 255, 255, 0.08) 67.3%, transparent 67.6%);
+  opacity: 0.24;
+  z-index: 3;
+}
+
+.top-banner-2__content {
+  position: absolute;
+  left: 16px;
+  top: 284px;
+  width: 328px;
+  z-index: 4;
+}
+
+.top-banner-2[data-scene="music"] .top-banner-2__content {
+  top: auto;
+  bottom: 0;
+}
+
+.top-banner-2[data-scene="movie"] .top-banner-2__content {
+  top: auto;
+  bottom: 0;
+}
+
+.top-banner-2__foreground {
+  display: flex;
+  justify-content: center;
+  width: 328px;
+  height: 118.87px;
+  overflow: hidden;
+}
+
+.top-banner-2[data-scene="music"] .top-banner-2__foreground {
+  height: 236px;
+  align-items: flex-end;
+}
+
+.top-banner-2[data-scene="movie"] .top-banner-2__foreground {
+  height: 278px;
+  align-items: flex-end;
+}
+
+.top-banner-2__logo-wrap {
+  width: 164px;
+  height: 118.87px;
+  filter: drop-shadow(0 12px 18px rgba(0, 0, 0, 0.26));
+}
+
+.top-banner-2[data-scene="music"] .top-banner-2__logo-wrap {
+  width: 222px;
+  height: 88px;
+  margin-bottom: 0;
+  filter: drop-shadow(0 12px 18px rgba(0, 0, 0, 0.28));
+}
+
+.top-banner-2[data-scene="movie"] .top-banner-2__logo-wrap {
+  width: 198px;
+  height: 74px;
+  margin-bottom: 0;
+  filter: drop-shadow(0 12px 18px rgba(0, 0, 0, 0.32));
+}
+
+.top-banner-2__logo {
+  display: block;
+  width: 164px;
+  height: 118.87px;
+  object-fit: contain;
+}
+
+.top-banner-2[data-scene="music"] .top-banner-2__logo,
+.top-banner-2[data-scene="movie"] .top-banner-2__logo {
+  width: 100%;
+  height: 100%;
+}
+
+.top-banner-2__title {
+  width: 328px;
+  margin: 16px 0 0;
+  overflow: hidden;
+  font-family: "Source Han Serif CN", "Source Han Serif SC", "Noto Serif CJK SC", "Songti SC", serif;
+  font-size: 30px;
+  font-weight: 700;
+  line-height: 44px;
+  letter-spacing: 0;
+  text-overflow: ellipsis;
+  text-shadow: 0 2px 8px rgba(0, 0, 0, 0.22);
+  white-space: nowrap;
+}
+
+.top-banner-2[data-scene="music"] .top-banner-2__title,
+.top-banner-2[data-scene="movie"] .top-banner-2__title {
+  position: absolute;
+  left: 10px;
+  top: 0;
+  width: 160px;
+  margin: 0;
+  font-family: "HarmonyHeiTi", "HarmonyOS Sans", "PingFang SC", sans-serif;
+  font-size: 36px;
+  font-weight: 700;
+  line-height: 50px;
+  z-index: 5;
+}
+
+.top-banner-2__meta {
+  display: flex;
+  align-items: center;
+  width: 328px;
+  height: 19px;
+  margin-top: 16px;
+  gap: 8px;
+}
+
+.top-banner-2[data-scene="music"] .top-banner-2__meta,
+.top-banner-2[data-scene="movie"] .top-banner-2__meta {
+  margin-top: 8px;
+}
+
+.top-banner-2__tag.harmony-badge {
+  --badge-bg: rgba(255, 255, 255, 0.1);
+  --badge-fg: #fff;
+  --badge-height: 16px;
+  --badge-min-width: 24px;
+  --badge-padding-x: 4px;
+  --badge-padding-y: 1px;
+  --badge-radius: 2px;
+  --badge-font-size: 10px;
+  --badge-font-weight: 500;
+  --badge-line-height: 14px;
+}
+
+.top-banner-2__description {
+  min-width: 0;
+  margin: 0;
+  overflow: hidden;
+  color: #fff;
+  font-size: 14px;
+  font-weight: 500;
+  line-height: 19px;
+  letter-spacing: 0;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.top-banner-2__indicator.swiper-dot {
+  display: flex;
+  width: 328px;
+  height: 24px;
+  margin-top: 0;
+  padding: 11px 0;
+}
+
+.top-banner-2__indicator .swiper-dot__dots {
+  width: 328px;
+  gap: 4px;
+}
+
+.top-banner-2__indicator .swiper-dot__indicator-btn {
+  cursor: default;
+}
+
+.top-banner-2__indicator .swiper-dot__indicator {
+  width: 62.4px;
+  height: 2px;
+  border-radius: 0;
+  background: rgba(255, 255, 255, 0.2);
+}
+
+.top-banner-2__indicator .swiper-dot__indicator--active {
+  background: #fff;
+}

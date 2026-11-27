@@ -1,0 +1,18 @@
+{
+  "variantOptions": {
+    "属性 1": ["Grid", "Spectrum", "Sliders", "Field"]
+  },
+  "pixTreeNodes": [
+    {
+      "name": "Color Picker",
+      "guid": "11:866",
+      "variants": {},
+      "childNode": [
+        { "name": "属性 1=Grid", "guid": "11:865", "variants": { "属性 1": "Grid" }, "childNode": [] },
+        { "name": "属性 1=Spectrum", "guid": "11:864", "variants": { "属性 1": "Spectrum" }, "childNode": [] },
+        { "name": "属性 1=Sliders", "guid": "11:863", "variants": { "属性 1": "Sliders" }, "childNode": [] },
+        { "name": "属性 1=Field", "guid": "11:862", "variants": { "属性 1": "Field" }, "childNode": [] }
+      ]
+    }
+  ]
+}

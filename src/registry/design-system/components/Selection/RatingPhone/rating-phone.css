@@ -1,0 +1,84 @@
+.pixso-rating-phone {
+  --rating-star-active: #f7ce00;
+  --rating-star-inactive: var(--harmony-comp-background-secondary, rgba(0, 0, 0, 0.098));
+  --rating-overlay-hover: var(--harmony-interactive-hover, rgba(0, 0, 0, 0.047));
+  --rating-ring-focus: var(--harmony-comp-background-emphasize, #0a59f7);
+  --rating-star-size: 28px;
+  --rating-star-radius: 6px;
+  --rating-gap: 1px;
+
+  display: inline-flex;
+  align-items: center;
+  gap: var(--rating-gap);
+  position: relative;
+  box-sizing: border-box;
+}
+
+:root[data-theme="dark"] .pixso-rating-phone,
+[data-theme="dark"] .pixso-rating-phone {
+  --rating-star-active: #d1a738;
+  --rating-overlay-hover: rgba(255, 255, 255, 0.1);
+}
+
+.pixso-rating-phone__star {
+  position: relative;
+  display: inline-flex;
+  width: var(--rating-star-size);
+  height: var(--rating-star-size);
+  /* icon (HMSymbolIcon size="1em") 跟随星标尺寸，避免内联 size 压过 CSS 覆盖 */
+  font-size: var(--rating-star-size);
+  flex-shrink: 0;
+  border-radius: var(--rating-star-radius);
+  cursor: pointer;
+  user-select: none;
+  outline: none;
+  background: transparent;
+  border: 0;
+  padding: 0;
+  -webkit-tap-highlight-color: transparent;
+  box-sizing: border-box;
+}
+
+.pixso-rating-phone__star::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: var(--rating-star-radius);
+  background: var(--rating-overlay-hover);
+  opacity: 0;
+  transition: opacity 0.1s ease;
+  pointer-events: none;
+}
+
+.pixso-rating-phone__star::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border: 2px solid var(--rating-ring-focus);
+  border-radius: var(--rating-star-radius);
+  opacity: 0;
+  pointer-events: none;
+  box-sizing: border-box;
+}
+
+.pixso-rating-phone__star:focus-visible::before,
+.pixso-rating-phone__star:focus::before {
+  opacity: 1;
+}
+
+.pixso-rating-phone__star--active .pixso-rating-phone__star-icon {
+  color: var(--rating-star-active);
+}
+
+.pixso-rating-phone__star--inactive .pixso-rating-phone__star-icon {
+  color: var(--rating-star-inactive);
+}
+
+.pixso-rating-phone--disabled .pixso-rating-phone__star {
+  cursor: default;
+  pointer-events: none;
+}
+
+.pixso-rating-phone--readonly .pixso-rating-phone__star {
+  cursor: default;
+}

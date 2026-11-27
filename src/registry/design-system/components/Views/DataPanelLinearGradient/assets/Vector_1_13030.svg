@@ -1,0 +1,9 @@
+<svg viewBox="0 0 73 73" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="73.000000" height="73.000000" fill="none" customFrame="#000000">
+	<defs>
+		<linearGradient id="paint_linear_83" x1="9" x2="9" y1="9" y2="119.046082" gradientUnits="userSpaceOnUse">
+			<stop stop-color="rgb(250,212,25)" offset="0" stop-opacity="1" />
+			<stop stop-color="rgb(255,175,56)" offset="1" stop-opacity="1" />
+		</linearGradient>
+	</defs>
+	<path id="路径" d="M64 64C64 33.6243 39.3757 9 9 9" stroke="url(#paint_linear_83)" stroke-linecap="round" stroke-linejoin="round" stroke-width="18.000000" />
+</svg>

@@ -1,0 +1,61 @@
+/* ============================================================
+ * ScrollList — 滚动列表 Block
+ * 基于 Pixso DSL item-id=79:57567 1:1 还原
+ * 组合: FilterListItem + AlphabetIndexer + FloatingAlphabetIndexerLable
+ * Token 引用遵循 src/styles/global.css 三层优先级
+ * ============================================================ */
+
+.scroll-list {
+  position: relative;
+  display: flex;
+  width: 360px;
+  height: 648px;
+  background-color: var(--harmony-background-secondary, rgba(241, 243, 245, 1));
+  overflow: hidden;
+}
+
+/* ── Scrollable list area ── */
+.scroll-list__list {
+  width: 360px;
+  overflow-y: auto;
+  overflow-x: hidden;
+  padding-left: 16px;
+  padding-right: 0;
+  scroll-behavior: smooth;
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+.scroll-list__list::-webkit-scrollbar {
+  display: none;
+}
+
+/* ── FilterListItem override: 头像距卡片左边 16px ─── */
+.scroll-list__list .filter-list-item {
+  padding-left: 16px;
+  padding-right: 0;
+}
+
+/* ── Alphabet Indexer sidebar ─── */
+.scroll-list__indexer {
+  position: absolute;
+  right: 16px;
+  top: 0;
+  bottom: 0;
+  display: flex;
+  width: 24px;
+  align-items: center;
+  justify-content: center;
+  z-index: 1;
+  touch-action: none;
+  user-select: none;
+}
+
+/* ─ Floating label indicator — 位置由 JS 动态计算 ─── */
+.scroll-list__floating-label {
+  position: absolute;
+  right: 88px;
+  top: calc(50% - 33px);
+  z-index: 2;
+  pointer-events: none;
+}

@@ -1,0 +1,144 @@
+/* ═══════════════════════════════════════════
+   排行榜-头图 (RankingTopbanner)
+   Pixso query_nodes item-id: 69:225 (#illustration_title)
+   1:1 还原 — 360×237px
+   麦穗: icon_font 69:226 "编组 6" → SVG 矢量 69:227/69:249
+   ═══════════════════════════════════════════ */
+
+/* ─── Page Container ─── */
+
+.rtb02-page {
+  width: 360px;
+  overflow: hidden;
+  position: relative;
+  flex-shrink: 0;
+}
+
+/* ─── Header (DSL frame-59_497: 360×237) ─── */
+
+.rtb02-header {
+  width: 360px;
+  height: 237px;
+  overflow: hidden;
+  position: relative;
+  flex-shrink: 0;
+}
+
+/* 背景图 — 填满 header 区域，作为底层背景 */
+.rtb02-header-bg {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 360px;
+  height: 237px;
+  object-fit: cover;
+  z-index: 0;
+}
+
+/* StatusBar — top=0 */
+.rtb02-header-statusbar {
+  position: relative;
+  z-index: 2;
+}
+
+/* TitleBar — left=16, top=36
+   Pixso 36:37060: fillPaints #FFFFFF → dark 模式覆写 */
+.rtb02-header-titlebar {
+  position: relative;
+  z-index: 2;
+  padding-left: 16px;
+  padding-right: 16px;
+  /* Dark 模式 CSS 变量覆写 */
+  --harmony-icon-primary: rgba(255, 255, 255, 0.898);
+  --harmony-icon_primary: rgba(255, 255, 255, 0.898);
+  --harmony-font-primary: rgba(255, 255, 255, 0.898);
+  --harmony-font_primary: rgba(255, 255, 255, 0.898);
+  --harmony-font-secondary: rgba(255, 255, 255, 0.6);
+  --harmony-font_secondary: rgba(255, 255, 255, 0.6);
+  --harmony-comp-background-tertiary: rgba(255, 255, 255, 0.1);  /* Pixso FFFFFF/10% */
+  --harmony-comp_background_tertiary: rgba(255, 255, 255, 0.1);
+  color: rgba(255, 255, 255, 0.898);
+}
+
+/* HMSymbolIcon 颜色跟随父级 (TitleBar 按钮 white) */
+.rtb02-titlebar-icon {
+  color: inherit;
+}
+
+/* ─── Illustration Area — Pixso 36:37010 #illustration_title (221.25×63.45px) ─── */
+/* 麦穗 absolute 底层，文字覆盖其上 */
+
+.rtb02-header-illustration {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  transform: translate(-50%, -50%);
+  width: 221px;
+  height: 63px;
+  z-index: 1;
+}
+
+/* ─── Wheat Group — 麦穗容器 (absolute 底层，221×63px) ─── */
+/* 36:37011 icon_font "编组 6"，fill_container × 58.85px */
+/* SVG 矢量: 左麦穗 (24×59, left=0) + 右麦穗 (24×59, left=197) */
+
+.rtb02-wheat-group {
+  position: absolute;
+  inset: 0;
+  width: 221px;
+  height: 63px;
+  z-index: 0;
+}
+
+/* 麦穗矢量 — Pixso 69_227 / 69_249, 24×59px, CSS background-image */
+.rtb02-wheat {
+  position: absolute;
+  top: 0;
+  width: 24px;
+  height: 59px;
+  background-size: 100% 100%;
+  background-repeat: no-repeat;
+}
+
+.rtb02-wheat--left {
+  left: 0;
+  background-image: url("./svg/vector-left.svg");
+}
+
+.rtb02-wheat--right {
+  left: 197px;
+  background-image: url("./svg/vector-right.svg");
+}
+
+/* ─── Title — 思源宋体 Heavy 30px, letter-spacing 1px, gold #E0AF89 (Pixso 36:37056) ─── */
+
+.rtb02-header-title {
+  position: relative;
+  z-index: 1;
+  font-size: 30px;
+  font-family: "Source Han Serif CN", "HarmonyHeiTi", "Geist Variable", serif;
+  font-weight: 900;
+  text-align: center;
+  letter-spacing: 1px;
+  color: rgba(224, 175, 137, 1);
+  margin: 0;
+  white-space: nowrap;
+  line-height: 1.47; /* 44px / 30px ≈ 1.47, 匹配 DSL height=44 */
+}
+
+/* ─── Description — 思源宋体 Regular 12px, line-height 17px, gold × 0.6 (Pixso 36:37057) ─── */
+
+.rtb02-header-desc {
+  position: relative;
+  z-index: 1;
+  font-size: 12px;
+  font-family: "Source Han Serif CN", "HarmonyHeiTi", "Geist Variable", serif;
+  font-weight: 400;
+  text-align: center;
+  letter-spacing: 1px;
+  line-height: 17px;
+  color: rgba(224, 175, 137, 1);
+  opacity: 0.6;
+  margin: 0;
+  white-space: nowrap;
+}

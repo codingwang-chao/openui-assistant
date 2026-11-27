@@ -1,0 +1,182 @@
+.hm-calendar-picker-dialog,
+.hm-calendar-picker-dialog *,
+.hm-calendar-picker-dialog *::before,
+.hm-calendar-picker-dialog *::after {
+  box-sizing: border-box;
+}
+
+.hm-calendar-picker-dialog {
+  position: relative;
+  display: flex;
+  width: 328px;
+  height: 390px;
+  flex-direction: column;
+  overflow: hidden;
+  border-radius: 32px;
+  background:
+    linear-gradient(90deg, rgba(241, 243, 245, 0.1), rgba(241, 243, 245, 0.1)),
+    rgba(255, 255, 255, 0.7);
+  background-blend-mode: plus-lighter, normal;
+  box-shadow: 0 8px 48px rgba(0, 0, 0, 0.08);
+  color: var(--harmony-font-primary);
+  font-family: var(--harmony-font-family);
+}
+
+.hm-calendar-picker-dialog__content {
+  display: flex;
+  height: 334px;
+  flex-direction: column;
+  gap: 14px;
+  padding: 16px 20px 0;
+}
+
+.hm-calendar-picker-dialog__header {
+  position: relative;
+  display: flex;
+  height: 36px;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.hm-calendar-picker-dialog__navigation {
+  display: flex;
+  width: 52px;
+  height: 24px;
+  gap: 4px;
+  align-items: center;
+}
+
+.hm-calendar-picker-dialog__navigation-button {
+  position: relative;
+  display: grid;
+  width: 24px;
+  height: 24px;
+  padding: 0;
+  place-items: center;
+  border: 0;
+  border-radius: 12px;
+  background: transparent;
+  color: var(--harmony-icon-primary);
+  cursor: pointer;
+}
+
+.hm-calendar-picker-dialog__navigation-button:active {
+  background: var(--harmony-interactive-pressed);
+}
+
+.hm-calendar-picker-dialog__navigation-button:focus-visible,
+.hm-calendar-picker-dialog__day:focus-visible,
+.hm-calendar-picker-dialog__action:focus-visible {
+  outline: 2px solid var(--harmony-interactive-focus);
+  outline-offset: 2px;
+}
+
+.hm-calendar-picker-dialog__navigation-button .hm-symbol-icon {
+  line-height: 20px;
+}
+
+.hm-calendar-picker-dialog__double-chevron {
+  position: absolute;
+  transform: translateX(4px);
+}
+
+.hm-calendar-picker-dialog__navigation-button:has(.hm-calendar-picker-dialog__double-chevron) > :first-child {
+  transform: translateX(-4px);
+}
+
+.hm-calendar-picker-dialog__month-title {
+  width: 120px;
+  margin: 0;
+  color: rgba(0, 0, 0, 1);
+  font-size: 20px;
+  font-weight: 500;
+  letter-spacing: 0;
+  line-height: 27px;
+  text-align: center;
+}
+
+.hm-calendar-picker-dialog__calendar {
+  display: grid;
+  grid-template-columns: repeat(7, 32px);
+  grid-template-rows: repeat(7, 32px);
+  width: 288px;
+  height: 260px;
+  column-gap: 10.666666px;
+  row-gap: 6px;
+}
+
+.hm-calendar-picker-dialog__weekday,
+.hm-calendar-picker-dialog__day {
+  display: grid;
+  width: 32px;
+  height: 32px;
+  padding: 0;
+  place-items: center;
+  border: 0;
+  background: transparent;
+  color: rgba(0, 0, 0, 0.808235);
+  font-size: 14px;
+  font-weight: 400;
+  letter-spacing: 0;
+  line-height: 20px;
+}
+
+.hm-calendar-picker-dialog__weekday {
+  font-size: 13px;
+  line-height: 19px;
+}
+
+.hm-calendar-picker-dialog__day {
+  border-radius: 16px;
+  cursor: pointer;
+}
+
+.hm-calendar-picker-dialog__day:active:not(.hm-calendar-picker-dialog__day--selected) {
+  background: var(--harmony-interactive-pressed);
+}
+
+.hm-calendar-picker-dialog__day--outside-month {
+  color: rgba(0, 0, 0, 0.54);
+}
+
+.hm-calendar-picker-dialog__day--selected {
+  background: var(--harmony-brand);
+  color: rgba(255, 255, 255, 0.9);
+}
+
+.hm-calendar-picker-dialog__actions {
+  position: relative;
+  display: flex;
+  height: 56px;
+  align-items: flex-start;
+  justify-content: space-between;
+  padding: 0 16px 16px;
+}
+
+.hm-calendar-picker-dialog__action {
+  position: relative;
+  width: 140px;
+  height: 40px;
+  padding: 0;
+  border: 0;
+  border-radius: 20px;
+  background: transparent;
+  color: var(--harmony-font-emphasize);
+  cursor: pointer;
+  font-family: inherit;
+  font-size: 16px;
+  font-weight: 500;
+  letter-spacing: 0;
+  line-height: 21px;
+}
+
+.hm-calendar-picker-dialog__action:active {
+  background: var(--harmony-interactive-pressed);
+}
+
+.hm-calendar-picker-dialog__action-divider {
+  width: 1px;
+  height: 24px;
+  margin-top: 8px;
+  background: rgba(0, 0, 0, 0.04);
+}

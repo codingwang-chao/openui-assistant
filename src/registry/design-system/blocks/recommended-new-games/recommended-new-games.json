@@ -1,0 +1,13 @@
+{
+  "variantOptions": {
+    "色彩模式": ["dark", "light"]
+  },
+  "pixTreeNodes": [
+    {
+      "name": "推荐新游",
+      "guid": "38:7806",
+      "variants": {},
+      "childNode": []
+    }
+  ]
+}

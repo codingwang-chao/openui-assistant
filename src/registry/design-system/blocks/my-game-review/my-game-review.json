@@ -1,0 +1,58 @@
+{
+  "variantOptions": {
+    "标签": ["动画", "冒险", "RPG", "策略", "射击"],
+    "游戏评分": [1, 2, 3, 4, 5]
+  },
+  "pixTreeNodes": [
+    {
+      "name": "my-game-review",
+      "guid": "38:7851",
+      "variants": {},
+      "childNode": [
+        {
+          "name": "封面区",
+          "guid": "38:7852",
+          "variants": {},
+          "childNode": []
+        },
+        {
+          "name": "信息区",
+          "guid": "38:7853",
+          "variants": {},
+          "childNode": [
+            {
+              "name": "标题",
+              "guid": "38:7854",
+              "variants": {},
+              "childNode": []
+            },
+            {
+              "name": "评分行",
+              "guid": "38:7855",
+              "variants": {},
+              "childNode": []
+            },
+            {
+              "name": "标签行",
+              "guid": "38:7856",
+              "variants": {},
+              "childNode": []
+            },
+            {
+              "name": "描述",
+              "guid": "38:7857",
+              "variants": {},
+              "childNode": []
+            }
+          ]
+        },
+        {
+          "name": "截图区",
+          "guid": "38:7858",
+          "variants": {},
+          "childNode": []
+        }
+      ]
+    }
+  ]
+}

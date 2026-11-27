@@ -13,7 +13,7 @@ import {
   useTriggerAction,
 } from "@openuidev/react-lang";
 import { useEffect, useId, useLayoutEffect, useMemo, useRef, type ReactNode } from "react";
-
+import { createContext, useContext } from "react";
 function sends(plan: { steps?: { type: string; refType?: string }[] }) {
   const steps = plan?.steps;
   if (!steps) return true;
@@ -138,4 +138,15 @@ export function InlineText({ text }: { text: string }) {
       })}
     </>
   );
+}
+
+/**
+ * 是否渲染在页面顶部栏的动作槽里。官方 FloatingTitleBar 的槽位会给每个动作
+ * 自动加 `material="ultra-thin"`（玻璃底盘），本地快照没有这层，所以由
+ * AppShell 在渲染 actions 时显式打开，IconButton 再据此选择材质。
+ */
+export const NavigationActionContext = createContext(false);
+
+export function useNavigationAction() {
+  return useContext(NavigationActionContext);
 }

@@ -1,0 +1,62 @@
+.hm-divider {
+  background-color: var(--hm-divider-color);
+  flex-shrink: 0;
+}
+
+.hm-divider--dashed {
+  background-color: transparent;
+}
+
+.hm-divider--horizontal {
+  width: 100%;
+}
+
+.hm-divider--vertical {
+  height: 100%;
+}
+
+/* 尺寸=0.5: 细线分割，使用 Divider Token，通过 scaleY 实现真正的 0.5px 视觉高度 */
+.hm-divider--horizontal.hm-divider--0\.5 {
+  --hm-divider-color: var(--harmony-comp-divider);
+  height: 1px;
+  transform: scaleY(0.5);
+  transform-origin: center;
+}
+
+.hm-divider--vertical.hm-divider--0\.5 {
+  --hm-divider-color: var(--harmony-comp-divider);
+  width: 1px;
+  transform: scaleX(0.5);
+  transform-origin: center;
+}
+
+.hm-divider--horizontal.hm-divider--1 {
+  --hm-divider-color: var(--harmony-comp-divider);
+  height: 1px;
+}
+
+.hm-divider--vertical.hm-divider--1 {
+  --hm-divider-color: var(--harmony-comp-divider);
+  width: 1px;
+}
+
+/* 尺寸=8: 粗块分割，使用 Background Tertiary Token */
+.hm-divider--horizontal.hm-divider--8 {
+  --hm-divider-color: var(--harmony-comp-background-tertiary);
+  height: 8px;
+}
+
+.hm-divider--vertical.hm-divider--8 {
+  --hm-divider-color: var(--harmony-comp-background-tertiary);
+  width: 8px;
+}
+
+.hm-divider--horizontal.hm-divider--dashed {
+  height: 0;
+  border-top: 1px dashed var(--hm-divider-color);
+}
+
+.hm-divider--vertical.hm-divider--dashed {
+  width: 0;
+  border-left: 1px dashed var(--hm-divider-color);
+}

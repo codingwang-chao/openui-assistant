@@ -1,0 +1,273 @@
+.hm-floating-picker-dialog {
+  --floating-picker-dialog-dark-thick-fill:
+    linear-gradient(90deg, rgba(255, 255, 255, 0.1) 0%, rgba(255, 255, 255, 0.1) 100%),
+    linear-gradient(90deg, rgba(0, 0, 0, 0.1) 0%, rgba(0, 0, 0, 0.1) 100%),
+    rgba(32, 34, 36, 0.8);
+  --floating-picker-dialog-actions-height: 56px;
+  --floating-picker-dialog-extra-height: 0px;
+
+  position: relative;
+  display: inline-flex;
+  width: 328px;
+  height: calc(328px + var(--floating-picker-dialog-extra-height));
+  flex-direction: column;
+  padding: 8px 24px 16px;
+  border: 0;
+  border-radius: 32px;
+  color: var(--harmony-font-primary, rgba(0, 0, 0, 0.898039));
+  font-family: "HarmonyHeiTi", "Geist Variable", sans-serif;
+  overflow: visible;
+}
+
+.hm-floating-picker-dialog[data-button-group-type="emphasize-port"][data-button-group-count="2"] {
+  --floating-picker-dialog-actions-height: 88px;
+  --floating-picker-dialog-extra-height: 32px;
+}
+
+.hm-floating-picker-dialog[data-button-group-type="emphasize-port"][data-button-group-count="3"] {
+  --floating-picker-dialog-actions-height: 128px;
+  --floating-picker-dialog-extra-height: 72px;
+}
+
+.hm-floating-picker-dialog > .hm-material-style-layer {
+  z-index: 0;
+}
+
+:root[data-theme="dark"] .hm-floating-picker-dialog.hm-material-style-layer-floating-thick-effect-1,
+[data-theme="dark"] .hm-floating-picker-dialog.hm-material-style-layer-floating-thick-effect-1 {
+  backdrop-filter: blur(30px) saturate(60%);
+  -webkit-backdrop-filter: blur(30px) saturate(60%);
+}
+
+:root[data-theme="dark"]
+  .hm-floating-picker-dialog
+  > .hm-material-style-layer-floating-thick-fill-1,
+[data-theme="dark"]
+  .hm-floating-picker-dialog
+  > .hm-material-style-layer-floating-thick-fill-1 {
+  background:
+    linear-gradient(90deg, rgba(0, 0, 0, 0.1) 0%, rgba(0, 0, 0, 0.1) 100%),
+    rgba(32, 34, 36, 0.8);
+  mix-blend-mode: normal;
+}
+
+:root[data-theme="dark"]
+  .hm-floating-picker-dialog
+  > .hm-material-style-layer-floating-thick-fill-2,
+[data-theme="dark"]
+  .hm-floating-picker-dialog
+  > .hm-material-style-layer-floating-thick-fill-2 {
+  background: rgba(255, 255, 255, 0.1);
+  mix-blend-mode: normal;
+}
+
+:root[data-theme="dark"]
+  .hm-floating-picker-dialog
+  > .hm-material-style-layer-floating-thick-effect-2,
+[data-theme="dark"]
+  .hm-floating-picker-dialog
+  > .hm-material-style-layer-floating-thick-effect-2 {
+  box-shadow: inset 0 10px 80px 0 rgba(255, 255, 255, 0.06);
+  mix-blend-mode: normal;
+}
+
+.hm-floating-picker-dialog__title {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  min-height: 48px;
+  align-items: center;
+  justify-content: center;
+  margin: 0;
+  color: var(--harmony-font-primary, rgba(0, 0, 0, 0.898039));
+  font-size: 20px;
+  font-weight: 500;
+  line-height: 27px;
+  letter-spacing: 0;
+  text-align: center;
+}
+
+.hm-floating-picker-dialog__picker {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  flex: 1 1 auto;
+  align-items: center;
+  justify-content: center;
+  min-height: 0;
+}
+
+.hm-floating-picker-dialog__selection-band {
+  position: absolute;
+  top: 50%;
+  left: 0;
+  right: 0;
+  height: 56px;
+  transform: translateY(-50%);
+  pointer-events: none;
+}
+
+.hm-floating-picker-dialog__selection-divider {
+  position: absolute;
+  left: 0;
+  right: 0;
+}
+
+.hm-floating-picker-dialog__selection-divider--top {
+  top: 0;
+}
+
+.hm-floating-picker-dialog__selection-divider--bottom {
+  bottom: 0;
+}
+
+.hm-floating-picker-dialog__columns {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  width: 100%;
+  height: 200px;
+}
+
+.hm-floating-picker-dialog__column {
+  width: 50px !important;
+  height: 200px;
+}
+
+.hm-floating-picker-dialog__columns[data-picker-type="Time"]
+  .hm-floating-picker-dialog__column--1,
+.hm-floating-picker-dialog__columns[data-picker-type="Year with date"]
+  .hm-floating-picker-dialog__column--1 {
+  width: 102px !important;
+}
+
+.hm-floating-picker-dialog__columns[data-picker-type="Time"]
+  .hm-floating-picker-dialog__column--2,
+.hm-floating-picker-dialog__columns[data-picker-type="Year with date"]
+  .hm-floating-picker-dialog__column--2 {
+  width: 78px !important;
+}
+
+.hm-floating-picker-dialog__columns[data-picker-type="Time"]
+  .hm-floating-picker-dialog__column--3,
+.hm-floating-picker-dialog__columns[data-picker-type="Year with date"]
+  .hm-floating-picker-dialog__column--3 {
+  width: 50px !important;
+}
+
+.hm-floating-picker-dialog__columns[data-picker-type="Date with time"]
+  .hm-floating-picker-dialog__column--1 {
+  width: 78px !important;
+}
+
+.hm-floating-picker-dialog__columns[data-picker-type="Date with time"]
+  .hm-floating-picker-dialog__column--2 {
+  width: 64px !important;
+}
+
+.hm-floating-picker-dialog__columns[data-picker-type="Date with time"]
+  .hm-floating-picker-dialog__column--3 {
+  width: 50px !important;
+}
+
+.hm-floating-picker-dialog__columns[data-picker-type="Date with time"]
+  .hm-floating-picker-dialog__column--4 {
+  width: 48px !important;
+}
+
+.hm-floating-picker-dialog__column .picker-item {
+  text-shadow: 0 0 0 rgba(0, 0, 0, 0);
+}
+
+.hm-floating-picker-dialog__actions {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  height: var(--floating-picker-dialog-actions-height);
+  align-items: center;
+  justify-content: space-between;
+}
+
+.hm-floating-picker-dialog__actions-divider {
+  position: absolute;
+  left: 50%;
+  top: 16px;
+  height: 24px;
+  margin-left: -0.5px;
+}
+
+.hm-floating-picker-dialog__actions--normal[data-button-count="1"] {
+  justify-content: center;
+}
+
+.hm-floating-picker-dialog__actions--emphasize {
+  gap: 12px;
+}
+
+.hm-floating-picker-dialog__actions--emphasize-port {
+  flex-direction: column;
+  justify-content: flex-start;
+  gap: 4px;
+  padding-top: 8px;
+}
+
+.hm-floating-picker-dialog__button {
+  position: relative;
+  display: inline-flex;
+  height: 40px;
+  align-items: center;
+  justify-content: center;
+  border: 0;
+  border-radius: 20px;
+  background: transparent;
+  color: var(--harmony-font-emphasize, rgba(10, 89, 247, 1));
+  font-family: "HarmonyHeiTi", "Geist Variable", sans-serif;
+  font-size: 16px;
+  font-weight: 500;
+  line-height: 21px;
+  letter-spacing: 0;
+  cursor: pointer;
+  transition: background-color 140ms ease;
+}
+
+.hm-floating-picker-dialog__button--text {
+  width: 116px;
+  background: transparent;
+  color: var(--harmony-font-emphasize, rgba(10, 89, 247, 1));
+}
+
+.hm-floating-picker-dialog__button--primary {
+  width: 100%;
+  background: var(--harmony-brand, rgba(10, 89, 247, 1));
+  color: var(--harmony-font-on-primary, rgba(255, 255, 255, 1));
+}
+
+.hm-floating-picker-dialog__actions--emphasize[data-button-count="2"]
+  .hm-floating-picker-dialog__button--primary {
+  width: 132px;
+}
+
+.hm-floating-picker-dialog__actions--emphasize-port
+  .hm-floating-picker-dialog__button--text {
+  width: 116px;
+}
+
+.hm-floating-picker-dialog__button::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background: transparent;
+  pointer-events: none;
+  transition: background-color 140ms ease;
+}
+
+.hm-floating-picker-dialog__button:active::after {
+  background: var(--harmony-interactive-pressed);
+}
+
+.hm-floating-picker-dialog__button:focus-visible {
+  outline: 2px solid var(--harmony-interactive-focus, rgba(10, 89, 247, 1));
+  outline-offset: 2px;
+}

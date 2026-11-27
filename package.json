@@ -5,6 +5,7 @@
   "scripts": {
     "generate:apiKey": "openui generate-api-key",
     "generate": "openui generate src/lib/library.ts --spec --out src/generated/spec.json && node scripts/localize-spec.mjs",
+    "generate:tokens": "node scripts/make-tokens-scoped.mjs",
     "predev": "npm run generate",
     "dev": "next dev",
     "build": "next build",

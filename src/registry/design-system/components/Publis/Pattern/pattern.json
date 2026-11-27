@@ -1,0 +1,44 @@
+{
+  "variantOptions": {
+    "布局": ["默认", "文本", "卡片", "插画"]
+  },
+  "pixTreeNodes": [
+    {
+      "name": "Pattern",
+      "guid": "5322:2028",
+      "variants": {},
+      "childNode": [
+        {
+          "name": "设置布局=默认",
+          "guid": "5322:1206",
+          "variants": { "布局": "默认" },
+          "childNode": []
+        },
+        {
+          "name": "设置布局=文本",
+          "guid": "5322:1672",
+          "variants": { "布局": "文本" },
+          "childNode": []
+        },
+        {
+          "name": "设置布局=卡片",
+          "guid": "5322:1841",
+          "variants": { "布局": "卡片" },
+          "childNode": []
+        },
+        {
+          "name": "设置布局=插画",
+          "guid": "5322:1406",
+          "variants": { "布局": "插画" },
+          "childNode": []
+        }
+      ]
+    }
+  ],
+  "metadata": {
+    "source": "get_node_dsl + get_export_image",
+    "itemId": "5322:2028",
+    "pixsoUrl": "https://pixso.cn/app/design/HA_e8I2mE7Oa0b5ZoeokSA?item-id=5322:2028",
+    "note": "get_variants returned empty, variantOptions reconstructed from pixTreeNodes names in get_node_dsl. Children are INSTANCE references to external Pixso components (Component_3503_26192, Text3, Component_3525_13085, Component_3503_35256)."
+  }
+}

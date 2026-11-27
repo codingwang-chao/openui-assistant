@@ -1,0 +1,188 @@
+{
+  "variantOptions": {
+    "菜单类型": [
+      "Text with icon",
+      "Text with subtitle",
+      "subMenu",
+      "PopupMenu"
+    ],
+    "类型": [
+      "Normal",
+      "selected",
+      "right element",
+      "with select",
+      "List title"
+    ],
+    "状态": [
+      "selected",
+      "collapse",
+      "commence"
+    ],
+    "组数": [
+      "无",
+      "1",
+      "2",
+      "3",
+      "4",
+      "5",
+      "6"
+    ],
+    "items": [
+      "1",
+      "2",
+      "3",
+      "4",
+      "5",
+      "6"
+    ],
+    "属性 1": [
+      "normal",
+      "hover",
+      "click",
+      "focus"
+    ],
+    "通透度": [
+      "标准",
+      "高",
+      "降档",
+      "弱"
+    ],
+    "位置": [
+      "上1",
+      "上2",
+      "上3",
+      "下1",
+      "下2",
+      "下3",
+      "左1",
+      "左2",
+      "左3",
+      "右1",
+      "右2",
+      "右3"
+    ]
+  },
+  "pixTreeNodes": [
+    {
+      "name": "Menu-Phone",
+      "guid": "menu-phone-group",
+      "variants": {},
+      "childNode": [
+        { "name": "组数=1", "guid": "21:36467", "variants": { "组数": "1" }, "childNode": [] },
+        { "name": "组数=2", "guid": "21:36416", "variants": { "组数": "2" }, "childNode": [] },
+        { "name": "组数=3", "guid": "1:9625", "variants": { "组数": "3" }, "childNode": [] },
+        { "name": "组数=4", "guid": "21:36715", "variants": { "组数": "4" }, "childNode": [] },
+        { "name": "组数=5", "guid": "21:36716", "variants": { "组数": "5" }, "childNode": [] },
+        { "name": "组数=6", "guid": "21:36717", "variants": { "组数": "6" }, "childNode": [] }
+      ]
+    },
+    {
+      "name": "Menu-2in1",
+      "guid": "menu-2in1-group",
+      "variants": {},
+      "childNode": [
+        { "name": "菜单类型=Text with icon", "guid": "320:12382", "variants": { "菜单类型": "Text with icon" }, "childNode": [] },
+        { "name": "菜单类型=Text with subtitle", "guid": "320:12384", "variants": { "菜单类型": "Text with subtitle" }, "childNode": [] },
+        { "name": "菜单类型=subMenu", "guid": "320:12387", "variants": { "菜单类型": "subMenu" }, "childNode": [] },
+        { "name": "菜单类型=PopupMenu", "guid": "320:12392", "variants": { "菜单类型": "PopupMenu" }, "childNode": [] }
+      ]
+    },
+    {
+      "name": ".single line",
+      "guid": "single-line-group",
+      "variants": {},
+      "childNode": [
+        { "name": "类型=Normal", "guid": "320:12345", "variants": { "类型": "Normal" }, "childNode": [] },
+        { "name": "类型=selected", "guid": "320:12350", "variants": { "类型": "selected" }, "childNode": [] },
+        { "name": "类型=right element", "guid": "320:12355", "variants": { "类型": "right element" }, "childNode": [] },
+        { "name": "类型=with select", "guid": "320:12360", "variants": { "类型": "with select" }, "childNode": [] },
+        { "name": "类型=List title", "guid": "320:12366", "variants": { "类型": "List title" }, "childNode": [] }
+      ]
+    },
+    {
+      "name": ".Primary list",
+      "guid": "primary-list-group",
+      "variants": {},
+      "childNode": [
+        { "name": "状态=selected", "guid": "1:9552", "variants": { "状态": "selected" }, "childNode": [] },
+        { "name": "状态=collapse", "guid": "1:9563", "variants": { "状态": "collapse" }, "childNode": [] },
+        { "name": "状态=commence", "guid": "1:9568", "variants": { "状态": "commence" }, "childNode": [] }
+      ]
+    },
+    {
+      "name": ".Primary Group",
+      "guid": "primary-group",
+      "variants": {},
+      "childNode": [
+        { "name": "组数=无", "guid": "20:35998", "variants": { "组数": "无" }, "childNode": [] },
+        { "name": "组数=1", "guid": "20:35966", "variants": { "组数": "1" }, "childNode": [] },
+        { "name": "组数=2", "guid": "20:35967", "variants": { "组数": "2" }, "childNode": [] },
+        { "name": "组数=3", "guid": "20:35968", "variants": { "组数": "3" }, "childNode": [] },
+        { "name": "组数=4", "guid": "20:35969", "variants": { "组数": "4" }, "childNode": [] },
+        { "name": "组数=5", "guid": "20:35970", "variants": { "组数": "5" }, "childNode": [] },
+        { "name": "组数=6", "guid": "20:35971", "variants": { "组数": "6" }, "childNode": [] }
+      ]
+    },
+    {
+      "name": "items",
+      "guid": "items-group",
+      "variants": {},
+      "childNode": [
+        { "name": "items=1", "guid": "3789:17190", "variants": { "items": "1" }, "childNode": [] },
+        { "name": "items=2", "guid": "320:12369", "variants": { "items": "2" }, "childNode": [] },
+        { "name": "items=3", "guid": "320:12372", "variants": { "items": "3" }, "childNode": [] },
+        { "name": "items=4", "guid": "320:12376", "variants": { "items": "4" }, "childNode": [] },
+        { "name": "items=5", "guid": "3789:16969", "variants": { "items": "5" }, "childNode": [] },
+        { "name": "items=6", "guid": "3789:17024", "variants": { "items": "6" }, "childNode": [] }
+      ]
+    },
+    {
+      "name": ".bg",
+      "guid": "bg-group",
+      "variants": {},
+      "childNode": [
+        { "name": "属性 1=normal", "guid": "2831:10255", "variants": { "属性 1": "normal" }, "childNode": [] },
+        { "name": "属性 1=hover", "guid": "2831:10257", "variants": { "属性 1": "hover" }, "childNode": [] },
+        { "name": "属性 1=click", "guid": "2831:10258", "variants": { "属性 1": "click" }, "childNode": [] },
+        { "name": "属性 1=focus", "guid": "2831:10259", "variants": { "属性 1": "focus" }, "childNode": [] }
+      ]
+    },
+    {
+      "name": "位置",
+      "guid": "position-group",
+      "variants": {},
+      "childNode": [
+        { "name": "位置=上1", "guid": "331:13307", "variants": { "位置": "上1" }, "childNode": [] },
+        { "name": "位置=上2", "guid": "331:13325", "variants": { "位置": "上2" }, "childNode": [] },
+        { "name": "位置=上3", "guid": "331:13309", "variants": { "位置": "上3" }, "childNode": [] },
+        { "name": "位置=下1", "guid": "331:13303", "variants": { "位置": "下1" }, "childNode": [] },
+        { "name": "位置=下2", "guid": "331:13305", "variants": { "位置": "下2" }, "childNode": [] },
+        { "name": "位置=下3", "guid": "331:13317", "variants": { "位置": "下3" }, "childNode": [] },
+        { "name": "位置=左1", "guid": "331:13319", "variants": { "位置": "左1" }, "childNode": [] },
+        { "name": "位置=左2", "guid": "331:13321", "variants": { "位置": "左2" }, "childNode": [] },
+        { "name": "位置=左3", "guid": "331:13323", "variants": { "位置": "左3" }, "childNode": [] },
+        { "name": "位置=右1", "guid": "331:13311", "variants": { "位置": "右1" }, "childNode": [] },
+        { "name": "位置=右2", "guid": "331:13313", "variants": { "位置": "右2" }, "childNode": [] },
+        { "name": "位置=右3", "guid": "331:13315", "variants": { "位置": "右3" }, "childNode": [] }
+      ]
+    },
+    {
+      "name": "Supporting Components",
+      "guid": "supporting",
+      "variants": {},
+      "childNode": [
+        { "name": ".Title", "guid": "1:9548", "variants": {}, "childNode": [] },
+        { "name": ".Secondary list", "guid": "1:9578", "variants": {}, "childNode": [] },
+        { "name": ".Divider", "guid": "320:12395", "variants": {}, "childNode": [] },
+        { "name": ".highlight", "guid": "67:34025", "variants": {}, "childNode": [] },
+        { "name": ".ok", "guid": "66:22518", "variants": {}, "childNode": [] },
+        { "name": ".Arrow-right", "guid": "1:8969", "variants": {}, "childNode": [] },
+        { "name": ".Arrow-bottom", "guid": "1:8985", "variants": {}, "childNode": [] }
+      ]
+    }
+  ],
+  "_mcp_evidence": {
+    "get_node_dsl": "Success for itemId=18:36032. Root SECTION 4095×2181, 65 pixComponentTreeDslNodes.",
+    "fallback": "variantOptions and pixTreeNodes reconstructed from get_node_dsl pixComponentTreeDslNodes."
+  }
+}

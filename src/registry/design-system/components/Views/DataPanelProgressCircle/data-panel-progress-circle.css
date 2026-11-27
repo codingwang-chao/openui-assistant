@@ -1,0 +1,100 @@
+.hm-dp-progress-circle {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+/* Size variants */
+.hm-dp-progress-circle--Large {
+  width: 288px;
+  height: 288px;
+}
+
+.hm-dp-progress-circle--Medium {
+  width: 136px;
+  height: 136px;
+}
+
+.hm-dp-progress-circle--Small {
+  width: 88px;
+  height: 88px;
+}
+
+/* SVG overlay */
+.hm-dp-progress-circle__svg {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+}
+
+/* Track circle (gray background ring) */
+.hm-dp-progress-circle__track {
+  stroke: var(--harmony-comp-background-tertiary);
+  fill: none;
+}
+
+/* Progress fill arc */
+.hm-dp-progress-circle__fill {
+  fill: none;
+  transition: stroke-dashoffset 0.3s ease;
+}
+
+/* Shadow arc (glow behind progress, Large only) */
+.hm-dp-progress-circle__shadow {
+  fill: none;
+  opacity: 0.4;
+  filter: blur(var(--dp-shadow-blur, 0px));
+  transition: stroke-dashoffset 0.3s ease;
+}
+
+/* Center content */
+.hm-dp-progress-circle__content {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 0;
+}
+
+/* Value + % row */
+.hm-dp-progress-circle__value-row {
+  display: inline-flex;
+  align-items: baseline;
+  position: relative;
+}
+
+/* The number itself */
+.hm-dp-progress-circle__num {
+  color: var(--harmony-font-primary);
+  font-family: HarmonyHeiTi, sans-serif;
+  font-weight: 500;
+  font-size: var(--dp-value-font-size, 56px);
+  line-height: var(--dp-value-line-height, 74px);
+}
+
+/* Percent sign — absolute positioned to the right-bottom of the number */
+.hm-dp-progress-circle__percent {
+  position: absolute;
+  left: 100%;
+  bottom: 10px;
+  color: var(--harmony-font-secondary);
+  font-family: HarmonyHeiTi, sans-serif;
+  font-weight: 500;
+  font-size: 16px;
+  line-height: 1;
+}
+
+/* Version text (Large only) */
+.hm-dp-progress-circle__version {
+  color: var(--harmony-font-secondary);
+  font-family: HarmonyHeiTi, sans-serif;
+  font-weight: 500;
+  font-size: 16px;
+  margin-top: 2px;
+}

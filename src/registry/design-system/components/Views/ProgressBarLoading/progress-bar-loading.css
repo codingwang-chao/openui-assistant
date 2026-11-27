@@ -1,0 +1,82 @@
+/* ===== ProgressBarLoading — Pixso 5318:20130 1:1 还原 =====
+ *
+ * 环形加载指示器（indeterminate spinner）。
+ * 部分弧环 + 渐变拖尾，旋转由 CSS keyframes 动效驱动。
+ * 4 个尺寸变体：24 / 32 / 40 / 72。
+ *
+ * 色值（Pixso DSL）→ Harmony Token：
+ *   弧线主体  —harmony-icon-secondary  rgba(0,0,0,0.6)
+ *   拖尾中段  —harmony-icon-tertiary   rgba(0,0,0,0.4)
+ *   拖尾末端  透明
+ */
+
+.hm-progress-bar-loading {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  color: var(--harmony-icon-secondary, rgba(0, 0, 0, 0.6));
+}
+
+/* ---- 尺寸变体 ---- */
+
+.hm-progress-bar-loading--\32 4 {
+  width: 24px;
+  height: 24px;
+}
+
+.hm-progress-bar-loading--\33 2 {
+  width: 32px;
+  height: 32px;
+}
+
+.hm-progress-bar-loading--\34 0 {
+  width: 40px;
+  height: 40px;
+}
+
+.hm-progress-bar-loading--\37 2 {
+  width: 72px;
+  height: 72px;
+}
+
+/* ---- SVG 容器 ---- */
+
+.hm-progress-bar-loading__spinner {
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+}
+
+/* ---- 弧形（无填充，仅描边）---- */
+
+.hm-progress-bar-loading__track,
+.hm-progress-bar-loading__arc {
+  fill: none;
+}
+
+.hm-progress-bar-loading__track {
+  opacity: 0.22;
+}
+
+.hm-progress-bar-loading__rotor {
+  animation: hm-progress-bar-loading-spin 1150ms linear infinite;
+  transform-box: fill-box;
+  transform-origin: center;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hm-progress-bar-loading__rotor {
+    animation-duration: 1800ms;
+  }
+}
+
+@keyframes hm-progress-bar-loading-spin {
+  from {
+    transform: rotate(-45deg);
+  }
+
+  to {
+    transform: rotate(315deg);
+  }
+}

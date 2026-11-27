@@ -1,0 +1,322 @@
+.hm-floating-snackbar {
+  position: relative;
+  display: inline-flex;
+  min-width: 328px;
+  max-width: 400px;
+  align-items: center;
+  gap: 8px;
+  overflow: visible;
+  border-radius: 18px;
+  padding-left: 12px;
+  padding-right: 8px;
+  box-sizing: border-box;
+}
+
+.hm-floating-snackbar > .hm-material-style-layer {
+  z-index: 0;
+}
+
+:root[data-theme="dark"] .hm-floating-snackbar.hm-material-style-layer-floating-thick-effect-1,
+[data-theme="dark"] .hm-floating-snackbar.hm-material-style-layer-floating-thick-effect-1 {
+  backdrop-filter: blur(30px) saturate(60%);
+  -webkit-backdrop-filter: blur(30px) saturate(60%);
+}
+
+:root[data-theme="dark"]
+  .hm-floating-snackbar
+  > .hm-material-style-layer-floating-thick-fill-1,
+[data-theme="dark"]
+  .hm-floating-snackbar
+  > .hm-material-style-layer-floating-thick-fill-1 {
+  background:
+    linear-gradient(90deg, rgba(0, 0, 0, 0.1) 0%, rgba(0, 0, 0, 0.1) 100%),
+    rgba(32, 34, 36, 0.8);
+  mix-blend-mode: normal;
+}
+
+:root[data-theme="dark"]
+  .hm-floating-snackbar
+  > .hm-material-style-layer-floating-thick-fill-2,
+[data-theme="dark"]
+  .hm-floating-snackbar
+  > .hm-material-style-layer-floating-thick-fill-2 {
+  background: rgba(255, 255, 255, 0.1);
+  mix-blend-mode: normal;
+}
+
+:root[data-theme="dark"]
+  .hm-floating-snackbar
+  > .hm-material-style-layer-floating-thick-effect-2,
+[data-theme="dark"]
+  .hm-floating-snackbar
+  > .hm-material-style-layer-floating-thick-effect-2 {
+  box-shadow: inset 0 10px 80px 0 rgba(255, 255, 255, 0.06);
+  mix-blend-mode: normal;
+}
+
+.hm-floating-snackbar[data-left-region="1"] {
+  min-height: 48px;
+}
+
+.hm-floating-snackbar[data-left-region="2"] {
+  min-height: 54px;
+}
+
+.hm-floating-snackbar__left,
+.hm-floating-snackbar__right {
+  position: relative;
+  z-index: 1;
+}
+
+.hm-floating-snackbar__left {
+  display: inline-flex;
+  width: 196px;
+  min-width: 0;
+  flex: 0 0 196px;
+  align-items: center;
+  gap: 12px;
+}
+
+.hm-floating-snackbar[data-left-region="1"] .hm-floating-snackbar__left {
+  padding-top: 12px;
+  padding-bottom: 12px;
+}
+
+/* Region 1 + image: padT=8 padB=8 (Pixso 属性1=image, 48px single-line) */
+.hm-floating-snackbar[data-left-region="1"][data-left-icon-type="image"] .hm-floating-snackbar__left {
+  padding-top: 8px;
+  padding-bottom: 8px;
+}
+
+.hm-floating-snackbar[data-left-region="2"] .hm-floating-snackbar__left {
+  padding-top: 8px;
+  padding-bottom: 8px;
+}
+
+.hm-floating-snackbar__icon {
+  display: inline-flex;
+  flex: 0 0 auto;
+  align-items: center;
+  justify-content: center;
+  color: var(--harmony-icon-primary);
+}
+
+/* ── Image variant — Pixso 属性 1=image, 32×32, cornerRadius=8 ── */
+.hm-floating-snackbar__image {
+  display: inline-flex;
+  flex: 0 0 32px;
+  width: 32px;
+  height: 32px;
+  align-items: center;
+  justify-content: center;
+  border-radius: 8px;
+  overflow: hidden;
+}
+
+.hm-floating-snackbar__image > img {
+  width: 32px;
+  height: 32px;
+  object-fit: cover;
+  border-radius: 8px;
+}
+
+.hm-floating-snackbar__image-placeholder {
+  width: 32px;
+  height: 32px;
+  border-radius: 8px;
+  background: var(--harmony-interactive-hover, rgba(0, 0, 0, 0.047));
+}
+
+.hm-floating-snackbar__copy {
+  display: inline-flex;
+  min-width: 0;
+  flex: 1 1 auto;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 2px;
+}
+
+.hm-floating-snackbar__title,
+.hm-floating-snackbar__subtitle {
+  min-width: 0;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  font-family: "HarmonyHeiTi", "Noto Sans SC", "Geist Variable", sans-serif;
+  letter-spacing: 0;
+}
+
+.hm-floating-snackbar__title {
+  color: var(--harmony-font-primary);
+  font-size: 14px;
+  font-style: normal;
+  font-weight: 500;
+  line-height: 20px;
+}
+
+.hm-floating-snackbar__title--single {
+  flex: 1 1 auto;
+  font-weight: 400;
+  line-height: 22px;
+}
+
+.hm-floating-snackbar__subtitle {
+  color: var(--harmony-font-secondary);
+  font-size: 12px;
+  font-style: normal;
+  font-weight: 400;
+  line-height: 16px;
+}
+
+.hm-floating-snackbar__right {
+  margin-left: auto;
+  display: inline-flex;
+  flex: 0 0 auto;
+  align-items: center;
+}
+
+/* ── Right variant: button+arrow — Pixso gap=10 ── */
+.hm-floating-snackbar__right--button-arrow {
+  gap: 10px;
+}
+
+/* ── Right variant: smallbutton+cancel — Pixso gap=8 ── */
+.hm-floating-snackbar__right--smallbutton-cancel {
+  gap: 8px;
+}
+
+/* ── Right variant: cancel — Pixso gap=0 ── */
+.hm-floating-snackbar__right--cancel {
+  gap: 0;
+}
+
+/* ── Right variant: text button — Pixso gap=0 ── */
+.hm-floating-snackbar__right--text-button {
+  gap: 0;
+}
+
+/* ── Right variant: text+cancel — Pixso gap=0 ── */
+.hm-floating-snackbar__right--text-cancel {
+  gap: 0;
+}
+
+/* ── Text button (Pixso 5344:407: Nomal/Hover/Pressed/Disable) ── */
+.hm-floating-snackbar__text-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  height: 32px;
+  min-width: 72px;
+  padding: 6px 8px;
+  border: 0;
+  border-radius: 16px;
+  background: transparent;
+  color: var(--harmony-font-emphasize, #0a59f7);
+  font-family: "HarmonyHeiTi", "Noto Sans SC", "Geist Variable", sans-serif;
+  font-size: 14px;
+  font-weight: 400;
+  line-height: 20px;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: background 0.15s ease, opacity 0.15s ease;
+}
+
+/* Nomal (default) — transparent bg, blue text */
+.hm-floating-snackbar__text-btn--Nomal {
+  background: transparent;
+}
+
+/* Hover — Light/interactive_hover */
+.hm-floating-snackbar__text-btn--Hover {
+  background: var(--harmony-interactive-hover, rgba(0, 0, 0, 0.047));
+}
+
+/* Pressed — Light/interactive_pressed */
+.hm-floating-snackbar__text-btn--Pressed {
+  background: var(--harmony-interactive-pressed, rgba(0, 0, 0, 0.098));
+}
+
+/* Disable — opacity 0.4, no pointer */
+.hm-floating-snackbar__text-btn--Disable {
+  opacity: 0.4;
+  cursor: not-allowed;
+}
+
+/* Legacy action button (kept for backward compat) */
+.hm-floating-snackbar__action.pixso-button {
+  color: var(--harmony-font-emphasize);
+}
+
+/* ── Action button for button+arrow variant ── */
+.hm-floating-snackbar__action-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: var(--harmony-font-emphasize);
+  font-family: "HarmonyHeiTi", "Noto Sans SC", "Geist Variable", sans-serif;
+  font-size: 14px;
+  font-weight: 400;
+  line-height: 20px;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: opacity 0.2s ease;
+}
+.hm-floating-snackbar__action-btn:active { opacity: 0.6; }
+
+.hm-floating-snackbar__action-text {
+  white-space: nowrap;
+}
+
+/* ── Arrow icon in button+arrow ── */
+.hm-floating-snackbar__arrow {
+  width: 12px;
+  height: 24px;
+  flex: 0 0 12px;
+  color: currentColor;
+}
+
+/* ── Emphasized Button-Phone for smallbutton+cancel ── (Pixso 5344:714 SmallEmphasized) */
+.hm-floating-snackbar__emphasized-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: auto;
+  min-width: auto;
+  height: 28px;
+  padding: 0 8px;
+  border: 0;
+  border-radius: 14px;
+  background: var(--harmony-font-emphasize, #0a59f7);
+  color: #fff;
+  font-family: "HarmonyHeiTi", "Noto Sans SC", "Geist Variable", sans-serif;
+  font-size: 14px;
+  font-weight: 500;
+  line-height: 20px;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: opacity 0.2s ease;
+}
+.hm-floating-snackbar__emphasized-btn:active { opacity: 0.7; }
+
+/* ── Close button ── */
+.hm-floating-snackbar__close {
+  display: inline-flex;
+  height: 32px;
+  width: 32px;
+  align-items: center;
+  justify-content: center;
+  border: 0;
+  border-radius: 16px;
+  background: transparent;
+  color: var(--harmony-icon-primary);
+  cursor: pointer;
+  padding: 0;
+  transition: background-color 150ms ease;
+}
+
+.hm-floating-snackbar__close:active {
+  background: rgba(0, 0, 0, 0.0980392173);
+}

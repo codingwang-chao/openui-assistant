@@ -1,0 +1,214 @@
+/* ============================================
+   today-movie-list Block
+   Pixso source: item-id=47:12 (1xNgrids控件)
+   SubHeader + 1×N grid of movie cards (104×185)
+   Dark theme, 16px margin, 8px gap
+   ============================================ */
+
+.today-movie-list {
+  --tml-primary: rgba(255, 255, 255, 0.898039);   /* Pixso Title fill rgba(255,255,255,0.898039) → harmony-font-primary */
+  --tml-secondary: rgba(255, 255, 255, 0.6);      /* harmony-font-secondary */
+  --tml-tertiary: rgba(255, 255, 255, 0.4);       /* Pixso Description fill → harmony-font-tertiary */
+  --tml-divider: rgba(255, 255, 255, 0.2);        /* harmony-comp-divider */
+
+  --tml-width: 328px;                              /* Pixso SubHeader width 328, grid uses 16px margin */
+
+  /* Card dimensions — Pixso .宫格 104×185.034546 */
+  --tml-card-width: 104px;
+  --tml-card-height: 185px;
+
+  /* Poster (画板 9) 104×144.034546, r=8 */
+  --tml-poster-width: 104px;
+  --tml-poster-height: 144px;
+  --tml-poster-radius: 8px;
+
+  /* Text area (14r+12r) 104×37 */
+  --tml-text-height: 37px;
+  --tml-text-gap: 2px;                             /* Pixso layout: 19+2+16=37 */
+
+  /* Title — Pixso: 14px/400/HarmonyHeiTi, maxLines=2, rgba(255,255,255,0.898039) */
+  --tml-title-font-size: 14px;
+  --tml-title-font-weight: 400;
+  --tml-title-line-height: 19px;
+  --tml-title-max-lines: 2;
+
+  /* Description — Pixso: 12px/400/HarmonyHeiTi, maxLines=1, rgba(255,255,255,0.4) */
+  --tml-desc-font-size: 12px;
+  --tml-desc-font-weight: 400;
+  --tml-desc-line-height: 16px;
+  --tml-desc-max-lines: 1;
+
+  /* Badge/信息标签 — Pixso 62:29 右下半透明胶囊标签 */
+  --tml-badge-font-size: 10px;
+  --tml-badge-font-weight: 500;
+  --tml-badge-line-height: 14px;
+  --tml-badge-bg: rgba(0, 0, 0, 0.3);
+  --tml-badge-bg-overlay: rgba(255, 255, 255, 0.3);
+  --tml-badge-text-color: rgba(255, 255, 255, 1);
+
+  /* Grid layout — Pixso: 16px page margin, 8px card gap */
+  --tml-grid-gap: 8px;
+  --tml-page-margin: 16px;
+
+  position: relative;
+  width: 360px;
+  box-sizing: border-box;
+  color: var(--tml-primary);
+  font-family: "HarmonyHeiTi", "HarmonyOS Sans", "PingFang SC", sans-serif;
+  overflow: hidden;
+}
+
+.today-movie-list,
+.today-movie-list * {
+  box-sizing: border-box;
+}
+
+/* ---- Light mode ---- */
+.today-movie-list[data-color-mode="light"] {
+  --tml-primary: rgba(0, 0, 0, 0.898039);
+  --tml-secondary: rgba(0, 0, 0, 0.6);
+  --tml-tertiary: rgba(0, 0, 0, 0.4);
+  --tml-divider: rgba(0, 0, 0, 0.2);
+  --tml-badge-bg: rgba(0, 0, 0, 0.301961);
+  --tml-badge-bg-overlay: rgba(255, 255, 255, 0.301961);
+  --tml-badge-text-color: rgba(0, 0, 0, 1);
+}
+
+/* ============================================
+   SubHeader dark-theme overrides — 复用 SubHeader Component
+   Pixso SubHeader-Phone (47:13) at top of block
+   ============================================ */
+
+.today-movie-list__subheader {
+  background: transparent;
+  margin-left: var(--tml-page-margin);
+}
+
+.today-movie-list__subheader .subheader__title {
+  font-size: 18px;
+  font-weight: 700;
+  line-height: 24px;
+  color: var(--tml-primary);
+}
+
+.today-movie-list__subheader.subheader--left-title .subheader__left {
+  padding-top: 24px;
+  padding-bottom: 8px;
+}
+
+.today-movie-list__subheader .subheader__subtitle {
+  font-size: 14px;
+  font-weight: 500;
+  line-height: 18px;
+  color: var(--tml-tertiary);
+}
+
+.today-movie-list__subheader .subheader__action--secondary {
+  color: var(--tml-secondary);
+}
+
+.today-movie-list__subheader .subheader__arrow-icon {
+  color: var(--tml-secondary);
+}
+
+/* Light mode SubHeader overrides */
+.today-movie-list[data-color-mode="light"] .today-movie-list__subheader .subheader__title {
+  color: var(--tml-primary);
+}
+
+.today-movie-list[data-color-mode="light"] .today-movie-list__subheader .subheader__subtitle {
+  color: var(--tml-tertiary);
+}
+
+.today-movie-list[data-color-mode="light"] .today-movie-list__subheader .subheader__action--secondary {
+  color: var(--tml-secondary);
+}
+
+/* ---- Grid Container ---- */
+.today-movie-list__grid {
+  display: flex;
+  gap: var(--tml-grid-gap);
+  padding: 0 var(--tml-page-margin);
+}
+
+/* ---- Card (104×185) ---- */
+.today-movie-list__card {
+  width: var(--tml-card-width);
+  display: flex;
+  flex-direction: column;
+  flex-shrink: 0;
+}
+
+/* ---- Poster (104×144, r=8) ---- */
+.today-movie-list__poster {
+  position: relative;
+  width: var(--tml-poster-width);
+  height: var(--tml-poster-height);
+  border-radius: var(--tml-poster-radius);
+  overflow: hidden;
+  background: rgba(255, 255, 255, 0.08);
+  flex-shrink: 0;
+}
+
+.today-movie-list__poster-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+/* ---- Badge/信息角标 overlay ---- */
+.today-movie-list__badge {
+  --badge-bg: linear-gradient(
+    180deg,
+    var(--tml-badge-bg-overlay) 0%,
+    var(--tml-badge-bg) 100%
+  );
+  --badge-fg: var(--tml-badge-text-color);
+  --badge-height: 16px;
+  --badge-min-width: 30px;
+  --badge-padding-x: 6px;
+  --badge-padding-y: 1px;
+  --badge-radius: 6px 2px 6px 2px;
+  --badge-font-size: var(--tml-badge-font-size);
+  --badge-font-weight: var(--tml-badge-font-weight);
+  --badge-line-height: var(--tml-badge-line-height);
+  position: absolute;
+  bottom: 4px;
+  right: 4px;
+  z-index: 4;
+  backdrop-filter: blur(6px);
+}
+
+/* ---- Text area (104×37) ---- */
+.today-movie-list__text {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: var(--tml-text-gap);
+  padding-top: 4px;
+}
+
+/* ---- Title — 14px/400, maxLines=2 ---- */
+.today-movie-list__title {
+  font-size: var(--tml-title-font-size);
+  font-weight: var(--tml-title-font-weight);
+  line-height: var(--tml-title-line-height);
+  color: var(--tml-primary);
+  display: -webkit-box;
+  -webkit-line-clamp: var(--tml-title-max-lines);
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+/* ---- Description — 12px/400, maxLines=1 ---- */
+.today-movie-list__description {
+  font-size: var(--tml-desc-font-size);
+  font-weight: var(--tml-desc-font-weight);
+  line-height: var(--tml-desc-line-height);
+  color: var(--tml-tertiary);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}

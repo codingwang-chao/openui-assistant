@@ -1,0 +1,83 @@
+{
+  "variantOptions": {
+    "Land": ["OFF", "ON"],
+    "个数": ["2", "3", "4", "5"],
+    "状态": ["Enable", "Activated"]
+  },
+  "pixTreeNodes": [
+    {
+      "name": "ToolBar-Phone",
+      "guid": "5323:23188",
+      "variants": {},
+      "childNode": [
+        {
+          "name": "Land=OFF,个数=2",
+          "guid": "1:9082",
+          "variants": { "Land": "OFF", "个数": "2" },
+          "childNode": []
+        },
+        {
+          "name": "Land=OFF,个数=3",
+          "guid": "1:9087",
+          "variants": { "Land": "OFF", "个数": "3" },
+          "childNode": []
+        },
+        {
+          "name": "Land=OFF,个数=4",
+          "guid": "1:9093",
+          "variants": { "Land": "OFF", "个数": "4" },
+          "childNode": []
+        },
+        {
+          "name": "Land=OFF,个数=5",
+          "guid": "1:9100",
+          "variants": { "Land": "OFF", "个数": "5" },
+          "childNode": []
+        },
+        {
+          "name": "Land=ON,个数=2",
+          "guid": "1:9108",
+          "variants": { "Land": "ON", "个数": "2" },
+          "childNode": []
+        },
+        {
+          "name": "Land=ON,个数=3",
+          "guid": "1:9113",
+          "variants": { "Land": "ON", "个数": "3" },
+          "childNode": []
+        },
+        {
+          "name": "Land=ON,个数=4",
+          "guid": "1:9119",
+          "variants": { "Land": "ON", "个数": "4" },
+          "childNode": []
+        },
+        {
+          "name": "Land=ON,个数=5",
+          "guid": "1:9126",
+          "variants": { "Land": "ON", "个数": "5" },
+          "childNode": []
+        }
+      ]
+    },
+    {
+      "name": ".Port",
+      "guid": "1:9143",
+      "variants": {},
+      "childNode": [
+        {
+          "name": "状态=Enable",
+          "guid": "1:9143",
+          "variants": { "状态": "Enable" },
+          "childNode": []
+        },
+        {
+          "name": "状态=Activated",
+          "guid": "1:9134",
+          "variants": { "状态": "Activated" },
+          "childNode": []
+        }
+      ]
+    }
+  ]
+}

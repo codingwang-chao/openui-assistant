@@ -1,0 +1,138 @@
+.hm-select-root {
+  position: relative;
+  display: inline-flex;
+}
+
+.hm-select-root__menu {
+  position: absolute;
+  top: calc(100% + 4px);
+  left: 0;
+  z-index: 50;
+  min-width: 100%;
+}
+
+/* ── Base ── */
+.hm-select-2in1 {
+  display: inline-flex;
+  flex-direction: row;
+  align-items: center;
+  border-radius: 8px;
+  border: none;
+  font-family: "HarmonyHeiTi", "Geist Variable", sans-serif;
+  cursor: pointer;
+  user-select: none;
+  transition: background-color 0.2s;
+  outline: none;
+  position: relative;
+}
+
+/* ── Size: normal (95×40) ── */
+.hm-select-2in1--normal {
+  width: 95px;
+  height: 40px;
+  padding: 8px 8px 8px 16px;
+  gap: 2px;
+}
+
+.hm-select-2in1--normal .hm-select-2in1__label {
+  font-size: 16px;
+  font-weight: 500;
+  line-height: 21px;
+  letter-spacing: 0;
+}
+
+/* ── Size: small (74×28) ── */
+.hm-select-2in1--small {
+  width: 74px;
+  height: 28px;
+  padding: 2px 2px 2px 8px;
+  gap: 0;
+}
+
+.hm-select-2in1--small .hm-select-2in1__label {
+  font-size: 14px;
+  font-weight: 500;
+  line-height: 19px;
+  letter-spacing: 0;
+}
+
+/* ── Label ── */
+.hm-select-2in1__label {
+  color: var(--harmony-font-primary, rgba(0, 0, 0, 0.898));
+  font-family: "HarmonyHeiTi", "Geist Variable", sans-serif;
+  white-space: nowrap;
+}
+
+/* ── Arrow icon ── */
+.hm-select-2in1__arrow {
+  width: 24px;
+  height: 24px;
+  flex-shrink: 0;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--harmony-icon-primary, rgba(0, 0, 0, 0.898));
+}
+
+/* ── States ── */
+
+/* Enabled (default) */
+.hm-select-2in1--state-enabled {
+  background-color: var(--harmony-comp-background-tertiary, rgba(0, 0, 0, 0.047));
+}
+
+/* Hover */
+.hm-select-2in1--state-hover {
+  background-color: var(--harmony-comp-background-tertiary, rgba(0, 0, 0, 0.047));
+}
+.hm-select-2in1--state-hover::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: 8px;
+  background-color: var(--harmony-interactive-hover, rgba(0, 0, 0, 0.047));
+  pointer-events: none;
+}
+
+/* Pressed */
+.hm-select-2in1--state-pressed {
+  background-color: var(--harmony-comp-background-tertiary, rgba(0, 0, 0, 0.047));
+}
+.hm-select-2in1--state-pressed::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: 8px;
+  background-color: var(--harmony-interactive-click, rgba(0, 0, 0, 0.098));
+  pointer-events: none;
+}
+
+/* Focused — blue ring */
+.hm-select-2in1--state-focused {
+  background-color: var(--harmony-comp-background-tertiary, rgba(0, 0, 0, 0.047));
+  outline: 1px solid var(--harmony-interactive-focus, rgba(10, 89, 247, 1));
+  outline-offset: -1px;
+}
+
+/* Disabled */
+.hm-select-2in1--state-disabled {
+  background-color: var(--harmony-comp-background-tertiary, rgba(0, 0, 0, 0.047));
+  opacity: 0.4;
+  cursor: not-allowed;
+}
+
+/* ── Interactive pseudo-classes (real user interaction) ── */
+
+.hm-select-2in1:active:not(:disabled)::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: 8px;
+  background-color: var(--harmony-interactive-click, rgba(0, 0, 0, 0.098));
+  pointer-events: none;
+}
+
+.hm-select-2in1:focus-visible {
+  outline: 1px solid var(--harmony-interactive-focus, rgba(10, 89, 247, 1));
+  outline-offset: -1px;
+}

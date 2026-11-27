@@ -1,0 +1,302 @@
+/* Gauge-StripGauge — Harmony linear strip gauge */
+/* Based on Pixso node 5308:19500 */
+
+.hm-strip-gauge {
+  display: flex;
+  align-items: center;
+  gap: var(--hm-strip-gauge-gap, 8px);
+  font-family: HarmonyHeiTi, var(--font-geist-sans, sans-serif);
+}
+
+/* ── Orientation ── */
+.hm-strip-gauge--vertical {
+  flex-direction: column;
+}
+
+.hm-strip-gauge--horizontal {
+  flex-direction: row;
+}
+
+/* Percentage: column layout so bottom text row sits below the track */
+.hm-strip-gauge--percentage {
+  flex-direction: column;
+}
+
+/* ── Value text ── */
+.hm-strip-gauge__value {
+  flex-shrink: 0;
+  font-family: HarmonyHeiTi, var(--font-geist-sans, sans-serif);
+  font-weight: 500;
+  color: var(--harmony-font-primary);
+  line-height: 1.4;
+  text-align: center;
+}
+
+.hm-strip-gauge__value--secondary {
+  color: var(--harmony-font-secondary);
+}
+
+.hm-strip-gauge__value--marker {
+  color: var(--harmony-font-primary);
+}
+
+/* ── Track wrapper (track + marker positioned together) ── */
+.hm-strip-gauge__track-wrapper {
+  position: relative;
+  flex: 1;
+  min-width: 0;
+  min-height: 0;
+}
+
+/* In horizontal mode, track aligns to top so marker can sit below */
+.hm-strip-gauge--horizontal .hm-strip-gauge__track-wrapper {
+  display: flex;
+  align-items: flex-start;
+  justify-content: center;
+}
+
+/* In vertical mode, track aligns to right so marker can sit left */
+.hm-strip-gauge--vertical .hm-strip-gauge__track-wrapper {
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+}
+
+/* ── Track ── */
+.hm-strip-gauge__track {
+  position: relative;
+  flex-shrink: 0;
+  border-radius: var(--hm-strip-gauge-track-radius, 6px);
+  background-color: var(--hm-strip-gauge-track-bg, var(--harmony-comp-background-secondary));
+}
+
+/* Horizontal track fills available width */
+.hm-strip-gauge--horizontal .hm-strip-gauge__track {
+  width: 100%;
+}
+
+/* Vertical track uses its own width */
+.hm-strip-gauge--vertical .hm-strip-gauge__track {
+  width: var(--hm-strip-gauge-track-width);
+}
+
+/* ── Track inner (clips fill to rounded corners) ── */
+.hm-strip-gauge__track-inner {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  border-radius: inherit;
+}
+
+/* ── Fill bar ── */
+.hm-strip-gauge__fill {
+  position: absolute;
+  border-radius: inherit;
+}
+
+.hm-strip-gauge--horizontal .hm-strip-gauge__fill {
+  top: 0;
+  left: 0;
+  height: 100%;
+}
+
+.hm-strip-gauge--vertical .hm-strip-gauge__fill {
+  bottom: 0;
+  left: 0;
+  width: 100%;
+}
+
+/* ── Fill variants ── */
+.hm-strip-gauge__fill--pure-color {
+  width: 100% !important;
+  height: 100% !important;
+}
+
+.hm-strip-gauge__fill--progress {
+  /* filled based on percentage prop */
+}
+
+.hm-strip-gauge__fill--double-progress {
+  border-radius: inherit;
+}
+
+/* ── Multi-segment (Percentage / Multi Color) ── */
+.hm-strip-gauge__segments {
+  display: flex;
+  width: 100%;
+  height: 100%;
+}
+
+.hm-strip-gauge--vertical .hm-strip-gauge__segments {
+  flex-direction: column;
+}
+
+.hm-strip-gauge__segment {
+  flex-shrink: 0;
+}
+
+/* ── Arrow marker (Pure Color / Multi Color) ── */
+/* Positioned absolutely within track, extends outside */
+.hm-strip-gauge__marker {
+  position: absolute;
+  display: flex;
+  align-items: center;
+  z-index: 2;
+  pointer-events: none;
+}
+
+/* Horizontal: marker sits at track bottom edge, arrow overlaps track upward */
+.hm-strip-gauge--horizontal .hm-strip-gauge__marker {
+  top: 100%;
+  flex-direction: column;
+  align-items: center;
+  transform: translateX(-50%);
+}
+
+/* Vertical: marker sits at track left edge, arrow overlaps track rightward */
+.hm-strip-gauge--vertical .hm-strip-gauge__marker {
+  right: 100%;
+  flex-direction: row;
+  align-items: center;
+  transform: translateY(50%);
+}
+
+.hm-strip-gauge__marker-value {
+  font-family: HarmonyHeiTi, var(--font-geist-sans, sans-serif);
+  font-weight: 500;
+  color: var(--harmony-font-primary);
+  white-space: nowrap;
+  line-height: 1.2;
+  margin-top: 2px;
+}
+
+.hm-strip-gauge--vertical .hm-strip-gauge__marker-value {
+  margin-top: 0;
+  margin-right: 2px;
+}
+
+/* ── Percentage bottom row ── */
+.hm-strip-gauge__bottom-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  width: 100%;
+}
+
+.hm-strip-gauge__bottom-label {
+  font-family: HarmonyHeiTi, var(--font-geist-sans, sans-serif);
+  font-size: var(--hm-strip-gauge-bottom-font-size, 14px);
+  font-weight: 500;
+  color: var(--harmony-font-primary);
+  white-space: nowrap;
+}
+
+.hm-strip-gauge__bottom-value {
+  font-family: HarmonyHeiTi, var(--font-geist-sans, sans-serif);
+  font-size: var(--hm-strip-gauge-bottom-font-size, 14px);
+  font-weight: 500;
+  color: var(--harmony-font-secondary);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+/* ── Size-specific CSS vars (set via inline style) ── */
+
+/* ── Multi Color smooth gradient (DSL: Red → Yellow → Green) ── */
+.hm-strip-gauge__track--multi-color {
+  background: linear-gradient(
+    180deg,
+    rgba(232, 59, 61, 1) 0%,
+    rgba(255, 215, 85, 1) 54.8%,
+    rgba(59, 209, 72, 1) 100%
+  ) !important;
+}
+
+.hm-strip-gauge--horizontal .hm-strip-gauge__track--multi-color {
+  background: linear-gradient(
+    90deg,
+    rgba(232, 59, 61, 1) 0%,
+    rgba(255, 215, 85, 1) 54.8%,
+    rgba(59, 209, 72, 1) 100%
+  ) !important;
+}
+
+/* ── Gradient definitions ── */
+.hm-strip-gauge__fill--gradient-green-yellow {
+  background: linear-gradient(
+    180deg,
+    rgba(182, 228, 103, 1) 0%,
+    rgba(247, 187, 28, 1) 100%
+  );
+}
+
+.hm-strip-gauge--horizontal .hm-strip-gauge__fill--gradient-green-yellow {
+  background: linear-gradient(
+    90deg,
+    rgba(182, 228, 103, 1) 0%,
+    rgba(247, 187, 28, 1) 100%
+  );
+}
+
+.hm-strip-gauge__fill--gradient-blue {
+  background: linear-gradient(
+    180deg,
+    rgba(70, 177, 227, 1) 0%,
+    rgba(181, 223, 243, 1) 100%
+  );
+}
+
+.hm-strip-gauge--horizontal .hm-strip-gauge__fill--gradient-blue {
+  background: linear-gradient(
+    90deg,
+    rgba(70, 177, 227, 1) 0%,
+    rgba(181, 223, 243, 1) 100%
+  );
+}
+
+/* Percentage multi-segment gradients — red at left, blue at right */
+.hm-strip-gauge__segment--1 {
+  background: linear-gradient(90deg, rgba(245, 116, 78, 1) 0%, rgba(232, 64, 38, 1) 100%);
+}
+.hm-strip-gauge__segment--2 {
+  background: linear-gradient(90deg, rgba(249, 160, 30, 1) 0%, rgba(252, 217, 165, 1) 100%);
+}
+.hm-strip-gauge__segment--3 {
+  background: linear-gradient(90deg, rgba(247, 206, 0, 1) 0%, rgba(251, 235, 153, 1) 100%);
+}
+.hm-strip-gauge__segment--4 {
+  background: linear-gradient(90deg, rgba(165, 214, 29, 1) 0%, rgba(199, 231, 110, 1) 100%);
+}
+.hm-strip-gauge__segment--5 {
+  background: linear-gradient(90deg, rgba(193, 227, 189, 1) 0%, rgba(100, 187, 92, 1) 100%);
+}
+.hm-strip-gauge__segment--6 {
+  background: linear-gradient(90deg, rgba(97, 207, 190, 1) 0%, rgba(191, 235, 229, 1) 100%);
+}
+.hm-strip-gauge__segment--7 {
+  background: linear-gradient(90deg, rgba(70, 177, 227, 1) 0%, rgba(181, 223, 243, 1) 100%);
+}
+
+/* Vertical segment gradients (top-to-bottom, red at top, blue at bottom) */
+.hm-strip-gauge--vertical .hm-strip-gauge__segment--1 {
+  background: linear-gradient(180deg, rgba(245, 116, 78, 1) 0%, rgba(232, 64, 38, 1) 100%);
+}
+.hm-strip-gauge--vertical .hm-strip-gauge__segment--2 {
+  background: linear-gradient(180deg, rgba(249, 160, 30, 1) 0%, rgba(252, 217, 165, 1) 100%);
+}
+.hm-strip-gauge--vertical .hm-strip-gauge__segment--3 {
+  background: linear-gradient(180deg, rgba(247, 206, 0, 1) 0%, rgba(251, 235, 153, 1) 100%);
+}
+.hm-strip-gauge--vertical .hm-strip-gauge__segment--4 {
+  background: linear-gradient(180deg, rgba(165, 214, 29, 1) 0%, rgba(199, 231, 110, 1) 100%);
+}
+.hm-strip-gauge--vertical .hm-strip-gauge__segment--5 {
+  background: linear-gradient(180deg, rgba(193, 227, 189, 1) 0%, rgba(100, 187, 92, 1) 100%);
+}
+.hm-strip-gauge--vertical .hm-strip-gauge__segment--6 {
+  background: linear-gradient(180deg, rgba(97, 207, 190, 1) 0%, rgba(191, 235, 229, 1) 100%);
+}
+.hm-strip-gauge--vertical .hm-strip-gauge__segment--7 {
+  background: linear-gradient(180deg, rgba(70, 177, 227, 1) 0%, rgba(181, 223, 243, 1) 100%);
+}

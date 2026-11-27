@@ -1,0 +1,435 @@
+/* ============================================================
+ * DialogPhone — 手机对话框
+ * Pixso 来源: https://pixso.cn/app/design/QeDttX-H4qVEUZXJjNfTCw?item-id=59:34748
+ * 背景模糊 radius DSL=80, CSS=80/2=40 (Pixso→CSS 换算)
+ * 填充样式: Light/Blur/COMPONENT_ULTRA_THICK → rgba(255,255,255,0.9)
+ * 效果样式: Light/Blur/COMPONENT_ULTRA_THICK → BACKGROUND_BLUR radius=80
+ * ============================================================ */
+
+/* ── Overlay (默认：全屏视口固定) ── */
+.dialog-phone-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 1000;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.dialog-phone-overlay__backdrop {
+  position: absolute;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.4);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+}
+
+/* ── Overlay 容器内嵌模式 (data-container="true") ──
+ * 用于 position: relative + overflow: hidden 的手机原型容器。
+ * overlay 改为 position: absolute + inset: 0，约束在父容器内，
+ * 与 .trip-share-overlay 等手机页面遮罩模式一致。
+ * z-index 降至 60，适配页面内部层级体系：
+ *   Aibottombar(50) > share-sheet(41) > share-overlay(40) > FloatingTab(20)
+ */
+.dialog-phone-overlay[data-container="true"] {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 60;
+}
+
+.dialog-phone-overlay[data-container="true"] .dialog-phone-overlay__backdrop {
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+
+/* ── 面板容器 ── */
+.dialog-phone {
+  position: relative;
+  z-index: 1;
+  width: 328px;
+  font-family: "HarmonyHeiTi", "Geist Variable", sans-serif;
+}
+
+/* ── 面板表面 (Surface) ──
+ * cornerRadius: 32px
+ * fill: rgba(255,255,255,0.9) — Light/Blur/COMPONENT_ULTRA_THICK
+ * effect: BACKGROUND_BLUR radius=80 → CSS blur(40px)
+ */
+.dialog-phone__surface {
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  box-sizing: border-box;
+  border-radius: 32px;
+  background: var(--COMPONENT_ULTRA_THICK_fill, var(--harmony-comp-background-primary));
+  background-blend-mode: var(--COMPONENT_ULTRA_THICK_fill_blend_mode, normal);
+  backdrop-filter: blur(40px);
+  -webkit-backdrop-filter: blur(40px);
+  overflow: hidden;
+}
+
+/* ── 类型=content ──
+ * Surface: 328×90, HORIZONTAL, pA=flex-start, cA=flex-start
+ * Text: 280×42 (2 Line, fs=16)
+ * padding: 24px all sides → (328-280)/2=24, (90-42)/2=24
+ */
+.dialog-phone--content .dialog-phone__surface {
+  flex-direction: row;
+  align-items: center;
+  justify-content: center;
+  padding: 24px;
+  gap: 10px;
+}
+
+/* ── 类型=content+button ──
+ * Surface: 328×109, VERTICAL, sp=8, cA=center
+ * Text: 280×21 (1 Line, fs=16)
+ * Button Group: 328×56 (normal,个数=1)
+ * padding: 24px 24px 0; text→button gap=8px; button bottom via group padding
+ */
+.dialog-phone--content-plus-button .dialog-phone__surface {
+  padding: 24px 24px 0;
+  gap: 8px;
+}
+
+/* ── 类型=title+content_single line ──
+ * Surface: 328×122, VERTICAL, cA=center
+ * .Items (title): 312×56 (2 Line=OFF)
+ * Text (content): 280×21 (1 Line, fs=16)
+ */
+.dialog-phone--title-plus-content_single-line .dialog-phone__surface {
+  align-items: center;
+}
+
+/* ── 类型=title+content_2lines ──
+ * Surface: 328×138, VERTICAL, cA=flex-start
+ * .Items (title): 312×72 (2 Line=ON)
+ * Text (content): 280×42 (2 Line, fs=16)
+ */
+.dialog-phone--title-plus-content_2lines .dialog-phone__surface {
+  align-items: flex-start;
+}
+
+/* ── 类型=title+content+2 button ──
+ * Surface: 328×162, VERTICAL, sp=8, cA=flex-start
+ * Body (画板): 328×98 → Text(280×42) + .Items(312×56)
+ * Button Group: 328×56 (emphasize,个数=2, HORIZONTAL sp=16)
+ */
+.dialog-phone--title-plus-content-plus-2-button .dialog-phone__surface {
+  gap: 8px;
+}
+
+/* ── 类型=title+content+3 button ──
+ * Surface: 328×242, VERTICAL, sp=8, cA=flex-start
+ * Body (画板): 328×98 → Text(280×42) + .Items(312×56)
+ * Button Group: 328×136 (emphasize-port,个数=3, VERTICAL sp=4)
+ */
+.dialog-phone--title-plus-content-plus-3-button .dialog-phone__surface {
+  gap: 8px;
+}
+
+/* ── 类型=progress bar ──
+ * Surface: 328×96, HORIZONTAL, pA=center, cA=center
+ * .progress bar: 200×48, centered
+ * padding: (328-200)/2=64, (96-48)/2=24
+ */
+.dialog-phone--progress-bar .dialog-phone__surface {
+  flex-direction: row;
+  align-items: center;
+  justify-content: center;
+  padding: 24px 64px;
+  box-sizing: border-box;
+}
+
+/* ── 类型=progress bar+button ──
+ * Surface: 299×136, VERTICAL, sp=8, cA=center
+ * .progress bar: 200×48
+ * Button Group: 328×56 (normal,个数=1)
+ * padding: 24px top/bottom, centered
+ */
+.dialog-phone--progress-bar-plus-button {
+  width: 299px;
+}
+
+.dialog-phone--progress-bar-plus-button .dialog-phone__surface {
+  padding: 24px 0 0;
+  gap: 8px;
+  align-items: center;
+}
+
+/* ── 标题区域 (.Items / 2 Line=OFF|ON) ──
+ * 2 Line=OFF: 312×56, HORIZONTAL, pA=flex-start, cA=center
+ *   → title text: fs=20, HarmonyHeiTi, fill=rgba(0,0,0,0.9), centered
+ * 2 Line=ON: 312×72, HORIZONTAL, pA=flex-end, cA=center
+ *   → subtitle: fs=14, fill=rgba(0,0,0,0.6)
+ *   → title text: fs=20, fill=rgba(0,0,0,0.9), centered
+ */
+.dialog-phone__body {
+  display: flex;
+  flex-direction: column;
+  flex-shrink: 0;
+  width: 100%;
+}
+
+.dialog-phone__title-row {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-sizing: border-box;
+  height: 56px;
+  padding: 15px 24px;
+  flex-shrink: 0;
+}
+
+.dialog-phone__title-row--two-lines {
+  min-height: 72px;
+  padding: 12px 24px;
+}
+
+/* Font/Title_S/Bold: fs=20, HarmonyHeiTi, fill=font_primary */
+.dialog-phone__title {
+  margin: 0;
+  width: 100%;
+  max-width: 264px;
+  font-size: 20px;
+  font-weight: 700;
+  line-height: 26px;
+  letter-spacing: 0;
+  text-align: center;
+  color: var(--harmony-font-primary);
+}
+
+/* ── 内容区域 (Text / 属性 1=1 Line|2 Line|默认) ──
+ * 2 Line: 280×42, fs=16, centered
+ * 1 Line: 280×21, fs=16, centered (content+button only)
+ * Font/Body_L/Medium: fs=16, HarmonyHeiTi
+ *
+ * autoLayoutHeightResize: 1 → height 由内容撑开
+ * stackChildCounterSizing: FIXED → 宽度固定 280px
+ */
+.dialog-phone__content {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-sizing: border-box;
+  flex: 0 0 auto;
+  min-height: 42px;
+  padding: 0 24px;
+}
+
+.dialog-phone__body .dialog-phone__content {
+  padding: 0 24px;
+  flex: 0 0 auto;
+  align-items: flex-start;
+  justify-content: flex-start;
+}
+
+/* content+button 变体使用 1 Line Text (280×21) */
+.dialog-phone__content--single-line {
+  min-height: 21px;
+}
+
+.dialog-phone__content-text {
+  margin: 0;
+  width: 100%;
+  max-width: 280px;
+  font-size: 16px;
+  font-weight: 500;
+  line-height: 21px;
+  letter-spacing: 0;
+  text-align: center;
+  color: var(--harmony-font-primary);
+  word-break: break-word;
+}
+
+.dialog-phone__content--two-lines .dialog-phone__content-text {
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+/* ── 按钮组 (.Button Group) ──
+ * 类型=normal,个数=2: 328×56, HORIZONTAL sp=8, cA=center
+ *   → Button 120×40 cr=20 + 直线 0.5×24 divider + Button 120×40 cr=20
+ * 类型=emphasize,个数=2: 328×56, HORIZONTAL sp=16, cA=flex-start
+ *   → Button(cr=20, fill=brand) + Button(cr=20)
+ * 类型=emphasize-port,个数=3: 328×136, VERTICAL sp=4, cA=center
+ *   → Button + Button + Button(fill=brand)
+ * 类型=emphasize-port,个数=2: 328×92, VERTICAL sp=4, cA=center
+ * 类型=emphasize,个数=1 / 类型=normal,个数=1: 328×56, HORIZONTAL
+ */
+.dialog-phone__button-group {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  flex-shrink: 0;
+  box-sizing: border-box;
+}
+
+/* 水平按钮组 (content+button, title+content+2 button)
+ * DSL padding: top=0, right=16, bottom=16, left=16
+ */
+.dialog-phone__button-group--horizontal {
+  flex-direction: row;
+  gap: 8px;
+  padding: 0 16px 16px;
+}
+
+.dialog-phone__button-group--horizontal-emphasize {
+  flex-direction: row;
+  gap: 16px;
+  padding: 0 16px 16px;
+}
+
+/* 垂直按钮组 (title+content+3 button)
+ * DSL: VERTICAL sp=4, padding: top=0, right=16, bottom=8, left=16
+ */
+.dialog-phone__button-group--vertical {
+  flex-direction: column;
+  gap: 4px;
+  padding: 0 16px 8px;
+  align-items: center;
+}
+
+.dialog-phone__button-item {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* Button: 140×40, cr=20
+ * Normal: bg=transparent, text=brand rgba(10,89,247,1) — Light/brand
+ * Emphasize: bg=brand rgba(10,89,247,1), text=white — Light/font_on_primary
+ * Font/Body_L/Medium: fs=16, HarmonyHeiTi
+ * 140px 验证: emphasize 2按钮 → 140+16+140=296=328-2×16(padding) ✓
+ */
+.dialog-phone__button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 140px;
+  height: 40px;
+  padding: 9px 16px;
+  border: 0;
+  border-radius: 20px;
+  background: transparent;
+  font-family: inherit;
+  font-size: 16px;
+  font-weight: 500;
+  line-height: 21px;
+  letter-spacing: 0;
+  color: var(--harmony-brand);
+  cursor: pointer;
+  transition: background-color 0.15s ease;
+}
+
+/* Normal hover: Light/interactive_hover overlay on transparent bg */
+
+.dialog-phone__button--emphasize {
+  background: var(--harmony-brand);
+  color: var(--harmony-font-on-primary);
+}
+
+/* Emphasize hover: brand bg + interactive_hover overlay (compound fill) */
+
+/* ── 进度条 (.progress bar) ──
+ * .progress bar: 200×48, VERTICAL sp=4
+ * 画板 11: HORIZONTAL sp=12 → .close(24×24) + ProgressBar-Linear(288×24)
+ * 画板 10: HORIZONTAL sp=8 → title(fs=14, secondary) + percentage(fs=14, primary)
+ */
+.dialog-phone__progress {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  width: 200px;
+  flex-shrink: 0;
+}
+
+.dialog-phone--progress-bar-plus-button .dialog-phone__progress {
+  align-self: center;
+}
+
+.dialog-phone__progress-meta {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  width: 100%;
+  min-height: 20px;
+}
+
+.dialog-phone__progress-track-row {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 12px;
+  width: 100%;
+  height: 24px;
+}
+
+/* .close: 24×24, xmark_circle_fill icon, fs=24 HM Symbol */
+.dialog-phone__close {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 24px;
+  height: 24px;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: var(--harmony-icon-primary);
+  cursor: pointer;
+  flex-shrink: 0;
+}
+
+/* Font/Subtitle_S/Regular: fs=14, HarmonyHeiTi */
+.dialog-phone__progress-title {
+  font-size: 14px;
+  font-weight: 400;
+  line-height: 20px;
+  letter-spacing: 0;
+  color: var(--harmony-font-secondary);
+}
+
+.dialog-phone__progress-value {
+  font-size: 14px;
+  font-weight: 400;
+  line-height: 20px;
+  letter-spacing: 0;
+  color: var(--harmony-font-primary);
+}
+
+/* Progress track: flex fill, 4px height, cr=999px */
+.dialog-phone__progress-track {
+  flex: 1 1 auto;
+  min-width: 0;
+  height: 4px;
+  border-radius: 999px;
+  background: var(--harmony-comp-background-tertiary);
+  overflow: hidden;
+}
+
+/* Progress fill: brand color — Light/comp_background_emphasize */
+.dialog-phone__progress-fill {
+  height: 100%;
+  border-radius: inherit;
+  background: var(--harmony-comp-background-emphasize);
+  transition: width 0.2s ease;
+}
+
+/* ── Variant-specific content adjustments ── */
+
+/* content 变体: 无标题，Text 280×42 居中 */
+.dialog-phone--content .dialog-phone__content {
+  padding: 0;
+}
+
+/* content+button 变体: Text 280×21, 1 Line */
+.dialog-phone--content-plus-button .dialog-phone__content {
+  padding: 0;
+}

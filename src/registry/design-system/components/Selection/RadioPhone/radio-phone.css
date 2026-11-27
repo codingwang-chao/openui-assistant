@@ -1,0 +1,103 @@
+.hm-radio-phone {
+  --radio-phone-off-fill: rgba(255, 255, 255, 0.2);
+  --radio-phone-check-color: #ffffff;
+  --radio-phone-check-shadow: rgba(0, 0, 0, 0.1);
+  --radio-phone-hover-overlay: var(--harmony-interactive-hover);
+
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 24px;
+  height: 24px;
+  border-radius: 12px;
+  border: none;
+  padding: 0;
+  margin: 0;
+  background: transparent;
+  cursor: pointer;
+  outline: none;
+  transition: box-shadow 0.15s ease, opacity 0.15s ease;
+  flex-shrink: 0;
+  isolation: isolate;
+}
+
+:root[data-theme="dark"] .hm-radio-phone,
+[data-theme="dark"] .hm-radio-phone {
+  --radio-phone-off-fill: rgba(0, 0, 0, 0.2);
+  --radio-phone-check-color: #e5e5e5;
+  --radio-phone-check-shadow: rgba(255, 255, 255, 0.1);
+  --radio-phone-hover-overlay: rgba(255, 255, 255, 0.1);
+}
+
+/* Outer ring — shared by both ON and OFF states */
+.hm-radio-phone__outer {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 20px;
+  height: 20px;
+  border-radius: 10px;
+  z-index: 1;
+  flex-shrink: 0;
+}
+
+/* OFF state — ring with border */
+.hm-radio-phone--off .hm-radio-phone__outer {
+  border: 1px solid var(--harmony-icon-tertiary);
+  background-color: var(--radio-phone-off-fill);
+}
+
+/* ON state — filled blue circle */
+.hm-radio-phone--on .hm-radio-phone__outer {
+  border: none;
+  background-color: var(--harmony-comp-background-emphasize);
+}
+
+/* HM Symbol checkmark for ON state, retaining the DSL drop shadow. */
+.hm-radio-phone__check {
+  position: absolute;
+  top: 2px;
+  left: 1px;
+  width: 18px;
+  height: 17px;
+  filter: drop-shadow(0.05px 1.41px 2px var(--radio-phone-check-shadow));
+  pointer-events: none;
+}
+
+/* Hover overlay — 24x24 circle matching DSL 椭圆 5 (24x24 at 0,0) */
+.hm-radio-phone__hover-overlay {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 24px;
+  height: 24px;
+  border-radius: 12px;
+  background-color: var(--radio-phone-hover-overlay);
+  z-index: 0;
+  pointer-events: none;
+}
+
+/* State: Focus — 2px outer stroke matching DSL strokeWeight:2, strokeAlign:OUTSIDE */
+.hm-radio-phone--focus {
+  outline: 2px solid var(--harmony-interactive-focus);
+  outline-offset: 0;
+}
+
+/* State: Disabled — 0.4 opacity matching DSL */
+.hm-radio-phone--disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+}
+
+/* Pseudo-class interactivity (browser-driven, only when base state is Enabled) */
+
+.hm-radio-phone--enabled:active:not(.hm-radio-phone--disabled) {
+  box-shadow: inset 0 0 0 12px var(--harmony-interactive-pressed);
+}
+
+.hm-radio-phone--enabled:focus-visible:not(.hm-radio-phone--disabled) {
+  outline: 2px solid var(--harmony-interactive-focus);
+  outline-offset: 0;
+}

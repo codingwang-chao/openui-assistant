@@ -1,0 +1,140 @@
+/* FloatingAlphabetIndexer-Lable — 1:1 还原自 Pixso node 5317:20448 */
+/*
+ * DSL 量化规格:
+ * - Latin 外层: 56×56, cornerRadius 28, padding 12
+ * - cn 外层: 66×178, padding 5
+ * - cn 内层面板: 56×168, cornerRadius 36, padding 4, gap 8
+ * - Keyword item: 48×48, cornerRadius 28, padding 8
+ * - Text: 32×32, HarmonyHeiTi Medium 24px, lineHeight 32px
+ * - 材质: 填充样式与效果样式均为 Light/Blur/FLOATING_THICK (style 4528:13832 / 4528:13835)
+ *   由 hm-material-style-layer 系列全局类承载，固定标准档，`通透度` 取值被忽略。
+ */
+
+.hm-floating-alphabet-indexer-lable {
+  /* === 文本 / 激活态 token === */
+  --floating-indexer-text-color: var(
+    --harmony-font-primary,
+    rgba(0, 0, 0, 0.898039)
+  );
+  --floating-indexer-activated-surface: var(
+    --harmony-comp-background-tertiary,
+    rgba(0, 0, 0, 0.047059)
+  );
+  --floating-indexer-activated-text: var(
+    --harmony-font-emphasize,
+    rgba(10, 89, 247, 1)
+  );
+  --floating-indexer-font-size: 24px;
+  --floating-indexer-line-height: 32px;
+
+  position: relative;
+  display: inline-flex;
+  box-sizing: border-box;
+  align-items: center;
+  justify-content: center;
+  overflow: visible;
+  isolation: isolate;
+  color: var(--floating-indexer-text-color);
+  font-family: "HarmonyHeiTi", "HarmonyOS Sans SC", "Geist Variable", sans-serif;
+}
+
+.hm-floating-alphabet-indexer-lable,
+.hm-floating-alphabet-indexer-lable *,
+.hm-floating-alphabet-indexer-lable *::before,
+.hm-floating-alphabet-indexer-lable *::after {
+  box-sizing: border-box;
+}
+
+/* 材质层由独立子元素承载各自的 mix-blend-mode，置于内容之下 */
+.hm-floating-alphabet-indexer-lable > .hm-material-style-layer {
+  z-index: 0;
+}
+
+/* === 类型尺寸 === */
+.hm-floating-alphabet-indexer-lable--type-latin {
+  width: 56px;
+  height: 56px;
+  border-radius: 28px;
+}
+
+.hm-floating-alphabet-indexer-lable--type-cn {
+  width: 66px;
+  height: 178px;
+  padding: 5px;
+  border-radius: 36px;
+}
+
+/* === Latin chip (圆形玻璃按钮) === */
+.hm-floating-alphabet-indexer-lable__latin-chip {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 56px;
+  height: 56px;
+  padding: 12px;
+  border-radius: 28px;
+}
+
+/* === cn 面板 (竖条玻璃容器) === */
+.hm-floating-alphabet-indexer-lable__cn-panel {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-start;
+  gap: 8px;
+  width: 56px;
+  height: 168px;
+  padding: 4px;
+  border-radius: 36px;
+}
+
+/* === cn 单项 (关键词按钮) === */
+.hm-floating-alphabet-indexer-lable__cn-item {
+  appearance: none;
+  border: 0;
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 48px;
+  height: 48px;
+  padding: 8px;
+  border-radius: 28px;
+  background: transparent;
+  color: inherit;
+  cursor: pointer;
+  font: inherit;
+}
+
+.hm-floating-alphabet-indexer-lable__cn-item--activated {
+  background: var(--floating-indexer-activated-surface);
+}
+
+.hm-floating-alphabet-indexer-lable__cn-item:focus-visible {
+  outline: 2px solid var(--floating-indexer-activated-text);
+  outline-offset: 2px;
+}
+
+.hm-floating-alphabet-indexer-lable__cn-item--activated
+  .hm-floating-alphabet-indexer-lable__text {
+  color: var(--floating-indexer-activated-text);
+}
+
+/* === 文本 === */
+.hm-floating-alphabet-indexer-lable__text {
+  display: block;
+  width: 32px;
+  height: 32px;
+  color: inherit;
+  font-size: var(--floating-indexer-font-size);
+  font-style: normal;
+  font-weight: 500;
+  line-height: var(--floating-indexer-line-height);
+  letter-spacing: 0;
+  text-align: center;
+  user-select: none;
+}

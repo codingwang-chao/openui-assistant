@@ -1,0 +1,56 @@
+{
+  "variantOptions": {
+    "类型": ["normal"],
+    "个数": ["2"]
+  },
+  "pixTreeNodes": [
+    {
+      "name": "组合 29874",
+      "guid": "8:1",
+      "variants": {},
+      "childNode": [
+        {
+          "name": "FloatingPickerDialog-Phone",
+          "guid": "8:2",
+          "variants": {},
+          "childNode": [
+            {
+              "name": "容器 471",
+              "guid": "8:3",
+              "variants": {},
+              "childNode": [
+                {
+                  "name": "title",
+                  "guid": "8:4",
+                  "variants": {},
+                  "childNode": [
+                    { "name": "🔤Text", "guid": "8:5", "variants": {}, "childNode": [] },
+                    { "name": "🔤Text", "guid": "8:6", "variants": {}, "childNode": [] },
+                    { "name": "🔤Text", "guid": "8:7", "variants": {}, "childNode": [] }
+                  ]
+                },
+                {
+                  "name": "容器 31",
+                  "guid": "8:8",
+                  "variants": {},
+                  "childNode": [
+                    { "name": "矩形 542826", "guid": "8:9", "variants": {}, "childNode": [] },
+                    { "name": "Picker-Date-Phone", "guid": "8:10", "variants": {}, "childNode": [] },
+                    { "name": "Picker-Date-Phone", "guid": "8:25", "variants": {}, "childNode": [] },
+                    { "name": "Picker-Date-Phone", "guid": "8:40", "variants": {}, "childNode": [] }
+                  ]
+                }
+              ]
+            },
+            {
+              "name": "实例 2",
+              "guid": "8:55",
+              "variants": { "类型": "normal", "个数": "2" },
+              "childNode": []
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

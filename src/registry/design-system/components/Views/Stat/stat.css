@@ -1,0 +1,35 @@
+/* ============================================================
+ * Stat — 指标
+ *
+ * 参考：HOS7 `registry/hos7/ui/stat.tsx`
+ *
+ * Stat 自身不绘制任何容器（无背景、内边距、圆角、阴影），
+ * 只负责自己的字号阶梯、墨色、行间距与上下 8px 的空气。
+ * 因此本文件不定义任何视觉样式，只提供两件事：
+ *   1. 单位/分母相对数值字号的缩放比例
+ *   2. data-ink 墨色通道（由绘制背景的容器声明）
+ * ============================================================ */
+
+.hm-stat {
+  /* 单位与分母 = 数值字号的一半，用 em 跟随调用方设置的任意字号 */
+  --stat-suffix-scale: 0.5;
+}
+
+/* ── 墨色通道 ──
+ * 规则：绘制背景的元素（渐变色块、照片、彩色卡片）声明
+ *   data-ink="light" | "dark"
+ * 其子树内的 Stat 全部改用 on-media 墨色。
+ *
+ * 这两个变量只被 Stat 的各个插槽读取，且刻意不落在 .hm-stat 上，
+ * 才能沿 DOM 继承穿透嵌套容器：浅色卡片里嵌深色色块时，
+ * 深色色块重新声明即可，卡片其余部分仍用主题墨色。
+ */
+[data-ink="dark"] {
+  --stat-ink: var(--harmony-font-on-primary);
+  --stat-ink-muted: var(--harmony-font-on-secondary);
+}
+
+[data-ink="light"] {
+  --stat-ink: var(--harmony-font-primary);
+  --stat-ink-muted: var(--harmony-font-secondary);
+}

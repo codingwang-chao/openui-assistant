@@ -1,0 +1,196 @@
+/* ============================================
+ * NewBookPreview Block — Pixso 还原
+ * Source: https://pixso.cn/app/design/KXylddm-EMqGBCzGr6ZZgQ?item-id=67:58045
+ * Frame: 422 × 198 → 适配移动端 360px 视口
+ * ============================================ */
+
+/* ---------- Root container ---------- */
+.new-book-preview {
+  width: 100%;
+  height: auto;
+  min-height: 198px;
+  padding: 0;
+  background: transparent;
+  overflow: hidden;
+  box-sizing: border-box;
+}
+
+/* ---------- Header (48px) ---------- */
+.new-book-preview__header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  width: 100%;
+  height: 48px;
+  padding: 0 16px;
+  box-sizing: border-box;
+}
+
+.new-book-preview__title {
+  font-family: "Source Han Serif CN", "Noto Serif CJK SC", "Songti SC", serif;
+  font-size: 18px;
+  font-weight: 700;
+  line-height: 24px;
+  color: var(--harmony-font-on-primary, rgba(255, 255, 255, 1));
+  margin: 0;
+}
+
+.new-book-preview__more {
+  display: inline-flex;
+  align-items: center;
+  gap: 2px;
+  padding: 0;
+  font-family: "HarmonyHeiTi", "PingFang SC", "Microsoft YaHei", sans-serif;
+  font-size: var(--harmony-font-size-body-m, 14px);
+  font-weight: 400;
+  line-height: 19px;
+  color: var(--harmony-font-on-secondary, rgba(255, 255, 255, 0.6));
+  background: transparent;
+  border: none;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: opacity 0.2s ease;
+}
+
+.new-book-preview__more:active {
+  opacity: 0.6;
+}
+
+.new-book-preview__arrow {
+  width: 12px;
+  height: 24px;
+  color: currentColor;
+  flex-shrink: 0;
+}
+
+/* ---------- Book scroller ---------- */
+.new-book-preview__scroller {
+  display: flex;
+  gap: 15px;
+  padding: 0 16px;
+  overflow-x: auto;
+  overflow-y: hidden;
+  scroll-snap-type: x mandatory;
+  scroll-padding: 0 16px;
+  -webkit-overflow-scrolling: touch;
+  scrollbar-width: none;
+  box-sizing: border-box;
+}
+
+.new-book-preview__scroller::-webkit-scrollbar {
+  display: none;
+}
+
+/* ---------- Individual book card ---------- */
+.new-book-preview__book {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  flex-shrink: 0;
+  width: 94px;
+  scroll-snap-align: start;
+  /*
+   * Pixso book group: 94 × 147
+   * Layout (top→bottom): cover (0–124.45) → shadow overlay (115.89–147.89) → text (132–)
+   */
+}
+
+/* ---------- Cover wrapper ---------- */
+/*
+ * Pixso "book/单本/3:4": 94 × 124.4488
+ * CSS 3:4 ratio → 94 × 125.33 (0.9px taller; compensated in text margin)
+ */
+.new-book-preview__cover-wrapper {
+  position: relative;
+  width: 94px;
+  height: calc(94px * 4 / 3);
+  border-radius: 2px;
+  overflow: hidden;
+  /* 3D book shadow — 3 directional drop-shadows from DSL (2:68955) */
+  box-shadow:
+    0 -2px 5px -2px rgba(0, 0, 0, 0.14),
+    -3px 0 5px -2px rgba(0, 0, 0, 0.18),
+    3px 0 5px -2px rgba(0, 0, 0, 0.16);
+}
+
+.new-book-preview__cover {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+/* Spine overlay — left side book spine texture (2:68957) */
+.new-book-preview__spine {
+  position: absolute;
+  top: 0;
+  left: -0.75px;
+  width: 4px;
+  height: 100%;
+  background: linear-gradient(
+    to right,
+    rgba(0, 0, 0, 0.18) 0%,
+    rgba(0, 0, 0, 0.06) 50%,
+    transparent 100%
+  );
+  pointer-events: none;
+}
+
+/* Pages edge — right side stacked pages */
+.new-book-preview__pages {
+  position: absolute;
+  top: 0;
+  right: -0.75px;
+  width: 4px;
+  height: 100%;
+  background: linear-gradient(
+    to left,
+    rgba(255, 255, 255, 0.12) 0%,
+    rgba(255, 255, 255, 0.04) 50%,
+    transparent 100%
+  );
+  pointer-events: none;
+}
+
+/* ---------- Bottom fade shadow ---------- */
+/*
+ * Pixso 底部阴影 (Component_2_68951): 98 × 32, top=115.89 from book group
+ * Overlaps cover bottom by 124.45 - 115.89 = 8.56px
+ * CSS: absolute positioned at top ≈ 116px from .new-book-preview__book
+ */
+.new-book-preview__shadow {
+  position: absolute;
+  top: 116px; /* Pixso shadow top 115.89 / 124.45 * 125.33 ≈ 116.7 → ≈116 */
+  left: -2px;
+  width: 98px;
+  height: 32px;
+  z-index: 1;
+  pointer-events: none;
+  background: linear-gradient(
+    to top,
+    rgba(0, 0, 0, 0.5) 0%,
+    rgba(0, 0, 0, 0.2) 35%,
+    transparent 100%
+  );
+  border-radius: 0 0 2px 2px;
+}
+
+/* ---------- Book name ---------- */
+/*
+ * Pixso text "老人与海" (67:58092): top=132 from book group top
+ * Cover bottom at 124.45 → gap = 132 - 124.45 = 7.55px
+ * CSS: cover wrapper 125.33 → gap = 132 - 125.33 = 6.67px → margin-top: 7px
+ */
+.new-book-preview__book-name {
+  font-family: "HarmonyHeiTi", "PingFang SC", "Microsoft YaHei", sans-serif;
+  font-size: var(--harmony-font-size-body-m, 14px);
+  font-weight: 400;
+  line-height: 19px;
+  color: var(--harmony-font-on-primary, rgba(255, 255, 255, 0.86));
+  margin: 7px 0 0;
+  text-align: left;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  width: 94px;
+}

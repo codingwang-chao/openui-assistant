@@ -1,0 +1,330 @@
+{
+  "variantOptions": {
+    "方向": ["Left", "Right", "Up", "Down"],
+    "箭头": ["1", "2", "3"]
+  },
+  "pixTreeNodes": [
+    {
+      "name": "方向=Left,箭头=1",
+      "guid": "62:35269",
+      "variants": { "方向": "Left", "箭头": "1" },
+      "childNode": [
+        {
+          "name": "Dialog/BG",
+          "guid": "62:35261",
+          "variants": {},
+          "childNode": []
+        },
+        {
+          "name": "画板 20",
+          "guid": "72:9074",
+          "variants": {},
+          "childNode": [
+            {
+              "name": "Triangle备份 2",
+              "guid": "62:35262",
+              "variants": {},
+              "childNode": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "方向=Left,箭头=2",
+      "guid": "62:35270",
+      "variants": { "方向": "Left", "箭头": "2" },
+      "childNode": [
+        {
+          "name": "Dialog/BG",
+          "guid": "62:35264",
+          "variants": {},
+          "childNode": []
+        },
+        {
+          "name": "画板 20",
+          "guid": "72:9075",
+          "variants": {},
+          "childNode": [
+            {
+              "name": "Triangle备份 2",
+              "guid": "72:9076",
+              "variants": {},
+              "childNode": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "方向=Left,箭头=3",
+      "guid": "62:35271",
+      "variants": { "方向": "Left", "箭头": "3" },
+      "childNode": [
+        {
+          "name": "Dialog/BG",
+          "guid": "62:35267",
+          "variants": {},
+          "childNode": []
+        },
+        {
+          "name": "画板 20",
+          "guid": "72:9077",
+          "variants": {},
+          "childNode": [
+            {
+              "name": "Triangle备份 2",
+              "guid": "72:9078",
+              "variants": {},
+              "childNode": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "方向=Right,箭头=1",
+      "guid": "62:35214",
+      "variants": { "方向": "Right", "箭头": "1" },
+      "childNode": [
+        {
+          "name": "Dialog/BG",
+          "guid": "62:35212",
+          "variants": {},
+          "childNode": []
+        },
+        {
+          "name": "画板 20",
+          "guid": "72:9079",
+          "variants": {},
+          "childNode": [
+            {
+              "name": "Triangle备份 2",
+              "guid": "72:9080",
+              "variants": {},
+              "childNode": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "方向=Right,箭头=2",
+      "guid": "62:35221",
+      "variants": { "方向": "Right", "箭头": "2" },
+      "childNode": [
+        {
+          "name": "Dialog/BG",
+          "guid": "62:35219",
+          "variants": {},
+          "childNode": []
+        },
+        {
+          "name": "画板 20",
+          "guid": "72:9081",
+          "variants": {},
+          "childNode": [
+            {
+              "name": "Triangle备份 2",
+              "guid": "72:9082",
+              "variants": {},
+              "childNode": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "方向=Right,箭头=3",
+      "guid": "62:35229",
+      "variants": { "方向": "Right", "箭头": "3" },
+      "childNode": [
+        {
+          "name": "Dialog/BG",
+          "guid": "62:35227",
+          "variants": {},
+          "childNode": []
+        },
+        {
+          "name": "画板 20",
+          "guid": "72:9083",
+          "variants": {},
+          "childNode": [
+            {
+              "name": "Triangle备份 2",
+              "guid": "72:9084",
+              "variants": {},
+              "childNode": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "方向=Up,箭头=1",
+      "guid": "62:35248",
+      "variants": { "方向": "Up", "箭头": "1" },
+      "childNode": [
+        {
+          "name": "Dialog/BG",
+          "guid": "62:35240",
+          "variants": {},
+          "childNode": []
+        },
+        {
+          "name": "画板 21",
+          "guid": "72:9094",
+          "variants": {},
+          "childNode": [
+            {
+              "name": "Triangle备份 2",
+              "guid": "72:9095",
+              "variants": {},
+              "childNode": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "方向=Up,箭头=2",
+      "guid": "62:35249",
+      "variants": { "方向": "Up", "箭头": "2" },
+      "childNode": [
+        {
+          "name": "Dialog/BG",
+          "guid": "62:35243",
+          "variants": {},
+          "childNode": []
+        },
+        {
+          "name": "画板 21",
+          "guid": "72:9096",
+          "variants": {},
+          "childNode": [
+            {
+              "name": "Triangle备份 2",
+              "guid": "72:9097",
+              "variants": {},
+              "childNode": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "方向=Up,箭头=3",
+      "guid": "62:35250",
+      "variants": { "方向": "Up", "箭头": "3" },
+      "childNode": [
+        {
+          "name": "Dialog/BG",
+          "guid": "62:35246",
+          "variants": {},
+          "childNode": []
+        },
+        {
+          "name": "画板 21",
+          "guid": "72:9098",
+          "variants": {},
+          "childNode": [
+            {
+              "name": "Triangle备份 2",
+              "guid": "72:9099",
+              "variants": {},
+              "childNode": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "方向=Down,箭头=1",
+      "guid": "1:11829",
+      "variants": { "方向": "Down", "箭头": "1" },
+      "childNode": [
+        {
+          "name": "Dialog/BG",
+          "guid": "1:11830",
+          "variants": {},
+          "childNode": []
+        },
+        {
+          "name": "画板 21",
+          "guid": "72:9089",
+          "variants": {},
+          "childNode": [
+            {
+              "name": "Triangle备份 2",
+              "guid": "1:11831",
+              "variants": {},
+              "childNode": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "方向=Down,箭头=2",
+      "guid": "62:35200",
+      "variants": { "方向": "Down", "箭头": "2" },
+      "childNode": [
+        {
+          "name": "Dialog/BG",
+          "guid": "62:35198",
+          "variants": {},
+          "childNode": []
+        },
+        {
+          "name": "画板 21",
+          "guid": "72:9090",
+          "variants": {},
+          "childNode": [
+            {
+              "name": "Triangle备份 2",
+              "guid": "72:9091",
+              "variants": {},
+              "childNode": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "方向=Down,箭头=3",
+      "guid": "62:35207",
+      "variants": { "方向": "Down", "箭头": "3" },
+      "childNode": [
+        {
+          "name": "Dialog/BG",
+          "guid": "62:35205",
+          "variants": {},
+          "childNode": []
+        },
+        {
+          "name": "画板 21",
+          "guid": "72:9092",
+          "variants": {},
+          "childNode": [
+            {
+              "name": "Triangle备份 2",
+              "guid": "72:9093",
+              "variants": {},
+              "childNode": []
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "metadata": {
+    "source": "get_node_dsl + get_variants",
+    "itemId": "5322:68",
+    "pixsoUrl": "https://pixso.cn/app/design/HA_e8I2mE7Oa0b5ZoeokSA?item-id=5322:68",
+    "note": "get_variants returned empty, variantOptions reconstructed from get_node_dsl INSTANCE names and pixComponentTreeDslNodes",
+    "styles": {
+      "fill": { "id": "616:9117", "name": "Light/Blur/COMPONENT_ULTRA_THICK", "color": "rgba(255,255,255,0.9)" },
+      "effect": { "id": "1:345", "name": "Light/Blur/COMPONENT_THICK", "type": "BACKGROUND_BLUR", "radius": 80, "cssBlur": "40px", "color": "rgba(0,0,0,0.25)" }
+    }
+  }
+}

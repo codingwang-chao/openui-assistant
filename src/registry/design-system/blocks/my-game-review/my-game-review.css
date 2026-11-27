@@ -1,0 +1,348 @@
+/* ============================================
+   my-game-review Block
+   Pixso source: item-id=38:7851
+   Degraded implementation (MCP DSL timeout)
+   4-card horizontal scroll game review strip
+   Card: 280×148px, gap 8px, dark theme
+   ============================================ */
+
+.my-game-review {
+  --mgr-bg: #1a1714;
+  --mgr-width: 360px;
+
+  --mgr-card-width: 280px;
+  --mgr-card-height: 148px;
+  --mgr-card-radius: 12px;
+  --mgr-card-bg: rgba(255, 255, 255, 0.06);
+  --mgr-card-gap: 8px;
+
+  --mgr-cover-size: 40px;
+  --mgr-cover-radius: 6px;
+
+  --mgr-title-size: 14px;
+  --mgr-title-weight: 700;
+  --mgr-title-line: 20px;
+  --mgr-title-color: #fff;
+
+  --mgr-date-size: 12px;
+  --mgr-date-weight: 400;
+  --mgr-date-color: rgba(255, 255, 255, 0.5);
+
+  --mgr-header-label-size: 12px;
+  --mgr-header-label-color: rgba(255, 255, 255, 0.8);
+  --mgr-header-action-size: 12px;
+  --mgr-header-action-color: rgba(255, 255, 255, 0.7);
+  --mgr-header-icon-size: 14px;
+
+  --mgr-left-btn-width: 52px;
+  --mgr-left-btn-height: 24px;
+  --mgr-left-btn-radius: 12px;
+  --mgr-left-btn-bg: rgba(255, 255, 255, 0.12);
+  --mgr-left-btn-fg: #fff;
+  --mgr-left-btn-size: 12px;
+
+  --mgr-bottom-link-bg: rgba(255, 255, 255, 0.08);
+  --mgr-bottom-link-radius: 6px;
+  --mgr-bottom-link-size: 11px;
+  --mgr-bottom-link-color: rgba(255, 255, 255, 0.7);
+  --mgr-bottom-link-height: 26px;
+  --mgr-bottom-icon-color: #e74c3c;
+
+  --mgr-arrow-color: rgba(255, 255, 255, 0.4);
+  --mgr-divider-color: rgba(255, 255, 255, 0.12);
+  --mgr-right-group-gap: 12px;
+
+  --mgr-subheader-px: 16px;
+  --mgr-subheader-title-size: 18px;
+  --mgr-subheader-title-weight: 700;
+  --mgr-subheader-title-color: #fff;
+  --mgr-subheader-subtitle-size: 14px;
+  --mgr-subheader-subtitle-color: rgba(255, 255, 255, 0.5);
+  --mgr-subheader-arrow-size: 24px;
+
+  position: relative;
+  width: var(--mgr-width);
+  background: var(--mgr-bg);
+  box-sizing: border-box;
+  color: #fff;
+  font-family: "HarmonyHeiTi", "HarmonyOS Sans", "PingFang SC", sans-serif;
+}
+
+.my-game-review,
+.my-game-review * {
+  box-sizing: border-box;
+}
+
+/* ---- Sub Header ---- */
+.my-game-review__subheader {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 16px var(--mgr-subheader-px) 8px 0;
+}
+
+.my-game-review__subheader-text {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.my-game-review__subheader-title {
+  margin: 0;
+  font-size: var(--mgr-subheader-title-size);
+  font-weight: var(--mgr-subheader-title-weight);
+  color: var(--mgr-subheader-title-color);
+  line-height: 1.3;
+}
+
+.my-game-review__subheader-subtitle {
+  margin: 0;
+  font-size: var(--mgr-subheader-subtitle-size);
+  color: var(--mgr-subheader-subtitle-color);
+  line-height: 1.4;
+}
+
+.my-game-review__subheader-arrow {
+  width: var(--mgr-subheader-arrow-size);
+  height: var(--mgr-subheader-arrow-size);
+  color: var(--mgr-arrow-color);
+  flex-shrink: 0;
+}
+
+/* ---- Scroll container ---- */
+.my-game-review__scroll {
+  display: flex;
+  gap: var(--mgr-card-gap);
+  overflow-x: auto;
+  overflow-y: hidden;
+  padding: 8px 16px 16px 0;
+  scroll-snap-type: x mandatory;
+  -webkit-overflow-scrolling: touch;
+}
+
+.my-game-review__scroll::-webkit-scrollbar {
+  display: none;
+}
+.my-game-review__scroll {
+  scrollbar-width: none;
+}
+
+/* ---- Card ---- */
+.my-game-review__card {
+  display: flex;
+  flex-direction: row;
+  align-items: stretch;
+  width: var(--mgr-card-width);
+  height: var(--mgr-card-height);
+  background: var(--mgr-card-bg);
+  border-radius: var(--mgr-card-radius);
+  padding: 10px 12px;
+  gap: 12px;
+  flex-shrink: 0;
+  scroll-snap-align: start;
+}
+
+/* ---- Card left: cover + button (centered, 36px padding) ---- */
+.my-game-review__card-left {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  flex-shrink: 0;
+  padding: 36px 0;
+}
+
+.my-game-review__card-cover {
+  display: block;
+  width: var(--mgr-cover-size);
+  height: var(--mgr-cover-size);
+  border-radius: var(--mgr-cover-radius);
+  object-fit: cover;
+}
+
+.my-game-review__card-left-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: var(--mgr-left-btn-width);
+  height: var(--mgr-left-btn-height);
+  padding: 0;
+  background: var(--mgr-left-btn-bg);
+  color: var(--mgr-left-btn-fg);
+  font-size: var(--mgr-left-btn-size);
+  font-weight: 500;
+  border: none;
+  border-radius: var(--mgr-left-btn-radius);
+  cursor: pointer;
+  white-space: nowrap;
+}
+
+/* ---- Vertical dashed divider ---- */
+.my-game-review__card-divider {
+  align-self: stretch;
+  flex-shrink: 0;
+}
+
+/* ---- Card right: header | text-group | bottom-link (12px gap) ---- */
+.my-game-review__card-right {
+  display: flex;
+  flex-direction: column;
+  gap: var(--mgr-right-group-gap);
+  min-width: 0;
+  flex: 1;
+}
+
+/* ---- Card header ---- */
+.my-game-review__card-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  width: 100%;
+}
+
+.my-game-review__card-header-left {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.my-game-review__card-header-icon {
+  width: var(--mgr-header-icon-size);
+  height: var(--mgr-header-icon-size);
+  color: var(--mgr-header-label-color);
+  display: block;
+}
+
+.my-game-review__card-header-label {
+  font-size: var(--mgr-header-label-size);
+  font-weight: 500;
+  color: var(--mgr-header-label-color);
+}
+
+.my-game-review__card-header-action {
+  display: inline-flex;
+  align-items: center;
+  gap: 2px;
+  background: none;
+  border: none;
+  color: var(--mgr-header-action-color);
+  font-size: var(--mgr-header-action-size);
+  cursor: pointer;
+  padding: 0;
+  white-space: nowrap;
+}
+
+.my-game-review__card-header-arrow {
+  width: 12px;
+  height: 12px;
+  color: var(--mgr-header-action-color);
+  flex-shrink: 0;
+}
+
+/* ---- Props section: props + date subtitle ---- */
+.my-game-review__card-props-section {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+/* ---- Props: 3x (tabbar 40×40 + prop 30×30 overlay) with 12px gap ---- */
+.my-game-review__card-props {
+  display: flex;
+  gap: 12px;
+}
+
+.my-game-review__card-prop-item {
+  position: relative;
+  width: 40px;
+  height: 40px;
+  flex-shrink: 0;
+}
+
+.my-game-review__card-tabbar {
+  display: block;
+  width: 40px;
+  height: 40px;
+  object-fit: contain;
+}
+
+.my-game-review__card-prop-img {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: 30px;
+  height: 30px;
+  border-radius: 4px;
+  object-fit: cover;
+}
+
+/* ---- Text group: title + date (small internal gap) ---- */
+.my-game-review__card-text-group {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+/* ---- Title ---- */
+.my-game-review__card-title {
+  margin: 0;
+  font-size: var(--mgr-title-size);
+  font-weight: var(--mgr-title-weight);
+  line-height: var(--mgr-title-line);
+  color: var(--mgr-title-color);
+  overflow: hidden;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+}
+
+/* ---- Date ---- */
+.my-game-review__card-date {
+  font-size: var(--mgr-date-size);
+  font-weight: var(--mgr-date-weight);
+  color: var(--mgr-date-color);
+  white-space: nowrap;
+}
+
+/* ---- Bottom link bar ---- */
+.my-game-review__card-bottom-link {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  height: var(--mgr-bottom-link-height);
+  padding: 0 4px 0 8px;
+  background: var(--mgr-bottom-link-bg);
+  border-radius: var(--mgr-bottom-link-radius);
+  margin-top: auto;
+}
+
+.my-game-review__card-bottom-icon {
+  color: var(--mgr-bottom-icon-color);
+  flex-shrink: 0;
+}
+
+.my-game-review__card-bottom-text {
+  font-size: var(--mgr-bottom-link-size);
+  color: var(--mgr-bottom-link-color);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  flex: 1;
+  min-width: 0;
+}
+
+.my-game-review__card-bottom-arrow {
+  width: 12px;
+  height: 12px;
+  color: var(--mgr-arrow-color);
+  flex-shrink: 0;
+}
+
+/* ---- Arrow ---- */
+.my-game-review__card-arrow {
+  font-size: 14px;
+  color: var(--mgr-arrow-color);
+  flex-shrink: 0;
+}

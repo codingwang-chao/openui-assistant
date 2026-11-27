@@ -1,0 +1,50 @@
+.color-picker { width: 360px; height: 630px; box-sizing: border-box; padding: 16px; border-radius: 24px 24px 0 0; background: linear-gradient(135deg, #f6f8f9 0%, #eef0f2 100%); color: rgba(0,0,0,.86); font-family: "HarmonyOS Sans SC", "HarmonyHeiTi", var(--font-sans, Arial, sans-serif); overflow: hidden; }
+.color-picker__header { height: 40px; display: flex; align-items: center; justify-content: space-between; }
+.color-picker__header h2 { margin: 0; font-size: 20px; line-height: 28px; font-weight: 700; }
+.color-picker__close { display: grid; width: 40px; height: 40px; padding: 0; place-items: center; border: 0; border-radius: 50%; background: #e2e5e7; color: rgba(0,0,0,.898); cursor: pointer; }
+.color-picker__close .hm-symbol-icon { display: block; line-height: 18px; }
+.color-picker__tabs { height: 32px; margin-top: 15px; display: grid; grid-template-columns: repeat(3, 1fr); align-items: center; border-radius: 18px; background: rgba(0,0,0,.051); overflow: hidden; }
+.color-picker__tabs button { height: 28px; margin: 2px; border: 0; border-radius: 14px; background: transparent; color: rgba(0,0,0,.6); font-size: 14px; line-height: 19px; cursor: pointer; }
+.color-picker__tabs button.is-active { background: #fff; color: rgba(0,0,0,.9); box-shadow: 0 1px 3px rgba(0,0,0,.12); }
+.color-picker__canvas { position: relative; width: 328px; height: 252px; margin-top: 12px; overflow: hidden; }
+.color-picker__grid-palette { display: grid; width: 100%; height: 100%; grid-template-columns: repeat(13, 1fr); grid-template-rows: repeat(10, 1fr); }
+.color-picker__grid-palette span { min-width: 0; min-height: 0; }
+.color-picker__canvas--spectrum { background: transparent; }
+.color-picker__spectrum-image { display: block; width: 100%; height: 100%; object-fit: fill; }
+.color-picker__canvas--field { background: linear-gradient(180deg, rgba(255,255,255,.1), rgba(0,0,0,.95)), linear-gradient(90deg, #d9f5ff, #00a9d0 55%, #0489ae); }
+.color-picker__canvas-cursor { position: absolute; z-index: 2; width: 26px; height: 26px; border: 3px solid #fff; border-radius: 50%; left: 73%; top: 50%; transform: translate(-50%, -50%); box-shadow: 0 0 0 1px rgba(0,0,0,.08); }
+.color-picker--grid .color-picker__canvas-cursor { width: 28px; height: 28px; border-radius: 7px; left: 37.8px; top: 138.6px; border-width: 3px; }
+.color-picker--spectrum .color-picker__canvas-cursor { box-sizing: border-box; width: 32px; height: 32px; border-width: 3.2px; border-color: #fff; background: #20a7cf; box-shadow: none; left: 77.2%; top: 52.5%; }
+.color-picker--field .color-picker__canvas-cursor { left: 90%; top: 18%; }
+.color-picker--field .color-picker__canvas { height: 196px; }
+.color-picker__slider-panel { margin-top: 18px; display: flex; flex-direction: column; gap: 26px; }
+.color-picker__slider-panel label, .color-picker__opacity { position: relative; display: grid; grid-template-columns: 1fr 48px; align-items: center; gap: 12px; color: #45484b; font-size: 14px; line-height: 20px; }
+.color-picker__slider-panel label .color-picker__range { grid-column: 1; }
+.color-picker__slider-panel label output { grid-column: 2; grid-row: 2; }
+.color-picker__range { position: relative; height: 24px; margin-top: 6px; border-radius: 20px; background: linear-gradient(90deg, #e8f7fa, #1da6ca); }
+.color-picker__range--hue { background: linear-gradient(90deg, #ff3900, #ffe500, #00f32e, #00dfd6, #001dff, #ec00e4, #f20a57); }
+.color-picker__range--dark { background: linear-gradient(90deg, #081214, #1b9bbd); }
+.color-picker__range-thumb { position: absolute; top: 50%; width: 22px; height: 22px; border-radius: 50%; background: #a6e4f3; border: 1px solid #199fc4; transform: translate(-50%, -50%); box-shadow: 0 1px 3px rgba(0,0,0,.2); }
+.color-picker__slider-panel output, .color-picker__opacity output, .color-picker__field-hue output { padding: 4px 10px; border-radius: 10px; background: #e1e3e4; color: #303234; text-align: center; font-size: 12px; }
+.color-picker__opacity { height: 59px; margin-top: 12px; grid-template-columns: 269px 48px; grid-template-rows: 19px 40px; column-gap: 11px; row-gap: 0; }
+.color-picker__opacity > span { display: block; grid-column: 1 / -1; grid-row: 1; height: 19px; color: rgba(0,0,0,.6); font-family: "HarmonyHeiTi", "HarmonyOS Sans SC", var(--font-sans, Arial, sans-serif); font-size: 14px; font-weight: 400; letter-spacing: 0; line-height: 19px; }
+.color-picker__opacity .color-picker__checker-bar { position: absolute; top: 27px; left: 1px; width: 267px; height: 24px; overflow: hidden; border-radius: 12px; background: repeating-conic-gradient(rgba(91, 100, 106, .1982) 0 25%, rgba(255,255,255,.1982) 0 50%) 0 / 4px 4px; }
+.color-picker__opacity .color-picker__range { position: absolute; z-index: 1; box-sizing: border-box; top: 27px; left: 1px; width: 267px; height: 24px; margin: 0; overflow: hidden; border: 0; border-radius: 12px; background: linear-gradient(90deg, rgba(255,255,255,0) 0%, #20a7cf 100%); box-shadow: 0 0 0 1px rgba(0, 0, 0, .1); }
+.color-picker__opacity .color-picker__range-thumb { width: 20px; height: 19.794px; border: 0; background: #f1f3f5; box-shadow: 0 4px 10px rgba(0,0,0,.1), inset .5px 0 .5px rgba(0,0,0,.2), inset -.5px 0 .75px rgba(40,40,40,.25), inset 0 -.5px .75px rgba(255,255,255,.6), inset 0 .5px .75px rgba(255,255,255,.4); backdrop-filter: blur(18px) saturate(1.2); left: 255px !important; }
+.color-picker__opacity output { grid-column: 2; grid-row: 2; }
+.color-picker__value-row { box-sizing: border-box; display: flex; align-items: flex-start; height: 40px; gap: 14px; margin-top: 8px; padding-top: 10px; border-top: 0.5px solid rgba(0,0,0,.2); }
+.color-picker__current-color { width: 30px; height: 30px; border-radius: 50%; background: #16aee0; }
+.color-picker__eyedropper { display: grid; width: 30px; height: 30px; padding: 0; place-items: center; border: 0; background: transparent; color: rgba(0,0,0,.9); cursor: pointer; }
+.color-picker__hex { margin-left: auto; color: rgba(0,0,0,.6); font-family: "HarmonyHeiTi", "HarmonyOS Sans SC", var(--font-sans, Arial, sans-serif); font-size: 14px; font-weight: 400; letter-spacing: 0; line-height: 19px; }
+.color-picker__hex b { display: inline-block; min-width: 66px; padding: 5px 8px; border-radius: 8px; background: rgba(0,0,0,.05098); font-weight: 400; text-align: center; color: rgba(0,0,0,.9); }
+.color-picker__favorites-label { margin-top: 12px; font-size: 14px; line-height: 20px; color: rgba(0,0,0,.6); }
+.color-picker__swatches { display: grid; grid-template-columns: repeat(9, 32px); grid-auto-rows: 32px; gap: 5px; margin-top: 8px; }
+.color-picker__swatch { box-sizing: border-box; width: 32px; height: 32px; border: 1.28px solid rgba(0,0,0,.1); border-radius: 7.68px; background: rgba(0,0,0,.05); cursor: pointer; }
+.color-picker__swatch--selected { border: 3px solid #00a5e7; outline: 0; box-shadow: inset 0 0 0 3px #fff; background: #00a5e7; }
+.color-picker__swatch--orange { background: #ffa626; border-color: #ec9620; }.color-picker__swatch--green { background: #7abf00; border-color: #65a000; }.color-picker__swatch--red { background: #ff6d76; border-color: #e55a65; }
+.color-picker__swatch--add { display: grid; place-items: center; padding: 0; background: #e1e3e4; color: rgba(0,0,0,.6); }
+.color-picker__pager { box-sizing: border-box; display: flex; align-items: center; justify-content: center; height: 32px; gap: 5px; margin-top: 0; }.color-picker__pager i { width: 6px; height: 6px; border-radius: 50%; background: rgba(0,0,0,.144); }.color-picker__pager i:first-child { width: 12px; border-radius: 4px; background: rgba(0,0,0,.4); }
+.color-picker__field-hue { display: grid; height: 48px; margin-top: 12px; grid-template-columns: 269px 48px; grid-template-rows: 19px 29px; column-gap: 11px; row-gap: 0; color: rgba(0,0,0,.6); font-family: "HarmonyHeiTi", "HarmonyOS Sans SC", var(--font-sans, Arial, sans-serif); font-size: 14px; font-weight: 400; line-height: 19px; }
+.color-picker__field-hue > span { grid-column: 1 / -1; grid-row: 1; }
+.color-picker__field-hue .color-picker__range { grid-column: 1; grid-row: 2; align-self: start; width: 269px; margin: 4px 0 0; }
+.color-picker__field-hue output { grid-column: 2; grid-row: 2; align-self: start; margin-top: 4px; }

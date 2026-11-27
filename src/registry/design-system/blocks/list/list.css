@@ -1,0 +1,142 @@
+/* ============================================================
+ * Unified List Block — CSS
+ *
+ * Three visual variants:
+ * - card     — 328px wide, 16px border-radius (settings card style)
+ * - dropdown — 12px border-radius (dropdown list style)
+ * - grouped  — full-width section with subtitle + body card + footnote
+ *
+ * All tokens reference var(--harmony-*) from src/styles/global.css.
+ * ============================================================ */
+
+/* ── Card variant (settings card) ── */
+
+.list--card {
+  width: 328px;
+  background: var(--harmony-comp-background-primary);
+  border-radius: 16px;
+  padding: 4px 0;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+
+/* Allow subtitle text to wrap instead of truncating with ellipsis */
+.list--card .list-phone__subtitle,
+.list--card .list-phone__description {
+  white-space: normal;
+  text-overflow: unset;
+  overflow: visible;
+}
+
+/* ── Dropdown variant ── */
+
+.list--dropdown {
+  background: var(--harmony-comp-background-primary);
+  border-radius: 12px;
+  padding: 4px 0;
+  overflow: hidden;
+}
+
+/* Clickable row feedback */
+.list--dropdown .list-phone[role="button"] {
+  transition: background-color 0.15s;
+  cursor: pointer;
+}
+
+.list--dropdown .list-phone[role="button"]:active {
+  background-color: var(--harmony-interactive-pressed);
+}
+
+/* Disabled row */
+.list--dropdown .list-phone[aria-disabled="true"],
+.list--dropdown .list-phone--right-switch .list-phone__control-wrap [aria-disabled="true"] {
+  opacity: 0.5;
+}
+
+/* ── Grouped variant (section with subtitle + body card + footnote) ── */
+
+.list--grouped {
+  --grouped-list-section-divider-color: var(--harmony-comp-divider, rgba(0, 0, 0, 0.2));
+  --grouped-list-section-divider-inset: 12px;
+  display: flex;
+  width: 100%;
+  flex-direction: column;
+  gap: 0;
+  font-family: "HarmonyHeiTi", "Geist Variable", sans-serif;
+}
+
+.list__header,
+.grouped-list-section__header {
+  display: flex;
+  width: 100%;
+  min-height: 56px;
+  align-items: center;
+  color: var(--harmony-font-secondary);
+  font-size: 14px;
+  font-weight: 400;
+  letter-spacing: 0;
+  line-height: 19px;
+  padding: 20px 12px 8px;
+}
+
+.list__body,
+.grouped-list-section__body {
+  width: 100%;
+  overflow: hidden;
+  border-radius: 20px;
+  background: var(--harmony-comp-background-primary);
+}
+
+.list__footnote,
+.grouped-list-section__footnote {
+  margin-top: 8px;
+  margin-bottom: 0;
+  padding: 0 12px;
+  color: var(--harmony-font-secondary);
+  font-size: 12px;
+  font-weight: 400;
+  letter-spacing: 0;
+  line-height: 18px;
+}
+
+.grouped-list-section__list-item {
+  --list-divider-color: var(--grouped-list-section-divider-color);
+  background: transparent;
+}
+
+.list__item-icon {
+  display: inline-flex;
+  width: 24px;
+  height: 24px;
+  flex: 0 0 24px;
+  align-items: center;
+  justify-content: center;
+  color: var(--harmony-icon-primary, rgba(0, 0, 0, 0.9));
+}
+
+/* ── Dark theme overrides ── */
+
+.list--dark.list--card,
+.list--dark.list--dropdown {
+  background: var(--harmony-comp-background-primary);
+}
+
+.list--dark.list--grouped .list__header,
+.list--dark.list--grouped .grouped-list-section__header,
+.list--grouped[data-theme="dark"] .grouped-list-section__header {
+  color: rgba(255, 255, 255, 0.6);
+}
+
+.list--dark.list--grouped .list__body,
+.list--dark.list--grouped .grouped-list-section__body,
+.list--grouped[data-theme="dark"] .grouped-list-section__body {
+  --grouped-list-section-divider-color: rgba(255, 255, 255, 0.2);
+  background: rgba(255, 255, 255, 0.1);
+}
+
+.list--dark.list--grouped .list__footnote,
+.list--dark.list--grouped .grouped-list-section__footnote,
+.list--grouped[data-theme="dark"] .grouped-list-section__footnote {
+  color: rgba(255, 255, 255, 0.6);
+}

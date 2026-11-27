@@ -1,0 +1,192 @@
+/* ============================================
+   评分卡片-详细 (RatingCardDetailed)
+   Pixso source: 22:12494
+   DSL quant specs:
+     Card: 328x198, radius 20, bg white
+     Avatar: 32x32 circle
+     Stars: 12x12 (via RatingPhone), active=#ed6f21 (Light/multi_color_09), 最后一颗灰色
+     Badge: 28x16, radius 4, bg rgba(199,158,99,0.2), text #806540
+     Body text: 14px, justify, leading-[19px]
+     Meta text: 10px, --harmony-font-tertiary
+     Images: 48x48, radius 8, gap 8
+   ============================================ */
+
+.rcd-card {
+  --rcd-width: 328px;
+  --rcd-bg: var(--harmony-comp-background-primary, #ffffff);
+  --rcd-radius: 20px;
+  --rcd-px: 12px;
+  --rcd-badge-bg: rgba(199, 158, 99, 0.2);
+  --rcd-badge-text: #806540;
+  --rcd-avatar-size: 32px;
+  --rcd-image-size: 48px;
+  --rcd-image-radius: 8px;
+  --rcd-image-gap: 8px;
+
+  display: flex;
+  flex-direction: column;
+  width: var(--rcd-width);
+  padding: 8px var(--rcd-px) 12px;
+  background: var(--rcd-bg);
+  border-radius: var(--rcd-radius);
+  box-sizing: border-box;
+  font-family: "HarmonyHeiTi", "Geist Variable", sans-serif;
+}
+
+/* ---- Header ---- */
+.rcd-header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  min-height: 40px;
+}
+
+.rcd-header__left {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+}
+
+.rcd-header__info {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  padding-top: 3px;
+}
+
+.rcd-header__name {
+  font-size: 14px;
+  font-weight: 400;
+  line-height: 1;
+  color: var(--harmony-font-primary, rgba(0, 0, 0, 0.898));
+}
+
+.rcd-header__rating-row {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+
+/* RatingPhone override: 12px stars, orange active (Pixso Light/multi_color_09) */
+.rcd-stars {
+  --rating-star-size: 12px;
+  --rating-star-active: #ed6f21;
+  --rating-star-radius: 2px;
+  --rating-gap: 0px;
+}
+
+.rcd-header__rating-text {
+  font-size: 10px;
+  font-weight: 400;
+  line-height: 14px;
+  color: var(--harmony-font-tertiary, rgba(0, 0, 0, 0.4));
+}
+
+/* Header right: badge + source */
+.rcd-header__right {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 4px;
+  padding-top: 4px;
+}
+
+.rcd-badge {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 28px;
+  height: 16px;
+  font-family: "HarmonyOS Sans SC", "HarmonyHeiTi", sans-serif;
+  font-size: 10px;
+  font-weight: 400;
+  line-height: 12px;
+  color: var(--rcd-badge-text);
+  background: var(--rcd-badge-bg);
+  border-radius: 4px;
+}
+
+.rcd-header__source {
+  font-size: 10px;
+  font-weight: 400;
+  line-height: 14px;
+  color: var(--harmony-font-tertiary, rgba(0, 0, 0, 0.4));
+  white-space: nowrap;
+}
+
+/* ---- Avatar ---- */
+.rcd-avatar {
+  width: var(--rcd-avatar-size);
+  height: var(--rcd-avatar-size);
+  border-radius: 50%;
+  overflow: hidden;
+  flex-shrink: 0;
+  margin-top: 4px;
+}
+
+.rcd-avatar__img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.rcd-avatar__placeholder {
+  width: 100%;
+  height: 100%;
+  background: var(--harmony-comp-background-secondary, rgba(0, 0, 0, 0.098));
+}
+
+/* ---- Body ---- */
+.rcd-body {
+  margin: 8px 0 0;
+  width: 304px;
+  font-size: 14px;
+  font-weight: 400;
+  line-height: 19px;
+  letter-spacing: 0;
+  color: var(--harmony-font-primary, rgba(0, 0, 0, 0.898));
+  text-align: justify;
+  overflow: hidden;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+}
+
+/* ---- Images ---- */
+.rcd-images {
+  display: flex;
+  gap: var(--rcd-image-gap);
+  margin-top: 12px;
+}
+
+.rcd-images__item {
+  width: var(--rcd-image-size);
+  height: var(--rcd-image-size);
+  border-radius: var(--rcd-image-radius);
+  object-fit: cover;
+  flex-shrink: 0;
+  display: block;
+}
+
+/* ---- Footer ---- */
+.rcd-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-top: 16px;
+}
+
+.rcd-footer__date {
+  font-size: 10px;
+  font-weight: 400;
+  line-height: 14px;
+  color: var(--harmony-font-tertiary, rgba(0, 0, 0, 0.4));
+}
+
+.rcd-footer__icon {
+  width: 16px;
+  height: 16px;
+  color: var(--harmony-icon-primary, rgba(0, 0, 0, 0.898));
+  flex-shrink: 0;
+}

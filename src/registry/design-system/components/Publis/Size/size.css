@@ -1,0 +1,52 @@
+.hm-phone,
+.hm-tablet,
+.hm-foldable {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  background-color: var(--harmony-background-secondary);
+  position: relative;
+  overflow: hidden;
+}
+
+/* Phone — Portrait (Land=OFF) */
+.hm-phone--portrait {
+  width: 360px;
+  height: 792px;
+}
+
+/* Phone — Landscape (Land=ON) */
+.hm-phone--landscape {
+  width: 792px;
+  height: 360px;
+}
+
+.hm-phone__content {
+  flex: 1;
+}
+
+/* Tablet — Portrait (Land=OFF) */
+.hm-tablet--portrait {
+  width: 800px;
+  height: 1280px;
+}
+
+/* Tablet — Landscape (Land=ON) */
+.hm-tablet--landscape {
+  width: 1280px;
+  height: 800px;
+}
+
+.hm-tablet__content {
+  flex: 1;
+}
+
+/* Foldable — fixed size */
+.hm-foldable {
+  width: 740px;
+  height: 834px;
+}
+
+.hm-foldable__content {
+  flex: 1;
+}

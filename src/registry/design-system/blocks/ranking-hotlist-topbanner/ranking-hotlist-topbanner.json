@@ -1,0 +1,89 @@
+{
+  "$schema": "../../../blocks-specs/schemas/blocks.schema.json",
+  "variantOptions": {},
+  "pixTreeNodes": [
+    {
+      "name": "ranking-topbanner",
+      "guid": "49:33",
+      "variants": {},
+      "childNode": [
+        {
+          "name": "头图",
+          "guid": "37:56407",
+          "variants": {},
+          "childNode": [
+            {
+              "name": "背景组",
+              "guid": "37:56408",
+              "variants": {},
+              "childNode": [
+                {
+                  "name": "渐变背景",
+                  "guid": "37:56410",
+                  "variants": {},
+                  "childNode": []
+                },
+                {
+                  "name": "头图照片",
+                  "guid": "37:56412",
+                  "variants": {},
+                  "childNode": []
+                }
+              ]
+            },
+            {
+              "name": "返回按钮",
+              "guid": "49:87",
+              "variants": {},
+              "childNode": [
+                {
+                  "name": "返回图标 (HM Symbol)",
+                  "guid": "49:88",
+                  "variants": {},
+                  "childNode": []
+                },
+                {
+                  "name": "按钮底圆",
+                  "guid": "49:89",
+                  "variants": {},
+                  "childNode": []
+                }
+              ]
+            },
+            {
+              "name": "文本覆盖区",
+              "guid": "37:56483",
+              "variants": {},
+              "childNode": [
+                {
+                  "name": "HOT LIST 标签",
+                  "guid": "37:56486",
+                  "variants": {},
+                  "childNode": []
+                },
+                {
+                  "name": "主标题 热播榜",
+                  "guid": "37:56485",
+                  "variants": {},
+                  "childNode": []
+                },
+                {
+                  "name": "描述文字",
+                  "guid": "37:56484",
+                  "variants": {},
+                  "childNode": []
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "_meta": {
+    "source": "Pixso MCP design_to_code (guid: 49:33) + get_node_dsl 降级",
+    "get_node_dsl_result": "MCP bug — 返回了不相关节点 (48:57265 '001 古怪的国王和聪明的王后')",
+    "design_to_code_result": "成功 — 获取完整 HTML/CSS 结构",
+    "reconstruction_basis": "design_to_code 提供完整布局/颜色/字体/位置数据。get_node_dsl 对 49:33 及其子节点 37:56472 均返回错误缓存节点，已记录为 Pixso MCP 已知问题。变体树从 design_to_code HTML 结构重建。"
+  }
+}

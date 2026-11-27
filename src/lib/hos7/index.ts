@@ -7,9 +7,13 @@
  * 组件按 6 组组织：页面结构、布局、文本、交互与表单、媒体与图表、
  * 反馈与浮层。`AppShell` 是根：状态栏、导航栏、底部标签栏和可滚动
  * 内容区都由它提供。
+ *
+ * 另有 design-system 归档的 42 个现成 Block（`.ds-scope` 作用域），
+ * 分成 3 组注册在最后，用来直接复刻音乐、影视、榜单这类完整区块。
  */
 import { createLibrary } from "@openuidev/react-lang";
 
+import { dsComponentGroups, dsComponents } from "../ds";
 import { functions } from "./functions/index.mjs";
 
 import {
@@ -27,7 +31,6 @@ import {
   Row,
   Section,
   Spacer,
-  Stat,
   Text,
   Title,
   AppShell,
@@ -62,8 +65,8 @@ export const componentGroups = [
     notes: [
       "- 每条回答的根都是 AppShell(...)；它负责状态栏、导航栏、底部标签栏和可滚动内容区。把页面内容直接放进它的 children。",
       "- AppShell 有标题时显示导航栏，省略 title 就是沉浸式页面；back 用于二级页面，actions 放 IconButton。页面底部有 2 到 5 个入口时用 tabs，并把当前入口写进 activeTab。",
-      "- 页面用 2 到 4 个 Section 组织，Section 的 title 是一句短标题（例如 \"今日安排\"），action 是右侧的文字入口。",
-      "- 设置、菜单和开关用 ListGroup 包住若干 ListRow / Switch / Stepper / Checkbox，不要手工拼行。",
+      "- 页面用 2 到 4 个 Section 组织，Section 只有 title，是一句短标题（例如 \"今日安排\"）；标题行固定 48px 高。不要在 Section 上写 action 或 description，也不要在标题下先放 Caption 或说明文字充当副标题。Section 标题已经说明内容时，紧跟的 ListGroup 不要再写 title，否则会出现两层标题。",
+      "- 设置、菜单和开关用 ListGroup 包住若干 ListRow / Switch / Stepper / Checkbox，不要手工拼行。ListGroup 只放列表行，Progress、Chart、Card 这类非列表内容要放在外面的 Card 或单独 Section。",
     ],
   },
   {
@@ -79,12 +82,12 @@ export const componentGroups = [
   },
   {
     name: "文本",
-    components: ["Title", "Text", "Caption", "Label", "Badge", "Stat"],
+    components: ["Title", "Text", "Caption", "Label", "Badge"],
     notes: [
       "- 页面主标题最多一个，用 Title(..., \"lg\")；卡片标题用 \"md\"；只有最重要的单个数字才用 \"xl\" 或 \"2xl\"。",
       "- 正文用 Text，支持 **粗体** 和 `代码`；次要说明用 Caption。Text 的 text 也可以是由字符串与 Icon 混合组成的列表。",
       "- 事实和状态用 Badge，不要用 Button 伪装成标签。tone 是 neutral / brand / success / warning / danger。",
-      "- 三个指标并排时用 Grid([Stat, Stat, Stat], 3)；不要用 Title 拼大数字。",
+      "- 概览数字不要做成大号数字宫格：放进 ListGroup + ListRow 的 value，或用 Card 里的两行 ListRow 承载。",
     ],
   },
   {
@@ -134,6 +137,7 @@ export const componentGroups = [
       "- Sheet 是底部半模态，默认打开；一次只放一个，内容要短，适合筛选和确认，不要用它承载页面的主要内容。",
     ],
   },
+  ...dsComponentGroups,
 ];
 
 export const library = createLibrary({
@@ -159,7 +163,6 @@ export const library = createLibrary({
     Caption,
     Label,
     Badge,
-    Stat,
 
     Button,
     IconButton,
@@ -186,6 +189,8 @@ export const library = createLibrary({
     Progress,
     EmptyState,
     Sheet,
+
+    ...dsComponents,
   ],
   functions,
   componentGroups,

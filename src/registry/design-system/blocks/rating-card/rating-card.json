@@ -1,0 +1,67 @@
+{
+  "pixTreeNodes": [
+    {
+      "name": "评分卡片",
+      "guid": "22:12487",
+      "variants": {},
+      "childNode": [
+        {
+          "name": "组合 991",
+          "guid": "22:12488",
+          "variants": {},
+          "childNode": [
+            {
+              "name": "组合 515",
+              "guid": "22:12491",
+              "variants": {},
+              "childNode": [
+                {
+                  "name": "评分描述",
+                  "guid": "22:12493",
+                  "variants": {},
+                  "childNode": []
+                },
+                {
+                  "name": "Rating-Phone",
+                  "guid": "22:12492",
+                  "variants": {},
+                  "childNode": [
+                    { "name": ".Star", "guid": "22:18052", "variants": {}, "childNode": [] },
+                    { "name": ".Star", "guid": "22:18050", "variants": {}, "childNode": [] },
+                    { "name": ".Star", "guid": "22:18048", "variants": {}, "childNode": [] },
+                    { "name": ".Star", "guid": "22:18046", "variants": {}, "childNode": [] },
+                    { "name": ".Star", "guid": "22:18044", "variants": {}, "childNode": [] }
+                  ]
+                }
+              ]
+            },
+            {
+              "name": "评分分数",
+              "guid": "22:12490",
+              "variants": {},
+              "childNode": []
+            },
+            {
+              "name": "Cardviewbasic",
+              "guid": "22:12489",
+              "variants": {},
+              "childNode": [
+                {
+                  "name": "Card/light",
+                  "guid": "5:13945",
+                  "variants": {},
+                  "childNode": []
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "_mcp_evidence": {
+    "get_node_dsl": "Success (itemId=22:12487)",
+    "get_screenshot": "Success (itemId=22:12487)",
+    "get_variants": "{} — 非组件集节点，无变体"
+  }
+}

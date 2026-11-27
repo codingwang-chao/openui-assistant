@@ -1,0 +1,75 @@
+{
+  "variantOptions": {
+    "类型": ["port", "land"]
+  },
+  "pixTreeNodes": [
+    {
+      "name": "容器 29975",
+      "guid": "79:57567",
+      "variants": {},
+      "childNode": [
+        {
+          "name": "FloatingAlphabetIndexer-Lable-Phone",
+          "guid": "79:58238",
+          "variants": { "类型": "Latin", "通透度": "标准" },
+          "childNode": []
+        },
+        {
+          "name": "组合 587",
+          "guid": "79:58013",
+          "variants": {},
+          "childNode": [
+            {
+              "name": "AlphabetIndexer-Phone",
+              "guid": "79:58024",
+              "variants": { "类型": "land" },
+              "childNode": [
+                { "name": ".Items", "guid": "79:58025", "variants": { "状态": "enabled" }, "childNode": [] },
+                { "name": ".Items", "guid": "79:58026", "variants": { "状态": "enabled" }, "childNode": [] },
+                { "name": ".Items", "guid": "79:58027", "variants": { "状态": "enabled" }, "childNode": [] },
+                { "name": ".Items", "guid": "79:58028", "variants": { "状态": "enabled" }, "childNode": [] },
+                { "name": ".Items", "guid": "79:58029", "variants": { "状态": "enabled" }, "childNode": [] },
+                { "name": ".Items", "guid": "79:58030", "variants": { "状态": "enabled" }, "childNode": [] },
+                { "name": ".Items", "guid": "79:58031", "variants": { "状态": "enabled" }, "childNode": [] },
+                { "name": "状态=focus", "guid": "79:58032", "variants": { "状态": "activated" }, "childNode": [] },
+                { "name": ".Items", "guid": "79:58033", "variants": { "状态": "hover" }, "childNode": [] },
+                { "name": ".Items", "guid": "79:58034", "variants": { "状态": "enabled" }, "childNode": [] },
+                { "name": ".Items", "guid": "79:58035", "variants": { "状态": "enabled" }, "childNode": [] },
+                { "name": ".Items", "guid": "79:58036", "variants": { "状态": "enabled" }, "childNode": [] },
+                { "name": ".Items", "guid": "79:58037", "variants": { "状态": "enabled" }, "childNode": [] },
+                { "name": ".Items", "guid": "79:58038", "variants": { "状态": "enabled" }, "childNode": [] },
+                { "name": ".Items", "guid": "79:58039", "variants": { "状态": "enabled" }, "childNode": [] },
+                { "name": ".Items", "guid": "79:58040", "variants": { "状态": "enabled" }, "childNode": [] },
+                { "name": ".Items", "guid": "79:58041", "variants": { "状态": "enabled" }, "childNode": [] },
+                { "name": ".Items", "guid": "79:58042", "variants": { "状态": "enabled" }, "childNode": [] },
+                { "name": ".Items", "guid": "79:58043", "variants": { "状态": "enabled" }, "childNode": [] },
+                { "name": ".Items", "guid": "79:58044", "variants": { "状态": "enabled" }, "childNode": [] },
+                { "name": ".Items", "guid": "79:58045", "variants": { "状态": "enabled" }, "childNode": [] },
+                { "name": ".Items", "guid": "79:58046", "variants": { "状态": "enabled" }, "childNode": [] },
+                { "name": ".Items", "guid": "79:58047", "variants": { "状态": "enabled" }, "childNode": [] },
+                { "name": ".Items", "guid": "79:58048", "variants": { "状态": "enabled" }, "childNode": [] },
+                { "name": ".Items", "guid": "79:58049", "variants": { "状态": "enabled" }, "childNode": [] }
+              ]
+            },
+            {
+              "name": "组合 573",
+              "guid": "79:58014",
+              "variants": {},
+              "childNode": [
+                { "name": "list/有封面_专辑", "guid": "79:58015", "variants": {}, "childNode": [] },
+                { "name": "list/有封面_专辑", "guid": "79:58016", "variants": {}, "childNode": [] },
+                { "name": "list/有封面_专辑", "guid": "79:58017", "variants": {}, "childNode": [] },
+                { "name": "list/有封面_专辑", "guid": "79:58018", "variants": {}, "childNode": [] },
+                { "name": "list/有封面_专辑", "guid": "79:58019", "variants": {}, "childNode": [] },
+                { "name": "list/有封面_专辑", "guid": "79:58020", "variants": {}, "childNode": [] },
+                { "name": "list/有封面_专辑", "guid": "79:58021", "variants": {}, "childNode": [] },
+                { "name": "list/有封面_专辑", "guid": "79:58022", "variants": {}, "childNode": [] },
+                { "name": "list/有封面_专辑", "guid": "79:58023", "variants": {}, "childNode": [] }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

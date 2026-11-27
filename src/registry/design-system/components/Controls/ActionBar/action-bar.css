@@ -1,0 +1,238 @@
+.pixso-actionbar {
+  box-sizing: border-box;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+  flex-shrink: 0;
+  isolation: isolate;
+  color: var(--harmony-icon-secondary, rgba(0, 0, 0, 0.6));
+}
+
+.pixso-actionbar *,
+.pixso-actionbar *::before,
+.pixso-actionbar *::after {
+  box-sizing: border-box;
+}
+
+.pixso-actionbar[data-port="OFF"] {
+  width: 328px;
+  height: 108px;
+}
+
+.pixso-actionbar[data-port="ON"] {
+  width: 108px;
+  height: 360px;
+}
+
+.pixso-actionbar[data-port="OFF"][data-count="3"] {
+  padding: 24px 58px;
+}
+
+.pixso-actionbar[data-port="OFF"][data-count="5"] {
+  padding: 24px 2px;
+}
+
+.pixso-actionbar[data-port="ON"][data-count="3"] {
+  padding: 74px 24px;
+}
+
+.pixso-actionbar[data-port="ON"][data-count="5"] {
+  padding: 18px 24px;
+}
+
+.pixso-actionbar__surface {
+  position: relative;
+  z-index: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  overflow: hidden;
+  border-radius: 36px;
+  background:
+    linear-gradient(90deg, rgba(255, 255, 255, 0.6) 0%, rgba(255, 255, 255, 0.6) 100%),
+    rgba(255, 255, 255, 0.1019607857);
+  background-blend-mode: normal, luminosity;
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.1019607843);
+  backdrop-filter: blur(81.5484008789px);
+  -webkit-backdrop-filter: blur(81.5484008789px);
+}
+
+.pixso-actionbar__surface::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  border-radius: inherit;
+  background: linear-gradient(
+    180deg,
+    rgba(255, 255, 255, 0.16) 0%,
+    rgba(255, 255, 255, 0) 52%
+  );
+  mix-blend-mode: plus-lighter;
+  pointer-events: none;
+}
+
+.pixso-actionbar[data-port="OFF"] .pixso-actionbar__surface {
+  flex-direction: row;
+  padding: 2px 6px;
+}
+
+.pixso-actionbar[data-port="ON"] .pixso-actionbar__surface {
+  flex-direction: column;
+  padding: 6px 2px;
+}
+
+.pixso-actionbar[data-count="3"] .pixso-actionbar__surface {
+  gap: 24px;
+}
+
+.pixso-actionbar[data-count="5"] .pixso-actionbar__surface {
+  gap: 16px;
+}
+
+.pixso-actionbar__item {
+  position: relative;
+  z-index: 1;
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0;
+  border-radius: 9999px;
+  cursor: pointer;
+  border: none;
+  outline: none;
+  transition:
+    background-color 0.15s ease,
+    opacity 0.15s ease,
+    transform 0.12s ease;
+  font-family: inherit;
+}
+
+.pixso-actionbar__item:active:not(:disabled) {
+  transform: scale(0.92);
+}
+
+.pixso-actionbar__item:focus-visible {
+  outline: 2px solid var(--harmony-interactive-focus);
+  outline-offset: 2px;
+}
+
+.pixso-actionbar__item:disabled {
+  cursor: not-allowed;
+  opacity: 0.4;
+}
+
+/* Active / selected state */
+.pixso-actionbar__item--primary[data-active="true"] {
+  box-shadow:
+    var(--FABShadow, 0 25px 30px -6px rgba(10, 89, 247, 0.3019607843)),
+    0 0 0 3px rgba(10, 89, 247, 0.25);
+}
+
+.pixso-actionbar--floating .pixso-actionbar__item--primary[data-active="true"] {
+  box-shadow: var(--FABShadow, 0 25px 30px -6px rgba(10, 89, 247, 0.3019607843));
+}
+
+.pixso-actionbar__item--standard[data-active="true"] {
+  background-color: var(--harmony-interactive-selected, rgba(10, 89, 247, 0.12));
+  color: var(--harmony-brand, #0a59f7);
+}
+
+.pixso-actionbar__item--primary {
+  width: 56px;
+  height: 56px;
+  background-color: var(--harmony-brand, #0a59f7);
+  color: var(--harmony-icon-on-primary, #ffffff);
+  box-shadow: var(--FABShadow, 0 25px 30px -6px rgba(10, 89, 247, 0.3019607843));
+}
+
+:root[data-theme="dark"] .pixso-actionbar__item--primary,
+[data-theme="dark"] .pixso-actionbar__item--primary {
+  background-color: #5291ff;
+}
+
+.pixso-actionbar__item--standard {
+  width: 48px;
+  height: 48px;
+  background-color: var(--harmony-comp-background-tertiary, rgba(0, 0, 0, 0.047));
+  color: var(--harmony-icon-secondary, rgba(0, 0, 0, 0.6));
+}
+
+.pixso-actionbar--floating .pixso-actionbar__surface {
+  background: var(--FLOATING_THIN_fill);
+  background-blend-mode: var(--FLOATING_THIN_fill_blend_mode, plus-lighter);
+  box-shadow: var(--harmony-floating-thin-shadow);
+  backdrop-filter: var(--harmony-floating-thin-backdrop);
+  -webkit-backdrop-filter: var(--harmony-floating-thin-backdrop);
+}
+
+.pixso-actionbar--floating .pixso-actionbar__surface::before {
+  background: var(--harmony-floating-thin-highlight);
+  mix-blend-mode: var(--harmony-floating-thin-highlight-blend-mode, plus-lighter);
+}
+
+.pixso-actionbar--floating[data-transparency="标准"] .pixso-actionbar__surface {
+  isolation: isolate;
+  background: transparent;
+  box-shadow: none;
+  backdrop-filter: none;
+  -webkit-backdrop-filter: none;
+}
+
+.pixso-actionbar--floating[data-transparency="标准"]
+  .pixso-actionbar__surface::before {
+  content: none;
+}
+
+.pixso-actionbar--floating[data-transparency="标准"]
+  .pixso-actionbar__surface
+  > .hm-material-style-layer {
+  z-index: 0;
+}
+
+.pixso-actionbar--floating[data-transparency="强"] .pixso-actionbar__surface {
+  background: var(--Material_background_THIN_fill);
+  background-blend-mode: var(--Material_background_THIN_fill_blend_mode, plus-lighter);
+  box-shadow: var(--FLOATINGshadow, 0 8px 48px rgba(0, 0, 0, 0.08));
+}
+
+.pixso-actionbar--floating[data-transparency="弱"] .pixso-actionbar__surface {
+  background: var(--FLOATING_THIN_fill);
+  background-blend-mode: var(--FLOATING_THIN_fill_blend_mode, plus-lighter);
+  box-shadow: var(--harmony-floating-thin-shadow);
+}
+
+:root[data-theme="dark"] .pixso-actionbar:not(.pixso-actionbar--floating) .pixso-actionbar__surface,
+[data-theme="dark"] .pixso-actionbar:not(.pixso-actionbar--floating) .pixso-actionbar__surface {
+  background:
+    linear-gradient(90deg, rgba(255, 255, 255, 0.3) 0%, rgba(255, 255, 255, 0.3) 100%),
+    rgba(255, 255, 255, 0.06);
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.2);
+}
+
+:root[data-theme="dark"] .pixso-actionbar--floating[data-transparency="强"] .pixso-actionbar__surface,
+[data-theme="dark"] .pixso-actionbar--floating[data-transparency="强"] .pixso-actionbar__surface {
+  background:
+    linear-gradient(90deg, rgba(48, 49, 49, 0.08) 0%, rgba(48, 49, 49, 0.08) 100%),
+    rgba(255, 255, 255, 0.32);
+  background-blend-mode: color-burn;
+  box-shadow:
+    inset 0 8px 64px rgba(255, 255, 255, 0.08),
+    inset 0 -4px 36px rgba(0, 0, 0, 0.04),
+    0 8px 48px rgba(0, 0, 0, 0.08);
+}
+
+:root[data-theme="dark"] .pixso-actionbar--floating[data-transparency="弱"] .pixso-actionbar__surface,
+[data-theme="dark"] .pixso-actionbar--floating[data-transparency="弱"] .pixso-actionbar__surface {
+  background:
+    linear-gradient(90deg, rgba(48, 49, 49, 0.12) 0%, rgba(48, 49, 49, 0.12) 100%),
+    rgba(255, 255, 255, 0.18);
+  background-blend-mode: color-burn;
+  box-shadow:
+    inset 0 6px 48px rgba(255, 255, 255, 0.04),
+    inset 0 -4px 28px rgba(0, 0, 0, 0.03),
+    0 6px 32px rgba(0, 0, 0, 0.06);
+}

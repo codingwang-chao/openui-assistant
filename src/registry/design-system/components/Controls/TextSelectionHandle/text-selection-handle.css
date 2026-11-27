@@ -1,0 +1,52 @@
+/* ===== TextSelectionHandle — 文本选择手柄 =====
+ * Pixso 1:1 还原：https://pixso.cn/app/design/HA_e8I2mE7Oa0b5ZoeokSA?item-id=5314:19590
+ * 来源节点：Textselection-Hander bottom (94×73 Frame)
+ *
+ * 关键量化参数：
+ * - 容器：94×73, bg white
+ * - 手柄尺寸：19×40
+ * - Hander bottom 位置：(21, 16)
+ * - Hander top 位置：(64, 16)
+ * - 填充色：Light/brand → var(--harmony-brand, rgba(10, 89, 247, 1))
+ */
+
+/* ---- Container ---- */
+.hm-text-selection-handle {
+  position: relative;
+  display: inline-flex;
+  width: 94px;
+  height: 73px;
+  background: #fff;
+}
+
+/* ---- Single handle wrapper (shared) ---- */
+.hm-text-selection-handle__icon {
+  position: absolute;
+  top: 16px;
+  width: 19px;
+  height: 40px;
+  color: var(--harmony-brand, rgba(10, 89, 247, 1));
+}
+
+/* ---- Hander bottom (left) ---- */
+.hm-text-selection-handle__icon--bottom {
+  left: 21px;
+}
+
+/* ---- Hander top (right) ---- */
+.hm-text-selection-handle__icon--top {
+  left: 64px;
+}
+
+/* ---- Standalone variant (single handle, no fixed container) ---- */
+.hm-text-selection-handle--standalone {
+  width: auto;
+  height: auto;
+  background: transparent;
+}
+
+.hm-text-selection-handle--standalone .hm-text-selection-handle__icon {
+  position: relative;
+  top: auto;
+  left: auto;
+}

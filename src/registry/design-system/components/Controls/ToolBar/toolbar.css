@@ -1,0 +1,108 @@
+.hm-toolbar-phone {
+  --hm-toolbar-width: 360px;
+  --hm-toolbar-pill-width: 112px;
+
+  display: inline-flex;
+  flex-direction: column;
+  align-items: center;
+  width: var(--hm-toolbar-width);
+  height: 76px;
+  overflow: hidden;
+  background: var(
+    --COMPONENT_THICK_fill,
+    linear-gradient(90deg, rgba(230, 230, 230, 0.102) 0%, rgba(230, 230, 230, 0.102) 100%)
+      rgba(241, 243, 245, 0.8)
+  );
+  backdrop-filter: blur(18.121866861979168px);
+}
+
+.hm-toolbar-phone--land-ON {
+  --hm-toolbar-width: 740px;
+  --hm-toolbar-pill-width: 230.22222900390625px;
+}
+
+.hm-toolbar-phone__ports {
+  display: flex;
+  align-items: center;
+  width: 100%;
+  height: 48px;
+}
+
+.hm-toolbar-phone__port {
+  display: flex;
+  flex: 1 1 0;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 2px;
+  min-width: 0;
+  height: 48px;
+  padding: 4px;
+  border: 0;
+  background: transparent;
+  color: var(--harmony-icon-primary, rgba(0, 0, 0, 0.898039));
+  font: inherit;
+  cursor: pointer;
+  user-select: none;
+  -webkit-user-select: none;
+  transition: opacity 0.15s ease;
+}
+
+.hm-toolbar-phone__port:active {
+  opacity: 0.5;
+  transform: scale(0.95);
+}
+
+.hm-toolbar-phone__port--activated {
+  color: var(--harmony-icon-emphasize, rgba(10, 89, 247, 1));
+}
+
+.hm-toolbar-phone__icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 24px;
+  height: 24px;
+  flex: 0 0 24px;
+}
+
+.hm-toolbar-phone__icon svg {
+  display: block;
+  width: 24px;
+  height: 24px;
+}
+
+.hm-toolbar-phone__label {
+  width: 100%;
+  color: var(--harmony-font-primary, rgba(0, 0, 0, 0.898039));
+  font-family: "HarmonyHeiTi", "Geist Variable", sans-serif;
+  font-size: 10px;
+  font-style: normal;
+  font-weight: 500;
+  line-height: 13px;
+  letter-spacing: 0;
+  text-align: center;
+  white-space: nowrap;
+}
+
+.hm-toolbar-phone__port--activated .hm-toolbar-phone__label {
+  color: var(--harmony-font-emphasize, rgba(10, 89, 247, 1));
+}
+
+.hm-toolbar-phone__bottom-bar {
+  position: relative;
+  width: 100%;
+  height: 28px;
+}
+
+.hm-toolbar-phone__bottom-pill {
+  position: absolute;
+  top: 17px;
+  left: 50%;
+  height: 5px;
+  width: var(--hm-toolbar-pill-width);
+  border-radius: 4px;
+  background: rgba(0, 0, 0, 0.2);
+  backdrop-filter: blur(45.30333455403646px);
+  transform: translateX(-50%);
+}

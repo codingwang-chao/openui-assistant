@@ -1,0 +1,26 @@
+{
+  "variantOptions": {
+    "vip": ["show", "hide"],
+    "colorMode": ["Dark"]
+  },
+  "pixTreeNodes": [
+    {
+      "name": "实例 117 (MovieGrid-Row1)",
+      "guid": "36:41361",
+      "variants": {},
+      "childNode": []
+    },
+    {
+      "name": "实例 118 (MovieGrid-Row2)",
+      "guid": "36:41362",
+      "variants": {},
+      "childNode": []
+    },
+    {
+      "name": "实例 119 (MovieGrid-Row3)",
+      "guid": "36:41363",
+      "variants": {},
+      "childNode": []
+    }
+  ]
+}

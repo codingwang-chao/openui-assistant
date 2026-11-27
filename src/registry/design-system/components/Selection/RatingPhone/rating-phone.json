@@ -1,0 +1,120 @@
+{
+  "variantOptions": {
+    "评分": ["1", "2", "3", "4", "5"]
+  },
+  "pixTreeNodes": [
+    {
+      "name": "评分=1",
+      "guid": "1:10337",
+      "variants": { "评分": "1" },
+      "childNode": [
+        { "name": ".Star", "guid": "1:10338", "variants": { "activited": "ON", "状态": "enabled" }, "childNode": [] },
+        { "name": ".Star", "guid": "1:10339", "variants": { "activited": "OFF", "状态": "enabled" }, "childNode": [] },
+        { "name": ".Star", "guid": "1:10340", "variants": { "activited": "OFF", "状态": "enabled" }, "childNode": [] },
+        { "name": ".Star", "guid": "1:10341", "variants": { "activited": "OFF", "状态": "enabled" }, "childNode": [] },
+        { "name": ".Star", "guid": "1:10342", "variants": { "activited": "OFF", "状态": "enabled" }, "childNode": [] }
+      ]
+    },
+    {
+      "name": "评分=2",
+      "guid": "1:10343",
+      "variants": { "评分": "2" },
+      "childNode": [
+        { "name": ".Star", "guid": "1:10344", "variants": { "activited": "ON", "状态": "enabled" }, "childNode": [] },
+        { "name": ".Star", "guid": "1:10345", "variants": { "activited": "ON", "状态": "enabled" }, "childNode": [] },
+        { "name": ".Star", "guid": "1:10347", "variants": { "activited": "OFF", "状态": "enabled" }, "childNode": [] },
+        { "name": ".Star", "guid": "1:10346", "variants": { "activited": "OFF", "状态": "enabled" }, "childNode": [] },
+        { "name": ".Star", "guid": "1:10348", "variants": { "activited": "OFF", "状态": "enabled" }, "childNode": [] }
+      ]
+    },
+    {
+      "name": "评分=3",
+      "guid": "1:10349",
+      "variants": { "评分": "3" },
+      "childNode": [
+        { "name": ".Star", "guid": "1:10350", "variants": { "activited": "ON", "状态": "enabled" }, "childNode": [] },
+        { "name": ".Star", "guid": "1:10351", "variants": { "activited": "ON", "状态": "enabled" }, "childNode": [] },
+        { "name": ".Star", "guid": "1:10353", "variants": { "activited": "ON", "状态": "enabled" }, "childNode": [] },
+        { "name": ".Star", "guid": "1:10352", "variants": { "activited": "OFF", "状态": "enabled" }, "childNode": [] },
+        { "name": ".Star", "guid": "1:10354", "variants": { "activited": "OFF", "状态": "enabled" }, "childNode": [] }
+      ]
+    },
+    {
+      "name": "评分=4",
+      "guid": "44:35382",
+      "variants": { "评分": "4" },
+      "childNode": [
+        { "name": ".Star", "guid": "44:35372", "variants": { "activited": "ON", "状态": "enabled" }, "childNode": [] },
+        { "name": ".Star", "guid": "44:35374", "variants": { "activited": "ON", "状态": "enabled" }, "childNode": [] },
+        { "name": ".Star", "guid": "44:35376", "variants": { "activited": "ON", "状态": "enabled" }, "childNode": [] },
+        { "name": ".Star", "guid": "44:35378", "variants": { "activited": "ON", "状态": "enabled" }, "childNode": [] },
+        { "name": ".Star", "guid": "44:35380", "variants": { "activited": "OFF", "状态": "enabled" }, "childNode": [] }
+      ]
+    },
+    {
+      "name": "评分=5",
+      "guid": "44:35393",
+      "variants": { "评分": "5" },
+      "childNode": [
+        { "name": ".Star", "guid": "44:35383", "variants": { "activited": "ON", "状态": "enabled" }, "childNode": [] },
+        { "name": ".Star", "guid": "44:35385", "variants": { "activited": "ON", "状态": "enabled" }, "childNode": [] },
+        { "name": ".Star", "guid": "44:35387", "variants": { "activited": "ON", "状态": "enabled" }, "childNode": [] },
+        { "name": ".Star", "guid": "44:35389", "variants": { "activited": "ON", "状态": "enabled" }, "childNode": [] },
+        { "name": ".Star", "guid": "44:35391", "variants": { "activited": "ON", "状态": "enabled" }, "childNode": [] }
+      ]
+    },
+    {
+      "name": "activited=ON,状态=enabled",
+      "guid": "1:10355",
+      "variants": { "activited": "ON", "状态": "enabled" },
+      "childNode": [
+        { "name": "Stroke", "guid": "1:10357", "variants": {}, "childNode": [] }
+      ]
+    },
+    {
+      "name": "activited=ON,状态=hover",
+      "guid": "1:10366",
+      "variants": { "activited": "ON", "状态": "hover" },
+      "childNode": [
+        { "name": "Stroke", "guid": "1:10369", "variants": {}, "childNode": [] }
+      ]
+    },
+    {
+      "name": "activited=ON,状态=focus",
+      "guid": "1:10360",
+      "variants": { "activited": "ON", "状态": "focus" },
+      "childNode": [
+        { "name": "Stroke", "guid": "1:10365", "variants": {}, "childNode": [] }
+      ]
+    },
+    {
+      "name": "activited=OFF,状态=enabled",
+      "guid": "1:10358",
+      "variants": { "activited": "OFF", "状态": "enabled" },
+      "childNode": [
+        { "name": "Stroke", "guid": "1:10359", "variants": {}, "childNode": [] }
+      ]
+    },
+    {
+      "name": "activited=OFF,状态=hover",
+      "guid": "44:35407",
+      "variants": { "activited": "OFF", "状态": "hover" },
+      "childNode": [
+        { "name": "Stroke", "guid": "44:35406", "variants": {}, "childNode": [] }
+      ]
+    },
+    {
+      "name": "activited=OFF,状态=focus",
+      "guid": "44:35405",
+      "variants": { "activited": "OFF", "状态": "focus" },
+      "childNode": [
+        { "name": "Stroke", "guid": "44:35404", "variants": {}, "childNode": [] }
+      ]
+    }
+  ],
+  "_mcp_evidence": {
+    "get_node_dsl": "Success (itemId=5322:22058)",
+    "get_screenshot": "Success (itemId=5322:22058)",
+    "get_variants": "Not called — variant tree reconstructed from get_node_dsl pixComponentTreeDslNodes and pixTreeNodes"
+  }
+}

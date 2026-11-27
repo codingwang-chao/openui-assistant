@@ -1,0 +1,211 @@
+.pixso-button {
+  --button-bg: transparent;
+  --button-fg: var(--button-harmony-blue);
+  --button-overlay: transparent;
+  --button-outline-opacity: 0;
+  --button-opacity: 1;
+  --button-font-size: 16px;
+  --button-font-weight: 500;
+  --button-height: 40px;
+  --button-padding-x: 16px;
+  --button-radius: 20px;
+  --button-width: 120px;
+  --button-gap: 8px;
+  --button-label-opacity: 1;
+  position: relative;
+  display: inline-flex;
+  width: var(--button-width);
+  min-width: var(--button-width);
+  min-height: var(--button-height);
+  align-items: center;
+  justify-content: center;
+  gap: var(--button-gap);
+  border: 0;
+  border-radius: var(--button-radius);
+  background: var(--button-bg);
+  padding: 0 var(--button-padding-x);
+  font-family: var(--button-harmony-font-family);
+  font-size: var(--button-font-size);
+  font-style: normal;
+  font-weight: var(--button-font-weight);
+  line-height: 21px;
+  letter-spacing: 0;
+  color: var(--button-fg);
+  opacity: var(--button-opacity);
+  white-space: nowrap;
+  user-select: none;
+  box-sizing: border-box;
+  cursor: pointer;
+}
+
+.pixso-button::before {
+  content: "";
+  position: absolute;
+  inset: -4px;
+  border: 2px solid var(--button-harmony-ring);
+  border-radius: 999px;
+  opacity: var(--button-outline-opacity);
+  pointer-events: none;
+  box-sizing: border-box;
+}
+
+.pixso-button::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background: var(--button-overlay);
+  pointer-events: none;
+}
+
+.pixso-button__content {
+  position: relative;
+  z-index: 1;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: inherit;
+}
+
+.pixso-button__label {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  opacity: var(--button-label-opacity);
+}
+
+.pixso-button--small {
+  --button-font-size: 14px;
+  --button-height: 28px;
+  --button-padding-x: 8px;
+  --button-radius: 14px;
+  --button-width: 72px;
+  --button-gap: 4px;
+  line-height: 20px;
+}
+
+.pixso-button--medium {
+  --button-font-size: 16px;
+  --button-height: 40px;
+  --button-padding-x: 16px;
+  --button-radius: 20px;
+  --button-width: 120px;
+  --button-gap: 8px;
+}
+
+.pixso-button--medium.pixso-button--state-Loading {
+  --button-width: 128px;
+}
+
+.pixso-button--small.pixso-button--state-Loading {
+  --button-width: 92px;
+}
+
+.pixso-button--type-Emphasized {
+  --button-bg: var(--button-harmony-blue);
+  --button-fg: var(--button-harmony-on-primary);
+}
+
+.pixso-button--type-Normal {
+  --button-bg: var(--button-harmony-tertiary);
+  --button-fg: var(--button-harmony-blue);
+}
+
+.pixso-button--type-Warning {
+  --button-bg: var(--button-harmony-tertiary);
+  --button-fg: var(--button-harmony-warning);
+}
+
+.pixso-button--type-Text {
+  --button-bg: transparent;
+  --button-fg: var(--button-harmony-blue);
+}
+
+.pixso-button--type-Selected {
+  --button-bg: var(--button-harmony-selected);
+  --button-fg: var(--button-harmony-primary-text);
+}
+
+.pixso-button--type-Unselected {
+  --button-bg: var(--button-harmony-tertiary);
+  --button-fg: var(--button-harmony-primary-text);
+}
+
+.pixso-button--state-Hover {
+  --button-overlay: var(--button-harmony-hover);
+}
+
+.pixso-button--state-Pressed {
+  --button-overlay: var(--button-harmony-pressed);
+}
+
+.pixso-button--type-Text.pixso-button--state-Hover {
+  --button-bg: var(--button-harmony-hover);
+  --button-overlay: transparent;
+}
+
+.pixso-button--type-Text.pixso-button--state-Pressed {
+  --button-bg: var(--button-harmony-tertiary);
+}
+
+.pixso-button--state-Focus {
+  --button-outline-opacity: 1;
+}
+
+.pixso-button--state-Disabled:not(.pixso-button--type-Text) {
+  --button-opacity: 0.4;
+}
+
+.pixso-button--text-disabled {
+  --button-label-opacity: 0.4;
+}
+
+.pixso-button:disabled {
+  cursor: default;
+}
+
+.pixso-button:active:not(:disabled):not(.pixso-button--state-Pressed) {
+  --button-overlay: var(--button-harmony-pressed);
+}
+
+.pixso-button:active:not(:disabled):not(.pixso-button--state-Pressed)::after {
+  background: var(--button-harmony-pressed);
+}
+
+.pixso-button.pixso-button--type-Text:active:not(:disabled):not(.pixso-button--state-Pressed) {
+  --button-bg: var(--button-harmony-tertiary);
+  --button-overlay: transparent;
+}
+
+.pixso-button.pixso-button--type-Text:active:not(:disabled):not(.pixso-button--state-Pressed)::after {
+  background: transparent;
+}
+
+.pixso-button:focus-visible:not(:disabled):not(.pixso-button--state-Focus) {
+  --button-outline-opacity: 1;
+}
+
+.pixso-button--font-regular {
+  --button-font-weight: 400;
+}
+
+.pixso-button--font-medium {
+  --button-font-weight: 500;
+}
+
+.pixso-button--line-medium {
+  line-height: 21px;
+}
+
+.pixso-button--line-medium-regular {
+  line-height: 20px;
+}
+
+.pixso-button--line-small {
+  line-height: 20px;
+}
+
+.pixso-button__spinner {
+  flex-shrink: 0;
+  overflow: visible;
+}

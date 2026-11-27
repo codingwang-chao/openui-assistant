@@ -1,0 +1,42 @@
+{
+  "variantOptions": {
+    "显示播放全部": ["true", "false"],
+    "行状态": ["normal", "expanded"]
+  },
+  "pixTreeNodes": [
+    {
+      "name": "music search completed result list",
+      "guid": "143:59576",
+      "variants": {},
+      "childNode": [
+        {
+          "name": "播放全部/搜索",
+          "guid": "2:65668",
+          "variants": { "role": "header" },
+          "childNode": []
+        },
+        {
+          "name": "list",
+          "guid": "2:68343",
+          "variants": { "row": "normal" },
+          "childNode": []
+        },
+        {
+          "name": "歌曲list-双行备份 搜索备份",
+          "guid": "143:59660",
+          "variants": { "row": "expanded" },
+          "childNode": []
+        }
+      ]
+    }
+  ],
+  "source": {
+    "pixsoUrl": "https://pixso.cn/app/design/KXylddm-EMqGBCzGr6ZZgQ?item-id=143:59576",
+    "itemId": "143:59576",
+    "mcp": [
+      "design_to_code(clientFrameworks=react, guids=[143:59576])",
+      "get_screenshot(clientFrameworks=react, guid=143:59576)",
+      "get_node_dsl(clientFrameworks=react, guid=143:59576)"
+    ]
+  }
+}

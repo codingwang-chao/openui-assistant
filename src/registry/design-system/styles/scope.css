@@ -1,0 +1,12 @@
+/*
+ * design-system 的局部作用域。
+ *
+ * global.css 里的 token 挂在 :root 上，而本仓库同时还有 HOS7 的一套 token，
+ * 两套都写 :root 会互相覆盖。把 design-system 的内容放进 `.ds-scope` 里，
+ * 只在这里接管字体和前景色；token 仍然来自 global.css。
+ */
+.ds-scope {
+  font-family: var(--harmony-font-family);
+  color: var(--harmony-font-primary);
+  -webkit-font-smoothing: antialiased;
+}

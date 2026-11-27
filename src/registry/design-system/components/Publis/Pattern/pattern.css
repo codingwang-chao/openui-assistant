@@ -1,0 +1,103 @@
+/**
+ * Pattern — Settings page layout styles
+ * Pixso: https://pixso.cn/app/design/HA_e8I2mE7Oa0b5ZoeokSA?item-id=5322:2028
+ * item-id: 5322:2028
+ */
+
+/* Phone container — 360×792px matching Pixso frame dimensions */
+.pattern__phone {
+  width: 360px;
+  height: 792px;
+  background-color: rgba(241, 243, 245, 1);
+  overflow: hidden;
+  position: relative;
+  border-radius: 24px;
+  box-shadow:
+    0 0 0 1px rgba(0, 0, 0, 0.04),
+    0 8px 24px rgba(0, 0, 0, 0.08);
+}
+
+/* Card group — white rounded container holding ListPhone items
+ * Pixso: 328×104, r=20, 2× ListPhone (48px each)
+ * Padding: 4px top/bottom → 4 + 48 + 48 + 4 = 104 */
+.pattern__card-group {
+  width: 328px;
+  background-color: var(--harmony-comp-background-primary, #ffffff);
+  border-radius: 20px;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  padding: 4px 0;
+}
+
+/* Divider handling: ListPhone now natively supports `divider` prop
+ * with `data-divider` attribute. CardGroup passes divider={true} only
+ * to non-last items, so no CSS override is needed. */
+
+/* Text description area — used in 文本 variant */
+.pattern__text-description {
+  width: 304px;
+  font-size: 14px;
+  line-height: 19px;
+  color: var(--harmony-font-secondary, rgba(0, 0, 0, 0.6));
+}
+
+/* Title text — used in 插画 variant */
+.pattern__illustration-title {
+  width: 312px;
+  font-size: 20px;
+  font-weight: 700;
+  line-height: 27px;
+  color: var(--harmony-font-primary, rgba(0, 0, 0, 0.9));
+  text-align: center;
+}
+
+/* Description text under illustration title */
+.pattern__illustration-desc {
+  width: 312px;
+  font-size: 14px;
+  line-height: 19px;
+  color: var(--harmony-font-secondary, rgba(0, 0, 0, 0.6));
+  text-align: center;
+}
+
+/* Illustration placeholder area */
+.pattern__illustration-area {
+  width: 288px;
+  height: 288px;
+  background-color: var(--harmony-background-primary, #ffffff);
+  border-radius: 20px;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* Footnote text */
+.pattern__footnote {
+  width: 304px;
+  font-size: 12px;
+  line-height: 16px;
+  color: var(--harmony-font-tertiary, rgba(0, 0, 0, 0.4));
+}
+
+/* Swiper dot indicator */
+.pattern__swiper-dots {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  width: 360px;
+  height: 32px;
+}
+
+.pattern__swiper-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background-color: var(--harmony-font-fourth, rgba(0, 0, 0, 0.2));
+}
+
+.pattern__swiper-dot--active {
+  background-color: var(--harmony-font-primary, rgba(0, 0, 0, 0.9));
+}

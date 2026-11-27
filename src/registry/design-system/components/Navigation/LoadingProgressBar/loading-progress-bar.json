@@ -1,0 +1,40 @@
+{
+  "variantOptions": {},
+  "pixTreeNodes": {
+    "name": ".信息层/进度条",
+    "guid": "67:56839",
+    "variants": {},
+    "childNode": [
+      {
+        "name": "矩形",
+        "guid": "2:69540",
+        "variants": {},
+        "childNode": []
+      },
+      {
+        "name": "矩形",
+        "guid": "2:69541",
+        "variants": {},
+        "childNode": []
+      },
+      {
+        "name": "矩形备份 5",
+        "guid": "2:69542",
+        "variants": {},
+        "childNode": []
+      },
+      {
+        "name": "矩形备份 12",
+        "guid": "2:69543",
+        "variants": {},
+        "childNode": []
+      },
+      {
+        "name": "矩形备份 13",
+        "guid": "2:69544",
+        "variants": {},
+        "childNode": []
+      }
+    ]
+  }
+}

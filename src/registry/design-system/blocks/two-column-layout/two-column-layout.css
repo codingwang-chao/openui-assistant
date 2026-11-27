@@ -1,0 +1,27 @@
+.two-column-layout {
+  /* Container fits two 160px cards + 8px gap */
+  --tcl-card-width: 160px;
+  --tcl-card-gap: 8px;
+
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  box-sizing: border-box;
+  font-family: "HarmonyHeiTi", "Geist Variable", sans-serif;
+}
+
+/* 区块标题 — Font/Subtitle_L/Medium，颜色 Light/font_primary */
+.two-column-layout__title {
+  font-size: var(--harmony-font-size-subtitle-l);
+  font-weight: var(--harmony-font-weight-subtitle-l);
+  color: var(--harmony-font-primary);
+  line-height: 1.4;
+  margin: 0;
+}
+
+/* 双列卡片容器 — flex 横向排列，间距 8px */
+.two-column-layout__cards {
+  display: flex;
+  flex-direction: row;
+  gap: var(--tcl-card-gap);
+}

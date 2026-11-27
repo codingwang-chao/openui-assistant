@@ -1,0 +1,44 @@
+{
+  "variantOptions": {
+    "属性 1": ["Hander bottom", "Hander top"]
+  },
+  "pixTreeNodes": [
+    {
+      "name": "Textselection-Hander bottom",
+      "guid": "5314:19590",
+      "variants": {},
+      "childNode": [
+        {
+          "name": "属性 1=Hander bottom",
+          "guid": "5314:19586",
+          "variants": {
+            "属性 1": "Hander bottom"
+          },
+          "childNode": [
+            {
+              "name": "合并",
+              "guid": "67:34909",
+              "variants": {},
+              "childNode": []
+            }
+          ]
+        },
+        {
+          "name": "属性 1=Hander top",
+          "guid": "5314:19580",
+          "variants": {
+            "属性 1": "Hander top"
+          },
+          "childNode": [
+            {
+              "name": "合并",
+              "guid": "67:34911",
+              "variants": {},
+              "childNode": []
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

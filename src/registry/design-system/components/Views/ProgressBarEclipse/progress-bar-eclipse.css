@@ -1,0 +1,87 @@
+/* ═══════════════════════════════════════════════════════
+   ProgressBarEclipse — Pixso 5338:1 / 5338:61
+
+   OFF: light circle bg + dark circle (moon) slides L→R + %
+   ON:  app icon bg + dark rx=12 rect + eclipse hole mask
+   ═══════════════════════════════════════════════════════ */
+
+.pbe {
+  position: relative;
+  width: 48px; height: 48px;
+  display: inline-flex;
+  align-items: center; justify-content: center;
+  flex-shrink: 0;
+  border-radius: 50%;
+  box-sizing: border-box;
+  overflow: hidden;
+}
+
+/* ── OFF ── */
+
+.pbe__sun {
+  position: absolute; inset: 0;
+  border-radius: 50%;
+  z-index: 0;
+  background: rgba(0, 0, 0, 0.047);
+}
+
+.pbe__moon-clip {
+  position: absolute; inset: 0;
+  border-radius: 50%;
+  overflow: hidden;
+  z-index: 1;
+}
+
+.pbe__moon {
+  position: absolute; top: 0;
+  width: 48px; height: 48px;
+  border-radius: 50%;
+  background: rgba(0, 0, 0, 0.098);
+}
+
+.pbe__pct {
+  position: relative; z-index: 2;
+  font-family: "HarmonyHeiTi", "Geist Variable", sans-serif;
+  font-size: 10px; font-weight: 400; line-height: 14px;
+  color: rgba(0, 0, 0, 0.4);
+}
+
+/* ── ON ── */
+
+/* ON container: no circle clip (rect rx=12 shows) */
+.pbe--on {
+  overflow: visible;
+  border-radius: 0;
+}
+
+/* L1: app icon — 36×36 centered, clipped to circle */
+.pbe__appicon {
+  position: absolute;
+  width: 36px; height: 36px;
+  top: 6px; left: 6px;
+  object-fit: cover;
+  z-index: 0;
+  clip-path: circle(50%);
+}
+
+.pbe__appicon--custom {
+  position: absolute; inset: 0; z-index: 2;
+  display: flex; align-items: center; justify-content: center;
+}
+
+/* L2: dark rounded rect rx=12 + sliding circular hole via mask-image.
+   Same eclipse hole logic as OFF moon. */
+.pbe__boolean {
+  position: absolute;
+  inset: 0;
+  width: 48px; height: 48px;
+  z-index: 1;
+  border-radius: 12px;
+  background: rgba(0, 0, 0, 0.6);
+  mask-repeat: no-repeat;
+  -webkit-mask-repeat: no-repeat;
+}
+
+/* Hide OFF in ON */
+.pbe--on .pbe__sun,
+.pbe--on .pbe__pct { display: none; }

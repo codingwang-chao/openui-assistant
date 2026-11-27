@@ -1,0 +1,113 @@
+/* ═══════════════════════════════════════════
+   Service List Card Block — 公共区列表卡片
+   从 services-me 页面拆分 (Pixso: item-id=47:175)
+   328×232, r=20, pad 4/12, bg white
+   ═══════════════════════════════════════════ */
+
+/* ── Container ── */
+.service-list-card {
+  width: 100%;
+  background: var(--harmony-comp-background-primary, #fff);
+  border-radius: 20px;
+  padding: 4px 12px;
+  box-sizing: border-box;
+}
+
+/* ── Row ── */
+.service-list-card__row {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  width: 100%;
+  height: 56px;
+  padding: 0;
+  gap: 12px;
+  box-sizing: border-box;
+}
+
+.service-list-card__row--clickable {
+  cursor: pointer;
+  border-radius: 12px;
+}
+
+.service-list-card__row--clickable:active {
+  background: var(--harmony-interactive-pressed, rgba(0, 0, 0, 0.08));
+}
+
+.service-list-card__row--clickable:focus-visible {
+  outline: 2px solid var(--harmony-interactive-focus, rgba(10, 89, 247, 0.4));
+  outline-offset: -2px;
+}
+
+/* ── Left Side ── */
+.service-list-card__left {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex: 1;
+  min-width: 0;
+}
+
+.service-list-card__icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 24px;
+  height: 24px;
+  flex-shrink: 0;
+  color: var(--harmony-icon-secondary, rgba(0, 0, 0, 0.6));
+}
+
+.service-list-card__icon svg {
+  width: 24px;
+  height: 24px;
+}
+
+.service-list-card__label {
+  font-size: 16px;
+  font-weight: 500;
+  line-height: 22px;
+  color: var(--harmony-font-primary, rgba(0, 0, 0, 0.898));
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+
+.service-list-card__badge {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--harmony-warning, rgba(232, 64, 38, 1));
+  flex-shrink: 0;
+}
+
+/* ── Right Side ── */
+.service-list-card__right {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  flex-shrink: 0;
+}
+
+.service-list-card__right-text {
+  font-size: 14px;
+  font-weight: 400;
+  line-height: 20px;
+  color: var(--harmony-font_secondary, rgba(0, 0, 0, 0.6));
+  white-space: nowrap;
+  text-align: right;
+}
+
+.service-list-card__chevron {
+  color: var(--harmony-icon-fourth, rgba(0, 0, 0, 0.2));
+  flex-shrink: 0;
+}
+
+/* ── Divider ── */
+.service-list-card__divider {
+  position: absolute;
+  bottom: 0;
+  left: 36px;
+  right: 0;
+  width: auto;
+}

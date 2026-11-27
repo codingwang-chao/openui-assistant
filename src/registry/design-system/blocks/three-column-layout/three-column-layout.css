@@ -1,0 +1,206 @@
+/* ===== 3列布局 Block ===== */
+/* Pixso: 组合 29026 (5:13571) — 412×240 */
+
+.three-column-layout {
+  display: flex;
+  flex-direction: column;
+  box-sizing: border-box;
+  font-family: "HarmonyHeiTi", "Geist Variable", sans-serif;
+}
+
+/* ===== Header — poi标题 (328×56, left=0, 无容器 padding) ===== */
+.three-column-layout__header {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  justify-content: space-between;
+  height: 56px;
+  width: 328px;
+}
+
+.three-column-layout__header-left {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  gap: 8px;
+}
+
+/* 标题 — Font/Subtitle_L/Medium: 18px / 500 / font_primary */
+.three-column-layout__title {
+  font-size: var(--harmony-font-size-subtitle-l); /* 18px */
+  font-weight: var(--harmony-font-weight-subtitle-l); /* 500 */
+  color: var(--harmony-font-primary); /* rgba(0,0,0,0.9) */
+  line-height: 1.33;
+  margin: 0;
+}
+
+.three-column-layout__source-icon {
+  width: 16px;
+  height: 16px;
+  object-fit: contain;
+}
+
+.three-column-layout__header-right {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  gap: 4px;
+}
+
+/* "查看全部" — Font/Body_M/Regular: 14px / 400 / font_secondary */
+.three-column-layout__view-all {
+  font-size: var(--harmony-font-size-body-m); /* 14px */
+  font-weight: var(--harmony-font-weight-body-m); /* 400 */
+  color: var(--harmony-font-secondary); /* rgba(0,0,0,0.6) */
+  line-height: 1.36;
+  margin: 0;
+  cursor: pointer;
+  background: none;
+  border: none;
+  padding: 0;
+}
+
+.three-column-layout__arrow {
+  width: 12px;
+  height: 24px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* ===== 卡片行 — 3×132px + 8px×2 gap = 412px，无左右 padding ===== */
+.three-column-layout__cards {
+  display: flex;
+  flex-direction: row;
+  gap: 8px;
+}
+
+/* ===== 卡片 — 132×182, 圆角 12px ===== */
+.three-column-layout__card {
+  width: 132px;
+  flex-shrink: 0;
+  background: var(--harmony-comp-background-primary); /* white */
+  border-radius: 12px;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  cursor: pointer;
+}
+
+/* 封面图 — 132×132, 四角圆角 12px */
+.three-column-layout__card-image {
+  width: 132px;
+  height: 132px;
+  object-fit: cover;
+  border-radius: 12px;
+  flex-shrink: 0;
+}
+
+/* 卡片标题区 — 底部 padding 12px（头像 bottom→卡片底 12px） */
+.three-column-layout__card-body {
+  display: flex;
+  flex-direction: column;
+  padding: 4px 8px 12px 8px;
+}
+
+/* 卡片标题 — Font/Body_M/Medium: 14px / 500 / font_primary, 单行截断 */
+.three-column-layout__card-title {
+  font-size: var(--harmony-font-size-body-m); /* 14px */
+  font-weight: var(--harmony-font-weight-subtitle-s); /* 500 */
+  color: var(--harmony-font-primary); /* rgba(0,0,0,0.9) */
+  line-height: 1.36;
+  margin: 0 0 2px 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+/* 来源行 — 头像 + 作者 + 点赞 */
+.three-column-layout__card-source {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  justify-content: space-between;
+  height: 24px;
+}
+
+.three-column-layout__card-source-left {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  gap: 4px;
+  min-width: 0;
+  flex: 1;
+}
+
+/* 来源头像 — 12×12 圆形 */
+.three-column-layout__card-avatar {
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  object-fit: cover;
+  flex-shrink: 0;
+}
+
+/* 作者名 — Font/Caption_M/Regular: 10px / 400 / font_secondary */
+.three-column-layout__card-author {
+  font-size: var(--harmony-font-size-caption-m); /* 10px */
+  font-weight: var(--harmony-font-weight-body-m); /* 400 */
+  color: var(--harmony-font-secondary); /* rgba(0,0,0,0.6) */
+  line-height: 1.4;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.three-column-layout__card-likes {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  gap: 2px;
+  flex-shrink: 0;
+}
+
+/* 心形图标 — 10×10, icon_secondary */
+.three-column-layout__card-heart {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* 点赞数 — Font/Caption_M/Regular: 10px / 400 / font_secondary */
+.three-column-layout__card-like-count {
+  font-size: var(--harmony-font-size-caption-m); /* 10px */
+  font-weight: var(--harmony-font-weight-body-m); /* 400 */
+  color: var(--harmony-font-secondary); /* rgba(0,0,0,0.6) */
+  line-height: 1.4;
+  text-align: right;
+}
+
+/* 视频标识 — 右上角 20×20, 半透明黑底 + 圆角 12px */
+.three-column-layout__card-video-badge {
+  position: absolute;
+  top: 8px;
+  right: 8px;
+  width: 20px;
+  height: 20px;
+  background: rgba(0, 0, 0, 0.4);
+  border-radius: 12px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 1;
+}
+
+/* 视频播放图标 — HM Symbol, 10px, icon_on_primary */
+.three-column-layout__card-video-icon {
+  font-family: "HMSymbol", sans-serif;
+  font-style: normal;
+  font-size: 10px;
+  color: rgba(255, 255, 255, 1);
+  line-height: 1;
+  text-rendering: geometricPrecision;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  font-variation-settings: "FILL" 1, "wght" 400, "GRAD" 0, "opsz" 24;
+}

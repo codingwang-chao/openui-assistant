@@ -1,0 +1,81 @@
+{
+  "variantOptions": {
+    "尺寸": ["Medium", "Small"],
+    "状态": ["Enabled", "Hover", "Pressed", "Focused", "Disabled"]
+  },
+  "pixTreeNodes": [
+    {
+      "name": "Select-Phone",
+      "guid": "5319:20144",
+      "variants": {},
+      "childNode": [
+        {
+          "name": "Select-Phone (Medium, Enabled)",
+          "guid": "5319:20105",
+          "variants": { "尺寸": "Medium", "状态": "Enabled" },
+          "childNode": []
+        },
+        {
+          "name": "Select-Phone (Medium, Hover)",
+          "guid": "5319:20126",
+          "variants": { "尺寸": "Medium", "状态": "Hover" },
+          "childNode": []
+        },
+        {
+          "name": "Select-Phone (Medium, Pressed)",
+          "guid": "5319:20138",
+          "variants": { "尺寸": "Medium", "状态": "Pressed" },
+          "childNode": []
+        },
+        {
+          "name": "Select-Phone (Medium, Focused)",
+          "guid": "5319:20115",
+          "variants": { "尺寸": "Medium", "状态": "Focused" },
+          "childNode": []
+        },
+        {
+          "name": "Select-Phone (Medium, Disabled)",
+          "guid": "5319:20095",
+          "variants": { "尺寸": "Medium", "状态": "Disabled" },
+          "childNode": []
+        },
+        {
+          "name": "Select-Phone (Small, Enabled)",
+          "guid": "5319:20100",
+          "variants": { "尺寸": "Small", "状态": "Enabled" },
+          "childNode": []
+        },
+        {
+          "name": "Select-Phone (Small, Hover)",
+          "guid": "5319:20120",
+          "variants": { "尺寸": "Small", "状态": "Hover" },
+          "childNode": []
+        },
+        {
+          "name": "Select-Phone (Small, Pressed)",
+          "guid": "5319:20132",
+          "variants": { "尺寸": "Small", "状态": "Pressed" },
+          "childNode": []
+        },
+        {
+          "name": "Select-Phone (Small, Focused)",
+          "guid": "5319:20110",
+          "variants": { "尺寸": "Small", "状态": "Focused" },
+          "childNode": []
+        },
+        {
+          "name": "Select-Phone (Small, Disabled)",
+          "guid": "5319:20090",
+          "variants": { "尺寸": "Small", "状态": "Disabled" },
+          "childNode": []
+        }
+      ]
+    }
+  ],
+  "_mcp_evidence": {
+    "get_node_dsl": "Success (itemId=5319:20144)",
+    "get_screenshot": "Success (itemId=5319:20144)",
+    "design_to_code": "Success (itemId=5319:20144, react) — batch cache expired, URLs unreachable",
+    "get_variants": "Failed — returned {}; variant tree reconstructed from get_node_dsl child frames (10 chip instances in 2-size × 5-state matrix, positions: Medium at left:45, Small at left:185.5; states at top:43/123/203/283/363)"
+  }
+}

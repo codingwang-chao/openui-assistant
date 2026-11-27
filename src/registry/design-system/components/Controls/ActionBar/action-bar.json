@@ -1,0 +1,55 @@
+{
+  "variantOptions": {
+    "Port": [
+      "ON",
+      "OFF"
+    ],
+    "个数": [
+      "3",
+      "5"
+    ]
+  },
+  "pixTreeNodes": {
+    "name": "Actionbar-Phone",
+    "guid": "5371:21687",
+    "variants": {},
+    "childNode": [
+      {
+        "name": "Port=ON,个数=3",
+        "guid": "5371:20895",
+        "variants": {
+          "Port": "ON",
+          "个数": "3"
+        },
+        "childNode": []
+      },
+      {
+        "name": "Port=OFF,个数=3",
+        "guid": "5371:20912",
+        "variants": {
+          "Port": "OFF",
+          "个数": "3"
+        },
+        "childNode": []
+      },
+      {
+        "name": "Port=OFF,个数=5",
+        "guid": "5371:20929",
+        "variants": {
+          "Port": "OFF",
+          "个数": "5"
+        },
+        "childNode": []
+      },
+      {
+        "name": "Port=ON,个数=5",
+        "guid": "5371:20956",
+        "variants": {
+          "Port": "ON",
+          "个数": "5"
+        },
+        "childNode": []
+      }
+    ]
+  }
+}

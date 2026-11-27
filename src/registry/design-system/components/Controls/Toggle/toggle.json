@@ -1,0 +1,209 @@
+{
+  "variantOptions": {
+    "状态": ["Enabled", "Hover", "Pressed", "Focus", "Disabled"],
+    "类型": ["Selected", "Unselected"]
+  },
+  "pixTreeNodes": [
+    {
+      "name": "状态=Enabled,类型=Selected",
+      "guid": "320:12220",
+      "variants": { "状态": "Enabled", "类型": "Selected" },
+      "childNode": [
+        {
+          "name": "矩形 7",
+          "guid": "320:12222",
+          "variants": {},
+          "childNode": []
+        },
+        {
+          "name": "🔤Text",
+          "guid": "320:12221",
+          "variants": {},
+          "childNode": []
+        }
+      ]
+    },
+    {
+      "name": "状态=Hover,类型=Selected",
+      "guid": "320:12227",
+      "variants": { "状态": "Hover", "类型": "Selected" },
+      "childNode": [
+        {
+          "name": "矩形 7",
+          "guid": "320:12230",
+          "variants": {},
+          "childNode": []
+        },
+        {
+          "name": "🔤Text",
+          "guid": "320:12229",
+          "variants": {},
+          "childNode": []
+        },
+        {
+          "name": "Rectangle 2",
+          "guid": "320:12228",
+          "variants": {},
+          "childNode": []
+        }
+      ]
+    },
+    {
+      "name": "状态=Pressed,类型=Selected",
+      "guid": "320:12231",
+      "variants": { "状态": "Pressed", "类型": "Selected" },
+      "childNode": [
+        {
+          "name": "矩形 7",
+          "guid": "320:12234",
+          "variants": {},
+          "childNode": []
+        },
+        {
+          "name": "🔤Text",
+          "guid": "320:12233",
+          "variants": {},
+          "childNode": []
+        },
+        {
+          "name": "Rectangle 2",
+          "guid": "320:12232",
+          "variants": {},
+          "childNode": []
+        }
+      ]
+    },
+    {
+      "name": "状态=Focus,类型=Selected",
+      "guid": "320:12223",
+      "variants": { "状态": "Focus", "类型": "Selected" },
+      "childNode": [
+        {
+          "name": "矩形 7",
+          "guid": "320:12226",
+          "variants": {},
+          "childNode": []
+        },
+        {
+          "name": "🔤Text",
+          "guid": "320:12225",
+          "variants": {},
+          "childNode": []
+        },
+        {
+          "name": "路径",
+          "guid": "320:12224",
+          "variants": {},
+          "childNode": []
+        }
+      ]
+    },
+    {
+      "name": "状态=Disabled,类型=Selected",
+      "guid": "320:12217",
+      "variants": { "状态": "Disabled", "类型": "Selected" },
+      "childNode": [
+        {
+          "name": "矩形 7",
+          "guid": "320:12219",
+          "variants": {},
+          "childNode": []
+        },
+        {
+          "name": "🔤Text",
+          "guid": "320:12218",
+          "variants": {},
+          "childNode": []
+        }
+      ]
+    },
+    {
+      "name": "状态=Enabled,类型=Unselected",
+      "guid": "320:12237",
+      "variants": { "状态": "Enabled", "类型": "Unselected" },
+      "childNode": [
+        {
+          "name": "🔤Text",
+          "guid": "320:12238",
+          "variants": {},
+          "childNode": []
+        }
+      ]
+    },
+    {
+      "name": "状态=Hover,类型=Unselected",
+      "guid": "320:12242",
+      "variants": { "状态": "Hover", "类型": "Unselected" },
+      "childNode": [
+        {
+          "name": "🔤Text",
+          "guid": "320:12244",
+          "variants": {},
+          "childNode": []
+        },
+        {
+          "name": "Rectangle 2",
+          "guid": "320:12243",
+          "variants": {},
+          "childNode": []
+        }
+      ]
+    },
+    {
+      "name": "状态=Pressed,类型=Unselected",
+      "guid": "320:12245",
+      "variants": { "状态": "Pressed", "类型": "Unselected" },
+      "childNode": [
+        {
+          "name": "🔤Text",
+          "guid": "320:12247",
+          "variants": {},
+          "childNode": []
+        },
+        {
+          "name": "Rectangle 2",
+          "guid": "320:12246",
+          "variants": {},
+          "childNode": []
+        }
+      ]
+    },
+    {
+      "name": "状态=Focus,类型=Unselected",
+      "guid": "320:12239",
+      "variants": { "状态": "Focus", "类型": "Unselected" },
+      "childNode": [
+        {
+          "name": "🔤Text",
+          "guid": "320:12241",
+          "variants": {},
+          "childNode": []
+        },
+        {
+          "name": "路径",
+          "guid": "320:12240",
+          "variants": {},
+          "childNode": []
+        }
+      ]
+    },
+    {
+      "name": "状态=Disabled,类型=Unselected",
+      "guid": "320:12235",
+      "variants": { "状态": "Disabled", "类型": "Unselected" },
+      "childNode": [
+        {
+          "name": "🔤Text",
+          "guid": "320:12236",
+          "variants": {},
+          "childNode": []
+        }
+      ]
+    }
+  ],
+  "_mcp_evidence": {
+    "get_node_dsl": "Success (itemId=5319:20089)",
+    "get_screenshot": "Success (itemId=5319:20089)",
+    "get_variants": "Failed — returned {}; variant tree reconstructed from get_node_dsl pixComponentTreeDslNodes"
+  }
+}

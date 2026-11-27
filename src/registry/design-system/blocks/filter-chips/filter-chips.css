@@ -1,0 +1,56 @@
+/* ============================================================
+   FilterChips 筛选标签块样式
+   提取自 ServicesCategories 页面 (itemId=36:41326)
+   ============================================================ */
+
+/* ─── Block Container ─── */
+.filter-chips {
+  padding: 12px 0 0 16px;
+}
+
+/* ─── Filter Row ─── */
+.filter-chips__row {
+  display: flex;
+  flex-wrap: nowrap;
+  gap: 8px;
+  margin-bottom: 12px;
+  overflow: hidden;
+  width: 344px;
+}
+
+/* ─── Filter Chip ─── */
+.filter-chips__chip {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  height: 36px;
+  width: 72px;
+  padding: 8px 16px;
+  border-radius: 21px;
+  border: none;
+  font-size: 14px;
+  font-weight: 400;
+  line-height: 19px;
+  letter-spacing: 0;
+  font-family: inherit;
+  cursor: pointer;
+  white-space: nowrap;
+  user-select: none;
+  transition:
+    background-color 160ms ease,
+    color 160ms ease;
+  box-sizing: border-box;
+  flex-shrink: 0;
+}
+
+/* Active chip — orange bg, white text */
+.filter-chips__chip--active {
+  background: rgb(255, 117, 0);
+  color: rgba(255, 255, 255, 1);
+}
+
+/* Inactive chip — semi-transparent white on dark */
+.filter-chips__chip--inactive {
+  background: rgba(255, 255, 255, 0.1);
+  color: rgba(255, 255, 255, 0.9);
+}

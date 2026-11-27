@@ -1,0 +1,84 @@
+/* Card — Harmony Design System
+   Pixso source: https://pixso.cn/app/design/HA_e8I2mE7Oa0b5ZoeokSA?item-id=5322:613
+   DSL 证据:
+   - fillPaints: Light/comp_background_list_card → rgba(255,255,255,1) → --harmony-comp-background-list-card
+   - cornerRadius: 20px
+   - Icon Button bg: Light/comp_background_tertiary → rgba(0,0,0,0.047) → --harmony-comp-background-tertiary */
+
+.hm-card {
+  position: relative;
+  overflow: hidden;
+  border-radius: 20px;
+  background-color: var(--harmony-comp-background-list-card);
+}
+
+/* ---- 尺寸变体 ----
+   宽度是网格常量（328 全宽 / 156 半宽）；高度是 DSL 视觉基线的最小值，
+   空内容保持基线，P0/P1 文本超出时向下扩展、不得裁切（见 card.md 文字优先级）。 */
+
+.hm-card--max {
+  width: 328px;
+  min-height: 496px;
+}
+
+.hm-card--larger {
+  width: 328px;
+  min-height: 328px;
+}
+
+.hm-card--medium {
+  width: 328px;
+  min-height: 156px;
+}
+
+.hm-card--small {
+  width: 156px;
+  min-height: 156px;
+}
+
+.hm-card--mini {
+  width: 328px;
+  min-height: 56px;
+}
+
+/* ---- Icon Button ---- */
+
+.hm-card__icon-button {
+  position: absolute;
+  right: 12px;
+  bottom: 12px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 32px;
+  height: 32px;
+  border-radius: 999px;
+  isolation: isolate;
+}
+
+.hm-card__icon-button--left {
+  right: auto;
+  left: 12px;
+  bottom: auto;
+  top: 12px;
+}
+
+.hm-card__icon-button--right {
+  right: 12px;
+  left: auto;
+  bottom: auto;
+  top: 12px;
+}
+
+.hm-card__icon-button-bg {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  border-radius: 999px;
+  background-color: var(--harmony-comp-background-tertiary);
+}
+
+.hm-card__icon-glyph {
+  position: relative;
+  z-index: 1;
+}

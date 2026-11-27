@@ -1,0 +1,96 @@
+{
+  "variantOptions": {},
+  "pixTreeNodes": [
+    {
+      "name": "评分卡片-详细",
+      "guid": "22:12494",
+      "variants": {},
+      "childNode": [
+        {
+          "name": "组合 541",
+          "guid": "22:12495",
+          "variants": {},
+          "childNode": [
+            {
+              "name": "Container/Cardview/Phone/Basic",
+              "guid": "22:12496",
+              "variants": {},
+              "childNode": [
+                {
+                  "name": "Card/light",
+                  "guid": "4:4086",
+                  "variants": {},
+                  "childNode": []
+                }
+              ]
+            },
+            {
+              "name": "组合 1346",
+              "guid": "22:12497",
+              "variants": {},
+              "childNode": [
+                { "name": "app/40", "guid": "22:12499", "variants": {}, "childNode": [] },
+                { "name": "Mask", "guid": "22:12514", "variants": {}, "childNode": [] },
+                { "name": "大众点评网友", "guid": "22:12500", "variants": {}, "childNode": [] },
+                {
+                  "name": "组合 1345",
+                  "guid": "22:12501",
+                  "variants": {},
+                  "childNode": [
+                    {
+                      "name": "组合 1344",
+                      "guid": "22:12502",
+                      "variants": {},
+                      "childNode": [
+                        { "name": "Ranking/star", "guid": "22:12503", "variants": {}, "childNode": [] },
+                        { "name": "Ranking/star备份", "guid": "22:12504", "variants": {}, "childNode": [] },
+                        { "name": "Selection/Rating/Phone/Star_activited", "guid": "22:12505", "variants": {}, "childNode": [] },
+                        { "name": "Ranking/star备份 2", "guid": "22:12506", "variants": {}, "childNode": [] },
+                        { "name": "Ranking/star备份 4", "guid": "22:12507", "variants": {}, "childNode": [] }
+                      ]
+                    },
+                    { "name": "很不错", "guid": "22:12508", "variants": {}, "childNode": [] }
+                  ]
+                },
+                { "name": "精选 badge", "guid": "22:12510", "variants": {}, "childNode": [] },
+                { "name": "来自大众点评", "guid": "22:12513", "variants": {}, "childNode": [] }
+              ]
+            },
+            {
+              "name": "评论内容",
+              "guid": "22:12515",
+              "variants": {},
+              "childNode": []
+            },
+            {
+              "name": "组合 1343",
+              "guid": "22:12516",
+              "variants": {},
+              "childNode": [
+                { "name": "图片 1", "guid": "22:12517", "variants": {}, "childNode": [] },
+                { "name": "图片 2", "guid": "22:12518", "variants": {}, "childNode": [] },
+                { "name": "图片 3", "guid": "22:12519", "variants": {}, "childNode": [] }
+              ]
+            },
+            {
+              "name": "组合 1342",
+              "guid": "22:12520",
+              "variants": {},
+              "childNode": [
+                { "name": "日期", "guid": "22:12522", "variants": {}, "childNode": [] },
+                { "name": "ic/add", "guid": "22:12523", "variants": {}, "childNode": [] }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "_mcp_evidence": {
+    "get_node_dsl": "Success (itemId=22:12494)",
+    "get_screenshot": "Success (itemId=22:12494)",
+    "get_variants": "{} — 非组件集节点，无变体属性",
+    "get_all_components": "[] — 当前 Pixso 文档无远程组件库返回",
+    "design_to_code": "资源过期（Invalid batch timestamp），降级至 DSL+截图"
+  }
+}

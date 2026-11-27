@@ -1,0 +1,58 @@
+/* ═══════════════════════════════════════════
+   Common Services Block — 常用服务宫格卡片
+   从 services-me 页面拆分 (Pixso: item-id=36:3670)
+   ═══════════════════════════════════════════ */
+
+/* ── Container ── */
+.common-services {
+  padding: 4px 12px;
+  background-color: var(--harmony-comp-background-primary, #fff);
+  border-radius: 20px;
+  min-height: 232px;
+  width: 328px;
+  box-sizing: border-box;
+}
+
+/* ── Title ── */
+.common-services__title {
+  font-size: var(--harmony-font-size-subtitle-l, 18px);
+  font-weight: var(--harmony-font-weight-subtitle-l, 500);
+  line-height: 24px;
+  color: var(--harmony-font-primary);
+  margin: 0;
+  padding: 12px 0 8px;
+}
+
+/* ── Grid ── */
+.common-services__grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 4px;
+}
+
+/* ── Item ── */
+.common-services__item {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  padding: 12px 4px;
+  background: none;
+  border: none;
+  cursor: pointer;
+  border-radius: 12px;
+  transition: background-color 0.15s ease;
+  color: var(--harmony-icon-primary);
+}
+
+.common-services__item:active {
+  background-color: var(--harmony-interactive-pressed);
+}
+
+/* ── Label ── */
+.common-services__label {
+  font-size: 12px;
+  line-height: 16px;
+  color: var(--harmony-font-primary);
+  text-align: center;
+}

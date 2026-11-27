@@ -1,0 +1,139 @@
+{
+  "$schema": "../../../blocks-specs/schemas/blocks.schema.json",
+  "variantOptions": {
+    "左侧艺人": ["ROSÉ"],
+    "右侧艺人": ["Bruno Mars"],
+    "作品列表": ["4 artwork cards", "custom artwork cards"]
+  },
+  "pixTreeNodes": [
+    {
+      "name": "Artist Search Result Card",
+      "guid": "138:53",
+      "variants": {
+        "size": "656×242",
+        "background": "transparent",
+        "backplate": "none"
+      },
+      "childNode": [
+        {
+          "name": "搜索结果歌手卡",
+          "guid": "138:53:eyebrow",
+          "variants": {
+            "text": "搜索结果歌手卡",
+            "fontSize": "13px",
+            "color": "#b6b6b6"
+          },
+          "childNode": []
+        },
+        {
+          "name": "avatar1",
+          "guid": "138:53:avatar1",
+          "variants": {
+            "asset": "assets/avatar1.png",
+            "size": "48×48",
+            "position": "left 0 top 36"
+          },
+          "childNode": []
+        },
+        {
+          "name": "left artist text",
+          "guid": "138:53:left-artist-text",
+          "variants": {
+            "name": "歌手： ROSÉ",
+            "meta": "歌曲: 491 | 专辑: 37",
+            "font": "name 16px/21px medium, meta 12px/16px regular",
+            "position": "left 60 top 47"
+          },
+          "childNode": []
+        },
+        {
+          "name": "avatar2",
+          "guid": "138:53:avatar2",
+          "variants": {
+            "asset": "assets/avatar2.png",
+            "size": "48×48",
+            "position": "left 336 top 36"
+          },
+          "childNode": []
+        },
+        {
+          "name": "right artist text",
+          "guid": "138:53:right-artist-text",
+          "variants": {
+            "name": "Bruno Mars",
+            "meta": "歌曲: 491 | 专辑: 37",
+            "font": "name 16px/21px medium, meta 12px/16px regular",
+            "position": "left 396 top 47"
+          },
+          "childNode": []
+        },
+        {
+          "name": "album card row",
+          "guid": "138:53:albums",
+          "variants": {
+            "count": "4",
+            "cardSize": "104×104",
+            "gap": "8px",
+            "top": "96px",
+            "avatarGap": "12px",
+            "titleFont": "14px/19px",
+            "label": "28×16, 10px/14px medium caption, top 2 right 2, radius 2px 6px 2px 6px, fill rgba(255,255,255,.3) + rgba(0,0,0,.3)",
+            "playCount": "20px HM Symbol icon + 10px caption, bottom 4 left 4"
+          },
+          "childNode": [
+            {
+              "name": "album1.png",
+              "guid": "138:53:album1",
+              "variants": {
+                "label": "歌单",
+                "playCount": "234万",
+                "title": "不要睡了起来嗨 APT.APT."
+              },
+              "childNode": []
+            },
+            {
+              "name": "album2.png",
+              "guid": "138:53:album2",
+              "variants": {
+                "label": "专辑",
+                "playCount": "234万",
+                "title": "ROSE《rosie》"
+              },
+              "childNode": []
+            },
+            {
+              "name": "album3.png",
+              "guid": "138:53:album3",
+              "variants": {
+                "label": "歌单",
+                "playCount": "234万",
+                "title": "KPOP嗨起来的洗脑节奏"
+              },
+              "childNode": []
+            },
+            {
+              "name": "album4.png",
+              "guid": "138:53:album4",
+              "variants": {
+                "label": "歌单",
+                "playCount": "234万",
+                "title": "不要睡了起来嗨 APT...."
+              },
+              "childNode": []
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "_meta": {
+    "source": "Pixso node URL: https://pixso.cn/app/design/KXylddm-EMqGBCzGr6ZZgQ?item-id=138:53",
+    "mcp_calls": [
+      "take_screenshot(nodeId=138:53) → success, image/png, 672×218",
+      "design_to_code(clientFrameworks=react, guids=[138:53]) → success, batch 1782784307301",
+      "get_screenshot(clientFrameworks=react, guid=138:53) → success, screenshot omits text layers",
+      "get_node_dsl(clientFrameworks=react, guid=138:53) → success"
+    ],
+    "reconstruction_basis": "Pixso DSL/design_to_code for measurable geometry and text styles; user-provided full screenshot for the missing title/artist text layers in get_screenshot. Existing Component reuse: Badge for artwork labels, HMSymbolIcon for play icon."
+  }
+}

@@ -1,0 +1,126 @@
+/* Top Songs — Pixso item-id: 100:59786
+   White chart card with ranked song list. */
+
+.top-songs {
+  --top-songs-card-bg: #ffffff;
+  --top-songs-text: #111114;
+  --top-songs-rank-muted: #999999;
+  --top-songs-brand: #ff2f64;
+  --top-songs-new: #ff9500;
+
+  box-sizing: border-box;
+  width: 244px;
+  height: 852px;
+  padding: 28px 12px 0;
+  overflow: hidden;
+  color: var(--top-songs-text);
+  background: var(--top-songs-card-bg);
+  border-radius: 16px;
+  font-family: "HarmonyHeiTi", "HarmonyOS Sans", "PingFang SC", system-ui, sans-serif;
+}
+
+.top-songs,
+.top-songs * {
+  box-sizing: border-box;
+}
+
+.top-songs__header {
+  display: flex;
+  align-items: center;
+  height: 24px;
+  margin-bottom: 26px;
+}
+
+.top-songs__title {
+  margin: 0;
+  color: var(--top-songs-text);
+  font-size: 19px;
+  font-weight: 800;
+  line-height: 24px;
+  letter-spacing: 0;
+}
+
+.top-songs__play {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 24px;
+  height: 24px;
+  margin-left: 12px;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: var(--top-songs-brand);
+  cursor: pointer;
+}
+
+.top-songs__play:active {
+  transform: scale(0.96);
+}
+
+.top-songs__play-glyph {
+  color: #ffffff;
+}
+
+.top-songs__list {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.top-songs__row {
+  display: flex;
+  align-items: center;
+  min-width: 0;
+  height: 24px;
+}
+
+.top-songs__rank {
+  flex: 0 0 26px;
+  color: var(--top-songs-rank-muted);
+  font-size: 16px;
+  font-weight: 400;
+  line-height: 24px;
+  letter-spacing: 0;
+  text-align: left;
+}
+
+.top-songs__rank--top {
+  color: var(--top-songs-brand);
+  font-weight: 700;
+}
+
+.top-songs__name {
+  display: block;
+  min-width: 0;
+  max-width: 166px;
+  overflow: hidden;
+  color: var(--top-songs-text);
+  font-size: 16px;
+  font-weight: 400;
+  line-height: 24px;
+  letter-spacing: 0;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.top-songs__tag.harmony-badge {
+  --badge-bg: var(--top-songs-brand);
+  --badge-fg: #ffffff;
+  --badge-height: 16px;
+  --badge-min-width: 16px;
+  --badge-padding-x: 0;
+  --badge-radius: 5px;
+  --badge-font-size: 11px;
+  --badge-font-weight: 700;
+  --badge-line-height: 16px;
+  margin-left: 4px;
+}
+
+.top-songs__tag--new.harmony-badge {
+  --badge-bg: var(--top-songs-new);
+}

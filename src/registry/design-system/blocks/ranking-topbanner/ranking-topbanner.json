@@ -1,0 +1,144 @@
+{
+  "$schema": "../../blocks-specs/schemas/blocks.schema.json",
+  "variantOptions": {
+    "主标题": ["综合排行榜", "热播榜"],
+    "页面标题": ["综合排行榜", "热播榜", ""],
+    "页面副标题": ["排行榜", "热播"]
+  },
+  "pixTreeNodes": [
+    {
+      "name": "frame-59_497 (排行榜头图容器)",
+      "guid": "59:497",
+      "variants": {},
+      "childNode": [
+        {
+          "name": "StatusBar (Dark)",
+          "guid": "69:273",
+          "variants": { "ColorMode": "Dark" },
+          "childNode": [
+            {
+              "name": "Cell (信号, 类型=1)",
+              "guid": "2:59740",
+              "variants": {},
+              "childNode": []
+            },
+            {
+              "name": "Wifi",
+              "guid": "2:59742",
+              "variants": {},
+              "childNode": []
+            }
+          ]
+        },
+        {
+          "name": "TitleBarsecondarypagePhone",
+          "guid": "69:333",
+          "variants": { "visible_6_1": false },
+          "childNode": [
+            {
+              "name": "Iconwithtitle (left/back section)",
+              "guid": "2:60397",
+              "variants": { "visible_6_1": true },
+              "childNode": [
+                {
+                  "name": "IconButton (back) 40×40",
+                  "guid": "2:60400",
+                  "variants": { "尺寸": "40" },
+                  "childNode": [
+                    {
+                      "name": "Chevronbackward icon",
+                      "guid": "2:59828",
+                      "variants": {},
+                      "childNode": []
+                    }
+                  ]
+                },
+                {
+                  "name": "Title slot (2:60402)",
+                  "guid": "2:60402",
+                  "variants": {},
+                  "childNode": []
+                },
+                {
+                  "name": "Subtitle slot (2:60403)",
+                  "guid": "2:60403",
+                  "variants": {},
+                  "childNode": []
+                }
+              ]
+            },
+            {
+              "name": "Items (right section, Icon=1)",
+              "guid": "2:60398",
+              "variants": { "Icon": "1" },
+              "childNode": [
+                {
+                  "name": "IconButton (items) 40×40",
+                  "guid": "2:60406",
+                  "variants": { "尺寸": "40" },
+                  "childNode": [
+                    {
+                      "name": "Ic (HM Symbol icon)",
+                      "guid": "2:59828",
+                      "variants": {},
+                      "childNode": []
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "name": "#illustration_title (69:225, 221.25×63.45px)",
+          "guid": "69:225",
+          "variants": {},
+          "childNode": [
+            {
+              "name": "编组 6 — icon_font 69:226 (fill_container × 58.85px)",
+              "guid": "69:226",
+              "variants": {},
+              "childNode": [
+                {
+                  "name": "Left wheat vector 69:227 (24×59, left=0)",
+                  "guid": "69:227",
+                  "variants": {},
+                  "childNode": []
+                },
+                {
+                  "name": "Right wheat vector 69:249 (24×59, left=197)",
+                  "guid": "69:249",
+                  "variants": {},
+                  "childNode": []
+                }
+              ]
+            },
+            {
+              "name": "Title: 综合排行榜 (69:271, 30px/900, #E0AF89, LS:1, 154×44)",
+              "guid": "69:271",
+              "variants": {},
+              "childNode": []
+            },
+            {
+              "name": "Desc: -根据榜单实时热度得出排名- (69:272, 12px/400, LH:17, LS:1, #E0AF89×0.6, 166×17)",
+              "guid": "69:272",
+              "variants": {},
+              "childNode": []
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "_meta": {
+    "source": "Pixso MCP query_nodes (guid: 69:225, #illustration_title) + get_screenshot",
+    "query_nodes_result": "成功 — 69:225 group 221.25×63.45, 69:226 icon_font 58.85px, 69:271/69:272 text",
+    "get_screenshot_result": "成功 — 124KB base64 PNG 真值截图 (69:225)",
+    "design_to_code_result": "成功 — Frame_59_497.tsx (原始实现参考)",
+    "session_id": "1893adbd-af82-4067-a5eb-2e5272cb4c73",
+    "batch_id": "1782368745605",
+    "updated_item_id": "69:225",
+    "key_change": "麦穗 69:226 在 Pixso 中为 icon_font 类型，render 为 SVG 矢量对 69:227+69:249",
+    "container_correction": "221.25×63.45px (was 221×59px)"
+  }
+}

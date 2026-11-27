@@ -1,0 +1,254 @@
+/*
+ * design-system Block 在 HOS7 页面里的容器。
+ *
+ * Block 是按 360px 手机整屏画的，而 AppShell 的内容区已经留了 16px 页边距，
+ * 所以这里统一处理「328 直接放、360 用负边距顶出去」两种情况。
+ * 注意：这些 className 只服务于 src/lib/ds/blocks.tsx 里的包装。
+ */
+
+.ds-block {
+  display: block;
+  min-width: 0;
+}
+
+/* 根节点本身是 360px 的整屏区块：抵消 AppShell 的 16px 页边距。 */
+.ds-block--bleed {
+  margin-inline: -16px;
+}
+
+/*
+ * Block 被放进 Row / Card 这类有自己内边距的容器时，负边距会把它顶出屏幕。
+ * 整屏宽的 Block 本来就该直接放在 AppShell 的 children 里，这里只做兜底。
+ */
+.hos7-row .ds-block--bleed,
+.hos7-row .ds-block--dark {
+  margin-inline: 0;
+}
+
+/* 比 328 略宽（如 352px 的迷你播放器），在整屏里居中。 */
+.ds-block--center {
+  display: flex;
+  justify-content: center;
+}
+
+/*
+ * 片段型 Block：原稿只是页面里的一块（244px 的小卡、678px 的搜索面板等），
+ * 固定宽高是从截图还原出来的，直接放进页面会变成一条窄柱或一大片空白。
+ * 这里统一拉满内容宽度、让高度跟随数据。
+ */
+.ds-block--fit > * {
+  width: 100%;
+  height: auto;
+}
+
+/* TopSongs 原稿是 244×852 的白底榜单卡，补齐底部内边距后按内容收高。 */
+.ds-block--fit .top-songs {
+  width: 100%;
+  height: auto;
+  padding: 28px 12px 24px;
+}
+
+/*
+ * MusicSuggestList 原稿是搜索联想浮层（360×678），行号用绝对定位写死。
+ * 当普通列表用时改成正常流：容器不再裁剪，行高保持不变，actions / 分割线
+ * 相对每一行定位。
+ */
+.ds-block--fit .music-searching-result-list {
+  width: 100%;
+  height: auto;
+  overflow: visible;
+}
+
+.ds-block--fit .music-searching-result-list__clip {
+  position: static;
+  width: 100%;
+  height: auto;
+  overflow: visible;
+}
+
+.ds-block--fit .music-searching-result-list__rows {
+  position: static;
+  width: 100%;
+  padding: 18px 16px 4px;
+}
+
+.ds-block--fit .music-searching-result-list__row {
+  position: relative;
+  width: 100%;
+}
+
+.ds-block--fit .music-searching-result-list__row:nth-child(n) {
+  top: 0;
+}
+
+/*
+ * MusicResultList 原稿是 450px 的滚动区，行用绝对定位排布。
+ * 放进页面后去掉内层滚动，行改成正常流，数据少时不会留下半屏空白。
+ */
+.ds-block--fit .music-search-completed-result-list {
+  width: 100%;
+  height: auto;
+  overflow: visible;
+}
+
+.ds-block--fit .music-search-completed-result-list__header {
+  width: 100%;
+}
+
+.ds-block--fit .music-search-completed-result-list__rows {
+  position: static;
+  width: 100%;
+  height: auto;
+}
+
+.ds-block--fit .music-search-completed-result-list__row {
+  position: relative;
+  width: 100%;
+}
+
+.ds-block--fit .music-search-completed-result-list__row:nth-child(n) {
+  top: 0;
+}
+
+/* 迷你播放器吸在内容区底部（标签栏上方），滚动时保持可见。
+ * 底色用页面背景，避免半透明悬浮在列表文字上看起来重叠。 */
+.ds-block--sticky {
+  position: sticky;
+  bottom: calc(var(--hos7-tabbar-clearance, 0px) + 8px);
+  z-index: 150;
+  padding-block: 6px 4px;
+  background: var(--hos7-bg, #f1f3f5);
+}
+
+/*
+ * RecentGrid 原稿按两行铺满 422px。数据少时卡片只有一行，
+ * min-height 会留出半屏空白，这里让高度跟着网格走。
+ */
+.ds-block--center .rwgc {
+  min-height: 0;
+}
+
+/* ServiceGrid 原稿 232px 是两行的高度，只有 4 项时收回。 */
+.ds-block--fit .common-services {
+  min-height: 0;
+}
+
+/* 半模态抽屉需要一块有高度的定位舞台，抽屉自己贴底。 */
+.ds-block--sheet {
+  position: relative;
+  height: 520px;
+  margin-inline: -16px;
+  overflow: hidden;
+  border-radius: 20px;
+  background: linear-gradient(180deg, #e6f4fb 0%, #c6e6f1 100%);
+}
+
+/*
+ * 有几个 Block 默认是「深色页面上的白色文字」，但根节点本身没有背景色。
+ * 单独放在浅色 HOS7 页面里会看不见文字，所以给它们铺一层深色底。
+ * 负边距把它拉成全屏宽，子节点居中，328 宽的 Block 两边仍留 16px。
+ */
+.ds-block--dark {
+  margin-inline: -16px;
+  padding-block: 12px;
+  background: #18181a;
+  color: #fff;
+}
+
+.ds-block--dark > * {
+  margin-inline: auto;
+}
+
+/* 原稿的会员/类型徽章都按固定宽度排版（24px、28px），只够 3 个字母或 2 个汉字。
+ * 真传入更长的文字会溢出并压到后面的歌名上，这里放宽成自适应宽度。 */
+.ds-block .music-search-completed-result-list__vip.harmony-badge,
+.ds-block .music-search-completed-result-list__source.harmony-badge {
+  width: auto;
+  padding-inline: 4px;
+  white-space: nowrap;
+}
+
+.ds-block .music-search-completed-result-list__vip.harmony-badge {
+  min-width: 24px;
+}
+
+.ds-block .music-search-completed-result-list__source.harmony-badge {
+  min-width: 28px;
+}
+
+/* MusicSuggestList 的会员/音效徽章同理。 */
+.ds-block .music-searching-result-list__vip.harmony-badge,
+.ds-block .music-searching-result-list__spatial.harmony-badge {
+  width: auto;
+  padding-inline: 4px;
+  white-space: nowrap;
+}
+
+.ds-block .music-searching-result-list__vip.harmony-badge {
+  min-width: 24px;
+}
+
+.ds-block .music-searching-result-list__spatial.harmony-badge {
+  min-width: 48px;
+}
+
+/* 原稿按 656px 画的卡片，等比缩到手机宽度。深色页面背景一起补上。 */
+.ds-block--scaled {
+  height: 121px;
+  overflow: hidden;
+  border-radius: 12px;
+  background: #18181a;
+}
+
+.ds-block--scaled > * {
+  transform: scale(0.5);
+  transform-origin: top left;
+}
+
+/*
+ * 榜单列表的源码把 min-height 写成整页高度（1464px），
+ * 用几条数据演示时会拖出很长的空白，这里在容器内收回。
+ */
+.ds-block--bleed .ranking-list {
+  min-height: 0;
+}
+
+/*
+ * MusicRecommend 原稿按 428px 画（3 张 130px 卡片），手机上应该只露出
+ * 两张半、靠内部横滑看第三张。它在负边距容器里改成 100%（360px）。
+ */
+.ds-block--bleed .music-recommended {
+  width: 100%;
+}
+
+/*
+ * RankingBanner 自带状态栏和标题栏（它原本是一整屏的榜单首图）。
+ * 放进 AppShell 后会和 AppShell 的 chrome 重复，这里只保留插图和金色标题。
+ */
+.ds-block--nochrome .rtb02-header-statusbar,
+.ds-block--nochrome .rtb02-header-titlebar {
+  display: none;
+}
+
+/* 去掉自带 chrome 后，237px 的原稿高度会留出一大块空白，只保留插图高度。 */
+.ds-block--nochrome .rtb02-header {
+  height: 150px;
+}
+
+.ds-block--nochrome .rtb02-header-bg {
+  height: 150px;
+}
+
+/* 麦穗比标题高 19px，会压到下面那行描述上；把描述往下让开。 */
+.ds-block--nochrome .rtb02-header-desc {
+  margin-top: 22px;
+}
+
+/*
+ * 几个深色区块在浅色页面里会显得像突然断了一块，
+ * 给它们补上和原稿一致的圆角，边界更自然。
+ */
+.ds-block--bleed .top-banner,
+.ds-block--bleed .top-banner-2 {
+  border-radius: 0 0 24px 24px;
+}

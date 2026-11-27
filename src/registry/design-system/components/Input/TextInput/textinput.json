@@ -1,0 +1,299 @@
+{
+  "variantOptions": {
+    "类型": [
+      "textinput-box-phone",
+      "textinput-muti-phone",
+      "textinput-none-phone",
+      "textinput-single line-2in1",
+      "textinput-multi line-2in1",
+      "textinput-withscrollbar-2in1",
+      "textinput-box-2in1",
+      "textinput-multi-2in1"
+    ],
+    "状态": [
+      "Normal",
+      "Hover",
+      "Focus",
+      "Typing",
+      "Actived",
+      "Error",
+      "Disable",
+      "Count"
+    ],
+    "灰色场景": ["OFF", "ON"],
+    "Space": ["OFF", "ON"]
+  },
+  "pixTreeNodes": [
+    {
+      "name": "textinput-box-phone",
+      "guid": "2804:11897",
+      "variants": { "类型": "textinput-box-phone" },
+      "childNode": [
+        { "name": "灰色场景=OFF,状态=Normal", "guid": "2804:11897", "variants": { "灰色场景": "OFF", "状态": "Normal" }, "childNode": [
+          { "name": ".right_icon", "guid": "2804:12081", "variants": {}, "childNode": [] },
+          { "name": "Input", "guid": "2804:11898", "variants": {}, "childNode": [] }
+        ]},
+        { "name": "灰色场景=OFF,状态=Hover", "guid": "2804:11907", "variants": { "灰色场景": "OFF", "状态": "Hover" }, "childNode": [
+          { "name": "矩形 6", "guid": "2804:11913", "variants": {}, "childNode": [] },
+          { "name": ".right_icon", "guid": "2804:12084", "variants": {}, "childNode": [] },
+          { "name": "Input", "guid": "2804:11911", "variants": {}, "childNode": [] },
+          { "name": "Text Cursor new", "guid": "2804:11908", "variants": {}, "childNode": [] }
+        ]},
+        { "name": "灰色场景=OFF,状态=Focus", "guid": "2804:11917", "variants": { "灰色场景": "OFF", "状态": "Focus" }, "childNode": [
+          { "name": ".right_icon", "guid": "2804:12087", "variants": {}, "childNode": [] },
+          { "name": "Input", "guid": "2804:11918", "variants": {}, "childNode": [] }
+        ]},
+        { "name": "灰色场景=OFF,状态=Typing", "guid": "2804:11925", "variants": { "灰色场景": "OFF", "状态": "Typing" }, "childNode": [
+          { "name": ".right_icon", "guid": "2804:12090", "variants": {}, "childNode": [] },
+          { "name": "画板 7", "guid": "2804:11926", "variants": {}, "childNode": [
+            { "name": "cursor", "guid": "2804:11928", "variants": {}, "childNode": [] },
+            { "name": "Input", "guid": "2804:11927", "variants": {}, "childNode": [] }
+          ]}
+        ]},
+        { "name": "灰色场景=OFF,状态=Actived", "guid": "2804:11935", "variants": { "灰色场景": "OFF", "状态": "Actived" }, "childNode": [
+          { "name": ".right_icon", "guid": "2804:12093", "variants": {}, "childNode": [] },
+          { "name": "画板 8", "guid": "2804:11936", "variants": {}, "childNode": [
+            { "name": "Input", "guid": "2804:11938", "variants": {}, "childNode": [] },
+            { "name": "cursor", "guid": "2804:11937", "variants": {}, "childNode": [] }
+          ]}
+        ]},
+        { "name": "灰色场景=OFF,状态=Error", "guid": "2804:11946", "variants": { "灰色场景": "OFF", "状态": "Error" }, "childNode": [
+          { "name": "画板 9", "guid": "2804:11950", "variants": {}, "childNode": [
+            { "name": "Text", "guid": "2804:11951", "variants": {}, "childNode": [] }
+          ]},
+          { "name": "Textfield/Box/GrayBG/Typing", "guid": "2804:11947", "variants": {}, "childNode": [
+            { "name": ".right_icon", "guid": "2804:12096", "variants": {}, "childNode": [] },
+            { "name": "Input", "guid": "2804:11948", "variants": {}, "childNode": [] }
+          ]}
+        ]},
+        { "name": "灰色场景=OFF,状态=Disable", "guid": "2804:11955", "variants": { "灰色场景": "OFF", "状态": "Disable" }, "childNode": [
+          { "name": ".right_icon", "guid": "2804:12099", "variants": {}, "childNode": [] },
+          { "name": "Input", "guid": "2804:11956", "variants": {}, "childNode": [] }
+        ]},
+        { "name": "灰色场景=ON,状态=Normal", "guid": "2804:11894", "variants": { "灰色场景": "ON", "状态": "Normal" }, "childNode": [
+          { "name": ".right_icon", "guid": "2804:12060", "variants": {}, "childNode": [] },
+          { "name": "Input", "guid": "2804:11895", "variants": {}, "childNode": [] }
+        ]},
+        { "name": "灰色场景=ON,状态=Hover", "guid": "2804:11900", "variants": { "灰色场景": "ON", "状态": "Hover" }, "childNode": [
+          { "name": "矩形 6", "guid": "2804:11906", "variants": {}, "childNode": [] },
+          { "name": ".right_icon", "guid": "2804:12063", "variants": {}, "childNode": [] },
+          { "name": "Input", "guid": "2804:11904", "variants": {}, "childNode": [] },
+          { "name": "Text Cursor new", "guid": "2804:11901", "variants": {}, "childNode": [] }
+        ]},
+        { "name": "灰色场景=ON,状态=Focus", "guid": "2804:11914", "variants": { "灰色场景": "ON", "状态": "Focus" }, "childNode": [
+          { "name": ".right_icon", "guid": "2804:12066", "variants": {}, "childNode": [] },
+          { "name": "Input", "guid": "2804:11915", "variants": {}, "childNode": [] }
+        ]},
+        { "name": "灰色场景=ON,状态=Typing", "guid": "2804:11920", "variants": { "灰色场景": "ON", "状态": "Typing" }, "childNode": [
+          { "name": ".right_icon", "guid": "2804:12069", "variants": {}, "childNode": [] },
+          { "name": "画板 7", "guid": "2804:11921", "variants": {}, "childNode": [
+            { "name": "cursor", "guid": "2804:11923", "variants": {}, "childNode": [] },
+            { "name": "Input", "guid": "2804:11922", "variants": {}, "childNode": [] }
+          ]}
+        ]},
+        { "name": "灰色场景=ON,状态=Actived", "guid": "2804:11930", "variants": { "灰色场景": "ON", "状态": "Actived" }, "childNode": [
+          { "name": ".right_icon", "guid": "2804:12072", "variants": {}, "childNode": [] },
+          { "name": "画板 8", "guid": "2804:11931", "variants": {}, "childNode": [
+            { "name": "Input", "guid": "2804:11933", "variants": {}, "childNode": [] },
+            { "name": "cursor", "guid": "2804:11932", "variants": {}, "childNode": [] }
+          ]}
+        ]},
+        { "name": "灰色场景=ON,状态=Error", "guid": "2804:11940", "variants": { "灰色场景": "ON", "状态": "Error" }, "childNode": [
+          { "name": "画板 6", "guid": "2804:11944", "variants": {}, "childNode": [
+            { "name": "Text", "guid": "2804:11945", "variants": {}, "childNode": [] }
+          ]},
+          { "name": "Textfield/Box/GrayBG/Typing", "guid": "2804:11941", "variants": {}, "childNode": [
+            { "name": ".right_icon", "guid": "2804:12075", "variants": {}, "childNode": [] },
+            { "name": "Input", "guid": "2804:11942", "variants": {}, "childNode": [] }
+          ]}
+        ]},
+        { "name": "灰色场景=ON,状态=Disable", "guid": "2804:11952", "variants": { "灰色场景": "ON", "状态": "Disable" }, "childNode": [
+          { "name": ".right_icon", "guid": "2804:12078", "variants": {}, "childNode": [] },
+          { "name": "Input", "guid": "2804:11953", "variants": {}, "childNode": [] }
+        ]}
+      ]
+    },
+    {
+      "name": "textinput-none-phone",
+      "guid": "40:34721",
+      "variants": { "类型": "textinput-none-phone" },
+      "childNode": [
+        { "name": "灰色场景=OFF,状态=Normal", "guid": "40:34721", "variants": { "灰色场景": "OFF", "状态": "Normal" }, "childNode": [
+          { "name": ".right_icon", "guid": "40:34715", "variants": {}, "childNode": [] },
+          { "name": "Input", "guid": "40:34714", "variants": {}, "childNode": [] }
+        ]},
+        { "name": "灰色场景=OFF,状态=Focus", "guid": "40:34776", "variants": { "灰色场景": "OFF", "状态": "Focus" }, "childNode": [
+          { "name": ".right_icon", "guid": "40:34770", "variants": {}, "childNode": [] },
+          { "name": "Input", "guid": "40:34769", "variants": {}, "childNode": [] }
+        ]},
+        { "name": "灰色场景=OFF,状态=Actived", "guid": "40:34759", "variants": { "灰色场景": "OFF", "状态": "Actived" }, "childNode": [
+          { "name": ".right_icon", "guid": "40:34753", "variants": {}, "childNode": [] },
+          { "name": "画板 8", "guid": "40:34752", "variants": {}, "childNode": [
+            { "name": "Input", "guid": "40:34751", "variants": {}, "childNode": [] },
+            { "name": "cursor", "guid": "40:34750", "variants": {}, "childNode": [] }
+          ]}
+        ]},
+        { "name": "灰色场景=OFF,状态=Typing", "guid": "40:34797", "variants": { "灰色场景": "OFF", "状态": "Typing" }, "childNode": [
+          { "name": ".right_icon", "guid": "40:34791", "variants": {}, "childNode": [] },
+          { "name": "画板 7", "guid": "40:34790", "variants": {}, "childNode": [
+            { "name": "cursor", "guid": "40:34789", "variants": {}, "childNode": [] },
+            { "name": "Input", "guid": "40:34788", "variants": {}, "childNode": [] }
+          ]}
+        ]},
+        { "name": "灰色场景=OFF,状态=Disable", "guid": "40:34738", "variants": { "灰色场景": "OFF", "状态": "Disable" }, "childNode": [
+          { "name": ".right_icon", "guid": "40:34732", "variants": {}, "childNode": [] },
+          { "name": "Input", "guid": "40:34731", "variants": {}, "childNode": [] }
+        ]},
+        { "name": "灰色场景=OFF,状态=Error", "guid": "1:12653", "variants": { "灰色场景": "OFF", "状态": "Error" }, "childNode": [
+          { "name": "画板 9", "guid": "40:34634", "variants": {}, "childNode": [
+            { "name": "Text", "guid": "40:34635", "variants": {}, "childNode": [] }
+          ]},
+          { "name": "Textfield/Box/GrayBG/Typing", "guid": "40:34624", "variants": {}, "childNode": [
+            { "name": ".right_icon", "guid": "40:34626", "variants": {}, "childNode": [] },
+            { "name": "Input", "guid": "40:34625", "variants": {}, "childNode": [] }
+          ]}
+        ]}
+      ]
+    },
+    {
+      "name": "textinput-muti-phone",
+      "guid": "2804:11961",
+      "variants": { "类型": "textinput-muti-phone" },
+      "childNode": [
+        { "name": "灰色场景=OFF,状态=Normal", "guid": "2804:11961", "variants": { "灰色场景": "OFF", "状态": "Normal" }, "childNode": [
+          { "name": "Text (hint)", "guid": "2804:11963", "variants": {}, "childNode": [] },
+          { "name": "Text (content)", "guid": "2804:11962", "variants": {}, "childNode": [] }
+        ]},
+        { "name": "灰色场景=ON,状态=Normal", "guid": "2804:11958", "variants": { "灰色场景": "ON", "状态": "Normal" }, "childNode": [
+          { "name": "Text (hint)", "guid": "2804:11960", "variants": {}, "childNode": [] },
+          { "name": "Text (content)", "guid": "2804:11959", "variants": {}, "childNode": [] }
+        ]},
+        { "name": "灰色场景=OFF,状态=Error", "guid": "2804:11967", "variants": { "灰色场景": "OFF", "状态": "Error" }, "childNode": [
+          { "name": "Text (hint)", "guid": "2804:11969", "variants": {}, "childNode": [] },
+          { "name": "Text (content)", "guid": "2804:11968", "variants": {}, "childNode": [] }
+        ]},
+        { "name": "灰色场景=ON,状态=Error", "guid": "2804:11964", "variants": { "灰色场景": "ON", "状态": "Error" }, "childNode": [
+          { "name": "Text (hint)", "guid": "2804:11966", "variants": {}, "childNode": [] },
+          { "name": "Text (content)", "guid": "2804:11965", "variants": {}, "childNode": [] }
+        ]}
+      ]
+    },
+    {
+      "name": "textinput-single line-2in1",
+      "guid": "1:12412",
+      "variants": { "类型": "textinput-single line-2in1" },
+      "childNode": [
+        { "name": "Space=OFF,状态=Normal", "guid": "1:12412", "variants": { "Space": "OFF", "状态": "Normal" }, "childNode": [
+          { "name": "Input", "guid": "1:12416", "variants": {}, "childNode": [] },
+          { "name": "矩形 7", "guid": "2267:10906", "variants": {}, "childNode": [] }
+        ]},
+        { "name": "Space=OFF,状态=Hover", "guid": "40:34810", "variants": { "Space": "OFF", "状态": "Hover" }, "childNode": [
+          { "name": "Input", "guid": "40:34811", "variants": {}, "childNode": [] },
+          { "name": "矩形 7", "guid": "2267:10912", "variants": {}, "childNode": [] },
+          { "name": ".CURSOR TYPE", "guid": "40:34860", "variants": {}, "childNode": [] }
+        ]},
+        { "name": "Space=OFF,状态=Focus", "guid": "40:34936", "variants": { "Space": "OFF", "状态": "Focus" }, "childNode": [
+          { "name": "Input", "guid": "40:34935", "variants": {}, "childNode": [] },
+          { "name": "矩形 7", "guid": "2267:11427", "variants": {}, "childNode": [] }
+        ]},
+        { "name": "Space=OFF,状态=Typing", "guid": "40:34963", "variants": { "Space": "OFF", "状态": "Typing" }, "childNode": [
+          { "name": "画板 10", "guid": "40:34962", "variants": {}, "childNode": [
+            { "name": "cursor", "guid": "40:34960", "variants": {}, "childNode": [] },
+            { "name": "Input", "guid": "40:34961", "variants": {}, "childNode": [] }
+          ]},
+          { "name": "矩形 7", "guid": "2267:11433", "variants": {}, "childNode": [] }
+        ]},
+        { "name": "Space=OFF,状态=Actived", "guid": "40:34951", "variants": { "Space": "OFF", "状态": "Actived" }, "childNode": [
+          { "name": "画板 10", "guid": "40:34952", "variants": {}, "childNode": [
+            { "name": "Input", "guid": "40:34954", "variants": {}, "childNode": [] },
+            { "name": "cursor", "guid": "40:34953", "variants": {}, "childNode": [] }
+          ]},
+          { "name": "矩形 7", "guid": "2267:11434", "variants": {}, "childNode": [] }
+        ]},
+        { "name": "Space=OFF,状态=Error", "guid": "1:12595", "variants": { "Space": "OFF", "状态": "Error" }, "childNode": [
+          { "name": "Text", "guid": "1:12597", "variants": {}, "childNode": [] },
+          { "name": "Input", "guid": "40:35063", "variants": {}, "childNode": [
+            { "name": "Input", "guid": "40:35064", "variants": {}, "childNode": [] },
+            { "name": "矩形 7", "guid": "2267:11440", "variants": {}, "childNode": [] }
+          ]}
+        ]},
+        { "name": "Space=OFF,状态=Disable", "guid": "40:34805", "variants": { "Space": "OFF", "状态": "Disable" }, "childNode": [
+          { "name": "Input", "guid": "40:34804", "variants": {}, "childNode": [] },
+          { "name": "矩形 7", "guid": "2267:11472", "variants": {}, "childNode": [] }
+        ]},
+        { "name": "Space=OFF,状态=Count", "guid": "1:12602", "variants": { "Space": "OFF", "状态": "Count" }, "childNode": [
+          { "name": "🔤Text", "guid": "1:12604", "variants": {}, "childNode": [] },
+          { "name": "Input", "guid": "40:35065", "variants": {}, "childNode": [
+            { "name": "Input", "guid": "40:35066", "variants": {}, "childNode": [] },
+            { "name": "矩形 7", "guid": "2267:11441", "variants": {}, "childNode": [] }
+          ]}
+        ]},
+        { "name": "Space=ON,状态=Normal", "guid": "40:35051", "variants": { "Space": "ON", "状态": "Normal" }, "childNode": [
+          { "name": "Input", "guid": "40:35005", "variants": {}, "childNode": [] }
+        ]},
+        { "name": "Space=ON,状态=Focus", "guid": "40:35054", "variants": { "Space": "ON", "状态": "Focus" }, "childNode": [
+          { "name": "Input", "guid": "40:35035", "variants": {}, "childNode": [] }
+        ]},
+        { "name": "Space=ON,状态=Typing", "guid": "40:35056", "variants": { "Space": "ON", "状态": "Typing" }, "childNode": [
+          { "name": "画板 10", "guid": "40:35043", "variants": {}, "childNode": [
+            { "name": "cursor", "guid": "40:35042", "variants": {}, "childNode": [] },
+            { "name": "Input", "guid": "40:35041", "variants": {}, "childNode": [] }
+          ]}
+        ]},
+        { "name": "Space=ON,状态=Actived", "guid": "40:35055", "variants": { "Space": "ON", "状态": "Actived" }, "childNode": [
+          { "name": "画板 10", "guid": "40:35039", "variants": {}, "childNode": [
+            { "name": "Input", "guid": "40:35038", "variants": {}, "childNode": [] },
+            { "name": "cursor", "guid": "40:35037", "variants": {}, "childNode": [] }
+          ]}
+        ]},
+        { "name": "Space=ON,状态=Disable", "guid": "40:35052", "variants": { "Space": "ON", "状态": "Disable" }, "childNode": [
+          { "name": "Input", "guid": "40:35007", "variants": {}, "childNode": [] }
+        ]}
+      ]
+    },
+    {
+      "name": "textinput-withscrollbar-2in1",
+      "guid": "331:12777",
+      "variants": { "类型": "textinput-withscrollbar-2in1" },
+      "childNode": [
+        { "name": ".ScrollBar", "guid": "331:12779", "variants": {}, "childNode": [
+          { "name": "Rectangle 2", "guid": "331:12756", "variants": {}, "childNode": [] }
+        ]},
+        { "name": "Input", "guid": "331:12778", "variants": {}, "childNode": [] }
+      ]
+    },
+    {
+      "name": ".cursor",
+      "guid": "331:12755",
+      "variants": {},
+      "childNode": []
+    },
+    {
+      "name": ".ScrollBar",
+      "guid": "331:12756",
+      "variants": {},
+      "childNode": [
+        { "name": "Rectangle 2", "guid": "331:12756a", "variants": {}, "childNode": [] }
+      ]
+    },
+    {
+      "name": ".eye",
+      "guid": "40:34401",
+      "variants": {},
+      "childNode": []
+    },
+    {
+      "name": ".Small cancel",
+      "guid": "1:13236",
+      "variants": {},
+      "childNode": [
+        { "name": "xmark", "guid": "527:10397", "variants": {}, "childNode": [] }
+      ]
+    }
+  ],
+  "_mcp_evidence": {
+    "get_node_dsl": "Success (itemId=40:35480)",
+    "get_screenshot": "Skipped (user declined)",
+    "get_variants": "Failed — returned {}; variant tree reconstructed from get_node_dsl + get_all_components name parsing"
+  }
+}

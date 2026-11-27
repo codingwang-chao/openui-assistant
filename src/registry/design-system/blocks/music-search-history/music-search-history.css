@@ -1,0 +1,152 @@
+/* Music Search History — Pixso item-id: 100:59860 */
+
+.music-search-history {
+  position: relative;
+  box-sizing: border-box;
+  width: 328px;
+  height: 88px;
+  overflow: hidden;
+  background: transparent;
+  color: var(--harmony-font-primary);
+  font-family: "HarmonyHeiTi", "HarmonyOS Sans", "PingFang SC", system-ui, sans-serif;
+}
+
+.music-search-history,
+.music-search-history * {
+  box-sizing: border-box;
+}
+
+.music-search-history--with-content {
+  padding: 0;
+}
+
+.music-search-history__header {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 328px;
+  height: 56px;
+}
+
+.music-search-history__title {
+  position: absolute;
+  top: 24px;
+  left: 0;
+  margin: 0;
+  color: var(--harmony-font-primary);
+  font-size: 18px;
+  font-weight: 700;
+  line-height: 24px;
+  letter-spacing: 0;
+}
+
+.music-search-history__clear {
+  position: absolute;
+  top: 24px;
+  right: 0;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 24px;
+  height: 24px;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  color: var(--harmony-icon-secondary);
+  background: transparent;
+  cursor: pointer;
+}
+
+.music-search-history__trash-icon {
+  display: block;
+  width: 24px;
+  height: 24px;
+  font-variation-settings: "FILL" 0, "wght" 400, "GRAD" 0, "opsz" 24;
+}
+
+.music-search-history__body {
+  position: absolute;
+  top: 60px;
+  left: 0;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  width: 328px;
+  height: 28px;
+  min-width: 0;
+}
+
+.music-search-history__chips {
+  display: flex;
+  flex-wrap: nowrap;
+  gap: 8px;
+  flex: 0 0 auto;
+  min-width: 0;
+  overflow-x: visible;
+  overflow-y: hidden;
+  scrollbar-width: none;
+}
+
+.music-search-history__chips::-webkit-scrollbar {
+  display: none;
+}
+
+.music-search-history__chip.chips {
+  --chips-bg: var(--harmony-comp-background-tertiary);
+  --chips-fg: var(--harmony-font-primary);
+  --chips-icon-fg: var(--harmony-icon-secondary);
+  --chips-height: 28px;
+  --chips-padding-x: 8px;
+  --chips-radius: 14px;
+  flex: 0 0 auto;
+  height: 28px;
+  min-width: 0;
+  max-width: none;
+}
+
+.music-search-history__chip:nth-child(1).chips {
+  width: 40px;
+}
+
+.music-search-history__chip:nth-child(2).chips {
+  width: 100px;
+}
+
+.music-search-history__chip:nth-child(3).chips {
+  --chips-padding-x: 6px;
+  width: 64px;
+}
+
+.music-search-history__chip:nth-child(4).chips {
+  width: 64px;
+}
+
+.music-search-history__chip .chips__text {
+  overflow: hidden;
+  font-size: 12px;
+  line-height: 16px;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.music-search-history__expand {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex: 0 0 28px;
+  width: 28px;
+  height: 28px;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  color: var(--harmony-icon-primary);
+  background: var(--harmony-comp-background-tertiary);
+  cursor: pointer;
+}
+
+.music-search-history__chevron-icon {
+  display: block;
+  width: 24px;
+  height: 24px;
+  font-variation-settings: "FILL" 0, "wght" 400, "GRAD" 0, "opsz" 24;
+}

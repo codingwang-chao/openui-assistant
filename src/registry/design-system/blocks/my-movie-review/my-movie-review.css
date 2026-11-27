@@ -1,0 +1,144 @@
+/* ============================================
+   my-movie-review Block
+   Pixso source: item-id=43:8902
+   SubHeader + horizontal continue-watching cards
+   ============================================ */
+
+.my-movie-review {
+  --mmr-primary: rgba(255, 255, 255, 0.9);
+  --mmr-secondary: rgba(255, 255, 255, 0.6);
+  --mmr-tertiary: rgba(255, 255, 255, 0.4);
+  --mmr-page-margin: 16px;
+  --mmr-card-width: 160px;
+  --mmr-poster-height: 90px;
+  --mmr-card-gap: 16px;
+  --mmr-poster-radius: 8px;
+  --mmr-badge-bg: #ff7f0f;
+  --mmr-badge-color: #ffffff;
+
+  width: 360px;
+  overflow: hidden;
+  color: var(--mmr-primary);
+  font-family: "HarmonyHeiTi", "HarmonyOS Sans", "PingFang SC", sans-serif;
+}
+
+.my-movie-review,
+.my-movie-review * {
+  box-sizing: border-box;
+}
+
+.my-movie-review[data-color-mode="light"] {
+  --mmr-primary: rgba(0, 0, 0, 0.9);
+  --mmr-secondary: rgba(0, 0, 0, 0.6);
+  --mmr-tertiary: rgba(0, 0, 0, 0.4);
+}
+
+.my-movie-review .my-movie-review__subheader.subheader {
+  width: calc(var(--mmr-page-margin) + var(--mmr-card-width) * 2 + var(--mmr-card-gap));
+  min-width: 0;
+  min-height: 24px;
+  margin-left: 0;
+  margin-bottom: 16px;
+  background: transparent;
+  padding: 0;
+}
+
+.my-movie-review__subheader.subheader--left-title .subheader__left,
+.my-movie-review__subheader.subheader--right-arrow .subheader__right {
+  padding-top: 0;
+  padding-bottom: 0;
+}
+
+.my-movie-review__subheader .subheader__title {
+  color: var(--mmr-primary);
+  font-size: 18px;
+  font-weight: 700;
+  line-height: 24px;
+}
+
+.my-movie-review__subheader .subheader__action--secondary,
+.my-movie-review__subheader .subheader__arrow-icon {
+  color: var(--mmr-secondary);
+}
+
+.my-movie-review__scroll {
+  display: flex;
+  gap: var(--mmr-card-gap);
+  overflow-x: auto;
+  overscroll-behavior-x: contain;
+  padding: 0 var(--mmr-page-margin) 2px;
+  scroll-snap-type: x proximity;
+  scrollbar-width: none;
+}
+
+.my-movie-review__scroll::-webkit-scrollbar {
+  display: none;
+}
+
+.my-movie-review__card {
+  flex: 0 0 var(--mmr-card-width);
+  width: var(--mmr-card-width);
+  scroll-snap-align: start;
+}
+
+.my-movie-review__poster {
+  position: relative;
+  width: var(--mmr-card-width);
+  height: var(--mmr-poster-height);
+  overflow: hidden;
+  border-radius: var(--mmr-poster-radius);
+  background: rgba(255, 255, 255, 0.08);
+}
+
+.my-movie-review__poster-img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.my-movie-review__badge {
+  --badge-bg: var(--mmr-badge-bg);
+  --badge-fg: var(--mmr-badge-color);
+  --badge-height: 16px;
+  --badge-min-width: 48px;
+  --badge-padding-x: 4px;
+  --badge-padding-y: 1px;
+  --badge-radius: 0 6px 0 6px;
+  --badge-font-size: 10px;
+  --badge-font-weight: 700;
+  --badge-line-height: 14px;
+
+  position: absolute;
+  top: 4px;
+  right: 4px;
+  z-index: 2;
+  width: 48px;
+}
+
+.my-movie-review__text {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  padding-top: 8px;
+}
+
+.my-movie-review__title {
+  overflow: hidden;
+  color: var(--mmr-primary);
+  font-size: 16px;
+  font-weight: 500;
+  line-height: 22px;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.my-movie-review__description {
+  overflow: hidden;
+  color: var(--mmr-tertiary);
+  font-size: 13px;
+  font-weight: 400;
+  line-height: 18px;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}

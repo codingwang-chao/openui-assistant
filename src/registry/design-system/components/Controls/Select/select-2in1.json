@@ -1,0 +1,82 @@
+{
+  "variantOptions": {
+    "尺寸": ["normal", "small"],
+    "状态": ["Enabled", "Hover", "Pressed", "focused", "Disabled"]
+  },
+  "pixTreeNodes": [
+    {
+      "name": "Select-2in1",
+      "guid": "5322:20193",
+      "variants": {},
+      "childNode": [
+        {
+          "name": "尺寸=normal,状态=Enabled",
+          "guid": "1126:9511",
+          "variants": { "尺寸": "normal", "状态": "Enabled" },
+          "childNode": []
+        },
+        {
+          "name": "尺寸=normal,状态=Hover",
+          "guid": "1126:9519",
+          "variants": { "尺寸": "normal", "状态": "Hover" },
+          "childNode": []
+        },
+        {
+          "name": "尺寸=normal,状态=Pressed",
+          "guid": "1126:9523",
+          "variants": { "尺寸": "normal", "状态": "Pressed" },
+          "childNode": []
+        },
+        {
+          "name": "尺寸=normal,状态=focused",
+          "guid": "1126:9527",
+          "variants": { "尺寸": "normal", "状态": "focused" },
+          "childNode": []
+        },
+        {
+          "name": "尺寸=normal,状态=Disabled",
+          "guid": "1126:9531",
+          "variants": { "尺寸": "normal", "状态": "Disabled" },
+          "childNode": []
+        },
+        {
+          "name": "尺寸=small,状态=Enabled",
+          "guid": "1126:9515",
+          "variants": { "尺寸": "small", "状态": "Enabled" },
+          "childNode": []
+        },
+        {
+          "name": "尺寸=small,状态=Hover",
+          "guid": "1126:9535",
+          "variants": { "尺寸": "small", "状态": "Hover" },
+          "childNode": []
+        },
+        {
+          "name": "尺寸=small,状态=Pressed",
+          "guid": "1126:9539",
+          "variants": { "尺寸": "small", "状态": "Pressed" },
+          "childNode": []
+        },
+        {
+          "name": "尺寸=small,状态=focused",
+          "guid": "1126:9543",
+          "variants": { "尺寸": "small", "状态": "focused" },
+          "childNode": []
+        },
+        {
+          "name": "尺寸=small,状态=Disabled",
+          "guid": "1126:9547",
+          "variants": { "尺寸": "small", "状态": "Disabled" },
+          "childNode": []
+        }
+      ]
+    }
+  ],
+  "_mcp_evidence": {
+    "get_node_dsl": "Success (itemId=5322:20193) — complete DSL with pixComponentTreeDslNodes, style map, and SVG guid info",
+    "get_screenshot": "Image format unsupported — retried; fallback to DSL-based reconstruction",
+    "design_to_code": "Success (itemId=5322:20193, react) — batch cache expired, 1779956805403 URLs unreachable",
+    "get_variants": "Failed — returned {}; variant tree reconstructed from get_node_dsl pixComponentTreeDslNodes (10 component instances: 2-size × 5-state matrix)",
+    "get_all_components": "Success — no Select2in1 entries found by name; variants extracted from DSL componentNormName"
+  }
+}

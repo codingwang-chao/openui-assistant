@@ -1,0 +1,68 @@
+{
+  "variantOptions": {
+    "Multi selection": ["ON", "OFF"],
+    "组数": [2, 3, 4, 5],
+    "状态": ["Enable", "activated", "Selected"],
+    "位置": ["Left", "Mid", "Right"]
+  },
+  "pixTreeNodes": [
+    {
+      "name": "9.SegmentedButton - 分段按钮",
+      "guid": "594:14854",
+      "variants": {},
+      "childNode": [
+        {
+          "name": "Multi selection=OFF",
+          "guid": "off-group",
+          "variants": { "Multi selection": "OFF" },
+          "childNode": [
+            { "name": "组数=2", "guid": "2804:12642", "variants": { "组数": 2 }, "childNode": [] },
+            { "name": "组数=3", "guid": "2804:12648", "variants": { "组数": 3 }, "childNode": [] },
+            { "name": "组数=4", "guid": "1:9372", "variants": { "组数": 4 }, "childNode": [] },
+            { "name": "组数=5", "guid": "2804:12666", "variants": { "组数": 5 }, "childNode": [] }
+          ]
+        },
+        {
+          "name": "Multi selection=ON",
+          "guid": "on-group",
+          "variants": { "Multi selection": "ON" },
+          "childNode": [
+            { "name": "组数=2", "guid": "2804:12645", "variants": { "组数": 2 }, "childNode": [] },
+            { "name": "组数=3", "guid": "2804:12652", "variants": { "组数": 3 }, "childNode": [] },
+            { "name": "组数=4", "guid": "2804:12661", "variants": { "组数": 4 }, "childNode": [] },
+            { "name": "组数=5", "guid": "2804:12672", "variants": { "组数": 5 }, "childNode": [] }
+          ]
+        },
+        {
+          "name": ".Items (single-select item)",
+          "guid": "items-group",
+          "variants": {},
+          "childNode": [
+            { "name": "状态=Selected", "guid": "2804:12684", "variants": { "状态": "Selected" }, "childNode": [] },
+            { "name": "状态=activated", "guid": "2804:12681", "variants": { "状态": "activated" }, "childNode": [] },
+            { "name": "状态=Enable", "guid": "2804:12678", "variants": { "状态": "Enable" }, "childNode": [] }
+          ]
+        },
+        {
+          "name": ".Multi selection (multi-select item)",
+          "guid": "multi-group",
+          "variants": {},
+          "childNode": [
+            { "name": "位置=Left,状态=Selected", "guid": "2804:12696", "variants": { "位置": "Left", "状态": "Selected" }, "childNode": [] },
+            { "name": "位置=Mid,状态=Selected", "guid": "2804:12699", "variants": { "位置": "Mid", "状态": "Selected" }, "childNode": [] },
+            { "name": "位置=Right,状态=Selected", "guid": "2804:12702", "variants": { "位置": "Right", "状态": "Selected" }, "childNode": [] },
+            { "name": "位置=Left,状态=Enabled", "guid": "2804:12687", "variants": { "位置": "Left", "状态": "Enabled" }, "childNode": [] },
+            { "name": "位置=Mid,状态=Enabled", "guid": "2804:12690", "variants": { "位置": "Mid", "状态": "Enabled" }, "childNode": [] },
+            { "name": "位置=Right,状态=Enabled", "guid": "2804:12693", "variants": { "位置": "Right", "状态": "Enabled" }, "childNode": [] }
+          ]
+        }
+      ]
+    }
+  ],
+  "metadata": {
+    "source": "get_node_dsl",
+    "itemId": "594:14854",
+    "pixsoUrl": "https://pixso.cn/app/design/QeDttX-H4qVEUZXJjNfTCw?item-id=594:14854",
+    "get_variants": "Returned {} — variantOptions rebuilt from pixTreeNodes + pixComponentTreeDslNodes"
+  }
+}

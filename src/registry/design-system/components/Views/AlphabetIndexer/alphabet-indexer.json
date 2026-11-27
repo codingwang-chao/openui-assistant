@@ -1,0 +1,146 @@
+{
+  "variantOptions": {
+    "类型": ["port", "land"],
+    "状态": ["enabled", "hover", "focus", "activated"]
+  },
+  "pixTreeNodes": [
+    {
+      "name": "AlphabetIndexer-Phone",
+      "guid": "5410:23799",
+      "variants": {},
+      "childNode": [
+        {
+          "name": "类型=port",
+          "guid": "1:9946",
+          "variants": { "类型": "port" },
+          "childNode": [
+            {
+              "name": ".Items",
+              "guid": "1:9956",
+              "variants": { "状态": "enabled" },
+              "childNode": [
+                {
+                  "name": "Mark",
+                  "guid": "1:9916",
+                  "variants": {},
+                  "childNode": []
+                }
+              ]
+            },
+            {
+              "name": "状态=hover",
+              "guid": "1:9926",
+              "variants": { "状态": "hover" },
+              "childNode": [
+                {
+                  "name": "Mark",
+                  "guid": "1:9930",
+                  "variants": {},
+                  "childNode": []
+                }
+              ]
+            },
+            {
+              "name": "状态=focus",
+              "guid": "1:9917",
+              "variants": { "状态": "focus" },
+              "childNode": [
+                {
+                  "name": "Mark",
+                  "guid": "1:9921",
+                  "variants": {},
+                  "childNode": []
+                }
+              ]
+            },
+            {
+              "name": "状态=activated",
+              "guid": "1:9909",
+              "variants": { "状态": "activated" },
+              "childNode": [
+                {
+                  "name": "Mark",
+                  "guid": "1:9913",
+                  "variants": {},
+                  "childNode": []
+                }
+              ]
+            },
+            {
+              "name": ".star",
+              "guid": "1:9996",
+              "variants": {},
+              "childNode": [
+                {
+                  "name": "路径",
+                  "guid": "1:9997",
+                  "variants": {},
+                  "childNode": []
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "name": "类型=land",
+          "guid": "1:9931",
+          "variants": { "类型": "land" },
+          "childNode": [
+            {
+              "name": ".Items",
+              "guid": "1:9932",
+              "variants": { "状态": "enabled" },
+              "childNode": [
+                {
+                  "name": "Mark",
+                  "guid": "1:9916",
+                  "variants": {},
+                  "childNode": []
+                }
+              ]
+            },
+            {
+              "name": ".Items",
+              "guid": "1:9938",
+              "variants": { "状态": "hover" },
+              "childNode": [
+                {
+                  "name": "Mark",
+                  "guid": "1:9930",
+                  "variants": {},
+                  "childNode": []
+                }
+              ]
+            },
+            {
+              "name": ".Items",
+              "guid": "1:9935",
+              "variants": { "状态": "activated" },
+              "childNode": [
+                {
+                  "name": "Mark",
+                  "guid": "1:9913",
+                  "variants": {},
+                  "childNode": []
+                }
+              ]
+            },
+            {
+              "name": ".dots",
+              "guid": "1:10000",
+              "variants": {},
+              "childNode": [
+                {
+                  "name": "Oval 180",
+                  "guid": "1:10001",
+                  "variants": {},
+                  "childNode": []
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

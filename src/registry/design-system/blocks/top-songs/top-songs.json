@@ -1,0 +1,57 @@
+{
+  "$schema": "../../../blocks-specs/schemas/blocks.schema.json",
+  "variantOptions": {
+    "榜单标题": ["新歌榜", "热歌榜"],
+    "标签": ["热", "升", "新", "无标签"]
+  },
+  "pixTreeNodes": [
+    {
+      "name": "Top Songs",
+      "guid": "100:59786",
+      "type": "FRAME",
+      "width": 244,
+      "height": 852,
+      "variants": {},
+      "childNode": [
+        {
+          "name": "榜单卡片",
+          "type": "FRAME",
+          "width": 244,
+          "height": 852,
+          "cornerRadius": 16,
+          "fillPaints": [
+            {
+              "type": "SOLID",
+              "color": { "r": 255, "g": 255, "b": 255, "a": 1 }
+            }
+          ],
+          "childNode": [
+            {
+              "name": "标题",
+              "type": "TEXT",
+              "text": "新歌榜",
+              "left": 12,
+              "top": 28
+            },
+            {
+              "name": "播放按钮",
+              "type": "ELLIPSE",
+              "width": 24,
+              "height": 24
+            },
+            {
+              "name": "歌曲排名列表",
+              "type": "FRAME",
+              "childNode": []
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "_meta": {
+    "source": "Pixso node URL supplied by user: https://pixso.cn/app/design/KXylddm-EMqGBCzGr6ZZgQ?item-id=100:59786",
+    "reconstruction_basis": "Rebuilt from the user-provided page sample screenshot: two white rounded ranking cards, each 244×852 CSS px when interpreted from the 2x screenshot export. Status pills reuse the existing Badge component.",
+    "reuse_policy": "The ranking badge is delegated to src/components/Badge. The single pink play button is block-specific because the available IconButton component is a multi-button material group and does not match the Pixso node."
+  }
+}

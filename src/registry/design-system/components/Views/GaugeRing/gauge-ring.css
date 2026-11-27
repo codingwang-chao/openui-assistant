@@ -1,0 +1,119 @@
+.hm-gauge-ring {
+  position: relative;
+  display: inline-flex;
+  flex-shrink: 0;
+  align-items: center;
+  justify-content: center;
+}
+
+.hm-gauge-ring__svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+
+.hm-gauge-ring__center {
+  position: absolute;
+  top: var(--hm-gauge-main-top);
+  left: 50%;
+  z-index: 1;
+  display: flex;
+  width: 100%;
+  flex-direction: column;
+  align-items: center;
+  transform: translateX(-50%);
+  pointer-events: none;
+}
+
+.hm-gauge-ring__value {
+  color: var(--harmony-font-primary);
+  font-family: HarmonyHeiTi, "Noto Sans SC", system-ui, sans-serif;
+  font-size: var(--hm-gauge-main-size);
+  font-weight: 500;
+  line-height: var(--hm-gauge-main-line);
+  text-align: center;
+  letter-spacing: 0;
+}
+
+.hm-gauge-ring__subtitle {
+  margin-top: var(--hm-gauge-subtitle-gap);
+  color: var(--harmony-font-secondary);
+  font-family: HarmonyHeiTi, "Noto Sans SC", system-ui, sans-serif;
+  font-size: var(--hm-gauge-subtitle-size);
+  font-weight: 400;
+  line-height: var(--hm-gauge-subtitle-line);
+  text-align: center;
+  letter-spacing: 0;
+}
+
+.hm-gauge-ring__bottom-label,
+.hm-gauge-ring__bottom-row,
+.hm-gauge-ring__runner,
+.hm-gauge-ring__arrow {
+  position: absolute;
+  z-index: 1;
+  pointer-events: none;
+}
+
+.hm-gauge-ring__bottom-label {
+  bottom: var(--hm-gauge-bottom-label-bottom);
+  left: 50%;
+  color: var(--harmony-font-primary);
+  font-family: HarmonyHeiTi, "Noto Sans SC", system-ui, sans-serif;
+  font-size: var(--hm-gauge-bottom-label-size);
+  font-weight: 500;
+  line-height: var(--hm-gauge-bottom-label-line);
+  text-align: center;
+  transform: translateX(-50%);
+  letter-spacing: 0;
+}
+
+.hm-gauge-ring__bottom-row {
+  right: 0;
+  bottom: var(--hm-gauge-bottom-row-bottom);
+  left: 0;
+  display: flex;
+  justify-content: space-between;
+  padding: 0 64px;
+  color: var(--harmony-font-primary);
+  font-family: HarmonyHeiTi, "Noto Sans SC", system-ui, sans-serif;
+  font-size: var(--hm-gauge-bottom-row-size);
+  font-weight: 500;
+  line-height: var(--hm-gauge-bottom-row-line);
+  letter-spacing: 0;
+  transform: translateY(-6px);
+}
+
+.hm-gauge-ring--Small .hm-gauge-ring__bottom-row {
+  padding: 0 24px;
+  transform: translateY(-6px);
+}
+
+.hm-gauge-ring--Mini .hm-gauge-ring__bottom-row {
+  padding: 0 26px;
+  transform: translateY(10px);
+}
+
+.hm-gauge-ring__runner {
+  bottom: var(--hm-gauge-runner-bottom);
+  left: 50%;
+  transform: translateX(-50%);
+}
+
+.hm-gauge-ring__arrow {
+  top: var(--hm-gauge-arrow-top);
+  width: var(--hm-gauge-arrow-size);
+  height: auto;
+  transform-origin: center;
+}
+
+.hm-gauge-ring__arrow--left {
+  left: var(--hm-gauge-arrow-left);
+  transform: translate(calc(52% + 3px), calc(68% + 3px)) rotate(-31deg);
+}
+
+.hm-gauge-ring__arrow--right {
+  right: var(--hm-gauge-arrow-right);
+  transform: translate(calc(-52% - 3px), calc(68% + 3px)) rotate(34deg);
+}

@@ -1,0 +1,125 @@
+{
+  "variantOptions": {
+    "状态": ["Enabled", "Hover", "Pressed", "Focus", "Disabled"]
+  },
+  "pixTreeNodes": {
+    "name": "ProgressBar-Capsule",
+    "guid": "5318:20101",
+    "variants": {},
+    "childNode": [
+      {
+        "name": "状态=Enabled",
+        "guid": "5318:20086",
+        "variants": { "状态": "Enabled" },
+        "childNode": [
+          {
+            "name": "Rectangle 2",
+            "guid": "36:35005",
+            "variants": {},
+            "childNode": []
+          },
+          {
+            "name": "🔤Text",
+            "guid": "36:35004",
+            "variants": {},
+            "childNode": []
+          }
+        ]
+      },
+      {
+        "name": "状态=Hover",
+        "guid": "5318:20093",
+        "variants": { "状态": "Hover" },
+        "childNode": [
+          {
+            "name": "矩形 6",
+            "guid": "82:8803",
+            "variants": {},
+            "childNode": []
+          },
+          {
+            "name": "Rectangle 2",
+            "guid": "36:35032",
+            "variants": {},
+            "childNode": []
+          },
+          {
+            "name": "🔤Text",
+            "guid": "36:35031",
+            "variants": {},
+            "childNode": []
+          }
+        ]
+      },
+      {
+        "name": "状态=Pressed",
+        "guid": "5318:20097",
+        "variants": { "状态": "Pressed" },
+        "childNode": [
+          {
+            "name": "矩形 6",
+            "guid": "82:8804",
+            "variants": {},
+            "childNode": []
+          },
+          {
+            "name": "Rectangle 2",
+            "guid": "36:35039",
+            "variants": {},
+            "childNode": []
+          },
+          {
+            "name": "🔤Text",
+            "guid": "36:35038",
+            "variants": {},
+            "childNode": []
+          }
+        ]
+      },
+      {
+        "name": "状态=Focus",
+        "guid": "5318:20089",
+        "variants": { "状态": "Focus" },
+        "childNode": [
+          {
+            "name": "Rectangle 2",
+            "guid": "36:35012",
+            "variants": {},
+            "childNode": []
+          },
+          {
+            "name": "🔤Text",
+            "guid": "36:35011",
+            "variants": {},
+            "childNode": []
+          },
+          {
+            "name": "矩形 3",
+            "guid": "36:35023",
+            "variants": {},
+            "childNode": []
+          }
+        ]
+      },
+      {
+        "name": "状态=Disabled",
+        "guid": "5318:20083",
+        "variants": { "状态": "Disabled" },
+        "childNode": [
+          {
+            "name": "Rectangle 2",
+            "guid": "1:13135",
+            "variants": {},
+            "childNode": []
+          },
+          {
+            "name": "🔤Text",
+            "guid": "1:13138",
+            "variants": {},
+            "childNode": []
+          }
+        ]
+      }
+    ]
+  }
+}

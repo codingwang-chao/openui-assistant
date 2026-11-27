@@ -1,0 +1,411 @@
+.hm-floating-dialog {
+  --hm-floating-dialog-width: 328px;
+  --hm-floating-dialog-radius: 32px;
+
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  width: var(--hm-floating-dialog-width);
+  min-width: var(--hm-floating-dialog-width);
+  border: 0;
+  border-radius: var(--hm-floating-dialog-radius);
+  box-sizing: border-box;
+  color: var(--harmony-font-primary);
+  font-family: "HarmonyHeiTi", "Geist Variable", sans-serif;
+  overflow: hidden;
+}
+
+/* ── 类型：content / progress bar — 居中单区域 ── */
+.hm-floating-dialog[data-类型="content"],
+.hm-floating-dialog[data-类型="progress bar"] {
+  align-items: center;
+  justify-content: center;
+  padding: 24px;
+}
+
+/* ── 类型：content+button — 内容 + 按钮 ── */
+.hm-floating-dialog[data-类型="content+button"] {
+  align-items: center;
+  justify-content: flex-start;
+  gap: 8px;
+  padding-top: 24px;
+  padding-bottom: 0;
+}
+
+/* ── 类型：title+content_single line / title+content_2lines ── */
+.hm-floating-dialog[data-类型="title+content_single line"],
+.hm-floating-dialog[data-类型="title+content_2lines"] {
+  align-items: center;
+  justify-content: flex-start;
+  padding-bottom: 24px;
+}
+
+/* ── 类型：title+content+2 button / title+content+3 button — 全 flex 列 ── */
+.hm-floating-dialog[data-类型="title+content+2 button"],
+.hm-floating-dialog[data-类型="title+content+3 button"] {
+  align-items: center;
+  justify-content: flex-start;
+  padding: 0 0 8px;
+}
+
+/* ── 类型：progress bar+button ── */
+.hm-floating-dialog[data-类型="progress bar+button"] {
+  align-items: center;
+  justify-content: flex-start;
+  padding: 24px 24px 0;
+}
+
+/* ── Title 区 ── */
+.hm-floating-dialog__title-block {
+  display: flex;
+  width: 100%;
+  align-items: center;
+  justify-content: center;
+  padding: 15px 24px;
+  box-sizing: border-box;
+  text-align: center;
+}
+
+.hm-floating-dialog__title-block--with-auxiliary {
+  flex-direction: column;
+  gap: 3px;
+  padding: 12px 24px;
+}
+
+.hm-floating-dialog__title {
+  margin: 0;
+  color: var(--harmony-font-primary);
+  font-size: 20px;
+  font-style: normal;
+  font-weight: 700;
+  line-height: 26px;
+  letter-spacing: 0;
+  text-align: center;
+}
+
+.hm-floating-dialog__auxiliary {
+  margin: 0;
+  color: var(--harmony-font-secondary);
+  font-size: 14px;
+  font-style: normal;
+  font-weight: 500;
+  line-height: 19px;
+  letter-spacing: 0;
+  text-align: center;
+}
+
+/* ── Body 区 ── */
+.hm-floating-dialog__body {
+  display: flex;
+  width: 280px;
+  align-items: center;
+  justify-content: center;
+  margin: 0;
+  color: var(--harmony-font-primary);
+  font-size: 16px;
+  font-style: normal;
+  font-weight: 500;
+  line-height: 21px;
+  letter-spacing: 0;
+  text-align: center;
+  overflow-wrap: anywhere;
+}
+
+.hm-floating-dialog__body--single {
+  height: 21px;
+}
+
+.hm-floating-dialog__body--content-only {
+  flex: 0 0 auto;
+}
+
+/* title+content+button 系列：body 增加上下间距 */
+.hm-floating-dialog[data-类型="title+content+2 button"] .hm-floating-dialog__body,
+.hm-floating-dialog[data-类型="title+content+3 button"] .hm-floating-dialog__body {
+  padding: 0 24px;
+  margin-bottom: 8px;
+}
+
+/* ── Button Row（1 按钮和 2 按钮） ── */
+.hm-floating-dialog__button-row {
+  display: flex;
+  width: 100%;
+  align-items: center;
+  justify-content: center;
+  box-sizing: border-box;
+  padding: 0 16px 16px;
+  gap: 0;
+}
+
+.hm-floating-dialog__button-row--two {
+  gap: 0;
+  position: relative;
+}
+
+.hm-floating-dialog__button-divider {
+  height: 24px;
+  flex: 0 0 auto;
+}
+
+.hm-floating-dialog__button-row--single {
+  gap: 0;
+}
+
+/* ── Button Column（3 按钮，纵向） ── */
+.hm-floating-dialog__button-column {
+  display: flex;
+  width: 100%;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+  padding: 0 16px 8px;
+  box-sizing: border-box;
+}
+
+/* ── Button 基础 ── */
+.hm-floating-dialog__button {
+  position: relative;
+  display: inline-flex;
+  height: 40px;
+  align-items: center;
+  justify-content: center;
+  border: 0;
+  border-radius: 20px;
+  box-sizing: border-box;
+  padding: 9px 16px;
+  font-family: "HarmonyHeiTi", "Geist Variable", sans-serif;
+  font-size: 16px;
+  font-style: normal;
+  font-weight: 500;
+  line-height: 21px;
+  letter-spacing: 0;
+  cursor: pointer;
+  user-select: none;
+}
+
+/* 1 按钮 / 3 按钮模式：按钮填充宽度 */
+.hm-floating-dialog__button-row--single .hm-floating-dialog__button,
+.hm-floating-dialog__button-column .hm-floating-dialog__button {
+  width: 100%;
+}
+
+/* 2 按钮模式：按钮等分 */
+.hm-floating-dialog__button-row--two .hm-floating-dialog__button {
+  flex: 1 1 0;
+  min-width: 0;
+}
+
+.hm-floating-dialog__button--wide {
+  width: 100%;
+}
+
+/* ── Button 样式 ── */
+.hm-floating-dialog__button--primary {
+  background: var(--harmony-comp-background-emphasize);
+  color: var(--harmony-font-on-primary);
+}
+
+.hm-floating-dialog__button--secondary {
+  background: transparent;
+  color: var(--harmony-font-emphasize);
+}
+
+/* hover / active 叠层 */
+.hm-floating-dialog__button:active::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  pointer-events: none;
+}
+
+.hm-floating-dialog__button:active::after {
+  background: var(--harmony-interactive-pressed);
+}
+
+/* ── Progress 区 ── */
+.hm-floating-dialog__progress {
+  display: flex;
+  width: 200px;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.hm-floating-dialog__progress-header {
+  display: flex;
+  width: 100%;
+  align-items: center;
+  justify-content: flex-start;
+  gap: 8px;
+  padding-right: 36px;
+  box-sizing: border-box;
+  letter-spacing: 0;
+}
+
+.hm-floating-dialog__progress-title {
+  flex: 1 1 auto;
+  color: var(--harmony-font-primary);
+  font-family: "HarmonyHeiTi", "Geist Variable", sans-serif;
+  font-size: 14px;
+  font-style: normal;
+  font-weight: 400;
+  line-height: 20px;
+  letter-spacing: 0;
+}
+
+.hm-floating-dialog__progress-percent {
+  flex: 0 0 32px;
+  width: 32px;
+  color: var(--harmony-font-secondary);
+  font-family: "HarmonyHeiTi", "Geist Variable", sans-serif;
+  font-size: 14px;
+  font-style: normal;
+  font-weight: 400;
+  line-height: 20px;
+  letter-spacing: 0;
+  text-align: right;
+}
+
+.hm-floating-dialog__progress-row {
+  display: flex;
+  width: 100%;
+  height: 24px;
+  align-items: center;
+  justify-content: flex-start;
+  gap: 12px;
+}
+
+.hm-floating-dialog__track {
+  position: relative;
+  flex: 1 1 auto;
+  height: 4px;
+  overflow: hidden;
+  border-radius: 2px;
+  background: var(--harmony-comp-background-secondary);
+}
+
+.hm-floating-dialog__track-value {
+  width: 50%;
+  height: 4px;
+  border-radius: 2px;
+  background: var(--harmony-comp-background-emphasize);
+}
+
+.hm-floating-dialog__close {
+  position: relative;
+  width: 24px;
+  height: 24px;
+  flex: 0 0 24px;
+  border: 0;
+  border-radius: 50%;
+  background: var(--harmony-icon-tertiary);
+  padding: 0;
+  color: var(--harmony-font-on-primary);
+  cursor: pointer;
+}
+
+.hm-floating-dialog__close span,
+.hm-floating-dialog__close span::after {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 10px;
+  height: 2px;
+  border-radius: 999px;
+  background: currentColor;
+  content: "";
+}
+
+.hm-floating-dialog__close span {
+  transform: translate(-50%, -50%) rotate(45deg);
+}
+
+.hm-floating-dialog__close span::after {
+  transform: translate(-50%, -50%) rotate(90deg);
+}
+
+/* ── progress bar：宽度调整 ── */
+.hm-floating-dialog[data-类型="progress bar"] .hm-floating-dialog__progress {
+  width: 280px;
+}
+
+.hm-floating-dialog[data-类型="progress bar"] .hm-floating-dialog__progress-header,
+.hm-floating-dialog[data-类型="progress bar"] .hm-floating-dialog__progress-row {
+  width: 280px;
+}
+
+/* ── progress bar+button：进度条 + 按钮纵向 ── */
+.hm-floating-dialog[data-类型="progress bar+button"] .hm-floating-dialog__progress {
+  width: 100%;
+}
+
+.hm-floating-dialog[data-类型="progress bar+button"] .hm-floating-dialog__progress-header {
+  padding-right: 36px;
+}
+
+.hm-floating-dialog[data-类型="progress bar+button"] .hm-floating-dialog__progress-title {
+  flex: 1 1 auto;
+}
+
+.hm-floating-dialog[data-类型="progress bar+button"] .hm-floating-dialog__track {
+  flex: 1 1 auto;
+}
+
+.hm-floating-dialog[data-类型="progress bar+button"] .hm-floating-dialog__button-row {
+  padding-top: 8px;
+  padding-bottom: 0;
+}
+
+.hm-floating-dialog[data-类型="progress bar+button"] .hm-floating-dialog__button {
+  width: 100%;
+}
+
+/* ── content+button ── */
+.hm-floating-dialog[data-类型="content+button"] .hm-floating-dialog__button-row {
+  width: 100%;
+}
+
+/* ── Storybook 辅助样式 ── */
+.hm-floating-dialog-story-surface {
+  display: grid;
+  min-height: 100vh;
+  place-items: center;
+  background: var(--harmony-storybook-preview-bg, var(--harmony-background-secondary));
+  padding: 32px;
+  box-sizing: border-box;
+}
+
+.hm-floating-dialog-story-matrix {
+  display: grid;
+  grid-template-columns: repeat(2, max-content);
+  gap: 64px 18px;
+  align-items: start;
+}
+
+.hm-floating-dialog-story-cell {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  align-items: center;
+}
+
+.hm-floating-dialog-story-label {
+  color: var(--harmony-font-secondary);
+  font-family: "HarmonyHeiTi", "Geist Variable", sans-serif;
+  font-size: 12px;
+  font-weight: 500;
+  line-height: 16px;
+  letter-spacing: 0;
+}
+
+/* ── Mask overlay ── */
+.hm-floating-dialog__mask {
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.4);
+  z-index: 9998;
+}
+
+.hm-floating-dialog__mask ~ .hm-floating-dialog {
+  z-index: 9999;
+}

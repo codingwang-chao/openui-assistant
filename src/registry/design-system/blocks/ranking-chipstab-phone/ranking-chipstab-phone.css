@@ -1,0 +1,65 @@
+/* ═══════════════════════════════════════════
+   ranking-ChipsTab-Phone (RankingChipsTabPhone)
+   Pixso 59:169 — get_node_dsl + design_to_code + get_screenshot
+   1:1 还原 — ChipsTabPhone 标签栏 (4 页签, 类型=tab)
+   FRAME 容器 29954 360×64px bg=#18181A, INSTANCE 类型=tab 360×56 L:0 T:0
+   ═══════════════════════════════════════════ */
+
+/* ─── Container tokens ─── */
+:root {
+  --rct-width: 360px;
+  --rct-height: 64px;
+  --rct-bg: rgba(24, 24, 26, 1);                         /* Pixso 59:169 Fill: #18181A */
+}
+
+/* ─── Container — Pixso 36:37061: 360×64px ─── */
+/* .frame-2_66759 top:14px; ChipsTabPhone 默认 top:10px; 差 4px */
+
+.rct {
+  display: flex;
+  align-items: flex-start;
+  width: var(--rct-width);
+  height: var(--rct-height);
+  max-width: 100%;
+  padding-top: 4px;                                      /* 对齐 Pixso top:14px 布局 */
+  padding-left: 16px;                                    /* Pixso 36:37061 "画板 16" left:16 */
+  padding-right: 16px;
+  background-color: var(--rct-bg);
+  box-sizing: border-box;
+  font-family: "HarmonyHeiTi", "Geist Variable", sans-serif;
+  overflow: hidden;
+}
+
+/* ── Tab 全局覆盖：字体 HarmonyHeiTi Medium 14px ── */
+/* ── 未激活态 (第 2-4 签): 字体 #FFFFFF; 背景 #FFFFFF 10% ── */
+.rct .pixso-chips-tab {
+  --chips-tab-radius: 21px;
+  --chips-tab-font-weight: 500;
+  --chips-tab-bg: rgba(255, 255, 255, 0.10);
+  --chips-tab-fg: rgba(255, 255, 255, 1);
+}
+
+/* ── 选中态 (第 1 签: 综合榜): 字体 #000000 透明度 90%; 背景 #FFFFFF 100% ── */
+.rct .pixso-chips-tab--activated {
+  --chips-tab-bg: rgba(255, 255, 255, 1);
+  --chips-tab-fg: rgba(0, 0, 0, 0.9);
+  --chips-tab-font-weight: 500;
+}
+
+/* ── 视口右侧渐变蒙版 — Pixso 57:26117 showMask:true ── */
+/* ChipsTabPhone 在 类型="tab" 时禁用了蒙版，此处覆盖启用 */
+/* 右侧 60px 渐变至透明，使第 4 签 "综艺榜" 右边缘渐隐 */
+.rct[data-type="tab"] .pixso-chips-tab-phone__viewport {
+  -webkit-mask-image: linear-gradient(
+    to right,
+    rgba(0, 0, 0, 1) 0%,
+    rgba(0, 0, 0, 1) calc(100% - 48px),
+    rgba(0, 0, 0, 0) 100%
+  );
+  mask-image: linear-gradient(
+    to right,
+    rgba(0, 0, 0, 1) 0%,
+    rgba(0, 0, 0, 1) calc(100% - 48px),
+    rgba(0, 0, 0, 0) 100%
+  );
+}

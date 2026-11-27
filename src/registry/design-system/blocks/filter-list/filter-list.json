@@ -1,0 +1,91 @@
+{
+  "variantOptions": {
+    "itemType": ["artist", "song", "album"],
+    "itemSize": ["72px", "64px", "56px"],
+    "hasDivider": ["true", "false"],
+    "avatarShape": ["circle", "rounded-square"]
+  },
+  "pixTreeNodes": [
+    {
+      "name": "容器 29973",
+      "guid": "79:57058",
+      "variants": {},
+      "childNode": [
+        {
+          "name": "组合 586",
+          "guid": "79:56787",
+          "variants": {},
+          "childNode": [
+            {
+              "name": "组合 573",
+              "guid": "79:56788",
+              "variants": {},
+              "childNode": [
+                {
+                  "name": "实例 1",
+                  "guid": "79:56806",
+                  "variants": { "itemType": "artist", "itemSize": "72px" },
+                  "childNode": []
+                },
+                {
+                  "name": "实例 2",
+                  "guid": "79:56823",
+                  "variants": { "itemType": "artist", "itemSize": "72px" },
+                  "childNode": []
+                },
+                {
+                  "name": "实例 3",
+                  "guid": "79:56840",
+                  "variants": { "itemType": "artist", "itemSize": "72px" },
+                  "childNode": []
+                },
+                {
+                  "name": "实例 4",
+                  "guid": "79:56857",
+                  "variants": { "itemType": "artist", "itemSize": "72px" },
+                  "childNode": []
+                },
+                {
+                  "name": "实例 5",
+                  "guid": "79:56874",
+                  "variants": { "itemType": "artist", "itemSize": "72px" },
+                  "childNode": []
+                },
+                {
+                  "name": "实例 6",
+                  "guid": "79:56891",
+                  "variants": { "itemType": "artist", "itemSize": "72px" },
+                  "childNode": []
+                },
+                {
+                  "name": "实例 7",
+                  "guid": "79:56908",
+                  "variants": { "itemType": "artist", "itemSize": "72px" },
+                  "childNode": []
+                },
+                {
+                  "name": "实例 8",
+                  "guid": "79:56925",
+                  "variants": { "itemType": "artist", "itemSize": "72px" },
+                  "childNode": []
+                },
+                {
+                  "name": "实例 9",
+                  "guid": "79:56925",
+                  "variants": { "itemType": "artist", "itemSize": "72px" },
+                  "childNode": []
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "_meta": {
+    "source": "Pixso MCP get_node_dsl (item-id=79:57058) + 降级: 从 DSL 树结构推断变体",
+    "get_variants_result": "{} (降级：get_variants 返回空，从 DSL 节点结构推断)",
+    "itemId": "79:57058",
+    "fileKey": "f3YuUJ1DHBrZxJcUHOJeYg"
+  }
+}

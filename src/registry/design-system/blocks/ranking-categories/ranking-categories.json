@@ -1,0 +1,74 @@
+{
+  "$schema": "../../../blocks-specs/schemas/blocks.schema.json",
+  "variantOptions": {
+    "激活": ["true", "false"]
+  },
+  "pixTreeNodes": [
+    {
+      "name": "容器 29952",
+      "guid": "45:277",
+      "variants": {},
+      "childNode": [
+        {
+          "name": "画板 1762",
+          "guid": "37:56487",
+          "variants": {},
+          "childNode": [
+            {
+              "name": "分类项-谍战",
+              "guid": "37:56488",
+              "variants": { "激活": "false" },
+              "childNode": []
+            },
+            {
+              "name": "分类项-传奇（激活）",
+              "guid": "37:56490",
+              "variants": { "激活": "true" },
+              "childNode": [
+                {
+                  "name": "激活框架 44×20",
+                  "guid": "37:56491",
+                  "variants": {},
+                  "childNode": [
+                    {
+                      "name": "左麦穗实例 37:56493",
+                      "guid": "37:56493",
+                      "variants": {},
+                      "_note": "6×15px, symbol left:0 top:2, 组件 Left (2:66801) 含7层SVG麦穗矢量"
+                    },
+                    {
+                      "name": "金色标签文本 传奇",
+                      "guid": "37:56492",
+                      "variants": {},
+                      "_note": "left:8 top:0, fontSize:14, HarmonyHeiTi-Bold, gold"
+                    },
+                    {
+                      "name": "右麦穗实例 37:56517",
+                      "guid": "37:56517",
+                      "variants": {},
+                      "_note": "6×15px, symbol left:44 top:2, 组件 Left (2:66801) 含7层SVG麦穗矢量"
+                    }
+                  ]
+                }
+              ]
+            },
+            { "name": "分类项-古装", "guid": "37:56541", "variants": { "激活": "false" }, "childNode": [] },
+            { "name": "分类项-科幻", "guid": "37:56543", "variants": { "激活": "false" }, "childNode": [] },
+            { "name": "分类项-战争", "guid": "37:56545", "variants": { "激活": "false" }, "childNode": [] },
+            { "name": "分类项-犯罪", "guid": "37:56547", "variants": { "激活": "false" }, "childNode": [] },
+            { "name": "分类项-爱情", "guid": "37:56549", "variants": { "激活": "false" }, "childNode": [] },
+            { "name": "分类项-悬疑", "guid": "37:56551", "variants": { "激活": "false" }, "childNode": [] },
+            { "name": "分类项-都市", "guid": "37:56553", "variants": { "激活": "false" }, "childNode": [] },
+            { "name": "分类项-家庭", "guid": "37:56555", "variants": { "激活": "false" }, "childNode": [] },
+            { "name": "分类项-都市2", "guid": "37:56557", "variants": { "激活": "false" }, "childNode": [] }
+          ]
+        }
+      ]
+    }
+  ],
+  "_meta": {
+    "source": "Pixso MCP design_to_code (45:277) + get_node_dsl (45:277) + get_screenshot (37:56491, 48:56410, 37:56493)",
+    "reconstruction_basis": "design_to_code 完整输出作为精确真值；麦穗图标使用 7 层 SVG 矢量路径 (Boolean_operation_2_66804~66822), fill:rgb(255,233,189), opacity:0.5~0.7",
+    "key_corrections": "麦穗图标由 24×60px HM Symbol 修正为 6×15px 内联 SVG 矢量；激活框架布局完全对齐 design_to_code (44×20, text left:8/top:0, wheat left:0+left:44)"
+  }
+}

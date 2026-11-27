@@ -1,0 +1,116 @@
+.hm-floating-chips {
+  --floating-chips-height: 28px;
+  --floating-chips-padding-x: 12px;
+  --floating-chips-padding-y: 4px;
+  --floating-chips-gap: 4px;
+  --floating-chips-radius: 56px;
+  --floating-chips-text: var(--harmony-font-primary);
+  --floating-chips-icon: var(--harmony-icon-secondary);
+  --floating-chips-backplate: var(--harmony-comp-background-tertiary);
+  --floating-chips-state-overlay: transparent;
+
+  position: relative;
+  display: inline-flex;
+  height: var(--floating-chips-height);
+  min-width: max-content;
+  align-items: center;
+  justify-content: center;
+  box-sizing: border-box;
+  margin: 0;
+  padding: var(--floating-chips-padding-y) var(--floating-chips-padding-x);
+  overflow: visible;
+  border: 0;
+  border-radius: var(--floating-chips-radius);
+  appearance: none;
+  background: transparent;
+  color: var(--floating-chips-text);
+  cursor: pointer;
+  font-family: HarmonyHeiTi, "HarmonyOS Sans", "Noto Sans SC", "Geist Variable", sans-serif;
+  outline: none;
+  user-select: none;
+  white-space: nowrap;
+}
+
+:root[data-theme="dark"] .hm-floating-chips,
+[data-theme="dark"] .hm-floating-chips {
+  --floating-chips-text: rgba(255, 255, 255, 0.9);
+}
+
+.hm-floating-chips[data-state="Hover"] {
+  --floating-chips-state-overlay: var(--harmony-interactive-hover);
+}
+
+.hm-floating-chips[data-state="Pressed"] {
+  --floating-chips-state-overlay: var(--harmony-interactive-pressed);
+}
+
+.hm-floating-chips[data-state="Focus"]::after {
+  position: absolute;
+  inset: -4px;
+  border: 2px solid var(--harmony-interactive-focus);
+  border-radius: inherit;
+  content: "";
+  pointer-events: none;
+}
+
+.hm-floating-chips[data-state="Disabled"],
+.hm-floating-chips:disabled {
+  cursor: not-allowed;
+  pointer-events: none;
+}
+
+.hm-floating-chips[data-state="Disabled"] .hm-floating-chips__content,
+.hm-floating-chips:disabled .hm-floating-chips__content {
+  opacity: 0.4;
+}
+
+.hm-floating-chips__content {
+  position: relative;
+  z-index: 1;
+  display: inline-flex;
+  height: 19px;
+  align-items: center;
+  justify-content: center;
+  gap: var(--floating-chips-gap);
+}
+
+.hm-floating-chips__icon,
+.hm-floating-chips__close {
+  display: inline-flex;
+  width: 16px;
+  height: 16px;
+  flex: 0 0 16px;
+  align-items: center;
+  justify-content: center;
+  color: var(--floating-chips-icon);
+}
+
+.hm-floating-chips__close {
+  border-radius: 999px;
+  cursor: pointer;
+  outline: none;
+}
+
+.hm-floating-chips__close:focus-visible {
+  box-shadow: 0 0 0 2px var(--harmony-interactive-focus);
+}
+
+.hm-floating-chips__icon-svg,
+.hm-floating-chips__close-svg {
+  display: block;
+  width: 16px;
+  height: 16px;
+}
+
+.hm-floating-chips__text {
+  display: inline-flex;
+  height: 19px;
+  flex: 0 0 auto;
+  align-items: center;
+  justify-content: center;
+  color: var(--floating-chips-text);
+  font-size: var(--harmony-font-size-body-m);
+  font-weight: var(--harmony-font-weight-body-m);
+  line-height: 19px;
+  letter-spacing: 0;
+}

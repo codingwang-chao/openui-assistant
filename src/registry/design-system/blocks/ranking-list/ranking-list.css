@@ -1,0 +1,230 @@
+/* ═══════════════════════════════════════════
+   主榜03 (MainChart03) — 深色主题排行榜
+   Pixso item-id: 45:1 · get_node_dsl
+   1:1 还原 — 360×1464 深色容器，328×120px 条目 ×12，居中
+   设计真值来源：主组件 2:66603 (37:56133 列表帧)
+   ═══════════════════════════════════════════ */
+
+/* ─── Design Tokens (local, dark-theme fixed) ─── */
+:root {
+  --mc03-bg: #18181A;                          /* 深色背景 */
+  --mc03-text-primary: rgba(255, 255, 255, 0.90);   /* 标题 */
+  --mc03-text-secondary: rgba(255, 255, 255, 0.60); /* 排名 */
+  --mc03-text-tertiary: rgba(255, 255, 255, 0.40);  /* 演员/年份 */
+  --mc03-text-fourth: rgba(255, 255, 255, 0.20);    /* 辅助 */
+  --mc03-divider: rgba(255, 255, 255, 0.10);       /* 分割线 */
+  --mc03-btn-follow-bg: rgba(255, 255, 255, 0.10); /* 追按钮背景 */
+  --mc03-hover: rgba(255, 255, 255, 0.05);          /* hover */
+  --mc03-pressed: rgba(255, 255, 255, 0.10);        /* pressed */
+  --mc03-brand: rgba(255, 117, 0, 1);               /* 视频品牌橙 */
+  --mc03-poster-placeholder: rgba(255, 255, 255, 0.05);
+}
+
+/* ─── Container ─── */
+
+.ranking-list {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  width: 360px;
+  min-height: 1464px;
+  padding: 12px 16px;
+  background-color: var(--mc03-bg);
+}
+
+.ranking-list__empty {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 328px;
+  height: 120px;
+  font-size: 14px;
+  color: var(--mc03-text-tertiary);
+}
+
+/* ─── Row (328×120px) ─── */
+
+.ranking-list__row {
+  position: relative;
+  width: 328px;
+  height: 120px;
+  cursor: pointer;
+  transition: background-color 0.2s ease;
+}
+
+.ranking-list__row:active {
+  background-color: var(--mc03-pressed);
+}
+
+/* ─── Divider (分割线)
+   来源: Pixso 48:88785 Divider-Phone vector — left:110px, bottom:0, width:218px, visual half-pixel
+   颜色: rgba(255,255,255,0.10)
+   ═══════════════════════════════════════════ */
+
+.ranking-list__divider {
+  position: absolute;
+  left: 110px;
+  bottom: 0;
+  width: 218px;
+  transform-origin: bottom;
+  pointer-events: none;
+}
+
+.ranking-list__row:last-child .ranking-list__divider {
+  display: none;
+}
+
+/* ─── Content card (328×96px + 12px top margin) ─── */
+
+.ranking-list__content {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  width: 328px;
+  height: 96px;
+  margin-top: 12px;
+}
+
+/* ─── Rank (20×24px) ─── */
+
+.ranking-list__rank {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  width: 20px;
+  height: 24px;
+  margin-right: 8px;
+  font-family: "HarmonyHeiTi", "HarmonyHeiTi-Bold", sans-serif;
+  font-weight: 700;
+  font-size: 16px;
+  line-height: 22px;
+  color: var(--mc03-text-secondary);
+  text-align: center;
+}
+
+.ranking-list__rank--top3 {
+  color: #FF7500;
+}
+
+/* ─── Poster (70×96px, r=8px) ─── */
+
+.ranking-list__poster {
+  position: relative;
+  flex-shrink: 0;
+  width: 70px;
+  height: 96px;
+  margin-right: 12px;
+  border-radius: 8px;
+  overflow: hidden;
+  background-color: var(--mc03-poster-placeholder);
+}
+
+.ranking-list__poster-img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.ranking-list__poster-placeholder {
+  width: 100%;
+  height: 100%;
+  background-color: var(--mc03-poster-placeholder);
+}
+
+/* ─── Text Area ─── */
+
+.ranking-list__text {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  min-width: 0;
+  padding-top: 6px;
+}
+
+/* ─── Title (218×22px) ─── */
+
+.ranking-list__title {
+  display: block;
+  width: 218px;
+  margin-bottom: 2px;
+  font-family: "HarmonyHeiTi", "HarmonyHeiTi-Medium", sans-serif;
+  font-weight: 500;
+  font-size: 16px;
+  line-height: 22px;
+  color: var(--mc03-text-primary);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+/* ─── Actors (218×16px) ─── */
+
+.ranking-list__actors {
+  display: block;
+  width: 218px;
+  margin-bottom: 28px;
+  font-family: "HarmonyHeiTi", "HarmonyHeiTi-Regular", sans-serif;
+  font-weight: 400;
+  font-size: 12px;
+  line-height: 16px;
+  color: var(--mc03-text-tertiary);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+/* ─── Meta/Year (154×16px) ─── */
+
+.ranking-list__meta {
+  display: flex;
+  align-items: center;
+  width: 154px;
+  height: 16px;
+  font-family: "HarmonyHeiTi", "HarmonyHeiTi-Regular", sans-serif;
+  font-weight: 400;
+  font-size: 12px;
+  line-height: 16px;
+  color: var(--mc03-text-tertiary);
+}
+
+/* ─── Follow Button (追: 28×28px, r=22px)
+   来源: DSL 2:66594 — Small Normal Enabled 按钮
+   ═══════════════════════════════════════════ */
+
+.ranking-list__btn-follow {
+  position: absolute;
+  right: 0;
+  bottom: 12px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  width: 28px;
+  height: 28px;
+  border-radius: 22px;
+  background-color: var(--mc03-btn-follow-bg);
+  cursor: pointer;
+  transition: background-color 0.2s ease;
+}
+
+.ranking-list__btn-follow:active {
+  background-color: var(--mc03-pressed);
+}
+
+.ranking-list__follow-icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: "HMSymbol", sans-serif;
+  font-style: normal;
+  font-weight: 400;
+  font-size: 14px;
+  line-height: 1;
+  color: var(--mc03-text-primary);
+  text-rendering: geometricPrecision;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  font-variation-settings: "FILL" 1, "wght" 400, "GRAD" 0, "opsz" 24;
+}

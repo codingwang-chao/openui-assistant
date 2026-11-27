@@ -1,0 +1,142 @@
+.hm-floating-toolbar-onlyicon-phone {
+  display: inline-flex;
+  color: var(--harmony-icon-primary, rgba(0, 0, 0, 0.898039));
+  isolation: isolate;
+}
+
+.hm-floating-toolbar-onlyicon-phone[data-variant="3"] {
+  width: 168px;
+  height: 56px;
+}
+
+.hm-floating-toolbar-onlyicon-phone[data-variant="4"] {
+  width: 224px;
+  height: 56px;
+}
+
+.hm-floating-toolbar-onlyicon-phone[data-variant="5"] {
+  width: 280px;
+  height: 56px;
+}
+
+.hm-floating-toolbar-onlyicon-phone[data-variant="6"] {
+  width: 328px;
+  height: 56px;
+}
+
+.hm-floating-toolbar-onlyicon-phone[data-variant="6"] .hm-floating-toolbar-onlyicon-phone__slot:last-child {
+  flex: 0 0 52px;
+}
+
+.hm-floating-toolbar-onlyicon-phone[data-variant="纵向-icon"] {
+  width: 56px;
+  height: 224px;
+}
+
+.hm-floating-toolbar-onlyicon-phone__surface {
+  position: relative;
+  display: flex;
+  width: 100%;
+  height: 100%;
+  align-items: center;
+  border-radius: 28px;
+  isolation: isolate;
+}
+
+/* 通透度 prop 取值已被忽略，材质固定为标准档 Light/Blur/FLOATING_THIN。
+   每层效果由独立子元素承载 mix-blend-mode；含 backdrop-filter 的效果层
+   受层叠上下文限制，只能挂在 surface 自身。 */
+.hm-floating-toolbar-onlyicon-phone__surface > .hm-material-style-layer {
+  z-index: 0;
+}
+
+.hm-floating-toolbar-onlyicon-phone__surface--vertical {
+  flex-direction: column;
+}
+
+.hm-floating-toolbar-onlyicon-phone__slot {
+  position: relative;
+  display: flex;
+  flex: 1 1 0;
+  align-items: center;
+  justify-content: center;
+  align-self: stretch;
+}
+
+.hm-floating-toolbar-onlyicon-phone[data-variant="6"]
+  .hm-floating-toolbar-onlyicon-phone__slot {
+  flex: 0 0 54.5px;
+}
+
+.hm-floating-toolbar-onlyicon-phone[data-variant="6"]
+  .hm-floating-toolbar-onlyicon-phone__button {
+  width: 54.5px;
+}
+
+.hm-floating-toolbar-onlyicon-phone__button {
+  position: relative;
+  z-index: 1;
+  display: inline-flex;
+  width: 56px;
+  height: 56px;
+  align-items: center;
+  justify-content: center;
+  border: 0;
+  background: transparent;
+  color: var(--harmony-icon-primary, rgba(0, 0, 0, 0.898039));
+  cursor: pointer;
+  outline: none;
+  user-select: none;
+  -webkit-user-select: none;
+  transition: opacity 0.15s ease;
+}
+
+.hm-floating-toolbar-onlyicon-phone__button:active {
+  opacity: 0.5;
+  transform: scale(0.95);
+}
+
+.hm-floating-toolbar-onlyicon-phone__button--activated {
+  color: var(--harmony-icon-emphasize, rgba(10, 89, 247, 1));
+}
+
+.hm-floating-toolbar-onlyicon-phone__button:focus-visible {
+  border-radius: 28px;
+  box-shadow: 0 0 0 2px rgba(10, 89, 247, 0.28);
+}
+
+.hm-floating-toolbar-onlyicon-phone__icon {
+  display: inline-flex;
+  width: 24px;
+  height: 24px;
+  align-items: center;
+  justify-content: center;
+}
+
+.hm-floating-toolbar-onlyicon-phone__icon svg {
+  display: block;
+  width: 24px;
+  height: 24px;
+}
+
+.hm-floating-toolbar-onlyicon-phone__divider {
+  position: absolute;
+  top: 16px;
+  right: 0;
+  height: 24px;
+}
+
+.hm-floating-toolbar-onlyicon-phone__preview {
+  position: relative;
+  width: 1515px;
+  height: 703px;
+  background:
+    radial-gradient(circle at 10% 58%, rgba(243, 120, 168, 0.74) 0%, rgba(243, 120, 168, 0.2) 18%, rgba(243, 120, 168, 0) 42%),
+    radial-gradient(circle at 30% 22%, rgba(255, 182, 55, 0.9) 0%, rgba(255, 182, 55, 0.18) 14%, rgba(255, 182, 55, 0) 34%),
+    radial-gradient(circle at 56% 39%, rgba(153, 102, 255, 0.72) 0%, rgba(153, 102, 255, 0.14) 17%, rgba(153, 102, 255, 0) 40%),
+    radial-gradient(circle at 61% 88%, rgba(75, 196, 167, 0.9) 0%, rgba(75, 196, 167, 0.2) 18%, rgba(75, 196, 167, 0) 44%),
+    radial-gradient(circle at 86% 30%, rgba(255, 142, 82, 0.88) 0%, rgba(255, 142, 82, 0.16) 16%, rgba(255, 142, 82, 0) 38%),
+    radial-gradient(circle at 78% 10%, rgba(246, 55, 140, 0.82) 0%, rgba(246, 55, 140, 0.18) 18%, rgba(246, 55, 140, 0) 42%),
+    linear-gradient(180deg, rgba(250, 241, 236, 0.98) 0%, rgba(240, 234, 238, 0.98) 48%, rgba(233, 229, 235, 0.98) 100%);
+  overflow: hidden;
+}

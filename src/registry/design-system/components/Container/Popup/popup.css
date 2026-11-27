@@ -1,0 +1,151 @@
+/* ============================================================
+ * Popup 气泡弹出框
+ * Pixso: https://pixso.cn/app/design/HA_e8I2mE7Oa0b5ZoeokSA?item-id=5322:68
+ *
+ * 玻璃质感气泡容器，带方向性箭头指示。
+ * 箭头使用 clip-path 三角 + 与背景完全相同的玻璃材质（background + backdrop-filter），
+ * 三角底边紧贴矩形边缘，实现一体化视觉效果。
+ *
+ * 量化规格（来自 DSL get_node_dsl）：
+ * ──────────────────────────────────────────
+ * 容器：100×100（默认）
+ * 圆角：20px
+ * 背景：rgba(255,255,255,0.9) + blur(40px)
+ * 箭头（Left/Right）：9×16px 三角
+ * 箭头（Up/Down）：16×9px 三角
+ * 箭头位置：1=距起始边 24px, 2=居中, 3=距末尾边 24px
+ * ============================================================ */
+
+.popup {
+  --popup-surface-bg: var(--COMPONENT_ULTRA_THICK_fill, var(--harmony-comp-background-primary));
+
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-sizing: border-box;
+  width: 100px;
+  height: 100px;
+  overflow: visible;
+}
+
+/* ── 玻璃质感背景层 ── */
+.popup__bg {
+  position: absolute;
+  inset: 0;
+  border-radius: 20px;
+  background: var(--popup-surface-bg);
+  background-blend-mode: var(--COMPONENT_ULTRA_THICK_fill_blend_mode, normal);
+  backdrop-filter: blur(40px);
+  -webkit-backdrop-filter: blur(40px);
+}
+
+/* ── 箭头公共玻璃材质 ── */
+.popup__arrow {
+  position: absolute;
+  background: var(--popup-surface-bg);
+  background-blend-mode: var(--COMPONENT_ULTRA_THICK_fill_blend_mode, normal);
+  backdrop-filter: blur(40px);
+  -webkit-backdrop-filter: blur(40px);
+  border-radius: 1px;
+}
+
+/* ============================================================
+ * Left 方向：popup 位于触发元素左侧，箭头在右侧边回指触发元素 ▷
+ *   element 向右伸出(right:-9px)；base=左边缘(贴popup右缘)，tip=右边缘(尖角朝外)
+ *   clip-path: base(0,0)→(0,100%)，tip(100%,50%)
+ * ============================================================ */
+.popup__arrow--left {
+  right: -9px;
+  width: 9px;
+  height: 16px;
+  clip-path: polygon(100% 50%, 0 0, 0 100%);
+}
+
+/* ============================================================
+ * Right 方向：popup 位于触发元素右侧，箭头在左侧边回指触发元素 ◁
+ *   element 向左伸出(left:-9px)；base=右边缘(贴popup左缘)，tip=左边缘(尖角朝外)
+ *   clip-path: base(100%,0)→(100%,100%)，tip(0,50%)
+ * ============================================================ */
+.popup__arrow--right {
+  left: -9px;
+  width: 9px;
+  height: 16px;
+  clip-path: polygon(0 50%, 100% 0, 100% 100%);
+}
+
+/* ============================================================
+ * Up 方向：popup 位于触发元素上方，箭头在底边回指触发元素 ▽
+ *   element 向下伸出(bottom:-9px)；base=上边缘(贴popup底缘)，tip=下边缘(尖角朝外)
+ *   clip-path: base(0,0)→(100%,0)，tip(50%,100%)
+ * ============================================================ */
+.popup__arrow--up {
+  bottom: -9px;
+  width: 16px;
+  height: 9px;
+  clip-path: polygon(50% 100%, 0 0, 100% 0);
+}
+
+/* ============================================================
+ * Down 方向：popup 位于触发元素下方，箭头在顶边回指触发元素 △
+ *   element 向上伸出(top:-9px)；base=下边缘(贴popup顶缘)，tip=上边缘(尖角朝外)
+ *   clip-path: base(0,100%)→(100%,100%)，tip(50%,0)
+ * ============================================================ */
+.popup__arrow--down {
+  top: -9px;
+  width: 16px;
+  height: 9px;
+  clip-path: polygon(50% 0, 0 100%, 100% 100%);
+}
+
+/* ── 箭头沿边定位 ── */
+
+/* 位置 1：距起始边 24px */
+.popup__arrow--left.popup__arrow--pos-1,
+.popup__arrow--right.popup__arrow--pos-1 {
+  top: 24px;
+}
+.popup__arrow--up.popup__arrow--pos-1,
+.popup__arrow--down.popup__arrow--pos-1 {
+  left: 24px;
+}
+
+/* 位置 2：居中（100px 容器中心 - 半高/半宽 = 42px） */
+.popup__arrow--left.popup__arrow--pos-2,
+.popup__arrow--right.popup__arrow--pos-2 {
+  top: 50%;
+  margin-top: -8px;
+}
+.popup__arrow--up.popup__arrow--pos-2,
+.popup__arrow--down.popup__arrow--pos-2 {
+  left: 50%;
+  margin-left: -8px;
+}
+
+/* 位置 3：距末尾边 24px */
+.popup__arrow--left.popup__arrow--pos-3,
+.popup__arrow--right.popup__arrow--pos-3 {
+  bottom: 24px;
+}
+.popup__arrow--up.popup__arrow--pos-3,
+.popup__arrow--down.popup__arrow--pos-3 {
+  right: 24px;
+}
+
+/* ── 内容层 ── */
+.popup__content {
+  position: relative;
+  z-index: 1;
+}
+
+/* ── 无箭头态 ── */
+.popup--no-arrow .popup__arrow {
+  display: none;
+}
+
+/* ── 无玻璃质感态（inline 场景：禁用 backdrop-filter） ── */
+.popup--no-glass .popup__bg,
+.popup--no-glass .popup__arrow {
+  backdrop-filter: none;
+  -webkit-backdrop-filter: none;
+}

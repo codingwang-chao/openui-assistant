@@ -1,0 +1,246 @@
+.hm-floating-popup-tip {
+  position: relative;
+  display: flex;
+  width: 312px;
+  align-items: flex-start;
+  gap: 12px;
+  overflow: visible;
+  border-radius: 20px;
+  padding: 12px;
+  box-sizing: border-box;
+  color: var(--harmony-font-primary);
+  font-family: "HarmonyHeiTi", "Geist Variable", sans-serif;
+}
+
+.hm-floating-popup-tip > .hm-material-style-layer {
+  z-index: 0;
+}
+
+.hm-floating-popup-tip.hm-material-style-layer-floating-thick-effect-1 {
+  backdrop-filter: blur(18px) saturate(120%);
+  -webkit-backdrop-filter: blur(18px) saturate(120%);
+}
+
+.hm-floating-popup-tip__arrow {
+  position: absolute;
+  top: -8px;
+  left: 24px;
+  z-index: 1;
+  width: 16px;
+  height: 9px;
+  clip-path: polygon(50% 0, 0 100%, 100% 100%);
+  backdrop-filter: blur(18px) saturate(120%);
+  -webkit-backdrop-filter: blur(18px) saturate(120%);
+  filter:
+    drop-shadow(0 -0.5px 0 rgba(255, 255, 255, 0.6))
+    drop-shadow(0 0.5px 0 rgba(0, 0, 0, 0.2));
+}
+
+.hm-floating-popup-tip__arrow > .hm-material-style-layer {
+  z-index: 0;
+}
+
+:root[data-theme="dark"] .hm-floating-popup-tip.hm-material-style-layer-floating-thick-effect-1,
+[data-theme="dark"] .hm-floating-popup-tip.hm-material-style-layer-floating-thick-effect-1,
+:root[data-theme="dark"] .hm-floating-popup-tip__arrow.hm-material-style-layer-floating-thick-effect-1,
+[data-theme="dark"] .hm-floating-popup-tip__arrow.hm-material-style-layer-floating-thick-effect-1 {
+  backdrop-filter: blur(30px) saturate(60%);
+  -webkit-backdrop-filter: blur(30px) saturate(60%);
+}
+
+:root[data-theme="dark"]
+  .hm-floating-popup-tip
+  > .hm-material-style-layer-floating-thick-fill-1,
+[data-theme="dark"]
+  .hm-floating-popup-tip
+  > .hm-material-style-layer-floating-thick-fill-1,
+:root[data-theme="dark"]
+  .hm-floating-popup-tip__arrow
+  > .hm-material-style-layer-floating-thick-fill-1,
+[data-theme="dark"]
+  .hm-floating-popup-tip__arrow
+  > .hm-material-style-layer-floating-thick-fill-1 {
+  background:
+    linear-gradient(90deg, rgba(0, 0, 0, 0.1) 0%, rgba(0, 0, 0, 0.1) 100%),
+    rgba(32, 34, 36, 0.8);
+  mix-blend-mode: normal;
+}
+
+:root[data-theme="dark"]
+  .hm-floating-popup-tip
+  > .hm-material-style-layer-floating-thick-fill-2,
+[data-theme="dark"]
+  .hm-floating-popup-tip
+  > .hm-material-style-layer-floating-thick-fill-2,
+:root[data-theme="dark"]
+  .hm-floating-popup-tip__arrow
+  > .hm-material-style-layer-floating-thick-fill-2,
+[data-theme="dark"]
+  .hm-floating-popup-tip__arrow
+  > .hm-material-style-layer-floating-thick-fill-2 {
+  background: rgba(255, 255, 255, 0.1);
+  mix-blend-mode: normal;
+}
+
+:root[data-theme="dark"]
+  .hm-floating-popup-tip
+  > .hm-material-style-layer-floating-thick-effect-2,
+[data-theme="dark"]
+  .hm-floating-popup-tip
+  > .hm-material-style-layer-floating-thick-effect-2,
+:root[data-theme="dark"]
+  .hm-floating-popup-tip__arrow
+  > .hm-material-style-layer-floating-thick-effect-2,
+[data-theme="dark"]
+  .hm-floating-popup-tip__arrow
+  > .hm-material-style-layer-floating-thick-effect-2 {
+  box-shadow: inset 0 10px 80px 0 rgba(255, 255, 255, 0.06);
+  mix-blend-mode: normal;
+}
+
+.hm-floating-popup-tip[data-类型="Text"] {
+  height: 44px;
+  min-height: 44px;
+  align-items: center;
+  gap: 10px;
+}
+
+.hm-floating-popup-tip[data-类型="multiline text"] {
+  min-height: 90px;
+}
+
+.hm-floating-popup-tip[data-类型="Full pattern"] {
+  min-height: 114px;
+}
+
+.hm-floating-popup-tip__image {
+  position: relative;
+  z-index: 2;
+  width: 32px;
+  height: 32px;
+  flex-shrink: 0;
+  border-radius: 8px;
+  background-position: center;
+  background-repeat: no-repeat;
+  background-size: cover;
+}
+
+.hm-floating-popup-tip__content {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  min-width: 0;
+  flex: 1;
+  flex-direction: column;
+  align-items: flex-start;
+}
+
+.hm-floating-popup-tip[data-类型="multiline text"] .hm-floating-popup-tip__content,
+.hm-floating-popup-tip[data-类型="Full pattern"] .hm-floating-popup-tip__content {
+  gap: 2px;
+}
+
+.hm-floating-popup-tip__primary-row {
+  display: flex;
+  width: 100%;
+  min-width: 0;
+  align-items: flex-start;
+  gap: 12px;
+}
+
+.hm-floating-popup-tip[data-类型="Text"] .hm-floating-popup-tip__primary-row {
+  align-items: center;
+}
+
+.hm-floating-popup-tip__title {
+  flex: 1;
+  min-width: 0;
+  margin: 0;
+  color: var(--harmony-font-primary);
+  font-size: 16px;
+  font-style: normal;
+  font-weight: 500;
+  line-height: 22px;
+  letter-spacing: 0;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.hm-floating-popup-tip__text {
+  min-width: 0;
+  margin: 0;
+  color: var(--harmony-font-secondary);
+  font-size: 14px;
+  font-style: normal;
+  font-weight: 400;
+  line-height: 19px;
+  letter-spacing: 0;
+}
+
+.hm-floating-popup-tip__text--single {
+  flex: 1;
+  color: var(--harmony-font-primary);
+  line-height: 20px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.hm-floating-popup-tip__text--multiline {
+  display: -webkit-box;
+  width: 100%;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  word-break: break-all;
+  overflow-wrap: anywhere;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+}
+
+.hm-floating-popup-tip__links {
+  display: flex;
+  width: 100%;
+  align-items: center;
+  gap: 16px;
+  margin-top: 8px;
+}
+
+.hm-floating-popup-tip__link {
+  flex: 0 0 auto;
+  min-width: max-content;
+  margin: 0;
+  color: var(--harmony-font-emphasize);
+  font-size: 14px;
+  font-style: normal;
+  font-weight: 500;
+  line-height: 20px;
+  letter-spacing: 0;
+  white-space: nowrap;
+}
+
+.hm-floating-popup-tip__close {
+  position: relative;
+  z-index: 2;
+  display: inline-flex;
+  width: 18px;
+  height: 18px;
+  flex-shrink: 0;
+  align-items: center;
+  justify-content: center;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: var(--harmony-icon-secondary);
+  cursor: pointer;
+}
+
+.hm-floating-popup-tip__close--text {
+  margin-top: 2px;
+}
+
+.hm-floating-popup-tip__close-icon {
+  width: 18px;
+  height: 18px;
+  display: block;
+}

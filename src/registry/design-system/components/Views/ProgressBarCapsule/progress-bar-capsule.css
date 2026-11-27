@@ -1,0 +1,173 @@
+/* ── ProgressBar-Capsule ──
+   Pixso source: https://pixso.cn/app/design/HA_e8I2mE7Oa0b5ZoeokSA?item-id=5318:20101
+   DSL node: ProgressBar-Capsule (5318:20101), 5 state variants (Enabled/Hover/Pressed/Focus/Disabled)
+   Capsule: 72×28px, cornerRadius 14, 1px inside stroke rgba(10,89,247,0.2)
+
+   Focus ring pattern matches Button: ::before controlled by --hm-progress-capsule-outline-opacity
+   State overlay pattern matches Button: ::after controlled by --hm-progress-capsule-overlay
+   ───────────────────────────── */
+
+.hm-progress-bar-capsule {
+  /* ── State CSS variable defaults (mirrors Button pattern) ── */
+  --hm-progress-capsule-overlay: transparent;
+  --hm-progress-capsule-outline-opacity: 0;
+  --hm-progress-capsule-opacity: 1;
+  --hm-progress-capsule-fill-color: var(--harmony-comp-emphasize-secondary, rgba(10, 89, 247, 0.2));
+
+  /* ── Geometry ── */
+  position: relative;
+  width: 72px;
+  height: 28px;
+  border-radius: 14px;
+  /* overflow: hidden removed — moved to __track so ::before focus ring can extend outside */
+
+  /* ── Border (1px inside stroke, brand20) ── */
+  border: 1px solid var(--harmony-comp-emphasize-secondary, rgba(10, 89, 247, 0.2));
+
+  /* ── Surface fill: Light/on_primary30 → rgba(255,255,255,0.298) ── */
+  background-color: var(--hm-progress-capsule-surface, rgba(255, 255, 255, 0.298));
+
+  /* ── Flex layout for text centering ── */
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  /* ── Transitions ── */
+  transition: opacity 0.2s ease;
+
+  opacity: var(--hm-progress-capsule-opacity);
+}
+
+/* ── Inner track: clips the fill bar to the capsule's rounded corners ── */
+.hm-progress-bar-capsule__track {
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+/* ── Focus ring ::before — always present, opacity toggled via CSS variable ──
+   Matches Button pattern: inset: -4px, 2px solid, border-radius: 999px, --harmony-interactive-focus */
+.hm-progress-bar-capsule::before {
+  content: "";
+  position: absolute;
+  inset: -4px;
+  border: 2px solid var(--harmony-interactive-focus, rgba(10, 89, 247, 1));
+  border-radius: 999px;
+  opacity: var(--hm-progress-capsule-outline-opacity);
+  pointer-events: none;
+  box-sizing: border-box;
+}
+
+/* ── State overlay ::after — always present, color toggled via CSS variable ──
+   Matches Button pattern: inset: 0, border-radius: inherit, background via CSS variable */
+.hm-progress-bar-capsule::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background: var(--hm-progress-capsule-overlay);
+  pointer-events: none;
+}
+
+/* ── Progress fill bar (Rectangle 2 from DSL) ── */
+.hm-progress-bar-capsule__fill {
+  position: absolute;
+  left: 0;
+  top: 0;
+  height: 100%;
+
+  /* Independent corner radius: left corners 14px, right corners 0 */
+  border-radius: 14px 0 0 14px;
+
+  /* Fill color via CSS variable (allows Disabled state override) */
+  background-color: var(--hm-progress-capsule-fill-color);
+
+  /* Smooth width transition */
+  transition: width 0.3s ease;
+
+  z-index: 0;
+  pointer-events: none;
+}
+
+/* ── Percentage text (🔤Text from DSL) ── */
+.hm-progress-bar-capsule__text {
+  position: relative;
+  z-index: 1;
+
+  /* Typography: HarmonyHeiTi, Medium, 14px */
+  font-family: var(--harmony-font-family, 'HarmonyHeiTi', 'Geist Variable', sans-serif);
+  font-size: 14px;
+  font-weight: 500;
+  line-height: 19px;   /* DSL: height 19px at fontSize 14px → ~1.357 */
+  letter-spacing: 0;
+
+  /* Color: Light/font_primary → rgba(0,0,0,0.898) */
+  color: var(--harmony-font-primary, rgba(0, 0, 0, 0.898));
+
+  text-align: center;
+  white-space: nowrap;
+
+  pointer-events: none;
+  user-select: none;
+}
+
+/* ================================
+   State: Hover
+   Overlay: Light/comp_background_tertiary → rgba(0,0,0,0.047)
+   ================================ */
+.hm-progress-bar-capsule[data-状态="Hover"] {
+  --hm-progress-capsule-overlay: var(--harmony-interactive-hover, rgba(0, 0, 0, 0.047));
+}
+
+/* ================================
+   State: Pressed
+   Overlay: Light/interactive_click → rgba(0,0,0,0.098)
+   ================================ */
+.hm-progress-bar-capsule[data-状态="Pressed"] {
+  --hm-progress-capsule-overlay: var(--harmony-interactive-click, rgba(0, 0, 0, 0.098));
+}
+
+/* ================================
+   State: Focus
+   Shows the ::before focus ring (same as Button pattern)
+   ================================ */
+.hm-progress-bar-capsule[data-状态="Focus"] {
+  --hm-progress-capsule-outline-opacity: 1;
+}
+
+/* ================================
+   State: Disabled
+   - Opacity: 0.4 on entire component
+   - Fill bar: Dark/brand20 → rgba(49,122,247,0.2)
+   ================================ */
+.hm-progress-bar-capsule[data-状态="Disabled"] {
+  --hm-progress-capsule-opacity: 0.4;
+  --hm-progress-capsule-fill-color: var(--hm-progress-capsule-disabled-fill, rgba(82, 145, 255, 0.2));
+  pointer-events: none;
+}
+
+/* ================================
+   CSS pseudo-class synced states
+   (convenience: :active / :focus-visible)
+   ================================ */
+
+/* Pressed via CSS */
+.hm-progress-bar-capsule:not([data-状态]):active:not(:disabled),
+.hm-progress-bar-capsule[data-状态="Enabled"]:active:not(:disabled) {
+  --hm-progress-capsule-overlay: var(--harmony-interactive-click, rgba(0, 0, 0, 0.098));
+}
+
+/* Focus-visible via CSS (matches Button pattern) */
+.hm-progress-bar-capsule:focus-visible:not(:disabled):not([data-状态="Focus"]) {
+  --hm-progress-capsule-outline-opacity: 1;
+}
+
+/* Disabled attribute */
+.hm-progress-bar-capsule:disabled,
+.hm-progress-bar-capsule[aria-disabled="true"] {
+  --hm-progress-capsule-opacity: 0.4;
+  --hm-progress-capsule-fill-color: var(--hm-progress-capsule-disabled-fill, rgba(82, 145, 255, 0.2));
+  pointer-events: none;
+}

@@ -3,15 +3,15 @@
   "components": {
     "AppShell": {
       "signature": "AppShell(children: Node[], title?: string, subtitle?: string, back?: boolean, actions?: Node[], tabs?: (string | {label: string, icon?: string})[], activeTab?: string, time?: string)",
-      "description": "一个完整的鸿蒙手机页面：状态栏、可选的顶部导航（返回、标题、操作）和底部标签栏由组件负责，children 放进 16px 页边距的可滚动内容区。每条回答都以它作为根。"
+      "description": "一个完整的鸿蒙手机页面：状态栏、浮动的顶部标题栏（返回、标题、操作）和底部标签栏由组件负责，children 放进 16px 页边距的可滚动内容区。标题栏浮在内容上，滚动时出现蒙版。每条回答都以它作为根。"
     },
     "Section": {
-      "signature": "Section(children: Node[], title?: string, action?: string, description?: string)",
-      "description": "带标题的页面分区：标题行可带右侧动作文字，下面按 8px 间距堆叠内容。页面用 2 到 4 个 Section 组织，不要把所有东西塞进一张卡。"
+      "signature": "Section(children: Node[], title?: string)",
+      "description": "带标题的页面分区：只有标题，标题行固定 48px 高、文字垂直居中，下面直接接内容。不要用 Section 承载副标题，也不要在标题下先放 Caption 或说明文字。"
     },
     "ListGroup": {
       "signature": "ListGroup(children: Node[], title?: string, footer?: string)",
-      "description": "把若干 ListRow、Switch、Stepper 或 Checkbox 收进一张 20px 圆角的列表卡，行间自带细分割线。可选的分组标题在卡片上方、说明在下方。"
+      "description": "把若干 ListRow、Switch、Stepper 或 Checkbox 收进一张 20px 圆角的列表卡，行间自带细分割线。可选的分组标题在卡片上方、说明在下方；外面已经有 Section 标题时不要再写分组标题，避免两层标题。只放列表行，不要塞 Progress、Chart、Card 这类非列表内容。"
     },
     "ListRow": {
       "signature": "ListRow(title: string, description?: string, icon?: string, value?: string, chevron?: boolean, action?: any, tone?: \"default\" | \"danger\")",
@@ -68,10 +68,6 @@
     "Badge": {
       "signature": "Badge(text: string, tone?: \"neutral\" | \"brand\" | \"success\" | \"warning\" | \"danger\", icon?: string)",
       "description": "胶囊标签，用于状态、分类和快速事实。tone 决定语义色；icon 是可选的图标名，显示在文字前。"
-    },
-    "Stat": {
-      "signature": "Stat(label: string, value: string, delta?: string, trend?: \"up\" | \"down\" | \"neutral\")",
-      "description": "一个指标：大号数值、说明标签和可选的同比变化。三个并排时用 Grid(…, 3)。"
     },
     "Button": {
       "signature": "Button(label: string, action?: any, variant?: \"filled\" | \"tonal\" | \"outline\" | \"text\", tone?: \"primary\" | \"danger\", size?: \"sm\" | \"md\" | \"lg\", icon?: string, disabled?: boolean, block?: boolean)",
@@ -164,6 +160,174 @@
     "Sheet": {
       "signature": "Sheet(children: Node[], title?: string, description?: string, open?: boolean)",
       "description": "底部半模态。默认打开，点遮罩或右上角关闭；内容超过 76% 高度时内部滚动。用于筛选、确认和补充表单，不要用它放页面的主要内容。"
+    },
+    "FeatureImageCard": {
+      "signature": "FeatureImageCard(title: string, image?: string, comment?: string, placeName?: string, placeCount?: number, background?: string)",
+      "description": "大图推荐卡：整张卡片是一张图，底部叠标题、推荐语和地点信息。适合单个重点推荐。"
+    },
+    "ImageCard": {
+      "signature": "ImageCard(title: string, image?: string, tag?: string)",
+      "description": "两列网格里的普通图文卡（160×213）：封面、分类标签、最多两行标题。两张并排用 Row 或 TwoColumn。"
+    },
+    "ImageCardRating": {
+      "signature": "ImageCardRating(title: string, image?: string, rating?: string, distance?: string, background?: string)",
+      "description": "两列网格里的评分图文卡（146×200）：封面、标题、评分、距离。适合餐厅或景点。"
+    },
+    "TwoColumn": {
+      "signature": "TwoColumn(title: string, items: {title: string, image?: string, tag?: string}[])",
+      "description": "两列图文区块：一个标题加左右两张 160px 卡片。是 ImageCard 的现成排法。"
+    },
+    "ThreeColumn": {
+      "signature": "ThreeColumn(title: string, items: {title: string, image?: string, source?: string, author?: string, likes?: string, video?: boolean}[], sourceName?: string, sourceIcon?: string)",
+      "description": "三列内容卡：固定三张，每张有封面、标题、来源和点赞数，右上可标视频。"
+    },
+    "ServiceGrid": {
+      "signature": "ServiceGrid(items: string[])",
+      "description": "常用服务宫格：4 列图标加文字，最后一项通常是「更多」。适合首页快捷入口。"
+    },
+    "QuickEntryCard": {
+      "signature": "QuickEntryCard(items: {label: string, icon?: string, count?: string}[])",
+      "description": "横向可滚动的快捷入口条：圆形图标、名称和可选右上角数量。"
+    },
+    "ServiceListCard": {
+      "signature": "ServiceListCard(items: {label: string, icon?: string, rightText?: string, badge?: boolean}[])",
+      "description": "带图标和右侧文字的服务列表卡，每行可以带红点。适合「我的服务」类入口。"
+    },
+    "ProfileCard": {
+      "signature": "ProfileCard(name: string, subtitle?: string, initial?: string)",
+      "description": "个人名片：圆形首字母头像、用户名和一句副标题。"
+    },
+    "FeedbackCard": {
+      "signature": "FeedbackCard(title: string, description?: string)",
+      "description": "反馈邀请卡：标题、说明和插画，右上角有关闭按钮。适合问卷或评分入口。"
+    },
+    "RatingCard": {
+      "signature": "RatingCard(score: number, count?: number, suffix?: string)",
+      "description": "评分卡：一个很大的分数加评分人数。"
+    },
+    "ReviewCard": {
+      "signature": "ReviewCard(user: string, score: 1 | 2 | 3 | 4 | 5, content: string, avatar?: string, scoreText?: string, featured?: boolean, source?: string, images?: string[], date?: string)",
+      "description": "一条用户长评：头像、用户名、星级、精选徽章、正文、最多三张图、日期。"
+    },
+    "BookPreview": {
+      "signature": "BookPreview(title?: string, items: {title: string, cover?: string}[], moreText?: string)",
+      "description": "新书预览：一行标题加「更多」，下面是横滑书封。"
+    },
+    "PlaylistCard": {
+      "signature": "PlaylistCard(items: {title: string, trackCount: string, cover?: string, color?: string}[], selfCount?: number, favCount?: number)",
+      "description": "歌单卡：自建和收藏数量，下面是横滑歌单（封面、名称、歌曲数）。"
+    },
+    "ArtistResultCard": {
+      "signature": "ArtistResultCard(left: {name: string, avatar?: string, prefix?: string, songs?: string, albums?: string}, albums: {title: string, image?: string, tag?: string, plays?: string}[], right?: {name: string, avatar?: string, prefix?: string, songs?: string, albums?: string})",
+      "description": "双歌手搜索结果卡：左右两位歌手、头像和作品横向列表。原稿 656px，这里缩放到手机宽度。"
+    },
+    "TopSongs": {
+      "signature": "TopSongs(title?: string, songs: {rank: number, name: string, trend?: \"hot\" | \"up\" | \"new\"}[])",
+      "description": "新歌榜小卡：排名、歌名和热度趋势。是一张白底榜单卡，不是整页；只有页面已经有推荐、歌单或播放器时，才拿它补充一个榜单区块。"
+    },
+    "RecentGrid": {
+      "signature": "RecentGrid(title?: string, items: {subtitle: string, image?: string, badge?: string}[], moreText?: string)",
+      "description": "最近在看的 2 列网格：封面、副标题和角标，带「更多」。深色卡片。"
+    },
+    "MusicRecommend": {
+      "signature": "MusicRecommend(title?: string, items: {title: string, popularity?: string, cover?: string}[], theme?: \"light\" | \"dark\")",
+      "description": "音乐推荐横滑卡：每张卡是封面、标题和热度。原稿是深色背景。"
+    },
+    "MusicResultList": {
+      "signature": "MusicResultList(title?: string, items: {title: string, artistAlbum?: string, vipTag?: string, tag?: string, downloaded?: boolean, moreText?: string, expanded?: boolean}[], showPlayAll?: boolean)",
+      "description": "歌曲列表：歌名、歌手专辑、会员和音质标签、下载状态，带「播放全部」。适合「猜你喜欢」或搜索结果，行数跟着数据走。"
+    },
+    "MusicHistory": {
+      "signature": "MusicHistory(title?: string, items: string[], showTitle?: boolean, showExpand?: boolean)",
+      "description": "搜索历史：一行标题加清除按钮，下面是标签列表。"
+    },
+    "MusicSuggestList": {
+      "signature": "MusicSuggestList(items: {title: string, artist?: string, subtitle?: string, vipTag?: string, soundTag?: string}[])",
+      "description": "歌曲列表：歌名、歌手、副标题和音效标签。适合「猜你喜欢」「最近播放」这类连续列表，行数跟着数据走。"
+    },
+    "MiniPlayer": {
+      "signature": "MiniPlayer(title: string, artist?: string, cover?: string, rank?: number, subtitle?: string, playing?: boolean, size?: \"compact\" | \"large\", variant?: \"player\" | \"ranking\")",
+      "description": "迷你播放器：毛玻璃条，封面、标题、歌手和播放/下一首/列表按钮；ranking 变体是排名卡。"
+    },
+    "MovieGrid": {
+      "signature": "MovieGrid(items: {title: string, rating: string, cover?: string, vip?: boolean}[])",
+      "description": "影片网格：三列海报，带评分角标和可选 VIP 标记。适合影视首页。"
+    },
+    "GameReview": {
+      "signature": "GameReview(title?: string, items: {name: string, category?: string, action?: string, date?: string, cover?: string, button?: string, link?: string}[], subtitle?: string, showArrow?: boolean)",
+      "description": "我的游戏列表：横滑的游戏卡，带分类标签、更新日期、封面和操作按钮。深色背景。"
+    },
+    "MovieReview": {
+      "signature": "MovieReview(title?: string, items: {title: string, description?: string, cover?: string, badge?: string}[], actionText?: string, theme?: \"light\" | \"dark\")",
+      "description": "我的影视列表：横滑的影片卡，带标题、描述和追看标签。深色背景。"
+    },
+    "NewBooks": {
+      "signature": "NewBooks(title?: string, items: {title: string, author?: string, rating?: string, category?: string, popularity?: string, cover?: string}[], description?: string, moreLabel?: string, theme?: \"light\" | \"dark\")",
+      "description": "新书推荐：标题、描述和横滑书单，每本书有作者、评分、分类和热度。深色背景。"
+    },
+    "NewGames": {
+      "signature": "NewGames(title?: string, description?: string, moreLabel?: string, featured?: {title: string, category?: string, background?: string, logo?: string, badge?: string, gradient?: string, contentTitle?: string, contentDescription?: string}, items?: {title: string, category?: string, background?: string, logo?: string, badge?: string, button?: string}[], theme?: \"light\" | \"dark\")",
+      "description": "新游推荐：一张 328×328 的大特色卡加最多两张小游戏卡，带角标和「去玩」。深色背景。"
+    },
+    "TodayMovies": {
+      "signature": "TodayMovies(title?: string, items: {title: string, description?: string, cover?: string, badge?: string, badgeType?: \"episode\" | \"vip\" | \"rating\" | \"none\"}[], description?: string, actionText?: string, theme?: \"light\" | \"dark\")",
+      "description": "今日影视：标题、描述和横滑影片卡，带集数、VIP 或评分角标。"
+    },
+    "FilterChips": {
+      "signature": "FilterChips(rows: {label: string, options: string[], active?: string}[])",
+      "description": "筛选 chip 组：每行一组标签，可指定当前选中的标签。适合内容列表顶部。"
+    },
+    "FilterSummary": {
+      "signature": "FilterSummary(labels: string[], separator?: string)",
+      "description": "一行筛选结果摘要：当前选中的标签用分隔符连起来，右侧是展开图标。"
+    },
+    "FilterList": {
+      "signature": "FilterList(items: {title: string, avatar?: string, divider?: boolean}[])",
+      "description": "筛选结果列表：每行一个头像加标题，行之间自动分隔。适合选人、选分类。"
+    },
+    "FilterToggles": {
+      "signature": "FilterToggles(rows: {items: string[], activeIndex?: number}[], transparency?: \"弱\" | \"标准\" | \"强\")",
+      "description": "悬浮的胶囊筛选条：多行标签，每行单选，带毛玻璃材质。适合叠在图片或列表上方。"
+    },
+    "SettingsList": {
+      "signature": "SettingsList(items: {title: string, value?: string, type?: \"switch\" | \"navigate\" | \"dropdown\" | \"text\" | \"expand\" | \"radio\" | \"checkbox\" | \"none\", icon?: string, on?: boolean}[], variant?: \"card\" | \"dropdown\" | \"grouped\", subtitle?: string, footnote?: string)",
+      "description": "设置/菜单列表：支持开关、跳转箭头、右侧文字、单选、勾选。grouped 带分区标题和脚注，card 是普通卡片，dropdown 是下拉面板样式。"
+    },
+    "SemiModalSheet": {
+      "signature": "SemiModalSheet(variant?: \"browse\" | \"results\" | \"detail\" | \"list\", title?: string, showClose?: boolean)",
+      "description": "半模态底部抽屉：圆角、可拖拽高度、底部贴边。variant 决定自带内容（浏览、结果、详情、设置列表）。"
+    },
+    "RankCategories": {
+      "signature": "RankCategories(items: {label: string, active?: boolean}[])",
+      "description": "榜单分类侧栏：74px 宽的竖排标签列（不是横向筛选行）。原稿贴在榜单列表左侧，只适合和窄内容并排；RankingList 是整屏宽 360 的区块，不能和它并排。横向分类请用 RankTabs 或 FilterChips。"
+    },
+    "RankTabs": {
+      "signature": "RankTabs(items: {label: string, count?: string}[], active?: number)",
+      "description": "榜单页签：横向 chips，可带数值，默认激活第一项。"
+    },
+    "HotlistBanner": {
+      "signature": "HotlistBanner(title: string, label?: string, description?: string, image?: string)",
+      "description": "热榜头图：大标题、英文标签、描述和背景照片，底部是弧形裁剪。适合榜单页顶部。"
+    },
+    "RankingList": {
+      "signature": "RankingList(items: {title: string, rank?: number, cover?: string, actor?: string, meta?: string}[])",
+      "description": "榜单列表：每行排名、封面、标题、演员和「年份·类型」。深色背景，需要整屏宽度。"
+    },
+    "RankingBanner": {
+      "signature": "RankingBanner(title: string, description?: string, pageTitle?: string, pageSubtitle?: string, image?: string)",
+      "description": "排行榜头图：金色主标题和描述，带页面标题和返回按钮。适合榜单页顶部。"
+    },
+    "ReadingBanner": {
+      "signature": "ReadingBanner(title: string, description?: string, tag?: string, cover?: string, background?: string, page?: number, pages?: 2 | 3 | 4 | 5 | 6)",
+      "description": "阅读类顶部横幅：书封、标题、描述、分类标签和分页圆点。整屏宽 360。"
+    },
+    "MediaBanner": {
+      "signature": "MediaBanner(scene?: \"game\" | \"music\" | \"movie\", title?: string, description?: string, tag?: string, background?: string, logo?: string, gradient?: string, page?: number, pages?: 2 | 3 | 4 | 5 | 6)",
+      "description": "游戏/音乐/影视顶部横幅：整屏背景图加 Logo、标题、描述、标签和分页圆点。整屏宽 360。"
+    },
+    "IndexList": {
+      "signature": "IndexList(items: {title: string, avatar?: string}[], type?: \"port\" | \"land\")",
+      "description": "带字母索引的联系人/城市列表：每行头像加标题，右侧是 A–Z 索引条。"
     }
   },
   "componentGroups": [
@@ -178,8 +342,8 @@
       "notes": [
         "- 每条回答的根都是 AppShell(...)；它负责状态栏、导航栏、底部标签栏和可滚动内容区。把页面内容直接放进它的 children。",
         "- AppShell 有标题时显示导航栏，省略 title 就是沉浸式页面；back 用于二级页面，actions 放 IconButton。页面底部有 2 到 5 个入口时用 tabs，并把当前入口写进 activeTab。",
-        "- 页面用 2 到 4 个 Section 组织，Section 的 title 是一句短标题（例如 \"今日安排\"），action 是右侧的文字入口。",
-        "- 设置、菜单和开关用 ListGroup 包住若干 ListRow / Switch / Stepper / Checkbox，不要手工拼行。"
+        "- 页面用 2 到 4 个 Section 组织，Section 只有 title，是一句短标题（例如 \"今日安排\"）；标题行固定 48px 高。不要在 Section 上写 action 或 description，也不要在标题下先放 Caption 或说明文字充当副标题。Section 标题已经说明内容时，紧跟的 ListGroup 不要再写 title，否则会出现两层标题。",
+        "- 设置、菜单和开关用 ListGroup 包住若干 ListRow / Switch / Stepper / Checkbox，不要手工拼行。ListGroup 只放列表行，Progress、Chart、Card 这类非列表内容要放在外面的 Card 或单独 Section。"
       ]
     },
     {
@@ -209,14 +373,13 @@
         "Text",
         "Caption",
         "Label",
-        "Badge",
-        "Stat"
+        "Badge"
       ],
       "notes": [
         "- 页面主标题最多一个，用 Title(..., \"lg\")；卡片标题用 \"md\"；只有最重要的单个数字才用 \"xl\" 或 \"2xl\"。",
         "- 正文用 Text，支持 **粗体** 和 `代码`；次要说明用 Caption。Text 的 text 也可以是由字符串与 Icon 混合组成的列表。",
         "- 事实和状态用 Badge，不要用 Button 伪装成标签。tone 是 neutral / brand / success / warning / danger。",
-        "- 三个指标并排时用 Grid([Stat, Stat, Stat], 3)；不要用 Title 拼大数字。"
+        "- 概览数字不要做成大号数字宫格：放进 ListGroup + ListRow 的 value，或用 Card 里的两行 ListRow 承载。"
       ]
     },
     {
@@ -273,6 +436,83 @@
         "- Progress 用于完成度和用量，value / max 一起给出，例如 Progress(64, 100, \"本月目标\")。",
         "- 列表为空、没有结果或任务完成时用 EmptyState，配一个图标、标题和一句说明。",
         "- Sheet 是底部半模态，默认打开；一次只放一个，内容要短，适合筛选和确认，不要用它承载页面的主要内容。"
+      ]
+    },
+    {
+      "name": "现成内容区块",
+      "components": [
+        "FeatureImageCard",
+        "ImageCard",
+        "ImageCardRating",
+        "TwoColumn",
+        "ThreeColumn",
+        "ServiceGrid",
+        "QuickEntryCard",
+        "ServiceListCard",
+        "ProfileCard",
+        "FeedbackCard",
+        "RatingCard",
+        "ReviewCard",
+        "BookPreview",
+        "PlaylistCard",
+        "ArtistResultCard",
+        "TopSongs",
+        "RecentGrid"
+      ],
+      "notes": [
+        "- 这些 Block 分两类：328 或 360 宽的整屏区块，直接放进 AppShell 的 children；TopSongs 这种小卡是页面补充，宽度会跟着内容区走，不能单独当整页。",
+        "- 一个页面选 1 到 3 个 Block；整页只放一个 Block 会很空，至少再补一个区块或两三段 HOS7 内容。",
+        "- 图片都是可选 URL，没有图片就省略，Block 会用自己的占位图；不要为了填图片编造 URL。"
+      ]
+    },
+    {
+      "name": "影音与推荐区块",
+      "components": [
+        "MusicRecommend",
+        "MusicResultList",
+        "MusicHistory",
+        "MusicSuggestList",
+        "MiniPlayer",
+        "MovieGrid",
+        "GameReview",
+        "MovieReview",
+        "NewBooks",
+        "NewGames",
+        "TodayMovies"
+      ],
+      "notes": [
+        "- 音乐、影视、游戏、阅读类页面，第一选择就是这些区块，不要先用 Section + Card 复刻同样的内容：它们已经按鸿蒙原稿排好横滑列表、角标和空封面占位。",
+        "- 音乐推荐页的标准组合：MusicRecommend 放最上面，中间用 MusicSuggestList 或 MusicResultList 列歌，末尾放 MiniPlayer；TopSongs 只是一张补充榜单卡，不能单独撑起整页。",
+        "- MusicRecommend、NewBooks、NewGames、GameReview、MovieReview 默认是深色背景；放在浅色页面里会形成一块深色卡片，这是原稿效果，不要改 theme 去「统一」它。",
+        "- MiniPlayer 是悬浮播放器，放在页面末尾作为正在播放状态；它比 328px 略宽，容器里会自动居中。"
+      ]
+    },
+    {
+      "name": "榜单、筛选与工具区块",
+      "components": [
+        "FilterChips",
+        "FilterSummary",
+        "FilterList",
+        "FilterToggles",
+        "SettingsList",
+        "SemiModalSheet",
+        "RankCategories",
+        "RankTabs",
+        "HotlistBanner",
+        "RankingList",
+        "RankingBanner",
+        "ReadingBanner",
+        "MediaBanner",
+        "IndexList"
+      ],
+      "notes": [
+        "- 榜单页整页都用这组，不要手搓排名列表：RankingBanner 或 HotlistBanner 开头，接 RankTabs 或 FilterChips，再接 RankingList。",
+        "- RankCategories 是 74px 宽的竖排侧栏，单独放在页面里只会渲染成一条黑色竖列，而且不能和整屏宽的 RankingList 并排。做横向分类用 RankTabs 或 FilterChips，不要为了用 RankCategories 而改版式。",
+        "- 需要按热度或口碑排序时，把 @Sort(...) 的结果直接作为 RankingList 的 items，不要为了排序退回 ListGroup 手搓排名行。",
+        "- 筛选页常见组合：FilterChips 一行行标签，FilterSummary 显示当前条件，FilterList 展示结果。",
+        "- ReadingBanner、MediaBanner、HotlistBanner、RankingBanner、RankingList 是整屏宽（360）的区块，负边距已经处理好，同样只能直接放在 AppShell 下。",
+        "- SettingsList 是 Block 版的设置列表，和 HOS7 的 ListGroup 二选一，不要在同一页混用两套设置列表。",
+        "- SemiModalSheet 是底部半模态，必须单独占一块区域，不能和别的 Block 并排。"
       ]
     }
   ],
@@ -569,9 +809,6 @@
       "Badge": {
         "$ref": "#/$defs/Badge"
       },
-      "Stat": {
-        "$ref": "#/$defs/Stat"
-      },
       "Button": {
         "$ref": "#/$defs/Button"
       },
@@ -640,6 +877,132 @@
       },
       "Sheet": {
         "$ref": "#/$defs/Sheet"
+      },
+      "FeatureImageCard": {
+        "$ref": "#/$defs/FeatureImageCard"
+      },
+      "ImageCard": {
+        "$ref": "#/$defs/ImageCard"
+      },
+      "ImageCardRating": {
+        "$ref": "#/$defs/ImageCardRating"
+      },
+      "TwoColumn": {
+        "$ref": "#/$defs/TwoColumn"
+      },
+      "ThreeColumn": {
+        "$ref": "#/$defs/ThreeColumn"
+      },
+      "ServiceGrid": {
+        "$ref": "#/$defs/ServiceGrid"
+      },
+      "QuickEntryCard": {
+        "$ref": "#/$defs/QuickEntryCard"
+      },
+      "ServiceListCard": {
+        "$ref": "#/$defs/ServiceListCard"
+      },
+      "ProfileCard": {
+        "$ref": "#/$defs/ProfileCard"
+      },
+      "FeedbackCard": {
+        "$ref": "#/$defs/FeedbackCard"
+      },
+      "RatingCard": {
+        "$ref": "#/$defs/RatingCard"
+      },
+      "ReviewCard": {
+        "$ref": "#/$defs/ReviewCard"
+      },
+      "BookPreview": {
+        "$ref": "#/$defs/BookPreview"
+      },
+      "PlaylistCard": {
+        "$ref": "#/$defs/PlaylistCard"
+      },
+      "ArtistResultCard": {
+        "$ref": "#/$defs/ArtistResultCard"
+      },
+      "TopSongs": {
+        "$ref": "#/$defs/TopSongs"
+      },
+      "RecentGrid": {
+        "$ref": "#/$defs/RecentGrid"
+      },
+      "MusicRecommend": {
+        "$ref": "#/$defs/MusicRecommend"
+      },
+      "MusicResultList": {
+        "$ref": "#/$defs/MusicResultList"
+      },
+      "MusicHistory": {
+        "$ref": "#/$defs/MusicHistory"
+      },
+      "MusicSuggestList": {
+        "$ref": "#/$defs/MusicSuggestList"
+      },
+      "MiniPlayer": {
+        "$ref": "#/$defs/MiniPlayer"
+      },
+      "MovieGrid": {
+        "$ref": "#/$defs/MovieGrid"
+      },
+      "GameReview": {
+        "$ref": "#/$defs/GameReview"
+      },
+      "MovieReview": {
+        "$ref": "#/$defs/MovieReview"
+      },
+      "NewBooks": {
+        "$ref": "#/$defs/NewBooks"
+      },
+      "NewGames": {
+        "$ref": "#/$defs/NewGames"
+      },
+      "TodayMovies": {
+        "$ref": "#/$defs/TodayMovies"
+      },
+      "FilterChips": {
+        "$ref": "#/$defs/FilterChips"
+      },
+      "FilterSummary": {
+        "$ref": "#/$defs/FilterSummary"
+      },
+      "FilterList": {
+        "$ref": "#/$defs/FilterList"
+      },
+      "FilterToggles": {
+        "$ref": "#/$defs/FilterToggles"
+      },
+      "SettingsList": {
+        "$ref": "#/$defs/SettingsList"
+      },
+      "SemiModalSheet": {
+        "$ref": "#/$defs/SemiModalSheet"
+      },
+      "RankCategories": {
+        "$ref": "#/$defs/RankCategories"
+      },
+      "RankTabs": {
+        "$ref": "#/$defs/RankTabs"
+      },
+      "HotlistBanner": {
+        "$ref": "#/$defs/HotlistBanner"
+      },
+      "RankingList": {
+        "$ref": "#/$defs/RankingList"
+      },
+      "RankingBanner": {
+        "$ref": "#/$defs/RankingBanner"
+      },
+      "ReadingBanner": {
+        "$ref": "#/$defs/ReadingBanner"
+      },
+      "MediaBanner": {
+        "$ref": "#/$defs/MediaBanner"
+      },
+      "IndexList": {
+        "$ref": "#/$defs/IndexList"
       }
     },
     "required": [
@@ -660,7 +1023,6 @@
       "Caption",
       "Label",
       "Badge",
-      "Stat",
       "Button",
       "IconButton",
       "Pressable",
@@ -683,7 +1045,49 @@
       "Chart",
       "Progress",
       "EmptyState",
-      "Sheet"
+      "Sheet",
+      "FeatureImageCard",
+      "ImageCard",
+      "ImageCardRating",
+      "TwoColumn",
+      "ThreeColumn",
+      "ServiceGrid",
+      "QuickEntryCard",
+      "ServiceListCard",
+      "ProfileCard",
+      "FeedbackCard",
+      "RatingCard",
+      "ReviewCard",
+      "BookPreview",
+      "PlaylistCard",
+      "ArtistResultCard",
+      "TopSongs",
+      "RecentGrid",
+      "MusicRecommend",
+      "MusicResultList",
+      "MusicHistory",
+      "MusicSuggestList",
+      "MiniPlayer",
+      "MovieGrid",
+      "GameReview",
+      "MovieReview",
+      "NewBooks",
+      "NewGames",
+      "TodayMovies",
+      "FilterChips",
+      "FilterSummary",
+      "FilterList",
+      "FilterToggles",
+      "SettingsList",
+      "SemiModalSheet",
+      "RankCategories",
+      "RankTabs",
+      "HotlistBanner",
+      "RankingList",
+      "RankingBanner",
+      "ReadingBanner",
+      "MediaBanner",
+      "IndexList"
     ],
     "additionalProperties": false,
     "$defs": {
@@ -743,7 +1147,7 @@
           "children"
         ],
         "additionalProperties": false,
-        "description": "一个完整的鸿蒙手机页面：状态栏、可选的顶部导航（返回、标题、操作）和底部标签栏由组件负责，children 放进 16px 页边距的可滚动内容区。每条回答都以它作为根。"
+        "description": "一个完整的鸿蒙手机页面：状态栏、浮动的顶部标题栏（返回、标题、操作）和底部标签栏由组件负责，children 放进 16px 页边距的可滚动内容区。标题栏浮在内容上，滚动时出现蒙版。每条回答都以它作为根。"
       },
       "Section": {
         "type": "object",
@@ -754,19 +1158,13 @@
           },
           "title": {
             "type": "string"
-          },
-          "action": {
-            "type": "string"
-          },
-          "description": {
-            "type": "string"
           }
         },
         "required": [
           "children"
         ],
         "additionalProperties": false,
-        "description": "带标题的页面分区：标题行可带右侧动作文字，下面按 8px 间距堆叠内容。页面用 2 到 4 个 Section 组织，不要把所有东西塞进一张卡。"
+        "description": "带标题的页面分区：只有标题，标题行固定 48px 高、文字垂直居中，下面直接接内容。不要用 Section 承载副标题，也不要在标题下先放 Caption 或说明文字。"
       },
       "ListGroup": {
         "type": "object",
@@ -786,7 +1184,7 @@
           "children"
         ],
         "additionalProperties": false,
-        "description": "把若干 ListRow、Switch、Stepper 或 Checkbox 收进一张 20px 圆角的列表卡，行间自带细分割线。可选的分组标题在卡片上方、说明在下方。"
+        "description": "把若干 ListRow、Switch、Stepper 或 Checkbox 收进一张 20px 圆角的列表卡，行间自带细分割线。可选的分组标题在卡片上方、说明在下方；外面已经有 Section 标题时不要再写分组标题，避免两层标题。只放列表行，不要塞 Progress、Chart、Card 这类非列表内容。"
       },
       "ListRow": {
         "type": "object",
@@ -1183,34 +1581,6 @@
         ],
         "additionalProperties": false,
         "description": "胶囊标签，用于状态、分类和快速事实。tone 决定语义色；icon 是可选的图标名，显示在文字前。"
-      },
-      "Stat": {
-        "type": "object",
-        "properties": {
-          "label": {
-            "type": "string"
-          },
-          "value": {
-            "type": "string"
-          },
-          "delta": {
-            "type": "string"
-          },
-          "trend": {
-            "type": "string",
-            "enum": [
-              "up",
-              "down",
-              "neutral"
-            ]
-          }
-        },
-        "required": [
-          "label",
-          "value"
-        ],
-        "additionalProperties": false,
-        "description": "一个指标：大号数值、说明标签和可选的同比变化。三个并排时用 Grid(…, 3)。"
       },
       "Button": {
         "type": "object",
@@ -2169,6 +2539,1622 @@
         ],
         "additionalProperties": false,
         "description": "底部半模态。默认打开，点遮罩或右上角关闭；内容超过 76% 高度时内部滚动。用于筛选、确认和补充表单，不要用它放页面的主要内容。"
+      },
+      "FeatureImageCard": {
+        "type": "object",
+        "properties": {
+          "title": {
+            "type": "string"
+          },
+          "image": {
+            "type": "string"
+          },
+          "comment": {
+            "type": "string"
+          },
+          "placeName": {
+            "type": "string"
+          },
+          "placeCount": {
+            "type": "number"
+          },
+          "background": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "title"
+        ],
+        "additionalProperties": false,
+        "description": "大图推荐卡：整张卡片是一张图，底部叠标题、推荐语和地点信息。适合单个重点推荐。"
+      },
+      "ImageCard": {
+        "type": "object",
+        "properties": {
+          "title": {
+            "type": "string"
+          },
+          "image": {
+            "type": "string"
+          },
+          "tag": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "title"
+        ],
+        "additionalProperties": false,
+        "description": "两列网格里的普通图文卡（160×213）：封面、分类标签、最多两行标题。两张并排用 Row 或 TwoColumn。"
+      },
+      "ImageCardRating": {
+        "type": "object",
+        "properties": {
+          "title": {
+            "type": "string"
+          },
+          "image": {
+            "type": "string"
+          },
+          "rating": {
+            "type": "string"
+          },
+          "distance": {
+            "type": "string"
+          },
+          "background": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "title"
+        ],
+        "additionalProperties": false,
+        "description": "两列网格里的评分图文卡（146×200）：封面、标题、评分、距离。适合餐厅或景点。"
+      },
+      "TwoColumn": {
+        "type": "object",
+        "properties": {
+          "title": {
+            "type": "string"
+          },
+          "items": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "title": {
+                  "type": "string"
+                },
+                "image": {
+                  "type": "string"
+                },
+                "tag": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "title"
+              ],
+              "additionalProperties": false
+            }
+          }
+        },
+        "required": [
+          "title",
+          "items"
+        ],
+        "additionalProperties": false,
+        "description": "两列图文区块：一个标题加左右两张 160px 卡片。是 ImageCard 的现成排法。"
+      },
+      "ThreeColumn": {
+        "type": "object",
+        "properties": {
+          "title": {
+            "type": "string"
+          },
+          "items": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "title": {
+                  "type": "string"
+                },
+                "image": {
+                  "type": "string"
+                },
+                "source": {
+                  "type": "string"
+                },
+                "author": {
+                  "type": "string"
+                },
+                "likes": {
+                  "type": "string"
+                },
+                "video": {
+                  "type": "boolean"
+                }
+              },
+              "required": [
+                "title"
+              ],
+              "additionalProperties": false
+            }
+          },
+          "sourceName": {
+            "type": "string"
+          },
+          "sourceIcon": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "title",
+          "items"
+        ],
+        "additionalProperties": false,
+        "description": "三列内容卡：固定三张，每张有封面、标题、来源和点赞数，右上可标视频。"
+      },
+      "ServiceGrid": {
+        "type": "object",
+        "properties": {
+          "items": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          }
+        },
+        "required": [
+          "items"
+        ],
+        "additionalProperties": false,
+        "description": "常用服务宫格：4 列图标加文字，最后一项通常是「更多」。适合首页快捷入口。"
+      },
+      "QuickEntryCard": {
+        "type": "object",
+        "properties": {
+          "items": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "label": {
+                  "type": "string"
+                },
+                "icon": {
+                  "type": "string"
+                },
+                "count": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "label"
+              ],
+              "additionalProperties": false
+            }
+          }
+        },
+        "required": [
+          "items"
+        ],
+        "additionalProperties": false,
+        "description": "横向可滚动的快捷入口条：圆形图标、名称和可选右上角数量。"
+      },
+      "ServiceListCard": {
+        "type": "object",
+        "properties": {
+          "items": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "label": {
+                  "type": "string"
+                },
+                "icon": {
+                  "type": "string"
+                },
+                "rightText": {
+                  "type": "string"
+                },
+                "badge": {
+                  "type": "boolean"
+                }
+              },
+              "required": [
+                "label"
+              ],
+              "additionalProperties": false
+            }
+          }
+        },
+        "required": [
+          "items"
+        ],
+        "additionalProperties": false,
+        "description": "带图标和右侧文字的服务列表卡，每行可以带红点。适合「我的服务」类入口。"
+      },
+      "ProfileCard": {
+        "type": "object",
+        "properties": {
+          "name": {
+            "type": "string"
+          },
+          "subtitle": {
+            "type": "string"
+          },
+          "initial": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "name"
+        ],
+        "additionalProperties": false,
+        "description": "个人名片：圆形首字母头像、用户名和一句副标题。"
+      },
+      "FeedbackCard": {
+        "type": "object",
+        "properties": {
+          "title": {
+            "type": "string"
+          },
+          "description": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "title"
+        ],
+        "additionalProperties": false,
+        "description": "反馈邀请卡：标题、说明和插画，右上角有关闭按钮。适合问卷或评分入口。"
+      },
+      "RatingCard": {
+        "type": "object",
+        "properties": {
+          "score": {
+            "type": "number"
+          },
+          "count": {
+            "type": "number"
+          },
+          "suffix": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "score"
+        ],
+        "additionalProperties": false,
+        "description": "评分卡：一个很大的分数加评分人数。"
+      },
+      "ReviewCard": {
+        "type": "object",
+        "properties": {
+          "user": {
+            "type": "string"
+          },
+          "score": {
+            "anyOf": [
+              {
+                "type": "number",
+                "const": 1
+              },
+              {
+                "type": "number",
+                "const": 2
+              },
+              {
+                "type": "number",
+                "const": 3
+              },
+              {
+                "type": "number",
+                "const": 4
+              },
+              {
+                "type": "number",
+                "const": 5
+              }
+            ]
+          },
+          "content": {
+            "type": "string"
+          },
+          "avatar": {
+            "type": "string"
+          },
+          "scoreText": {
+            "type": "string"
+          },
+          "featured": {
+            "type": "boolean"
+          },
+          "source": {
+            "type": "string"
+          },
+          "images": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "date": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "user",
+          "score",
+          "content"
+        ],
+        "additionalProperties": false,
+        "description": "一条用户长评：头像、用户名、星级、精选徽章、正文、最多三张图、日期。"
+      },
+      "BookPreview": {
+        "type": "object",
+        "properties": {
+          "title": {
+            "type": "string"
+          },
+          "items": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "title": {
+                  "type": "string"
+                },
+                "cover": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "title"
+              ],
+              "additionalProperties": false
+            }
+          },
+          "moreText": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "items"
+        ],
+        "additionalProperties": false,
+        "description": "新书预览：一行标题加「更多」，下面是横滑书封。"
+      },
+      "PlaylistCard": {
+        "type": "object",
+        "properties": {
+          "items": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "title": {
+                  "type": "string"
+                },
+                "trackCount": {
+                  "type": "string"
+                },
+                "cover": {
+                  "type": "string"
+                },
+                "color": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "title",
+                "trackCount"
+              ],
+              "additionalProperties": false
+            }
+          },
+          "selfCount": {
+            "type": "number"
+          },
+          "favCount": {
+            "type": "number"
+          }
+        },
+        "required": [
+          "items"
+        ],
+        "additionalProperties": false,
+        "description": "歌单卡：自建和收藏数量，下面是横滑歌单（封面、名称、歌曲数）。"
+      },
+      "ArtistResultCard": {
+        "type": "object",
+        "properties": {
+          "left": {
+            "type": "object",
+            "properties": {
+              "name": {
+                "type": "string"
+              },
+              "avatar": {
+                "type": "string"
+              },
+              "prefix": {
+                "type": "string"
+              },
+              "songs": {
+                "type": "string"
+              },
+              "albums": {
+                "type": "string"
+              }
+            },
+            "required": [
+              "name"
+            ],
+            "additionalProperties": false
+          },
+          "albums": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "title": {
+                  "type": "string"
+                },
+                "image": {
+                  "type": "string"
+                },
+                "tag": {
+                  "type": "string"
+                },
+                "plays": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "title"
+              ],
+              "additionalProperties": false
+            }
+          },
+          "right": {
+            "type": "object",
+            "properties": {
+              "name": {
+                "type": "string"
+              },
+              "avatar": {
+                "type": "string"
+              },
+              "prefix": {
+                "type": "string"
+              },
+              "songs": {
+                "type": "string"
+              },
+              "albums": {
+                "type": "string"
+              }
+            },
+            "required": [
+              "name"
+            ],
+            "additionalProperties": false
+          }
+        },
+        "required": [
+          "left",
+          "albums"
+        ],
+        "additionalProperties": false,
+        "description": "双歌手搜索结果卡：左右两位歌手、头像和作品横向列表。原稿 656px，这里缩放到手机宽度。"
+      },
+      "TopSongs": {
+        "type": "object",
+        "properties": {
+          "title": {
+            "type": "string"
+          },
+          "songs": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "rank": {
+                  "type": "number"
+                },
+                "name": {
+                  "type": "string"
+                },
+                "trend": {
+                  "type": "string",
+                  "enum": [
+                    "hot",
+                    "up",
+                    "new"
+                  ]
+                }
+              },
+              "required": [
+                "rank",
+                "name"
+              ],
+              "additionalProperties": false
+            }
+          }
+        },
+        "required": [
+          "songs"
+        ],
+        "additionalProperties": false,
+        "description": "新歌榜小卡：排名、歌名和热度趋势。是一张白底榜单卡，不是整页；只有页面已经有推荐、歌单或播放器时，才拿它补充一个榜单区块。"
+      },
+      "RecentGrid": {
+        "type": "object",
+        "properties": {
+          "title": {
+            "type": "string"
+          },
+          "items": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "subtitle": {
+                  "type": "string"
+                },
+                "image": {
+                  "type": "string"
+                },
+                "badge": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "subtitle"
+              ],
+              "additionalProperties": false
+            }
+          },
+          "moreText": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "items"
+        ],
+        "additionalProperties": false,
+        "description": "最近在看的 2 列网格：封面、副标题和角标，带「更多」。深色卡片。"
+      },
+      "MusicRecommend": {
+        "type": "object",
+        "properties": {
+          "title": {
+            "type": "string"
+          },
+          "items": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "title": {
+                  "type": "string"
+                },
+                "popularity": {
+                  "type": "string"
+                },
+                "cover": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "title"
+              ],
+              "additionalProperties": false
+            }
+          },
+          "theme": {
+            "type": "string",
+            "enum": [
+              "light",
+              "dark"
+            ]
+          }
+        },
+        "required": [
+          "items"
+        ],
+        "additionalProperties": false,
+        "description": "音乐推荐横滑卡：每张卡是封面、标题和热度。原稿是深色背景。"
+      },
+      "MusicResultList": {
+        "type": "object",
+        "properties": {
+          "title": {
+            "type": "string"
+          },
+          "items": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "title": {
+                  "type": "string"
+                },
+                "artistAlbum": {
+                  "type": "string"
+                },
+                "vipTag": {
+                  "type": "string"
+                },
+                "tag": {
+                  "type": "string"
+                },
+                "downloaded": {
+                  "type": "boolean"
+                },
+                "moreText": {
+                  "type": "string"
+                },
+                "expanded": {
+                  "type": "boolean"
+                }
+              },
+              "required": [
+                "title"
+              ],
+              "additionalProperties": false
+            }
+          },
+          "showPlayAll": {
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "items"
+        ],
+        "additionalProperties": false,
+        "description": "歌曲列表：歌名、歌手专辑、会员和音质标签、下载状态，带「播放全部」。适合「猜你喜欢」或搜索结果，行数跟着数据走。"
+      },
+      "MusicHistory": {
+        "type": "object",
+        "properties": {
+          "title": {
+            "type": "string"
+          },
+          "items": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "showTitle": {
+            "type": "boolean"
+          },
+          "showExpand": {
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "items"
+        ],
+        "additionalProperties": false,
+        "description": "搜索历史：一行标题加清除按钮，下面是标签列表。"
+      },
+      "MusicSuggestList": {
+        "type": "object",
+        "properties": {
+          "items": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "title": {
+                  "type": "string"
+                },
+                "artist": {
+                  "type": "string"
+                },
+                "subtitle": {
+                  "type": "string"
+                },
+                "vipTag": {
+                  "type": "string"
+                },
+                "soundTag": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "title"
+              ],
+              "additionalProperties": false
+            }
+          }
+        },
+        "required": [
+          "items"
+        ],
+        "additionalProperties": false,
+        "description": "歌曲列表：歌名、歌手、副标题和音效标签。适合「猜你喜欢」「最近播放」这类连续列表，行数跟着数据走。"
+      },
+      "MiniPlayer": {
+        "type": "object",
+        "properties": {
+          "title": {
+            "type": "string"
+          },
+          "artist": {
+            "type": "string"
+          },
+          "cover": {
+            "type": "string"
+          },
+          "rank": {
+            "type": "number"
+          },
+          "subtitle": {
+            "type": "string"
+          },
+          "playing": {
+            "type": "boolean"
+          },
+          "size": {
+            "type": "string",
+            "enum": [
+              "compact",
+              "large"
+            ]
+          },
+          "variant": {
+            "type": "string",
+            "enum": [
+              "player",
+              "ranking"
+            ]
+          }
+        },
+        "required": [
+          "title"
+        ],
+        "additionalProperties": false,
+        "description": "迷你播放器：毛玻璃条，封面、标题、歌手和播放/下一首/列表按钮；ranking 变体是排名卡。"
+      },
+      "MovieGrid": {
+        "type": "object",
+        "properties": {
+          "items": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "title": {
+                  "type": "string"
+                },
+                "rating": {
+                  "type": "string"
+                },
+                "cover": {
+                  "type": "string"
+                },
+                "vip": {
+                  "type": "boolean"
+                }
+              },
+              "required": [
+                "title",
+                "rating"
+              ],
+              "additionalProperties": false
+            }
+          }
+        },
+        "required": [
+          "items"
+        ],
+        "additionalProperties": false,
+        "description": "影片网格：三列海报，带评分角标和可选 VIP 标记。适合影视首页。"
+      },
+      "GameReview": {
+        "type": "object",
+        "properties": {
+          "title": {
+            "type": "string"
+          },
+          "items": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "name": {
+                  "type": "string"
+                },
+                "category": {
+                  "type": "string"
+                },
+                "action": {
+                  "type": "string"
+                },
+                "date": {
+                  "type": "string"
+                },
+                "cover": {
+                  "type": "string"
+                },
+                "button": {
+                  "type": "string"
+                },
+                "link": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "name"
+              ],
+              "additionalProperties": false
+            }
+          },
+          "subtitle": {
+            "type": "string"
+          },
+          "showArrow": {
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "items"
+        ],
+        "additionalProperties": false,
+        "description": "我的游戏列表：横滑的游戏卡，带分类标签、更新日期、封面和操作按钮。深色背景。"
+      },
+      "MovieReview": {
+        "type": "object",
+        "properties": {
+          "title": {
+            "type": "string"
+          },
+          "items": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "title": {
+                  "type": "string"
+                },
+                "description": {
+                  "type": "string"
+                },
+                "cover": {
+                  "type": "string"
+                },
+                "badge": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "title"
+              ],
+              "additionalProperties": false
+            }
+          },
+          "actionText": {
+            "type": "string"
+          },
+          "theme": {
+            "type": "string",
+            "enum": [
+              "light",
+              "dark"
+            ]
+          }
+        },
+        "required": [
+          "items"
+        ],
+        "additionalProperties": false,
+        "description": "我的影视列表：横滑的影片卡，带标题、描述和追看标签。深色背景。"
+      },
+      "NewBooks": {
+        "type": "object",
+        "properties": {
+          "title": {
+            "type": "string"
+          },
+          "items": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "title": {
+                  "type": "string"
+                },
+                "author": {
+                  "type": "string"
+                },
+                "rating": {
+                  "type": "string"
+                },
+                "category": {
+                  "type": "string"
+                },
+                "popularity": {
+                  "type": "string"
+                },
+                "cover": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "title"
+              ],
+              "additionalProperties": false
+            }
+          },
+          "description": {
+            "type": "string"
+          },
+          "moreLabel": {
+            "type": "string"
+          },
+          "theme": {
+            "type": "string",
+            "enum": [
+              "light",
+              "dark"
+            ]
+          }
+        },
+        "required": [
+          "items"
+        ],
+        "additionalProperties": false,
+        "description": "新书推荐：标题、描述和横滑书单，每本书有作者、评分、分类和热度。深色背景。"
+      },
+      "NewGames": {
+        "type": "object",
+        "properties": {
+          "title": {
+            "type": "string"
+          },
+          "description": {
+            "type": "string"
+          },
+          "moreLabel": {
+            "type": "string"
+          },
+          "featured": {
+            "type": "object",
+            "properties": {
+              "title": {
+                "type": "string"
+              },
+              "category": {
+                "type": "string"
+              },
+              "background": {
+                "type": "string"
+              },
+              "logo": {
+                "type": "string"
+              },
+              "badge": {
+                "type": "string"
+              },
+              "gradient": {
+                "type": "string"
+              },
+              "contentTitle": {
+                "type": "string"
+              },
+              "contentDescription": {
+                "type": "string"
+              }
+            },
+            "required": [
+              "title"
+            ],
+            "additionalProperties": false
+          },
+          "items": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "title": {
+                  "type": "string"
+                },
+                "category": {
+                  "type": "string"
+                },
+                "background": {
+                  "type": "string"
+                },
+                "logo": {
+                  "type": "string"
+                },
+                "badge": {
+                  "type": "string"
+                },
+                "button": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "title"
+              ],
+              "additionalProperties": false
+            }
+          },
+          "theme": {
+            "type": "string",
+            "enum": [
+              "light",
+              "dark"
+            ]
+          }
+        },
+        "additionalProperties": false,
+        "description": "新游推荐：一张 328×328 的大特色卡加最多两张小游戏卡，带角标和「去玩」。深色背景。"
+      },
+      "TodayMovies": {
+        "type": "object",
+        "properties": {
+          "title": {
+            "type": "string"
+          },
+          "items": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "title": {
+                  "type": "string"
+                },
+                "description": {
+                  "type": "string"
+                },
+                "cover": {
+                  "type": "string"
+                },
+                "badge": {
+                  "type": "string"
+                },
+                "badgeType": {
+                  "type": "string",
+                  "enum": [
+                    "episode",
+                    "vip",
+                    "rating",
+                    "none"
+                  ]
+                }
+              },
+              "required": [
+                "title"
+              ],
+              "additionalProperties": false
+            }
+          },
+          "description": {
+            "type": "string"
+          },
+          "actionText": {
+            "type": "string"
+          },
+          "theme": {
+            "type": "string",
+            "enum": [
+              "light",
+              "dark"
+            ]
+          }
+        },
+        "required": [
+          "items"
+        ],
+        "additionalProperties": false,
+        "description": "今日影视：标题、描述和横滑影片卡，带集数、VIP 或评分角标。"
+      },
+      "FilterChips": {
+        "type": "object",
+        "properties": {
+          "rows": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "label": {
+                  "type": "string"
+                },
+                "options": {
+                  "type": "array",
+                  "items": {
+                    "type": "string"
+                  }
+                },
+                "active": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "label",
+                "options"
+              ],
+              "additionalProperties": false
+            }
+          }
+        },
+        "required": [
+          "rows"
+        ],
+        "additionalProperties": false,
+        "description": "筛选 chip 组：每行一组标签，可指定当前选中的标签。适合内容列表顶部。"
+      },
+      "FilterSummary": {
+        "type": "object",
+        "properties": {
+          "labels": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "separator": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "labels"
+        ],
+        "additionalProperties": false,
+        "description": "一行筛选结果摘要：当前选中的标签用分隔符连起来，右侧是展开图标。"
+      },
+      "FilterList": {
+        "type": "object",
+        "properties": {
+          "items": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "title": {
+                  "type": "string"
+                },
+                "avatar": {
+                  "type": "string"
+                },
+                "divider": {
+                  "type": "boolean"
+                }
+              },
+              "required": [
+                "title"
+              ],
+              "additionalProperties": false
+            }
+          }
+        },
+        "required": [
+          "items"
+        ],
+        "additionalProperties": false,
+        "description": "筛选结果列表：每行一个头像加标题，行之间自动分隔。适合选人、选分类。"
+      },
+      "FilterToggles": {
+        "type": "object",
+        "properties": {
+          "rows": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "items": {
+                  "type": "array",
+                  "items": {
+                    "type": "string"
+                  }
+                },
+                "activeIndex": {
+                  "type": "number"
+                }
+              },
+              "required": [
+                "items"
+              ],
+              "additionalProperties": false
+            }
+          },
+          "transparency": {
+            "type": "string",
+            "enum": [
+              "弱",
+              "标准",
+              "强"
+            ]
+          }
+        },
+        "required": [
+          "rows"
+        ],
+        "additionalProperties": false,
+        "description": "悬浮的胶囊筛选条：多行标签，每行单选，带毛玻璃材质。适合叠在图片或列表上方。"
+      },
+      "SettingsList": {
+        "type": "object",
+        "properties": {
+          "items": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "title": {
+                  "type": "string"
+                },
+                "value": {
+                  "type": "string"
+                },
+                "type": {
+                  "type": "string",
+                  "enum": [
+                    "switch",
+                    "navigate",
+                    "dropdown",
+                    "text",
+                    "expand",
+                    "radio",
+                    "checkbox",
+                    "none"
+                  ]
+                },
+                "icon": {
+                  "type": "string"
+                },
+                "on": {
+                  "type": "boolean"
+                }
+              },
+              "required": [
+                "title"
+              ],
+              "additionalProperties": false
+            }
+          },
+          "variant": {
+            "type": "string",
+            "enum": [
+              "card",
+              "dropdown",
+              "grouped"
+            ]
+          },
+          "subtitle": {
+            "type": "string"
+          },
+          "footnote": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "items"
+        ],
+        "additionalProperties": false,
+        "description": "设置/菜单列表：支持开关、跳转箭头、右侧文字、单选、勾选。grouped 带分区标题和脚注，card 是普通卡片，dropdown 是下拉面板样式。"
+      },
+      "SemiModalSheet": {
+        "type": "object",
+        "properties": {
+          "variant": {
+            "type": "string",
+            "enum": [
+              "browse",
+              "results",
+              "detail",
+              "list"
+            ]
+          },
+          "title": {
+            "type": "string"
+          },
+          "showClose": {
+            "type": "boolean"
+          }
+        },
+        "additionalProperties": false,
+        "description": "半模态底部抽屉：圆角、可拖拽高度、底部贴边。variant 决定自带内容（浏览、结果、详情、设置列表）。"
+      },
+      "RankCategories": {
+        "type": "object",
+        "properties": {
+          "items": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "label": {
+                  "type": "string"
+                },
+                "active": {
+                  "type": "boolean"
+                }
+              },
+              "required": [
+                "label"
+              ],
+              "additionalProperties": false
+            }
+          }
+        },
+        "required": [
+          "items"
+        ],
+        "additionalProperties": false,
+        "description": "榜单分类侧栏：74px 宽的竖排标签列（不是横向筛选行）。原稿贴在榜单列表左侧，只适合和窄内容并排；RankingList 是整屏宽 360 的区块，不能和它并排。横向分类请用 RankTabs 或 FilterChips。"
+      },
+      "RankTabs": {
+        "type": "object",
+        "properties": {
+          "items": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "label": {
+                  "type": "string"
+                },
+                "count": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "label"
+              ],
+              "additionalProperties": false
+            }
+          },
+          "active": {
+            "type": "number"
+          }
+        },
+        "required": [
+          "items"
+        ],
+        "additionalProperties": false,
+        "description": "榜单页签：横向 chips，可带数值，默认激活第一项。"
+      },
+      "HotlistBanner": {
+        "type": "object",
+        "properties": {
+          "title": {
+            "type": "string"
+          },
+          "label": {
+            "type": "string"
+          },
+          "description": {
+            "type": "string"
+          },
+          "image": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "title"
+        ],
+        "additionalProperties": false,
+        "description": "热榜头图：大标题、英文标签、描述和背景照片，底部是弧形裁剪。适合榜单页顶部。"
+      },
+      "RankingList": {
+        "type": "object",
+        "properties": {
+          "items": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "title": {
+                  "type": "string"
+                },
+                "rank": {
+                  "type": "number"
+                },
+                "cover": {
+                  "type": "string"
+                },
+                "actor": {
+                  "type": "string"
+                },
+                "meta": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "title"
+              ],
+              "additionalProperties": false
+            }
+          }
+        },
+        "required": [
+          "items"
+        ],
+        "additionalProperties": false,
+        "description": "榜单列表：每行排名、封面、标题、演员和「年份·类型」。深色背景，需要整屏宽度。"
+      },
+      "RankingBanner": {
+        "type": "object",
+        "properties": {
+          "title": {
+            "type": "string"
+          },
+          "description": {
+            "type": "string"
+          },
+          "pageTitle": {
+            "type": "string"
+          },
+          "pageSubtitle": {
+            "type": "string"
+          },
+          "image": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "title"
+        ],
+        "additionalProperties": false,
+        "description": "排行榜头图：金色主标题和描述，带页面标题和返回按钮。适合榜单页顶部。"
+      },
+      "ReadingBanner": {
+        "type": "object",
+        "properties": {
+          "title": {
+            "type": "string"
+          },
+          "description": {
+            "type": "string"
+          },
+          "tag": {
+            "type": "string"
+          },
+          "cover": {
+            "type": "string"
+          },
+          "background": {
+            "type": "string"
+          },
+          "page": {
+            "type": "number"
+          },
+          "pages": {
+            "anyOf": [
+              {
+                "type": "number",
+                "const": 2
+              },
+              {
+                "type": "number",
+                "const": 3
+              },
+              {
+                "type": "number",
+                "const": 4
+              },
+              {
+                "type": "number",
+                "const": 5
+              },
+              {
+                "type": "number",
+                "const": 6
+              }
+            ]
+          }
+        },
+        "required": [
+          "title"
+        ],
+        "additionalProperties": false,
+        "description": "阅读类顶部横幅：书封、标题、描述、分类标签和分页圆点。整屏宽 360。"
+      },
+      "MediaBanner": {
+        "type": "object",
+        "properties": {
+          "scene": {
+            "type": "string",
+            "enum": [
+              "game",
+              "music",
+              "movie"
+            ]
+          },
+          "title": {
+            "type": "string"
+          },
+          "description": {
+            "type": "string"
+          },
+          "tag": {
+            "type": "string"
+          },
+          "background": {
+            "type": "string"
+          },
+          "logo": {
+            "type": "string"
+          },
+          "gradient": {
+            "type": "string"
+          },
+          "page": {
+            "type": "number"
+          },
+          "pages": {
+            "anyOf": [
+              {
+                "type": "number",
+                "const": 2
+              },
+              {
+                "type": "number",
+                "const": 3
+              },
+              {
+                "type": "number",
+                "const": 4
+              },
+              {
+                "type": "number",
+                "const": 5
+              },
+              {
+                "type": "number",
+                "const": 6
+              }
+            ]
+          }
+        },
+        "additionalProperties": false,
+        "description": "游戏/音乐/影视顶部横幅：整屏背景图加 Logo、标题、描述、标签和分页圆点。整屏宽 360。"
+      },
+      "IndexList": {
+        "type": "object",
+        "properties": {
+          "items": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "title": {
+                  "type": "string"
+                },
+                "avatar": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "title"
+              ],
+              "additionalProperties": false
+            }
+          },
+          "type": {
+            "type": "string",
+            "enum": [
+              "port",
+              "land"
+            ]
+          }
+        },
+        "required": [
+          "items"
+        ],
+        "additionalProperties": false,
+        "description": "带字母索引的联系人/城市列表：每行头像加标题，右侧是 A–Z 索引条。"
       }
     },
     "functions": {
@@ -3776,14 +5762,23 @@
       "只使用列出的组件、@函数 和动作。computed 值用 @Sum、@Count、@Filter、@FormatDate 等函数，不要自己发明函数名；$变量的初始值只能是字面量，不能是表达式或函数调用。",
       "缺少回答所依赖的细节时不要停下来追问：假设最常见的情况，用一句话说明，并把完整页面画出来；需要时用 SegmentedControl、Select 或 Switch 让用户切换情况。",
       "页面内容用 2 到 4 个 Section 组织，Section 的 title 是一句短标题。不要在页面最外层再套 Col 来堆所有内容，也不要在块之间写长段落。",
-      "概览或对比指标用 Grid([Stat, ...], 2–3)，不要把几个 Title(\"...\", \"2xl\") 塞进 Row 里手搓；并排的数值必须能在一行内读完。",
-      "每个 Section 至少有一个非文字元素：ListGroup/ListRow、Chart、Tile、Stat、Badge、Icon 或 Progress；不要连续两个 Section 都是纯文字。",
-      "日程、步骤、时间线用 ListGroup + ListRow：标题写日期或阶段，说明写地点，value 写时间；不要写成段落。"
+      "Section 只有标题，标题下面不要再放 Caption、Text 或段落充当副标题；需要补充说明时，把说明放进 Card 或 ListGroup 内部，或者放到列表末尾。",
+      "Section 的标题已经说明内容时，紧跟它的 ListGroup 不要再写 title；需要按日期或类型分组时，把日期或类型直接写进 Section 的 title，避免出现两层标题。",
+      "概览或对比数字不要做大号数字宫格：放进 ListGroup + ListRow 的 value，或用 Card 里的两行 ListRow 承载；不要把几个 Title(\"...\", \"2xl\") 塞进 Row 里手搓。",
+      "进度条、图表、卡片这类非列表内容不要塞进 ListGroup：ListGroup 的卡片没有内边距，只有 ListRow 自带缩进，放进去会贴到卡片边缘。把它们放进外面的 Card 或单独一个 Section。",
+      "每个 Section 至少有一个非文字元素：ListGroup/ListRow、Chart、Tile、Badge、Icon 或 Progress；不要连续两个 Section 都是纯文字。",
+      "日程、步骤、时间线用 ListGroup + ListRow：标题写日期或阶段，说明写地点，value 写时间；不要写成段落。",
+      "现成区块（Block）不走上面那套 Section 规则：它们本身就是一整块带标题和间距的页面片段，直接放进 AppShell 的 children，不要再包 Section、Row、Grid 或 Card。",
+      "当用户要的页面正好落在下面这些类型里，先用整块 Block，不要用 Section + Card 手搓同类内容：音乐推荐页用 MusicRecommend 开头，中间用 MusicSuggestList 或 MusicResultList 列歌，末尾放 MiniPlayer；歌单和搜索历史用 PlaylistCard、MusicHistory；影视和游戏用 TodayMovies、MovieGrid、MovieReview、GameReview；阅读用 BookPreview、NewBooks、ReadingBanner；榜单用 RankingBanner 或 HotlistBanner 开头，接 RankTabs 或 FilterChips，再接 RankingList；筛选页用 FilterChips、FilterSummary、FilterList、FilterToggles；服务宫格、设置和个人中心用 ServiceGrid、SettingsList、ProfileCard。",
+      "TopSongs、FilterSummary、MiniPlayer 这类是页面里的「小卡」，不能单独撑起整页：TopSongs 只在页面已经有推荐或歌单时补一个榜单，MiniPlayer 只放在页面末尾。整页至少要有两个有内容的区块，或者一个 Block 加两三段 HOS7 内容。",
+      "Block 只承担最典型的那一块，页面还有别的内容时，剩下部分再用 HOS7 组件补，一个页面总共 1 到 3 个 Block，不要整页堆满。",
+      "列表型 Block 的参数顺序统一是「标题（可选）、数据数组、其他可选参数」；没有标题的 Block 第一个参数就直接是数据数组。按签名写，不要把可选参数插在标题和数据数组中间。"
     ],
     "examples": [
       "示例 1：一个通知设置页，AppShell 带底部标签栏：\n\nroot = AppShell([head, groups, foot], \"设置\", \"账号与通知\", null, [edit], [\"首页\", \"发现\", \"我的\"], \"我的\")\nhead = Col([Text(\"这些设置会立即生效。\", \"sm\", \"secondary\")], 1)\ngroups = Col([notify, quiet, account], 3)\nnotify = ListGroup([push, mail, digest], \"通知\")\npush = Switch($push, \"推送通知\", \"新消息和提醒会出现在锁屏上\")\nmail = Switch($mail, \"邮件摘要\", \"每天早晨发送一次\")\ndigest = ListRow(\"摘要频率\", \"当前为每天一次\", \"calendar\", $freq, true, @ToAssistant(\"修改摘要频率\"))\nquiet = ListGroup([quietSwitch, quietStepper], \"免打扰\")\nquietSwitch = Switch($quiet, \"自动免打扰\", \"夜间 23:00 到 7:00 静音\")\nquietStepper = Stepper($days, \"保留天数\", null, 1, 30, 1, \" 天\")\naccount = ListGroup([profile, signout], \"账号\")\nprofile = ListRow(\"个人资料\", \"头像、昵称和绑定手机\", \"user\", null, true, @ToAssistant(\"打开个人资料\"))\nsignout = ListRow(\"退出登录\", \"会保留本地草稿\", \"log-out\", null, true, @ToAssistant(\"退出登录\"), \"danger\")\nfoot = Text(\"版本 3.2.0\", \"xs\", \"tertiary\")\nedit = IconButton(\"edit\", \"编辑\", @ToAssistant(\"编辑这些设置\"))\n$push = true\n$mail = false\n$freq = \"每天一次\"\n$quiet = true\n$days = 7",
-      "示例 2：一个带图表的今日概览页：\n\nroot = AppShell([summary, quick, trend, tip], \"今日概览\")\nsummary = Card([Row([Col([Title(\"¥ 328\", \"2xl\"), Caption(\"今天到目前为止\")], 1), Spacer(), Badge(\"较昨日 +12%\", \"success\", \"trending-up\")], 2), Progress(328, 500, \"每日预算\")], null, 3)\nquick = Section([Grid([walk, water, focus, add], 2)], \"快捷记录\")\nwalk = Tile(\"步行\", \"6,240 步 · 目标 8,000\", \"footprints\", @ToAssistant(\"记录一次步行\"), \"brand\")\nwater = Tile(\"喝水\", \"还差 3 杯\", \"droplet\", @ToAssistant(\"记录一杯水\"), \"brand\")\nfocus = Tile(\"专注\", \"上午 2 小时\", \"timer\", @ToAssistant(\"开始一次专注\"), \"neutral\")\nadd = Tile(\"记一笔\", \"早餐 ¥ 28\", \"plus\", @ToAssistant(\"记录一笔支出\"), \"neutral\")\ntrend = Section([Card([SegmentedControl($range, [\"周\", \"月\", \"年\"]), spending], \"plain\", 3)], \"支出趋势\", \"全部\")\nspending = Chart(\"bar\", $range == \"周\" ? week : ($range == \"月\" ? month : year), \"day\", [\"amount\"], \"number\", false, 150)\ntip = EmptyState(\"还没有运动记录\", \"完成第一次运动后，这里会出现你的周报。\", \"activity\", [Button(\"开始运动\", @ToAssistant(\"开始一次运动\"), \"tonal\")])\n$range = \"周\"\nweek = [{day: \"一\", amount: 62}, {day: \"二\", amount: 48}, {day: \"三\", amount: 91}, {day: \"四\", amount: 35}, {day: \"五\", amount: 74}, {day: \"六\", amount: 118}, {day: \"日\", amount: 72}]\nmonth = [{day: \"第 1 周\", amount: 402}, {day: \"第 2 周\", amount: 518}, {day: \"第 3 周\", amount: 356}, {day: \"第 4 周\", amount: 477}]\nyear = [{day: \"1 月\", amount: 1720}, {day: \"4 月\", amount: 1980}, {day: \"7 月\", amount: 2210}, {day: \"10 月\", amount: 2040}]",
-      "示例 3：一个预订表单，提交前校验字段：\n\nroot = AppShell([form], \"预订房间\", \"海景双床房 · 2 晚\", true)\nform = Form([dates, guests, room, contact, note, submit])\ndates = Row([checkin, checkout], 3)\ncheckin = DatePicker($start, \"入住\", \"选择日期\", null, null, {required: true})\ncheckout = DatePicker($end, \"退房\", \"选择日期\", null, null, {required: true})\nguests = Stepper($guests2, \"入住人数\", \"含 1 名儿童\", 1, 4, 1, \" 人\")\nroom = Select($roomType, [\"海景双床房\", \"高层大床房\", \"家庭套房\"], \"房型\", \"请选择房型\", {required: true})\ncontact = Input($phone, \"手机号\", \"tel\", \"用于接收确认短信\", {required: true, minLength: 11}, \"不会用于营销\")\nnote = TextArea($note2, \"备注\", \"需要无烟房或加床？\", 3)\nsubmit = Button(\"提交预订\", @ToAssistant(\"帮我确认这间房的预订\"), \"filled\", null, \"lg\", null, false, true)\n$start = \"\"\n$end = \"\"\n$guests2 = 2\n$roomType = \"\"\n$phone = \"\"\n$note2 = \"\""
+      "示例 2：一个带图表的今日概览页：\n\nroot = AppShell([summary, quick, trend, tip], \"今日概览\")\nsummary = Card([Row([Col([Title(\"¥ 328\", \"2xl\"), Caption(\"今天到目前为止\")], 1), Spacer(), Badge(\"较昨日 +12%\", \"success\", \"trending-up\")], 2), Progress(328, 500, \"每日预算\")], null, 3)\nquick = Section([Grid([walk, water, focus, add], 2)], \"快捷记录\")\nwalk = Tile(\"步行\", \"6,240 步 · 目标 8,000\", \"footprints\", @ToAssistant(\"记录一次步行\"), \"brand\")\nwater = Tile(\"喝水\", \"还差 3 杯\", \"droplet\", @ToAssistant(\"记录一杯水\"), \"brand\")\nfocus = Tile(\"专注\", \"上午 2 小时\", \"timer\", @ToAssistant(\"开始一次专注\"), \"neutral\")\nadd = Tile(\"记一笔\", \"早餐 ¥ 28\", \"plus\", @ToAssistant(\"记录一笔支出\"), \"neutral\")\ntrend = Section([Card([SegmentedControl($range, [\"周\", \"月\", \"年\"]), spending], \"plain\", 3)], \"支出趋势\")\nspending = Chart(\"bar\", $range == \"周\" ? week : ($range == \"月\" ? month : year), \"day\", [\"amount\"], \"number\", false, 150)\ntip = EmptyState(\"还没有运动记录\", \"完成第一次运动后，这里会出现你的周报。\", \"activity\", [Button(\"开始运动\", @ToAssistant(\"开始一次运动\"), \"tonal\")])\n$range = \"周\"\nweek = [{day: \"一\", amount: 62}, {day: \"二\", amount: 48}, {day: \"三\", amount: 91}, {day: \"四\", amount: 35}, {day: \"五\", amount: 74}, {day: \"六\", amount: 118}, {day: \"日\", amount: 72}]\nmonth = [{day: \"第 1 周\", amount: 402}, {day: \"第 2 周\", amount: 518}, {day: \"第 3 周\", amount: 356}, {day: \"第 4 周\", amount: 477}]\nyear = [{day: \"1 月\", amount: 1720}, {day: \"4 月\", amount: 1980}, {day: \"7 月\", amount: 2210}, {day: \"10 月\", amount: 2040}]",
+      "示例 3：一个预订表单，提交前校验字段：\n\nroot = AppShell([form], \"预订房间\", \"海景双床房 · 2 晚\", true)\nform = Form([dates, guests, room, contact, note, submit])\ndates = Row([checkin, checkout], 3)\ncheckin = DatePicker($start, \"入住\", \"选择日期\", null, null, {required: true})\ncheckout = DatePicker($end, \"退房\", \"选择日期\", null, null, {required: true})\nguests = Stepper($guests2, \"入住人数\", \"含 1 名儿童\", 1, 4, 1, \" 人\")\nroom = Select($roomType, [\"海景双床房\", \"高层大床房\", \"家庭套房\"], \"房型\", \"请选择房型\", {required: true})\ncontact = Input($phone, \"手机号\", \"tel\", \"用于接收确认短信\", {required: true, minLength: 11}, \"不会用于营销\")\nnote = TextArea($note2, \"备注\", \"需要无烟房或加床？\", 3)\nsubmit = Button(\"提交预订\", @ToAssistant(\"帮我确认这间房的预订\"), \"filled\", null, \"lg\", null, false, true)\n$start = \"\"\n$end = \"\"\n$guests2 = 2\n$roomType = \"\"\n$phone = \"\"\n$note2 = \"\"",
+      "示例 4：一个音乐推荐页，主体直接放现成区块，不套 Section：\n\nroot = AppShell([recommend, suggest, player], \"音乐\", \"为你推荐\")\nrecommend = MusicRecommend(\"为你推荐\", [{title: \"夜行列车\", popularity: \"12.3 万\"}, {title: \"海边的雾\", popularity: \"9.8 万\"}, {title: \"凌晨三点\", popularity: \"7.2 万\"}])\nsuggest = MusicSuggestList([{title: \"旧城散步\", artist: \"郑予安\", soundTag: \"臻品音质\"}, {title: \"候鸟路线\", artist: \"苏澜\"}])\nplayer = MiniPlayer(\"夜行列车\", \"林靖宇\")"
     ]
   }
 }

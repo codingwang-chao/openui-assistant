@@ -1,0 +1,43 @@
+{
+  "variantOptions": {
+    "类型": ["Pure Color", "Multi Color", "Progress", "Double Progress", "Percentage"],
+    "尺寸": ["Small", "Medium", "Large"],
+    "vertical": ["ON", "OFF"]
+  },
+  "pixTreeNodes": [
+    {
+      "name": "Gauge-StripGauge",
+      "guid": "5308:19500",
+      "variants": {},
+      "childNode": [
+        { "name": "类型=Double Progress,尺寸=Small,vertical=ON", "guid": "5308:19495", "variants": { "类型": "Double Progress", "尺寸": "Small", "vertical": "ON" }, "childNode": [] },
+        { "name": "类型=Progress,尺寸=Small,vertical=ON", "guid": "5308:19480", "variants": { "类型": "Progress", "尺寸": "Small", "vertical": "ON" }, "childNode": [] },
+        { "name": "类型=Multi Color,尺寸=Small,vertical=ON", "guid": "5308:19464", "variants": { "类型": "Multi Color", "尺寸": "Small", "vertical": "ON" }, "childNode": [] },
+        { "name": "类型=Pure Color,尺寸=Small,vertical=ON", "guid": "5308:19446", "variants": { "类型": "Pure Color", "尺寸": "Small", "vertical": "ON" }, "childNode": [] },
+        { "name": "类型=Double Progress,尺寸=Medium,vertical=ON", "guid": "5308:19490", "variants": { "类型": "Double Progress", "尺寸": "Medium", "vertical": "ON" }, "childNode": [] },
+        { "name": "类型=Progress,尺寸=Medium,vertical=ON", "guid": "5308:19475", "variants": { "类型": "Progress", "尺寸": "Medium", "vertical": "ON" }, "childNode": [] },
+        { "name": "类型=Multi Color,尺寸=Medium,vertical=ON", "guid": "5308:19458", "variants": { "类型": "Multi Color", "尺寸": "Medium", "vertical": "ON" }, "childNode": [] },
+        { "name": "类型=Pure Color,尺寸=Medium,vertical=ON", "guid": "5308:19440", "variants": { "类型": "Pure Color", "尺寸": "Medium", "vertical": "ON" }, "childNode": [] },
+        { "name": "类型=Double Progress,尺寸=Large,vertical=ON", "guid": "5308:19485", "variants": { "类型": "Double Progress", "尺寸": "Large", "vertical": "ON" }, "childNode": [] },
+        { "name": "类型=Progress,尺寸=Large,vertical=ON", "guid": "5308:19470", "variants": { "类型": "Progress", "尺寸": "Large", "vertical": "ON" }, "childNode": [] },
+        { "name": "类型=Multi Color,尺寸=Large,vertical=ON", "guid": "5308:19452", "variants": { "类型": "Multi Color", "尺寸": "Large", "vertical": "ON" }, "childNode": [] },
+        { "name": "类型=Pure Color,尺寸=Large,vertical=ON", "guid": "5308:19368", "variants": { "类型": "Pure Color", "尺寸": "Large", "vertical": "ON" }, "childNode": [] },
+        { "name": "类型=Percentage,尺寸=Small,vertical=OFF", "guid": "5308:19332", "variants": { "类型": "Percentage", "尺寸": "Small", "vertical": "OFF" }, "childNode": [] },
+        { "name": "类型=Percentage,尺寸=Medium,vertical=OFF", "guid": "5308:19344", "variants": { "类型": "Percentage", "尺寸": "Medium", "vertical": "OFF" }, "childNode": [] },
+        { "name": "类型=Percentage,尺寸=Large,vertical=OFF", "guid": "5308:19356", "variants": { "类型": "Percentage", "尺寸": "Large", "vertical": "OFF" }, "childNode": [] },
+        { "name": "类型=Double Progress,尺寸=Small,vertical=OFF", "guid": "5308:19429", "variants": { "类型": "Double Progress", "尺寸": "Small", "vertical": "OFF" }, "childNode": [] },
+        { "name": "类型=Double Progress,尺寸=Medium,vertical=OFF", "guid": "5308:19407", "variants": { "类型": "Double Progress", "尺寸": "Medium", "vertical": "OFF" }, "childNode": [] },
+        { "name": "类型=Double Progress,尺寸=Large,vertical=OFF", "guid": "5308:19385", "variants": { "类型": "Double Progress", "尺寸": "Large", "vertical": "OFF" }, "childNode": [] },
+        { "name": "类型=Progress,尺寸=Small,vertical=OFF", "guid": "5308:19424", "variants": { "类型": "Progress", "尺寸": "Small", "vertical": "OFF" }, "childNode": [] },
+        { "name": "类型=Progress,尺寸=Medium,vertical=OFF", "guid": "5308:19402", "variants": { "类型": "Progress", "尺寸": "Medium", "vertical": "OFF" }, "childNode": [] },
+        { "name": "类型=Progress,尺寸=Large,vertical=OFF", "guid": "5308:19380", "variants": { "类型": "Progress", "尺寸": "Large", "vertical": "OFF" }, "childNode": [] },
+        { "name": "类型=Multi Color,尺寸=Small,vertical=OFF", "guid": "5308:19418", "variants": { "类型": "Multi Color", "尺寸": "Small", "vertical": "OFF" }, "childNode": [] },
+        { "name": "类型=Multi Color,尺寸=Medium,vertical=OFF", "guid": "5308:19396", "variants": { "类型": "Multi Color", "尺寸": "Medium", "vertical": "OFF" }, "childNode": [] },
+        { "name": "类型=Multi Color,尺寸=Large,vertical=OFF", "guid": "5308:19374", "variants": { "类型": "Multi Color", "尺寸": "Large", "vertical": "OFF" }, "childNode": [] },
+        { "name": "类型=Pure Color,尺寸=Small,vertical=OFF", "guid": "5308:19434", "variants": { "类型": "Pure Color", "尺寸": "Small", "vertical": "OFF" }, "childNode": [] },
+        { "name": "类型=Pure Color,尺寸=Medium,vertical=OFF", "guid": "5308:19412", "variants": { "类型": "Pure Color", "尺寸": "Medium", "vertical": "OFF" }, "childNode": [] },
+        { "name": "类型=Pure Color,尺寸=Large,vertical=OFF", "guid": "5308:19390", "variants": { "类型": "Pure Color", "尺寸": "Large", "vertical": "OFF" }, "childNode": [] }
+      ]
+    }
+  ]
+}
